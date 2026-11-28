@@ -102,6 +102,12 @@ assets/avatars/usagi/
 └── validation/                    # 预览渲染 + 自动校验报告
 ```
 
+## 绑定与名称映射
+
+- [rig-manifest.json](../../../assets/avatars/usagi/rig-manifest.json)：GLB 实测的 23 骨层级、22 个蒙皮网格权重、6/6/11 个 morph、5 个片段与语义映射（`source/build_rig_manifest.py`）。
+- [validation/rigging/rig-audit.json](validation/rigging/rig-audit.json)：Blender 侧姿势实测（单耳 30°、内耳跟随、五官/身体零位移）。
+- [validation/rigging/runtime-rig-proof.json](validation/rigging/runtime-rig-proof.json)：Three.js 运行时同一测试的顶点位移。
+
 ## 重建方式
 
 ```powershell

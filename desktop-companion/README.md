@@ -58,6 +58,8 @@ npm run dev
 资产与生成脚本在仓库根的 `../assets/avatars/usagi/`：
 
 - `character-spec.md`：冻结的比例、骨骼命名、表情与验收标准
+- `rig-manifest.json`：从实际 GLB 解析出的骨骼/蒙皮/权重/morph/片段与语义名称映射（`source/build_rig_manifest.py` 生成）
+- [docs/avatar-rig-audit.md](docs/avatar-rig-audit.md)：V0.2 Day 1 绑定核验实测（左右耳独立、内耳跟随、五官隔离、手脚可动）
 - `source/create_usagi.py`：Blender 建模 + 绑定 + 表情 + GLB 导出 + 预览渲染
 - `source/create_animations.py`：在现有绑定上烘焙五段动画并导出带动画的 GLB
 - `source/create_vrm.py`：在 GLB 上追加 `VRMC_vrm` / `VRMC_springBone`
