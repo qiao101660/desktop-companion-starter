@@ -1,0 +1,3093 @@
+{
+  "asset": {
+    "file": "D:\\mycode\\desktop-companion-starter\\desktop-companion-starter\\assets\\avatars\\usagi\\export\\usagi.glb",
+    "bytes": 3939856,
+    "sha256": "5FE6AD681794AFED9F072F761C64F163B1374EB645D7180DF78D9719E74C2741",
+    "generator": "Khronos glTF Blender I/O v5.3.43",
+    "gltfVersion": "2.0",
+    "exportedBy": "Blender glTF 2.0 (Y-up, front +Z)"
+  },
+  "counts": {
+    "nodes": 46,
+    "meshes": 22,
+    "skins": 1,
+    "bones": 23,
+    "materials": 4,
+    "animations": 5,
+    "morphTargets": {
+      "Eye_L": 6,
+      "Eye_R": 6,
+      "Mouth": 11
+    }
+  },
+  "bones": [
+    {
+      "order": 0,
+      "name": "UsagiRoot",
+      "nodeIndex": 22,
+      "parent": "UsagiRig",
+      "children": [
+        "BodyRoot",
+        "Leg_L",
+        "Leg_R"
+      ],
+      "rest": {
+        "translation": [
+          0,
+          0.05,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 1,
+      "name": "BodyRoot",
+      "nodeIndex": 15,
+      "parent": "UsagiRoot",
+      "children": [
+        "Chest"
+      ],
+      "rest": {
+        "translation": [
+          0,
+          0.27,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 2,
+      "name": "Chest",
+      "nodeIndex": 14,
+      "parent": "BodyRoot",
+      "children": [
+        "Arm_L",
+        "Arm_R",
+        "Neck"
+      ],
+      "rest": {
+        "translation": [
+          0,
+          0.74,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 3,
+      "name": "Arm_L",
+      "nodeIndex": 2,
+      "parent": "Chest",
+      "children": [
+        "Forearm_L"
+      ],
+      "rest": {
+        "translation": [
+          0.76,
+          -0.18,
+          0
+        ],
+        "rotation": [
+          -0.904368,
+          -0.294086,
+          -0.294086,
+          0.095632
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 4,
+      "name": "Forearm_L",
+      "nodeIndex": 1,
+      "parent": "Arm_L",
+      "children": [
+        "Hand_L"
+      ],
+      "rest": {
+        "translation": [
+          -0.0,
+          0.136015,
+          -0.0
+        ],
+        "rotation": [
+          -0.033399,
+          0.052695,
+          -0.089447,
+          0.994036
+        ],
+        "scale": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 5,
+      "name": "Hand_L",
+      "nodeIndex": 0,
+      "parent": "Forearm_L",
+      "children": [],
+      "rest": {
+        "translation": [
+          -0.0,
+          0.122066,
+          -0.0
+        ],
+        "rotation": [
+          -0.00578,
+          -0.140232,
+          0.153895,
+          0.978068
+        ],
+        "scale": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 6,
+      "name": "Arm_R",
+      "nodeIndex": 5,
+      "parent": "Chest",
+      "children": [
+        "Forearm_R"
+      ],
+      "rest": {
+        "translation": [
+          -0.76,
+          -0.18,
+          0
+        ],
+        "rotation": [
+          -0.904368,
+          0.294086,
+          0.294086,
+          0.095632
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 7,
+      "name": "Forearm_R",
+      "nodeIndex": 4,
+      "parent": "Arm_R",
+      "children": [
+        "Hand_R"
+      ],
+      "rest": {
+        "translation": [
+          0.0,
+          0.136015,
+          -0.0
+        ],
+        "rotation": [
+          -0.033399,
+          -0.052695,
+          0.089447,
+          0.994036
+        ],
+        "scale": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 8,
+      "name": "Hand_R",
+      "nodeIndex": 3,
+      "parent": "Forearm_R",
+      "children": [],
+      "rest": {
+        "translation": [
+          0.0,
+          0.122066,
+          -0.0
+        ],
+        "rotation": [
+          -0.00578,
+          0.140232,
+          -0.153895,
+          0.978068
+        ],
+        "scale": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 9,
+      "name": "Neck",
+      "nodeIndex": 13,
+      "parent": "Chest",
+      "children": [
+        "Head"
+      ],
+      "rest": {
+        "translation": [
+          0,
+          0.19,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 10,
+      "name": "Head",
+      "nodeIndex": 12,
+      "parent": "Neck",
+      "children": [
+        "Ear_L_Base",
+        "Ear_R_Base"
+      ],
+      "rest": {
+        "translation": [
+          0,
+          0.15,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 11,
+      "name": "Ear_L_Base",
+      "nodeIndex": 8,
+      "parent": "Head",
+      "children": [
+        "Ear_L_Mid"
+      ],
+      "rest": {
+        "translation": [
+          0.145,
+          0.84,
+          0
+        ],
+        "rotation": [
+          -6.1e-05,
+          -0.007812,
+          -0.007812,
+          0.999939
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 12,
+      "name": "Ear_L_Mid",
+      "nodeIndex": 7,
+      "parent": "Ear_L_Base",
+      "children": [
+        "Ear_L_Tip"
+      ],
+      "rest": {
+        "translation": [
+          0.0,
+          0.320039,
+          0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 13,
+      "name": "Ear_L_Tip",
+      "nodeIndex": 6,
+      "parent": "Ear_L_Mid",
+      "children": [],
+      "rest": {
+        "translation": [
+          0.0,
+          0.320039,
+          -0.0
+        ],
+        "rotation": [
+          -0.0,
+          -0.0,
+          -0.0,
+          1
+        ],
+        "scale": [
+          1,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 14,
+      "name": "Ear_R_Base",
+      "nodeIndex": 11,
+      "parent": "Head",
+      "children": [
+        "Ear_R_Mid"
+      ],
+      "rest": {
+        "translation": [
+          -0.145,
+          0.84,
+          0
+        ],
+        "rotation": [
+          -6.1e-05,
+          0.007812,
+          0.007812,
+          0.999939
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 15,
+      "name": "Ear_R_Mid",
+      "nodeIndex": 10,
+      "parent": "Ear_R_Base",
+      "children": [
+        "Ear_R_Tip"
+      ],
+      "rest": {
+        "translation": [
+          -0.0,
+          0.320039,
+          0
+        ],
+        "rotation": [
+          0.0,
+          -0.0,
+          -0.0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 16,
+      "name": "Ear_R_Tip",
+      "nodeIndex": 9,
+      "parent": "Ear_R_Mid",
+      "children": [],
+      "rest": {
+        "translation": [
+          -0.0,
+          0.320039,
+          -0.0
+        ],
+        "rotation": [
+          -0.0,
+          0.0,
+          0.0,
+          1
+        ],
+        "scale": [
+          1,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 17,
+      "name": "Leg_L",
+      "nodeIndex": 18,
+      "parent": "UsagiRoot",
+      "children": [
+        "Shin_L"
+      ],
+      "rest": {
+        "translation": [
+          0.27,
+          0.43,
+          0
+        ],
+        "rotation": [
+          -0.999376,
+          -0.024969,
+          -0.024969,
+          0.000624
+        ],
+        "scale": [
+          1.000002,
+          1.0,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 18,
+      "name": "Shin_L",
+      "nodeIndex": 17,
+      "parent": "Leg_L",
+      "children": [
+        "Foot_L"
+      ],
+      "rest": {
+        "translation": [
+          0.0,
+          0.20025,
+          0.0
+        ],
+        "rotation": [
+          -0.140997,
+          0.058236,
+          -0.065359,
+          0.986132
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 19,
+      "name": "Foot_L",
+      "nodeIndex": 16,
+      "parent": "Shin_L",
+      "children": [],
+      "rest": {
+        "translation": [
+          0.0,
+          0.137477,
+          0.0
+        ],
+        "rotation": [
+          -0.518161,
+          -0.121624,
+          0.01148,
+          0.846513
+        ],
+        "scale": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 20,
+      "name": "Leg_R",
+      "nodeIndex": 21,
+      "parent": "UsagiRoot",
+      "children": [
+        "Shin_R"
+      ],
+      "rest": {
+        "translation": [
+          -0.27,
+          0.43,
+          0
+        ],
+        "rotation": [
+          -0.999376,
+          0.024969,
+          0.024969,
+          0.000624
+        ],
+        "scale": [
+          1.000002,
+          1.0,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 21,
+      "name": "Shin_R",
+      "nodeIndex": 20,
+      "parent": "Leg_R",
+      "children": [
+        "Foot_R"
+      ],
+      "rest": {
+        "translation": [
+          -0.0,
+          0.20025,
+          0.0
+        ],
+        "rotation": [
+          -0.140997,
+          -0.058236,
+          0.065359,
+          0.986132
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hasInverseBindMatrix": true
+    },
+    {
+      "order": 22,
+      "name": "Foot_R",
+      "nodeIndex": 19,
+      "parent": "Shin_R",
+      "children": [],
+      "rest": {
+        "translation": [
+          -0.0,
+          0.137477,
+          0.0
+        ],
+        "rotation": [
+          -0.518161,
+          0.121624,
+          -0.01148,
+          0.846513
+        ],
+        "scale": [
+          1,
+          1.0,
+          1
+        ]
+      },
+      "hasInverseBindMatrix": true
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Blush_L",
+      "nodeIndex": 23,
+      "skinned": true,
+      "mesh": "Blush_LMesh",
+      "primitives": 1,
+      "vertices": 289,
+      "triangles": 528,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "InnerEarPink"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 289,
+          "weightSum": 289.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Blush_R",
+      "nodeIndex": 24,
+      "skinned": true,
+      "mesh": "Blush_RMesh",
+      "primitives": 1,
+      "vertices": 289,
+      "triangles": 528,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "InnerEarPink"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 289,
+          "weightSum": 289.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Brow_L",
+      "nodeIndex": 25,
+      "skinned": true,
+      "mesh": "Brow_LMesh",
+      "primitives": 1,
+      "vertices": 576,
+      "triangles": 1008,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 576,
+          "weightSum": 576.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Brow_R",
+      "nodeIndex": 26,
+      "skinned": true,
+      "mesh": "Brow_RMesh",
+      "primitives": 1,
+      "vertices": 576,
+      "triangles": 1008,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 576,
+          "weightSum": 576.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_L_1",
+      "nodeIndex": 27,
+      "skinned": true,
+      "mesh": "Cheek_L_1Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_L_2",
+      "nodeIndex": 28,
+      "skinned": true,
+      "mesh": "Cheek_L_2Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_L_3",
+      "nodeIndex": 29,
+      "skinned": true,
+      "mesh": "Cheek_L_3Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_L_4",
+      "nodeIndex": 30,
+      "skinned": true,
+      "mesh": "Cheek_L_4Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_R_1",
+      "nodeIndex": 31,
+      "skinned": true,
+      "mesh": "Cheek_R_1Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_R_2",
+      "nodeIndex": 32,
+      "skinned": true,
+      "mesh": "Cheek_R_2Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_R_3",
+      "nodeIndex": 33,
+      "skinned": true,
+      "mesh": "Cheek_R_3Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Cheek_R_4",
+      "nodeIndex": 34,
+      "skinned": true,
+      "mesh": "Cheek_R_4Mesh",
+      "primitives": 1,
+      "vertices": 126,
+      "triangles": 204,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 126,
+          "weightSum": 126.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Ear_L",
+      "nodeIndex": 35,
+      "skinned": true,
+      "mesh": "Ear_L_Mesh",
+      "primitives": 1,
+      "vertices": 2282,
+      "triangles": 4560,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "UsagiYellow"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Ear_L_Base": {
+          "vertices": 1121,
+          "weightSum": 733.827,
+          "maxWeight": 1.0
+        },
+        "Ear_L_Mid": {
+          "vertices": 2200,
+          "weightSum": 814.346,
+          "maxWeight": 1.0
+        },
+        "Ear_L_Tip": {
+          "vertices": 1121,
+          "weightSum": 733.827,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Ear_R",
+      "nodeIndex": 36,
+      "skinned": true,
+      "mesh": "Ear_R_Mesh",
+      "primitives": 1,
+      "vertices": 2282,
+      "triangles": 4560,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "UsagiYellow"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Ear_R_Base": {
+          "vertices": 1121,
+          "weightSum": 733.827,
+          "maxWeight": 1.0
+        },
+        "Ear_R_Mid": {
+          "vertices": 2200,
+          "weightSum": 814.346,
+          "maxWeight": 1.0
+        },
+        "Ear_R_Tip": {
+          "vertices": 1121,
+          "weightSum": 733.827,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Eye_L",
+      "nodeIndex": 37,
+      "skinned": true,
+      "mesh": "球体.007",
+      "primitives": 1,
+      "vertices": 1873,
+      "triangles": 3424,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "EyeHighlight"
+      ],
+      "morphTargets": [
+        "blink",
+        "happy",
+        "surprised",
+        "sleepy",
+        "angry",
+        "excited"
+      ],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 1873,
+          "weightSum": 1873.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Eye_R",
+      "nodeIndex": 38,
+      "skinned": true,
+      "mesh": "球体.008",
+      "primitives": 1,
+      "vertices": 1873,
+      "triangles": 3424,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "EyeHighlight"
+      ],
+      "morphTargets": [
+        "blink",
+        "happy",
+        "surprised",
+        "sleepy",
+        "angry",
+        "excited"
+      ],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 1873,
+          "weightSum": 1873.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "InnerEar_L",
+      "nodeIndex": 39,
+      "skinned": true,
+      "mesh": "InnerEar_L_Mesh",
+      "primitives": 1,
+      "vertices": 825,
+      "triangles": 1536,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "InnerEarPink"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Ear_L_Base": {
+          "vertices": 400,
+          "weightSum": 189.125,
+          "maxWeight": 0.89
+        },
+        "Ear_L_Mid": {
+          "vertices": 825,
+          "weightSum": 446.75,
+          "maxWeight": 1.0
+        },
+        "Ear_L_Tip": {
+          "vertices": 400,
+          "weightSum": 189.125,
+          "maxWeight": 0.89
+        }
+      }
+    },
+    {
+      "name": "InnerEar_R",
+      "nodeIndex": 40,
+      "skinned": true,
+      "mesh": "InnerEar_R_Mesh",
+      "primitives": 1,
+      "vertices": 825,
+      "triangles": 1536,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "InnerEarPink"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Ear_R_Base": {
+          "vertices": 400,
+          "weightSum": 189.125,
+          "maxWeight": 0.89
+        },
+        "Ear_R_Mid": {
+          "vertices": 825,
+          "weightSum": 446.75,
+          "maxWeight": 1.0
+        },
+        "Ear_R_Tip": {
+          "vertices": 400,
+          "weightSum": 189.125,
+          "maxWeight": 0.89
+        }
+      }
+    },
+    {
+      "name": "Mouth",
+      "nodeIndex": 41,
+      "skinned": true,
+      "mesh": "Mouth_Mesh",
+      "primitives": 1,
+      "vertices": 385,
+      "triangles": 704,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "FaceInk"
+      ],
+      "morphTargets": [
+        "happy",
+        "angry",
+        "sad",
+        "surprised",
+        "sleepy",
+        "excited",
+        "aa",
+        "ih",
+        "ou",
+        "ee",
+        "oh"
+      ],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 385,
+          "weightSum": 385.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "MouthInner",
+      "nodeIndex": 42,
+      "skinned": true,
+      "mesh": "MouthInner_Mesh",
+      "primitives": 1,
+      "vertices": 385,
+      "triangles": 704,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "UsagiYellow"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Head": {
+          "vertices": 385,
+          "weightSum": 385.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "Tail",
+      "nodeIndex": 43,
+      "skinned": true,
+      "mesh": "球体.009",
+      "primitives": 1,
+      "vertices": 1393,
+      "triangles": 2552,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "UsagiYellow"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "BodyRoot": {
+          "vertices": 1393,
+          "weightSum": 1393.0,
+          "maxWeight": 1.0
+        }
+      }
+    },
+    {
+      "name": "UsagiBody",
+      "nodeIndex": 44,
+      "skinned": true,
+      "mesh": "ContinuousSilhouette",
+      "primitives": 1,
+      "vertices": 46864,
+      "triangles": 93724,
+      "hasSkinIndex": true,
+      "hasSkinWeight": true,
+      "materials": [
+        "UsagiYellow"
+      ],
+      "morphTargets": [],
+      "skinJoints": [
+        "UsagiRoot",
+        "BodyRoot",
+        "Chest",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Neck",
+        "Head",
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip",
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip",
+        "Leg_L",
+        "Shin_L",
+        "Foot_L",
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "weightSum": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "unweightedVertices": 0,
+      "jointsUsed": {
+        "Arm_L": {
+          "vertices": 478,
+          "weightSum": 37.367,
+          "maxWeight": 0.253
+        },
+        "Arm_R": {
+          "vertices": 479,
+          "weightSum": 37.367,
+          "maxWeight": 0.253
+        },
+        "BodyRoot": {
+          "vertices": 20074,
+          "weightSum": 15288.71,
+          "maxWeight": 1.0
+        },
+        "Foot_L": {
+          "vertices": 1133,
+          "weightSum": 593.726,
+          "maxWeight": 1.0
+        },
+        "Foot_R": {
+          "vertices": 1133,
+          "weightSum": 593.726,
+          "maxWeight": 1.0
+        },
+        "Forearm_L": {
+          "vertices": 1038,
+          "weightSum": 581.507,
+          "maxWeight": 1.0
+        },
+        "Forearm_R": {
+          "vertices": 1038,
+          "weightSum": 581.507,
+          "maxWeight": 1.0
+        },
+        "Head": {
+          "vertices": 32250,
+          "weightSum": 29095.391,
+          "maxWeight": 1.0
+        },
+        "Shin_L": {
+          "vertices": 609,
+          "weightSum": 27.35,
+          "maxWeight": 0.098
+        },
+        "Shin_R": {
+          "vertices": 609,
+          "weightSum": 27.35,
+          "maxWeight": 0.098
+        }
+      }
+    }
+  ],
+  "animations": [
+    {
+      "name": "EarWiggle",
+      "duration": 1.2,
+      "channels": 69,
+      "targets": {
+        "Arm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Arm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "BodyRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Chest": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Foot_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Foot_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Head": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Neck": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "UsagiRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ]
+      }
+    },
+    {
+      "name": "Happy",
+      "duration": 1.4,
+      "channels": 72,
+      "targets": {
+        "Arm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Arm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "BodyRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Chest": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Eye_L": [
+          "weights"
+        ],
+        "Eye_R": [
+          "weights"
+        ],
+        "Foot_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Foot_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Head": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Mouth": [
+          "weights"
+        ],
+        "Neck": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "UsagiRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ]
+      }
+    },
+    {
+      "name": "Idle",
+      "duration": 4.0,
+      "channels": 69,
+      "targets": {
+        "Arm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Arm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "BodyRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Chest": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Foot_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Foot_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Head": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Neck": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "UsagiRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ]
+      }
+    },
+    {
+      "name": "Sleep",
+      "duration": 4.0,
+      "channels": 72,
+      "targets": {
+        "Arm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Arm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "BodyRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Chest": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_L_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Base": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Mid": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Ear_R_Tip": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Eye_L": [
+          "weights"
+        ],
+        "Eye_R": [
+          "weights"
+        ],
+        "Foot_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Foot_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Forearm_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Hand_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Head": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Leg_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Mouth": [
+          "weights"
+        ],
+        "Neck": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_L": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "Shin_R": [
+          "rotation",
+          "scale",
+          "translation"
+        ],
+        "UsagiRoot": [
+          "rotation",
+          "scale",
+          "translation"
+        ]
+      }
+    },
+    {
+      "name": "Blink",
+      "duration": 0.2,
+      "channels": 2,
+      "targets": {
+        "Eye_L": [
+          "weights"
+        ],
+        "Eye_R": [
+          "weights"
+        ]
+      }
+    }
+  ],
+  "semanticMapping": {
+    "bodyRoot": {
+      "bone": "BodyRoot",
+      "candidates": [
+        "BodyRoot",
+        "UsagiBody"
+      ],
+      "resolved": [
+        "BodyRoot"
+      ]
+    },
+    "head": {
+      "bone": "Head",
+      "candidates": [
+        "Head",
+        "Neck"
+      ],
+      "resolved": [
+        "Head",
+        "Neck"
+      ]
+    },
+    "earLeft.base": {
+      "bone": "Ear_L_Base",
+      "candidates": [
+        "Ear_L_Base"
+      ],
+      "resolved": [
+        "Ear_L_Base"
+      ]
+    },
+    "earLeft.mid": {
+      "bone": "Ear_L_Mid",
+      "candidates": [
+        "Ear_L_Mid"
+      ],
+      "resolved": [
+        "Ear_L_Mid"
+      ]
+    },
+    "earLeft.tip": {
+      "bone": "Ear_L_Tip",
+      "candidates": [
+        "Ear_L_Tip"
+      ],
+      "resolved": [
+        "Ear_L_Tip"
+      ]
+    },
+    "earRight.base": {
+      "bone": "Ear_R_Base",
+      "candidates": [
+        "Ear_R_Base"
+      ],
+      "resolved": [
+        "Ear_R_Base"
+      ]
+    },
+    "earRight.mid": {
+      "bone": "Ear_R_Mid",
+      "candidates": [
+        "Ear_R_Mid"
+      ],
+      "resolved": [
+        "Ear_R_Mid"
+      ]
+    },
+    "earRight.tip": {
+      "bone": "Ear_R_Tip",
+      "candidates": [
+        "Ear_R_Tip"
+      ],
+      "resolved": [
+        "Ear_R_Tip"
+      ]
+    },
+    "armLeft": {
+      "bone": "Arm_L",
+      "candidates": [
+        "Arm_L"
+      ],
+      "resolved": [
+        "Arm_L"
+      ]
+    },
+    "armRight": {
+      "bone": "Arm_R",
+      "candidates": [
+        "Arm_R"
+      ],
+      "resolved": [
+        "Arm_R"
+      ]
+    },
+    "legLeft": {
+      "bone": "Leg_L",
+      "candidates": [
+        "Leg_L",
+        "Shin_L",
+        "Foot_L"
+      ],
+      "resolved": [
+        "Leg_L",
+        "Shin_L",
+        "Foot_L"
+      ]
+    },
+    "legRight": {
+      "bone": "Leg_R",
+      "candidates": [
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ],
+      "resolved": [
+        "Leg_R",
+        "Shin_R",
+        "Foot_R"
+      ]
+    },
+    "root": {
+      "bone": "UsagiRoot",
+      "candidates": [
+        "UsagiRoot"
+      ],
+      "resolved": [
+        "UsagiRoot"
+      ]
+    },
+    "blinkLeft": {
+      "mesh": "Eye_L",
+      "target": "blink",
+      "morphTargets": [
+        "blink",
+        "happy",
+        "surprised",
+        "sleepy",
+        "angry",
+        "excited"
+      ]
+    },
+    "blinkRight": {
+      "mesh": "Eye_R",
+      "target": "blink",
+      "morphTargets": [
+        "blink",
+        "happy",
+        "surprised",
+        "sleepy",
+        "angry",
+        "excited"
+      ]
+    },
+    "mouthOpen": {
+      "morphTargets": [
+        "happy",
+        "angry",
+        "sad",
+        "surprised",
+        "sleepy",
+        "excited",
+        "aa",
+        "ih",
+        "ou",
+        "ee",
+        "oh"
+      ],
+      "preferred": "aa"
+    },
+    "mouthInk": {
+      "mesh": "Mouth",
+      "innerMesh": "MouthInner"
+    }
+  },
+  "checks": [
+    {
+      "check": "蒙皮网格 Blush_L 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Blush_L 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Blush_L 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Blush_R 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Blush_R 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Blush_R 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Brow_L 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Brow_L 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Brow_L 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Brow_R 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Brow_R 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Brow_R 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_1 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_1 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_1 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_2 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_2 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_2 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_3 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_3 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_3 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_4 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_4 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_L_4 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_1 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_1 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_1 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_2 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_2 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_2 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_3 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_3 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_3 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_4 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_4 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Cheek_R_4 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Ear_L 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Ear_L 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Ear_L 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Ear_R 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Ear_R 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Ear_R 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Eye_L 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Eye_L 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Eye_L 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Eye_R 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Eye_R 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Eye_R 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 InnerEar_L 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 InnerEar_L 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 InnerEar_L 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 InnerEar_R 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 InnerEar_R 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 InnerEar_R 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Mouth 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Mouth 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Mouth 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 MouthInner 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 MouthInner 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 MouthInner 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 Tail 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 Tail 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 Tail 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "蒙皮网格 UsagiBody 有权重",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "蒙皮网格 UsagiBody 权重归一化",
+      "ok": true,
+      "detail": {
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      }
+    },
+    {
+      "check": "蒙皮网格 UsagiBody 无未赋权顶点",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "check": "骨骼数量为 23",
+      "ok": true,
+      "detail": 23
+    },
+    {
+      "check": "22 个蒙皮网格全部蒙皮",
+      "ok": true,
+      "detail": 22
+    },
+    {
+      "check": "耳骨三段齐全",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "眼/嘴 morph target 数量正确",
+      "ok": true,
+      "detail": [
+        6,
+        6,
+        11
+      ]
+    },
+    {
+      "check": "存在 Idle/Blink/EarWiggle/Happy/Sleep 五个片段",
+      "ok": true,
+      "detail": [
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep",
+        "Blink"
+      ]
+    }
+  ],
+  "passed": true,
+  "generatedBy": "source/build_rig_manifest.py"
+}

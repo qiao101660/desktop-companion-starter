@@ -812,6 +812,41 @@
       "detail": null
     },
     {
+      "name": "primitive-count:MouthInner_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:MouthInner_Mesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:MouthInner_Mesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:MouthInner_Mesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:MouthInner_Mesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:MouthInner_Mesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:MouthInner_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
       "name": "primitive-count:球体.009",
       "passed": true,
       "detail": null
@@ -7643,5 +7678,5 @@
       ]
     }
   ],
-  "glbSHA256": "ec7f8f927dc26d59fd6ff461838c9b72e9753cdfa8e2af6bdb05c16174462ee7"
+  "glbSHA256": "5fe6ad681794afed9f072f761c64f163b1374eb645d7180df78d9719e74c2741"
 }

@@ -480,6 +480,43 @@ export class UsagiScene {
     return this.playClip(name, 0);
   }
 
+  /**
+   * Debug-only: hold the animation and rotate one bone (radians) so an asset audit
+   * can prove a single ear deforms its own mesh without touching the rest of the
+   * character. Not used by the app itself.
+   */
+  debugSetBoneRotation(name: string, x = 0, y = 0, z = 0) {
+    if (!this.mixer) return null;
+    for (const action of this.baseActions.values()) action.stop();
+    this.stopFaceActions();
+    this.currentClip = null;
+    this.animationPaused = true;
+    const bone = this.bones.get(name);
+    if (!bone) return null;
+    bone.rotation.set(x, y, z);
+    this.mixer.update(0);
+    this.model?.updateWorldMatrix(true, true);
+    return { bone: name, rotation: bone.rotation.toArray().slice(0, 3) };
+  }
+
+  /** Debug-only: undo debugSetBoneRotation by restoring the bind pose. */
+  debugClearBoneRotation() {
+    if (!this.mixer) return null;
+    this.currentClip = null;
+    this.animationPaused = true;
+    const restored: string[] = [];
+    this.model?.traverse((object) => {
+      const bone = object as THREE.Bone;
+      if (!bone.isBone) return;
+      bone.rotation.set(0, 0, 0);
+      bone.scale.set(1, 1, 1);
+      restored.push(bone.name);
+    });
+    this.mixer.update(0);
+    this.model?.updateWorldMatrix(true, true);
+    return restored.length;
+  }
+
   /** Freeze automatic scheduling and sample a clip deterministically. */
   debugSampleClip(name: UsagiClip, time: number) {
     if (!this.mixer) return this.getDebugState();

@@ -1,6 +1,6 @@
 {
   "asset": "export/usagi.glb",
-  "glbBytes": 3837008,
+  "glbBytes": 3939856,
   "nodes": 46,
   "meshes": 22,
   "materials": [
@@ -103,7 +103,7 @@
     {
       "check": "GLB 容器合法",
       "ok": true,
-      "detail": "3837008 bytes"
+      "detail": "3939856 bytes"
     },
     {
       "check": "节点与骨骼命名完整",

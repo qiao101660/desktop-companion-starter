@@ -1,5 +1,5 @@
 {
-  "source": "D:\\code\\desktop-companion-starter\\assets\\avatars\\usagi\\source\\usagi_rigged.blend",
+  "source": "D:\\mycode\\desktop-companion-starter\\desktop-companion-starter\\assets\\avatars\\usagi\\source\\usagi_rigged.blend",
   "blender": "5.3.0",
   "armature": "UsagiRig",
   "boneCount": 23,
@@ -120,11 +120,24 @@
       "deform": true
     }
   ],
-  "actionsBeforeAnimationStage": [],
+  "actionsBeforeAnimationStage": [
+    "Blink_Key",
+    "Blink_Key.001",
+    "EarWiggle_UsagiRig",
+    "Happy_Key",
+    "Happy_Key.001",
+    "Happy_Key.002",
+    "Happy_UsagiRig",
+    "Idle_UsagiRig",
+    "Sleep_Key",
+    "Sleep_Key.001",
+    "Sleep_Key.002",
+    "Sleep_UsagiRig"
+  ],
   "meshes": [
     {
       "name": "UsagiBody",
-      "vertices": 24160,
+      "vertices": 46864,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -136,7 +149,7 @@
       ],
       "unweightedVertices": 0,
       "weightSumRange": [
-        0.9999999590218067,
+        0.9999999552965164,
         1.0000000447034836
       ],
       "weightedBones": [
@@ -157,7 +170,7 @@
     },
     {
       "name": "Ear_L",
-      "vertices": 792,
+      "vertices": 2282,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -181,7 +194,7 @@
     },
     {
       "name": "Ear_R",
-      "vertices": 792,
+      "vertices": 2282,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -205,7 +218,7 @@
     },
     {
       "name": "InnerEar_L",
-      "vertices": 598,
+      "vertices": 825,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -217,7 +230,7 @@
       ],
       "unweightedVertices": 0,
       "weightSumRange": [
-        0.9999999701976776,
+        0.9999999403953552,
         1.0000000298023224
       ],
       "weightedBones": [
@@ -229,7 +242,7 @@
     },
     {
       "name": "InnerEar_R",
-      "vertices": 598,
+      "vertices": 825,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -241,7 +254,7 @@
       ],
       "unweightedVertices": 0,
       "weightSumRange": [
-        0.9999999701976776,
+        0.9999999403953552,
         1.0000000298023224
       ],
       "weightedBones": [
@@ -253,7 +266,7 @@
     },
     {
       "name": "Brow_L",
-      "vertices": 650,
+      "vertices": 576,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -297,7 +310,7 @@
     },
     {
       "name": "Cheek_L_1",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -319,7 +332,7 @@
     },
     {
       "name": "Cheek_L_2",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -341,7 +354,7 @@
     },
     {
       "name": "Cheek_L_3",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -363,7 +376,7 @@
     },
     {
       "name": "Cheek_L_4",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -385,7 +398,7 @@
     },
     {
       "name": "Brow_R",
-      "vertices": 650,
+      "vertices": 576,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -429,7 +442,7 @@
     },
     {
       "name": "Cheek_R_1",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -451,7 +464,7 @@
     },
     {
       "name": "Cheek_R_2",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -473,7 +486,7 @@
     },
     {
       "name": "Cheek_R_3",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -495,7 +508,7 @@
     },
     {
       "name": "Cheek_R_4",
-      "vertices": 170,
+      "vertices": 126,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -517,7 +530,7 @@
     },
     {
       "name": "Mouth",
-      "vertices": 384,
+      "vertices": 385,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -551,8 +564,30 @@
       ]
     },
     {
+      "name": "MouthInner",
+      "vertices": 385,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
       "name": "Eye_L",
-      "vertices": 1138,
+      "vertices": 1748,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -582,7 +617,7 @@
     },
     {
       "name": "Eye_R",
-      "vertices": 1138,
+      "vertices": 1748,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -612,7 +647,7 @@
     },
     {
       "name": "Tail",
-      "vertices": 410,
+      "vertices": 1278,
       "parent": "UsagiRig",
       "armatureModifiers": [
         {
@@ -638,33 +673,119 @@
       "name": "independent-ear-L",
       "rotatedBone": "Ear_L_Mid",
       "degrees": 30,
-      "earMaxDisplacement": 0.33136127509807806,
+      "earMaxDisplacement": 0.331329,
+      "innerEarMaxDisplacement": 0.305799,
       "oppositeEarMaxDisplacement": 0.0,
+      "oppositeInnerEarMaxDisplacement": 0.0,
+      "faceMaxDisplacement": {
+        "Eye_L": 0.0,
+        "Eye_R": 0.0,
+        "Brow_L": 0.0,
+        "Brow_R": 0.0,
+        "Blush_L": 0.0,
+        "Blush_R": 0.0,
+        "Mouth": 0.0,
+        "MouthInner": 0.0,
+        "Cheek_L_1": 0.0,
+        "Cheek_L_2": 0.0,
+        "Cheek_L_3": 0.0,
+        "Cheek_L_4": 0.0,
+        "Cheek_R_1": 0.0,
+        "Cheek_R_2": 0.0,
+        "Cheek_R_3": 0.0,
+        "Cheek_R_4": 0.0
+      },
+      "bodyMaxDisplacement": 0.0,
       "passed": true
     },
     {
       "name": "independent-ear-R",
       "rotatedBone": "Ear_R_Mid",
       "degrees": 30,
-      "earMaxDisplacement": 0.33136127509807806,
+      "earMaxDisplacement": 0.331329,
+      "innerEarMaxDisplacement": 0.305799,
       "oppositeEarMaxDisplacement": 0.0,
+      "oppositeInnerEarMaxDisplacement": 0.0,
+      "faceMaxDisplacement": {
+        "Eye_L": 0.0,
+        "Eye_R": 0.0,
+        "Brow_L": 0.0,
+        "Brow_R": 0.0,
+        "Blush_L": 0.0,
+        "Blush_R": 0.0,
+        "Mouth": 0.0,
+        "MouthInner": 0.0,
+        "Cheek_L_1": 0.0,
+        "Cheek_L_2": 0.0,
+        "Cheek_L_3": 0.0,
+        "Cheek_L_4": 0.0,
+        "Cheek_R_1": 0.0,
+        "Cheek_R_2": 0.0,
+        "Cheek_R_3": 0.0,
+        "Cheek_R_4": 0.0
+      },
+      "bodyMaxDisplacement": 0.0,
       "passed": true
     },
     {
       "name": "body-root-skin-deformation",
-      "maxDisplacement": 0.1000001432373094,
+      "maxDisplacement": 0.1,
       "passed": true
     },
     {
       "name": "foot-L-skin-deformation",
-      "maxDisplacement": 0.061073419974707416,
+      "ownFootDisplacement": 0.053624,
+      "otherFootDisplacement": 0.0,
       "passed": true
     },
     {
       "name": "foot-R-skin-deformation",
-      "maxDisplacement": 0.061073416162400015,
+      "ownFootDisplacement": 0.053624,
+      "otherFootDisplacement": 0.0,
+      "passed": true
+    },
+    {
+      "name": "arm-L-skin-deformation",
+      "ownArmDisplacement": 0.052337,
+      "otherArmDisplacement": 0.0,
+      "passed": true
+    },
+    {
+      "name": "arm-R-skin-deformation",
+      "ownArmDisplacement": 0.052337,
+      "otherArmDisplacement": 0.0,
+      "passed": true
+    },
+    {
+      "name": "morph-eye-blink-isolated",
+      "eyeDelta": 0.096849,
+      "otherEyeDelta": 0.0,
+      "mouthDelta": 0.0,
+      "bodyDelta": 0.0,
+      "passed": true
+    },
+    {
+      "name": "morph-mouth-aa-isolated",
+      "mouthDelta": 0.064346,
+      "mouthInnerDelta": 0.0,
+      "eyeDelta": 0.0,
       "passed": true
     }
   ],
+  "warnings": [
+    {
+      "warning": "MouthInner 没有形态键，张嘴时它不会跟着 Mouth 变形",
+      "detail": "MouthInner 用于透出唇内浅色，形状键只有 Mouth 有；V0.4 嘴型驱动前需要给 MouthInner 同步 aa/oh 等形态键，或把两者合并成一个网格。",
+      "mouthInnerShapeKeys": []
+    }
+  ],
+  "vertexSets": {
+    "armLeftVertices": 93,
+    "armRightVertices": 93,
+    "footLeftVertices": 565,
+    "footRightVertices": 565,
+    "armThreshold": 0.15,
+    "footThreshold": 0.5
+  },
   "passed": true
 }
