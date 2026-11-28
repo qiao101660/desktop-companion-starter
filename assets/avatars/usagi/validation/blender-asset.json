@@ -1,0 +1,559 @@
+{
+  "asset": "Usagi personal fan art",
+  "version": "2.3.0",
+  "blenderVersion": "5.3.0",
+  "surfaceQuality": {
+    "bodyVoxelSize": 0.018,
+    "bodySmooth": {
+      "factor": 1.0,
+      "iterations": 45
+    },
+    "bodyLoft": [
+      200,
+      120
+    ],
+    "earLoft": [
+      56,
+      40
+    ],
+    "eyeSphere": [
+      48,
+      32
+    ],
+    "tailSphere": [
+      44,
+      30
+    ],
+    "mouthPatch": {
+      "columns": 64,
+      "rings": 6,
+      "lift": 0.0042,
+      "innerLift": 0.0078,
+      "outerExtent": [
+        0.26,
+        0.218
+      ]
+    },
+    "silhouetteSpline": "natural cubic (C2)",
+    "earCaps": "rounded pole caps",
+    "innerEar": "conforming patch, no solidify rim",
+    "eyeHighlight": "conforming disc",
+    "faceInk": "flat conforming band, no bevel tube"
+  },
+  "objects": [
+    {
+      "name": "UsagiRig",
+      "type": "ARMATURE",
+      "vertices": null,
+      "polygons": null
+    },
+    {
+      "name": "UsagiBody",
+      "type": "MESH",
+      "vertices": 46864,
+      "polygons": 46862
+    },
+    {
+      "name": "Ear_L",
+      "type": "MESH",
+      "vertices": 2282,
+      "polygons": 2320
+    },
+    {
+      "name": "Ear_R",
+      "type": "MESH",
+      "vertices": 2282,
+      "polygons": 2320
+    },
+    {
+      "name": "InnerEar_L",
+      "type": "MESH",
+      "vertices": 825,
+      "polygons": 768
+    },
+    {
+      "name": "InnerEar_R",
+      "type": "MESH",
+      "vertices": 825,
+      "polygons": 768
+    },
+    {
+      "name": "Eye_L",
+      "type": "MESH",
+      "vertices": 1748,
+      "polygons": 1792
+    },
+    {
+      "name": "Eye_R",
+      "type": "MESH",
+      "vertices": 1748,
+      "polygons": 1792
+    },
+    {
+      "name": "Brow_L",
+      "type": "MESH",
+      "vertices": 576,
+      "polygons": 504
+    },
+    {
+      "name": "Brow_R",
+      "type": "MESH",
+      "vertices": 576,
+      "polygons": 504
+    },
+    {
+      "name": "Blush_L",
+      "type": "MESH",
+      "vertices": 289,
+      "polygons": 288
+    },
+    {
+      "name": "Cheek_L_1",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Cheek_L_2",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Cheek_L_3",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Cheek_L_4",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Blush_R",
+      "type": "MESH",
+      "vertices": 289,
+      "polygons": 288
+    },
+    {
+      "name": "Cheek_R_1",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Cheek_R_2",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Cheek_R_3",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Cheek_R_4",
+      "type": "MESH",
+      "vertices": 126,
+      "polygons": 102
+    },
+    {
+      "name": "Mouth",
+      "type": "MESH",
+      "vertices": 385,
+      "polygons": 384
+    },
+    {
+      "name": "MouthInner",
+      "type": "MESH",
+      "vertices": 385,
+      "polygons": 384
+    },
+    {
+      "name": "Tail",
+      "type": "MESH",
+      "vertices": 1278,
+      "polygons": 1320
+    }
+  ],
+  "totalMeshVertices": 61360,
+  "totalMeshPolygons": 61110,
+  "bones": [
+    {
+      "name": "UsagiRoot",
+      "parent": null,
+      "head": [
+        0.0,
+        0.0,
+        0.05000000074505806
+      ],
+      "tail": [
+        0.0,
+        0.0,
+        0.3199999928474426
+      ]
+    },
+    {
+      "name": "BodyRoot",
+      "parent": "UsagiRoot",
+      "head": [
+        0.0,
+        0.0,
+        0.3199999928474426
+      ],
+      "tail": [
+        0.0,
+        0.0,
+        1.059999942779541
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "BodyRoot",
+      "head": [
+        0.0,
+        0.0,
+        1.059999942779541
+      ],
+      "tail": [
+        0.0,
+        0.0,
+        1.25
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "head": [
+        0.0,
+        0.0,
+        1.25
+      ],
+      "tail": [
+        0.0,
+        0.0,
+        1.399999976158142
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "head": [
+        0.0,
+        0.0,
+        1.399999976158142
+      ],
+      "tail": [
+        0.0,
+        0.0,
+        2.200000047683716
+      ]
+    },
+    {
+      "name": "Ear_L_Base",
+      "parent": "Head",
+      "head": [
+        0.14499999582767487,
+        0.0,
+        2.240000009536743
+      ],
+      "tail": [
+        0.15000000596046448,
+        0.0,
+        2.559999942779541
+      ]
+    },
+    {
+      "name": "Ear_L_Mid",
+      "parent": "Ear_L_Base",
+      "head": [
+        0.15000000596046448,
+        0.0,
+        2.559999942779541
+      ],
+      "tail": [
+        0.1550000011920929,
+        0.0,
+        2.880000114440918
+      ]
+    },
+    {
+      "name": "Ear_L_Tip",
+      "parent": "Ear_L_Mid",
+      "head": [
+        0.1550000011920929,
+        0.0,
+        2.880000114440918
+      ],
+      "tail": [
+        0.1599999964237213,
+        0.0,
+        3.200000047683716
+      ]
+    },
+    {
+      "name": "Ear_R_Base",
+      "parent": "Head",
+      "head": [
+        -0.14499999582767487,
+        0.0,
+        2.240000009536743
+      ],
+      "tail": [
+        -0.15000000596046448,
+        0.0,
+        2.559999942779541
+      ]
+    },
+    {
+      "name": "Ear_R_Mid",
+      "parent": "Ear_R_Base",
+      "head": [
+        -0.15000000596046448,
+        0.0,
+        2.559999942779541
+      ],
+      "tail": [
+        -0.1550000011920929,
+        0.0,
+        2.880000114440918
+      ]
+    },
+    {
+      "name": "Ear_R_Tip",
+      "parent": "Ear_R_Mid",
+      "head": [
+        -0.1550000011920929,
+        0.0,
+        2.880000114440918
+      ],
+      "tail": [
+        -0.1599999964237213,
+        0.0,
+        3.200000047683716
+      ]
+    },
+    {
+      "name": "Arm_L",
+      "parent": "Chest",
+      "head": [
+        0.7599999904632568,
+        0.0,
+        0.8799999952316284
+      ],
+      "tail": [
+        0.8399999737739563,
+        0.0,
+        0.7699999809265137
+      ]
+    },
+    {
+      "name": "Forearm_L",
+      "parent": "Arm_L",
+      "head": [
+        0.8399999737739563,
+        0.0,
+        0.7699999809265137
+      ],
+      "tail": [
+        0.9200000166893005,
+        -0.019999999552965164,
+        0.6800000071525574
+      ]
+    },
+    {
+      "name": "Hand_L",
+      "parent": "Forearm_L",
+      "head": [
+        0.9200000166893005,
+        -0.019999999552965164,
+        0.6800000071525574
+      ],
+      "tail": [
+        0.9599999785423279,
+        -0.019999999552965164,
+        0.6000000238418579
+      ]
+    },
+    {
+      "name": "Arm_R",
+      "parent": "Chest",
+      "head": [
+        -0.7599999904632568,
+        0.0,
+        0.8799999952316284
+      ],
+      "tail": [
+        -0.8399999737739563,
+        0.0,
+        0.7699999809265137
+      ]
+    },
+    {
+      "name": "Forearm_R",
+      "parent": "Arm_R",
+      "head": [
+        -0.8399999737739563,
+        0.0,
+        0.7699999809265137
+      ],
+      "tail": [
+        -0.9200000166893005,
+        -0.019999999552965164,
+        0.6800000071525574
+      ]
+    },
+    {
+      "name": "Hand_R",
+      "parent": "Forearm_R",
+      "head": [
+        -0.9200000166893005,
+        -0.019999999552965164,
+        0.6800000071525574
+      ],
+      "tail": [
+        -0.9599999785423279,
+        -0.019999999552965164,
+        0.6000000238418579
+      ]
+    },
+    {
+      "name": "Leg_L",
+      "parent": "UsagiRoot",
+      "head": [
+        0.27000001072883606,
+        0.0,
+        0.47999998927116394
+      ],
+      "tail": [
+        0.2800000011920929,
+        0.0,
+        0.2800000011920929
+      ]
+    },
+    {
+      "name": "Shin_L",
+      "parent": "Leg_L",
+      "head": [
+        0.2800000011920929,
+        0.0,
+        0.2800000011920929
+      ],
+      "tail": [
+        0.30000001192092896,
+        -0.03999999910593033,
+        0.15000000596046448
+      ]
+    },
+    {
+      "name": "Foot_L",
+      "parent": "Shin_L",
+      "head": [
+        0.30000001192092896,
+        -0.03999999910593033,
+        0.15000000596046448
+      ],
+      "tail": [
+        0.30000001192092896,
+        -0.25,
+        0.10999999940395355
+      ]
+    },
+    {
+      "name": "Leg_R",
+      "parent": "UsagiRoot",
+      "head": [
+        -0.27000001072883606,
+        0.0,
+        0.47999998927116394
+      ],
+      "tail": [
+        -0.2800000011920929,
+        0.0,
+        0.2800000011920929
+      ]
+    },
+    {
+      "name": "Shin_R",
+      "parent": "Leg_R",
+      "head": [
+        -0.2800000011920929,
+        0.0,
+        0.2800000011920929
+      ],
+      "tail": [
+        -0.30000001192092896,
+        -0.03999999910593033,
+        0.15000000596046448
+      ]
+    },
+    {
+      "name": "Foot_R",
+      "parent": "Shin_R",
+      "head": [
+        -0.30000001192092896,
+        -0.03999999910593033,
+        0.15000000596046448
+      ],
+      "tail": [
+        -0.30000001192092896,
+        -0.25,
+        0.10999999940395355
+      ]
+    }
+  ],
+  "morphTargets": {
+    "Eye_L": [
+      "blink",
+      "happy",
+      "surprised",
+      "sleepy",
+      "angry",
+      "excited"
+    ],
+    "Eye_R": [
+      "blink",
+      "happy",
+      "surprised",
+      "sleepy",
+      "angry",
+      "excited"
+    ],
+    "Mouth": [
+      "happy",
+      "angry",
+      "sad",
+      "surprised",
+      "sleepy",
+      "excited",
+      "aa",
+      "ih",
+      "ou",
+      "ee",
+      "oh"
+    ]
+  },
+  "materials": [
+    "UsagiYellow",
+    "InnerEarPink",
+    "FaceInk",
+    "EyeHighlight"
+  ],
+  "visualReference": "reference/user-reference.png (user supplied, local comparison only)",
+  "palette": {
+    "body": "#FFF0C3",
+    "pink": "#F5B7C7",
+    "ink": "#191713"
+  },
+  "externalTextures": [],
+  "frontBlender": "-Y",
+  "upBlender": "+Z",
+  "designHeight": 3.2,
+  "exports": [
+    "export/usagi.glb"
+  ]
+}

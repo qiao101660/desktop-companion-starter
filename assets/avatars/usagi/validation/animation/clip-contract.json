@@ -1,0 +1,1736 @@
+[
+  {
+    "name": "EarWiggle",
+    "duration": 1.2000000476837158,
+    "channels": [
+      {
+        "node": "UsagiRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "scale",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Chest",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Arm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Arm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Head",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 37
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      }
+    ]
+  },
+  {
+    "name": "Happy",
+    "duration": 1.399999976158142,
+    "channels": [
+      {
+        "node": "UsagiRoot",
+        "path": "translation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "scale",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Chest",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Arm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Arm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Head",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Leg_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Foot_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Leg_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "rotation",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Foot_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Eye_L",
+        "path": "weights",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Eye_R",
+        "path": "weights",
+        "animated": true,
+        "keys": 43
+      },
+      {
+        "node": "Mouth",
+        "path": "weights",
+        "animated": true,
+        "keys": 43
+      }
+    ]
+  },
+  {
+    "name": "Idle",
+    "duration": 4.0,
+    "channels": [
+      {
+        "node": "UsagiRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "scale",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Chest",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Arm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Arm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Head",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      }
+    ]
+  },
+  {
+    "name": "Sleep",
+    "duration": 4.0,
+    "channels": [
+      {
+        "node": "UsagiRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "UsagiRoot",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "BodyRoot",
+        "path": "scale",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Chest",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Chest",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Arm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Forearm_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Hand_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Neck",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Head",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Head",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_L_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_L_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_L_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_R_Base",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_R_Mid",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "rotation",
+        "animated": true,
+        "keys": 121
+      },
+      {
+        "node": "Ear_R_Tip",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_L",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Leg_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Shin_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "translation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "rotation",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Foot_R",
+        "path": "scale",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Eye_L",
+        "path": "weights",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Eye_R",
+        "path": "weights",
+        "animated": false,
+        "keys": 2
+      },
+      {
+        "node": "Mouth",
+        "path": "weights",
+        "animated": false,
+        "keys": 2
+      }
+    ]
+  },
+  {
+    "name": "Blink",
+    "duration": 0.20000000298023224,
+    "channels": [
+      {
+        "node": "Eye_L",
+        "path": "weights",
+        "animated": true,
+        "keys": 7
+      },
+      {
+        "node": "Eye_R",
+        "path": "weights",
+        "animated": true,
+        "keys": 7
+      }
+    ]
+  }
+]

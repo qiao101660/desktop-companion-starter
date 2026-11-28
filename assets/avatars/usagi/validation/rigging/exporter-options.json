@@ -1,0 +1,98 @@
+{
+  "export_animations": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_frame_range": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_frame_step": {
+    "type": "INT",
+    "default": "1"
+  },
+  "export_pointer_animation": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_animation_mode": {
+    "type": "ENUM",
+    "default": "ACTIONS",
+    "items": [
+      "ACTIONS",
+      "ACTIVE_ACTIONS",
+      "BROADCAST",
+      "NLA_TRACKS",
+      "SCENE"
+    ]
+  },
+  "export_nla_strips_merged_animation_name": {
+    "type": "STRING",
+    "default": "Animation"
+  },
+  "export_optimize_animation_size": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_optimize_animation_keep_anim_armature": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_optimize_animation_keep_anim_object": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_negative_frame": {
+    "type": "ENUM",
+    "default": "SLIDE",
+    "items": [
+      "SLIDE",
+      "CROP"
+    ]
+  },
+  "export_anim_slide_to_zero": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_bake_animation": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_merge_animation": {
+    "type": "ENUM",
+    "default": "ACTION",
+    "items": [
+      "NLA_TRACK",
+      "ACTION",
+      "NONE"
+    ]
+  },
+  "export_anim_single_armature": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_current_frame": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_anim_scene_split_object": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_morph_animation": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_convert_animation_pointer": {
+    "type": "BOOLEAN",
+    "default": "False"
+  },
+  "export_nla_strips": {
+    "type": "BOOLEAN",
+    "default": "True"
+  },
+  "export_extra_animations": {
+    "type": "BOOLEAN",
+    "default": "False"
+  }
+}

@@ -1,0 +1,15 @@
+00:03.000  blend            | Read blend: "D:\code\desktop-companion-starter\assets\avatars\usagi\source\usagi_rigged.blend"
+blender.exe : Traceback (most recent call last):
+所在位置 行:1 字符: 129
++ ... ew($false); & 'C:\Program Files\Blender Foundation\Blender 5.3\blende ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\code\desktop-companion-starter\assets\avatars\usagi\source\inspect_rig.py", line 121, in <module>
+    bone.select = True
+    ^^^^^^^^^^^
+AttributeError: 'Bone' object has no attribute 'select'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

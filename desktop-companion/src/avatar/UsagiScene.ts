@@ -1,0 +1,940 @@
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
+import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
+import type { VRM } from "@pixiv/three-vrm";
+import { isTauri } from "@tauri-apps/api/core";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import { createFallbackAvatar } from "./fallbackAvatar";
+import type { FallbackParts } from "./fallbackAvatar";
+
+export type UsagiMode = "idle" | "listening" | "sleepy";
+
+export type UsagiAvatarInfo = {
+  format: "glb" | "vrm" | "fallback";
+  label: string;
+  bones: number;
+  expressions: string[];
+  earBones: boolean;
+  springBones: boolean;
+};
+
+export type UsagiSceneCallbacks = {
+  onStatus: (message: string) => void;
+  onTap: () => void;
+  onReady: (info: UsagiAvatarInfo) => void;
+  onError: (message: string) => void;
+};
+
+const EYE_MESHES = ["Eye_L", "Eye_R"] as const;
+const EAR_SEGMENTS = ["Base", "Mid", "Tip"] as const;
+const MODEL_HEIGHT = 1.95;
+
+/** Morph targets used when the asset has no VRM expression manager (plain GLB). */
+const MORPH_EXPRESSIONS: Record<string, ReadonlyArray<readonly [string, string]>> = {
+  blink: [["Eye_L", "blink"], ["Eye_R", "blink"]],
+  happy: [["Eye_L", "happy"], ["Eye_R", "happy"], ["Mouth", "happy"]],
+  surprised: [["Eye_L", "surprised"], ["Eye_R", "surprised"], ["Mouth", "surprised"]],
+  sleepy: [["Eye_L", "sleepy"], ["Eye_R", "sleepy"], ["Mouth", "sleepy"]]
+};
+
+type EarState = { angle: number; velocity: number };
+export type UsagiClip = "Idle" | "Blink" | "EarWiggle" | "Happy" | "Sleep";
+const CLIP_NAMES: UsagiClip[] = ["Idle", "Blink", "EarWiggle", "Happy", "Sleep"];
+
+/**
+ * Desktop controller for the Usagi fan-art model.
+ *
+ * Loads the shipped GLB (or a user VRM/GLB), normalises it into the scene,
+ * and drives idle breathing, damped ear sway, blinking and a small expression
+ * state machine. Nothing here assumes the asset format: morph targets are read
+ * by name so the same controller works for GLB and VRM.
+ */
+export class UsagiScene {
+  private readonly canvas: HTMLCanvasElement;
+  private readonly callbacks: UsagiSceneCallbacks;
+  private readonly renderer: THREE.WebGLRenderer;
+  private readonly scene: THREE.Scene;
+  private readonly camera: THREE.PerspectiveCamera;
+  private readonly cameraTarget = new THREE.Vector3(0, 0.87, 0);
+  private readonly root: THREE.Group;
+  private readonly clock = new THREE.Clock();
+  private readonly raycaster = new THREE.Raycaster();
+  private readonly pointer = new THREE.Vector2();
+  private readonly resizeObserver: ResizeObserver;
+  private readonly fallback: FallbackParts;
+  private readonly shadow: THREE.Mesh;
+
+  private model: THREE.Object3D | null = null;
+  private vrm: VRM | null = null;
+  private modelBounds = new THREE.Box3();
+  private mixer: THREE.AnimationMixer | null = null;
+  private clips = new Map<UsagiClip, THREE.AnimationClip>();
+  private baseActions = new Map<UsagiClip, THREE.AnimationAction>();
+  private faceActions = new Map<UsagiClip, THREE.AnimationAction>();
+  private currentClip: UsagiClip | null = null;
+  private nextEarWiggleAt = 8;
+  private animationPaused = false;
+  private speaking = false;
+  private speakingApplied = false;
+  private animationGeneration = 0;
+  private bindingErrors: string[] = [];
+  private surpriseFaceOverride = false;
+  private bones = new Map<string, THREE.Bone>();
+  private morphMeshes = new Map<string, THREE.Mesh>();
+  /**
+   * Bones the animation actually writes to. VRM models must go through the
+   * normalised humanoid rig, otherwise `humanoid.update()` overwrites raw
+   * rotations on every frame.
+   */
+  private poseRig: {
+    head: THREE.Object3D | null;
+    chest: THREE.Object3D | null;
+    armLeft: THREE.Object3D | null;
+    armRight: THREE.Object3D | null;
+  } = { head: null, chest: null, armLeft: null, armRight: null };
+  private earState: Record<"L" | "R", EarState> = {
+    L: { angle: 0, velocity: 0 },
+    R: { angle: 0, velocity: 0 }
+  };
+
+  private mode: UsagiMode = "idle";
+  private elapsed = 0;
+  private blinkWeight = 0;
+  private blinkStartedAt = -1;
+  private nextBlinkAt = 2.4;
+  private happyUntil = 0;
+  private surprisedUntil = 0;
+  private pointerStart: { x: number; y: number } | null = null;
+  private disposed = false;
+  private expressionHold = false;
+  private info: UsagiAvatarInfo = {
+    format: "fallback",
+    label: "占位角色",
+    bones: 0,
+    expressions: [],
+    earBones: false,
+    springBones: false
+  };
+
+  constructor(canvas: HTMLCanvasElement, callbacks: UsagiSceneCallbacks) {
+    this.canvas = canvas;
+    this.callbacks = callbacks;
+
+    this.renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance"
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // Neutral PBR mapping keeps the reference's cream/pink palette rather than
+    // washing it into the old cinematic grey-white look.
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 1.0;
+
+    this.scene = new THREE.Scene();
+    this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    this.camera.position.set(0, 1.02, 5.0);
+    // Leave the tiny feet visible above the speech bubble and mood controls.
+    this.camera.lookAt(0, 0.87, 0);
+
+    this.root = new THREE.Group();
+    this.scene.add(this.root);
+
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xe5d9bf, 1.6));
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(2.4, 4.0, 3.2);
+    this.scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffe4ed, 0.5);
+    rimLight.position.set(-3.0, 2.2, 1.4);
+    this.scene.add(rimLight);
+
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(0.34, 32),
+      new THREE.MeshBasicMaterial({
+        color: 0x3d2d54,
+        transparent: true,
+        opacity: 0.13,
+        depthWrite: false
+      })
+    );
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.scale.set(1, 0.5, 1);
+    shadow.position.y = 0.004;
+    this.scene.add(shadow);
+    this.shadow = shadow;
+
+    this.fallback = createFallbackAvatar();
+    this.root.add(this.fallback.group);
+
+    this.resizeObserver = new ResizeObserver(() => this.resize());
+    this.resizeObserver.observe(canvas);
+    this.resize();
+
+    this.canvas.style.cursor = "grab";
+    this.canvas.addEventListener("pointerdown", this.handlePointerDown);
+    window.addEventListener("pointermove", this.handlePointerMove);
+    window.addEventListener("pointerup", this.handlePointerUp);
+    window.addEventListener("pointercancel", this.handlePointerCancel);
+    this.canvas.addEventListener("dblclick", this.handleDoubleClick);
+
+    this.renderer.setAnimationLoop(() => this.renderFrame());
+  }
+
+  /** Load a model from a URL (shipped asset or object URL for a picked file). */
+  async loadModelFromUrl(url: string, label: string): Promise<UsagiAvatarInfo> {
+    this.callbacks.onStatus(`正在加载 ${label}…`);
+
+    const loader = new GLTFLoader();
+    loader.register((parser) => new VRMLoaderPlugin(parser));
+
+    let gltf: GLTF;
+    try {
+      gltf = await loader.loadAsync(url);
+    } catch (error) {
+      this.callbacks.onError(`模型加载失败：${label}`);
+      throw error;
+    }
+
+    const vrm = (gltf.userData.vrm as VRM | undefined) ?? null;
+    const sceneObject = gltf.scene;
+
+    if (vrm) {
+      VRMUtils.removeUnnecessaryVertices(sceneObject);
+      VRMUtils.removeUnnecessaryJoints(sceneObject);
+    }
+
+    this.detachModel();
+    this.vrm = vrm;
+    this.model = sceneObject;
+    this.root.add(sceneObject);
+
+    try {
+      const initialBounds = new THREE.Box3().setFromObject(sceneObject);
+      const initialHeight = initialBounds.getSize(new THREE.Vector3()).y;
+      if (!Number.isFinite(initialHeight) || initialHeight <= 0.001) {
+        throw new Error("模型包围盒无效，无法归一化尺寸");
+      }
+      sceneObject.scale.setScalar(MODEL_HEIGHT / initialHeight);
+      sceneObject.updateMatrixWorld(true);
+
+      const bounds = new THREE.Box3().setFromObject(sceneObject);
+      const center = bounds.getCenter(new THREE.Vector3());
+      sceneObject.position.x -= center.x;
+      sceneObject.position.z -= center.z;
+      sceneObject.position.y -= bounds.min.y;
+    } catch (error) {
+      this.detachModel();
+      this.callbacks.onError("模型尺寸异常，已回退到占位角色");
+      throw error;
+    }
+
+    sceneObject.traverse((object) => {
+      object.frustumCulled = false;
+    });
+
+    this.modelBounds = new THREE.Box3().setFromObject(sceneObject);
+    this.indexRig(sceneObject);
+    this.setupAnimations(gltf.animations);
+    this.fallback.group.visible = false;
+
+    this.info = {
+      format: vrm ? "vrm" : "glb",
+      label,
+      bones: this.bones.size,
+      expressions: [...this.morphMeshes.keys()],
+      earBones: this.hasEarBones(),
+      springBones: Boolean(vrm?.springBoneManager?.joints.size)
+    };
+
+    this.callbacks.onStatus(
+      vrm ? `乌萨奇已就绪 · VRM 1.0 · 点击互动` : `乌萨奇已就绪 · 点击互动`
+    );
+    this.callbacks.onReady(this.info);
+    this.playHappy();
+    return this.info;
+  }
+
+  async loadModel(file: File): Promise<UsagiAvatarInfo> {
+    const url = URL.createObjectURL(file);
+    try {
+      return await this.loadModelFromUrl(url, file.name);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  private indexRig(object: THREE.Object3D) {
+    this.bones.clear();
+    this.morphMeshes.clear();
+
+    object.traverse((child) => {
+      if ((child as THREE.Bone).isBone) {
+        this.bones.set(child.name, child as THREE.Bone);
+      }
+      if ((child as THREE.Mesh).isMesh && child.name) {
+        const mesh = child as THREE.Mesh;
+        if (mesh.morphTargetDictionary) {
+          this.morphMeshes.set(mesh.name, mesh);
+        }
+      }
+    });
+
+    const humanoid = this.vrm?.humanoid;
+    const pick = (humanBone: string, rawBone: string) =>
+      (humanoid?.getNormalizedBoneNode(humanBone as never) ?? null) ||
+      this.bones.get(rawBone) ||
+      null;
+
+    this.poseRig = {
+      head: pick("head", "Head"),
+      chest: pick("chest", "Chest"),
+      armLeft: pick("leftUpperArm", "Arm_L"),
+      armRight: pick("rightUpperArm", "Arm_R")
+    };
+  }
+
+  /** Imported raw-bone actions are deliberately never attached to a VRM. */
+  private setupAnimations(imported: THREE.AnimationClip[]) {
+    if (this.vrm || !this.model) return;
+    this.bindingErrors = [];
+    for (const name of CLIP_NAMES) {
+      const clip = imported.find((item) => item.name === name);
+      if (clip) this.clips.set(name, clip);
+    }
+    if (!this.clips.has("Idle")) return; // User GLBs without our contract keep their old controller.
+    this.mixer = new THREE.AnimationMixer(this.model);
+    this.animationGeneration++;
+    for (const [name, source] of this.clips) {
+      const boneTracks: THREE.KeyframeTrack[] = [];
+      const faceTracks: THREE.KeyframeTrack[] = [];
+      for (const track of source.tracks) {
+        const path = THREE.PropertyBinding.parseTrackName(track.name);
+        const node = THREE.PropertyBinding.findNode(this.model, path.nodeName) as THREE.Object3D | null;
+        if (!node) {
+          this.bindingErrors.push(`${name}: ${track.name}`);
+          continue;
+        }
+        if (path.propertyName === "morphTargetInfluences") {
+          if (name !== "Idle" && name !== "EarWiggle" &&
+              (name !== "Blink" || node.name === "Eye_L" || node.name === "Eye_R")) {
+            faceTracks.push(track.clone());
+          }
+        } else if (name !== "Blink" && (node as THREE.Bone).isBone &&
+                   ["quaternion", "position", "scale"].includes(path.propertyName)) {
+          boneTracks.push(track.clone());
+        }
+      }
+      if (boneTracks.length) {
+        const action = this.mixer.clipAction(new THREE.AnimationClip(`${name}:body`, source.duration, boneTracks));
+        action.setLoop(name === "Idle" || name === "Sleep" ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+        action.clampWhenFinished = true;
+        this.baseActions.set(name, action);
+      }
+      if (faceTracks.length) {
+        const action = this.mixer.clipAction(new THREE.AnimationClip(`${name}:face`, source.duration, faceTracks));
+        action.setLoop(name === "Sleep" ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
+        action.clampWhenFinished = name === "Sleep";
+        this.faceActions.set(name, action);
+      }
+    }
+    this.mixer.addEventListener("finished", (event) => {
+      if (this.animationPaused) return;
+      if (this.currentClip && this.baseActions.get(this.currentClip) === event.action) {
+        this.playClip(this.mode === "sleepy" ? "Sleep" : "Idle");
+      }
+    });
+    this.root.position.y = 0;
+    this.nextBlinkAt = this.elapsed + 2.4;
+    this.nextEarWiggleAt = this.elapsed + 8;
+    this.playClip(this.mode === "sleepy" ? "Sleep" : "Idle", 0);
+  }
+
+  private stopFaceActions() {
+    for (const action of this.faceActions.values()) action.stop();
+  }
+
+  private playClip(name: UsagiClip, fade = 0.22): boolean {
+    if (!this.mixer) return false;
+    if (name === "Blink") {
+      if (this.expressionHold || this.currentClip === "Happy" || this.currentClip === "Sleep" || this.elapsed < this.surprisedUntil) return false;
+      const blink = this.faceActions.get(name);
+      if (!blink) return false;
+      blink.reset().setEffectiveWeight(1).play();
+      return true;
+    }
+    const next = this.baseActions.get(name);
+    if (!next) return false;
+    // Only one skeleton action is the target. Stop stale outgoing actions before
+    // restarting a quick interaction, but allow the current pose to crossfade.
+    for (const [key, action] of this.baseActions) {
+      if (key !== this.currentClip && action !== next) action.stop();
+    }
+    const previous = this.currentClip ? this.baseActions.get(this.currentClip) : null;
+    next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).play();
+    if (previous && previous !== next && fade > 0) {
+      next.crossFadeFrom(previous, fade, false);
+    }
+    this.currentClip = name;
+    this.stopFaceActions();
+    if (!this.expressionHold && this.elapsed >= this.surprisedUntil) {
+      for (const expression of Object.keys(MORPH_EXPRESSIONS)) this.applyExpression(expression, 0);
+      this.faceActions.get(name)?.reset().setEffectiveWeight(1).play();
+    }
+    return true;
+  }
+
+  private updateAnimation(delta: number) {
+    if (!this.mixer || this.animationPaused) return;
+    if (this.mode !== "sleepy" && this.elapsed >= this.nextBlinkAt) {
+      this.playClip("Blink");
+      this.nextBlinkAt = this.elapsed + 2.6 + Math.random() * 3.4;
+    }
+    if (this.mode !== "sleepy" && this.currentClip === "Idle" && this.elapsed >= this.nextEarWiggleAt) {
+      this.playClip("EarWiggle");
+      this.nextEarWiggleAt = this.elapsed + 8 + Math.random() * 7;
+    }
+    // Stop face bindings for surprise instead of mutating a constant mixer
+    // output: PropertyMixer caches unchanged arrays and would not restore them.
+    const surprised = this.elapsed < this.surprisedUntil;
+    if (!this.expressionHold && surprised !== this.surpriseFaceOverride) {
+      this.stopFaceActions();
+      for (const expression of Object.keys(MORPH_EXPRESSIONS)) this.applyExpression(expression, 0);
+      this.surpriseFaceOverride = surprised;
+      if (!surprised && this.currentClip) this.resumeFaceAction();
+    }
+    this.mixer.update(delta);
+    if (this.expressionHold) return;
+    if (surprised) {
+      this.applyExpression("surprised", 1);
+    } else if (this.currentClip === "Happy") {
+      // Existing expression semantics use a 0.9 happy maximum.
+      for (const [meshName, targetName] of MORPH_EXPRESSIONS.happy ?? []) {
+        const mesh = this.morphMeshes.get(meshName);
+        const index = mesh?.morphTargetDictionary?.[targetName];
+        if (index !== undefined && mesh?.morphTargetInfluences) mesh.morphTargetInfluences[index] = Math.min(0.9, mesh.morphTargetInfluences[index] ?? 0);
+      }
+    }
+  }
+
+  private updateCameraFraming(delta: number, immediate = false) {
+    const pose = this.mixer ? this.currentClip : null;
+    // Happy must fit both its jump apex and its standing landing, not only
+    // the .5s showcase frame. Keep a little extra room for the ears and feet.
+    // Sleep is a settled doze, not a lying pose: it keeps the normal framing with a
+    // slightly wider, lower shot so the drooping ears and closed eyes stay in view.
+    const distance = pose === "Sleep" ? 5.2 : pose === "Happy" ? 6.3 : 5;
+    const targetHeight = pose === "Sleep" ? 0.80 : pose === "Happy" ? 0.88 : 0.87;
+    const blend = immediate ? 1 : 1 - Math.exp(-delta * 8);
+    this.camera.position.lerp(new THREE.Vector3(0, 1.02, distance), blend);
+    this.cameraTarget.lerp(new THREE.Vector3(0, targetHeight, 0), blend);
+    this.camera.lookAt(this.cameraTarget);
+    this.camera.updateMatrixWorld(true);
+  }
+
+  /** Debug-only on-demand projection of actual skinned/morphed vertices. */
+  debugGetProjectedBounds() {
+    if (!this.model) return null;
+    this.model.updateWorldMatrix(true, true);
+    this.model.traverse((object) => {
+      if ((object as THREE.SkinnedMesh).isSkinnedMesh) (object as THREE.SkinnedMesh).skeleton.update();
+    });
+    const bounds = new THREE.Box3().setFromObject(this.model, true);
+    if (bounds.isEmpty()) return null;
+    const rect = this.canvas.getBoundingClientRect();
+    const projected = new THREE.Box2();
+    for (const x of [bounds.min.x, bounds.max.x]) {
+      for (const y of [bounds.min.y, bounds.max.y]) {
+        for (const z of [bounds.min.z, bounds.max.z]) {
+          const point = new THREE.Vector3(x, y, z).project(this.camera);
+          projected.expandByPoint(new THREE.Vector2((point.x + 1) * rect.width / 2, (1 - point.y) * rect.height / 2));
+        }
+      }
+    }
+    return { left: projected.min.x, top: projected.min.y, right: projected.max.x, bottom: projected.max.y, viewportWidth: rect.width, viewportHeight: rect.height };
+  }
+
+  private resumeFaceAction() {
+    if (!this.currentClip) return;
+    const face = this.faceActions.get(this.currentClip);
+    if (face) {
+      face.reset().play();
+      face.time = this.baseActions.get(this.currentClip)?.time ?? 0;
+    }
+  }
+
+  /** Reserved mouth control only: this does not start audio or any service. */
+  setSpeaking(active: boolean) {
+    this.speaking = active;
+    // Apply/reset in the render pipeline, respecting expressionHold and VRM's
+    // expression update order. No hidden controller writes while held.
+  }
+
+  debugPlayClip(name: UsagiClip): boolean {
+    this.animationPaused = false;
+    return this.playClip(name, 0);
+  }
+
+  /** Freeze automatic scheduling and sample a clip deterministically. */
+  debugSampleClip(name: UsagiClip, time: number) {
+    if (!this.mixer) return this.getDebugState();
+    for (const action of this.baseActions.values()) action.stop();
+    this.stopFaceActions();
+    this.currentClip = null;
+    this.surprisedUntil = 0;
+    this.surpriseFaceOverride = false;
+    if (!this.expressionHold) {
+      for (const expression of Object.keys(MORPH_EXPRESSIONS)) this.applyExpression(expression, 0);
+    }
+    this.animationPaused = false;
+    this.playClip(name, 0);
+    const body = this.baseActions.get(name);
+    const face = this.faceActions.get(name);
+    for (const action of [body, face]) {
+      if (!action) continue;
+      action.time = THREE.MathUtils.clamp(time, 0, Math.max(0, action.getClip().duration - 0.00001));
+      action.paused = true;
+    }
+    this.mixer.update(0);
+    // Blink has no body action; frame the retained standing body like Idle.
+    this.updateCameraFraming(0, true);
+    this.animationPaused = true;
+    return this.getDebugState();
+  }
+
+  debugResumeAnimation() {
+    this.animationPaused = false;
+    this.playClip(this.mode === "sleepy" ? "Sleep" : "Idle", 0);
+  }
+
+  private hasEarBones(): boolean {
+    return EAR_SEGMENTS.every(
+      (segment) =>
+        this.bones.has(`Ear_L_${segment}`) && this.bones.has(`Ear_R_${segment}`)
+    );
+  }
+
+  setMode(mode: UsagiMode) {
+    this.mode = mode;
+    if (this.mixer) this.playClip(mode === "sleepy" ? "Sleep" : "Idle");
+    const label =
+      mode === "listening" ? "倾听中 · 耳朵立起" : mode === "sleepy" ? "困倦中 · 慢慢呼吸" : "乌萨奇已就绪 · 点击互动";
+    this.callbacks.onStatus(label);
+  }
+
+  getMode(): UsagiMode {
+    return this.mode;
+  }
+
+  getInfo(): UsagiAvatarInfo {
+    return this.info;
+  }
+
+  /**
+   * Structured runtime state for automated checks. Only registered in dev
+   * builds so a shipped app exposes no internals.
+   */
+  getDebugState() {
+    const humanoidBones = [
+      "hips", "spine", "head",
+      "leftUpperArm", "leftLowerArm", "leftHand",
+      "rightUpperArm", "rightLowerArm", "rightHand",
+      "leftUpperLeg", "leftLowerLeg", "leftFoot",
+      "rightUpperLeg", "rightLowerLeg", "rightFoot"
+    ] as const;
+
+    const manager = this.vrm?.expressionManager;
+    const expressions = manager
+      ? ["blink", "happy", "surprised", "sleepy"].filter((name) => manager.getExpression(name) !== null)
+      : [];
+
+    const earRotations = (["L", "R"] as const).map((side) => {
+      const bone = this.bones.get(`Ear_${side}_Mid`);
+      return bone ? Number(bone.rotation.x.toFixed(4)) : null;
+    });
+
+    const morphWeights: Record<string, number> = {};
+    for (const meshName of ["Eye_L", "Eye_R", "Mouth"]) {
+      const mesh = this.morphMeshes.get(meshName);
+      if (!mesh?.morphTargetDictionary || !mesh.morphTargetInfluences) continue;
+      for (const targetName of ["blink", "happy", "surprised", "sleepy", "aa"]) {
+        const index = mesh.morphTargetDictionary[targetName];
+        if (index === undefined) continue;
+        morphWeights[`${meshName}.${targetName}`] = Number(
+          (mesh.morphTargetInfluences[index] ?? 0).toFixed(3)
+        );
+      }
+    }
+
+    // meta is a VRM0/VRM1 union; read the VRM 1.0 fields defensively.
+    const meta = (this.vrm?.meta ?? null) as
+      | { metaVersion?: string; name?: string; licenseUrl?: string }
+      | null;
+
+    return {
+      format: this.info.format,
+      mode: this.mode,
+      animation: {
+        driver: this.mixer ? "mixer" : this.vrm ? "vrm-procedural" : "procedural",
+        clips: [...this.clips].map(([name, clip]) => ({ name, duration: clip.duration, tracks: clip.tracks.map((track) => track.name) })),
+        currentClip: this.currentClip,
+        activeActions: [...this.baseActions.values(), ...this.faceActions.values()]
+          .filter((action) => action.isRunning() || (action.enabled && action.paused))
+          .map((action) => ({ name: action.getClip().name, time: action.time, weight: action.getEffectiveWeight(), running: action.isRunning() })),
+        bindingErrors: [...this.bindingErrors],
+        generation: this.animationGeneration,
+        paused: this.animationPaused,
+        speaking: this.speaking,
+        framing: {
+          position: this.camera.position.toArray(),
+          target: this.cameraTarget.toArray()
+        },
+        boneQuaternions: Object.fromEntries([...this.bones].map(([name, bone]) => [name, bone.quaternion.toArray().map((value) => Number(value.toFixed(5)))]))
+      },
+      bones: this.bones.size,
+      morphMeshes: [...this.morphMeshes.keys()],
+      earRotations,
+      morphWeights,
+      modelHeight: Number(this.modelBounds.getSize(new THREE.Vector3()).y.toFixed(3)),
+      modelGrounded: Math.abs(this.modelBounds.min.y) < 0.02,
+      modelCenteredX: Math.abs(this.modelBounds.getCenter(new THREE.Vector3()).x) < 0.05,
+      hasModel: this.model !== null,
+      vrm: this.vrm
+        ? {
+            metaVersion: meta?.metaVersion ?? null,
+            name: meta?.name ?? null,
+            licenseUrl: meta?.licenseUrl ?? null,
+            humanoidBones: humanoidBones.filter((name) => this.vrm?.humanoid?.getRawBoneNode(name)),
+            expressions,
+            springJoints: this.vrm.springBoneManager?.joints.size ?? 0
+          }
+        : null
+    };
+  }
+
+  /** Force an expression for verification; returns the applied weight. */
+  debugSetExpression(name: string, value: number): number {
+    const manager = this.vrm?.expressionManager;
+    if (manager && manager.getExpression(name)) {
+      manager.setValue(name, value);
+      return manager.getValue(name) ?? 0;
+    }
+    for (const [meshName, targetName] of MORPH_EXPRESSIONS[name] ?? []) {
+      this.setMorph(meshName, targetName, value);
+    }
+    return value;
+  }
+
+  /** Stop the controller overwriting expressions so tests can assert bindings. */
+  debugHoldExpressions(enabled: boolean) {
+    this.expressionHold = enabled;
+    if (!this.mixer) return;
+    if (enabled) {
+      // Deactivating a PropertyMixer restores its original binding values.
+      // Preserve the displayed pose first so "hold" really freezes it.
+      const held = [...this.morphMeshes.values()].map((mesh) => ({ mesh, weights: mesh.morphTargetInfluences?.slice() }));
+      this.stopFaceActions();
+      for (const { mesh, weights } of held) {
+        if (weights && mesh.morphTargetInfluences) {
+          for (let index = 0; index < weights.length; index++) mesh.morphTargetInfluences[index] = weights[index] ?? 0;
+        }
+      }
+    } else {
+      for (const expression of Object.keys(MORPH_EXPRESSIONS)) this.applyExpression(expression, 0);
+      this.surpriseFaceOverride = false;
+      if (this.elapsed >= this.surprisedUntil) this.resumeFaceAction();
+    }
+  }
+
+  /** Weight of a named morph target on a named mesh, or 0 when unavailable. */
+  private setMorph(meshName: string, targetName: string, weight: number) {
+    const mesh = this.morphMeshes.get(meshName);
+    if (!mesh?.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+    const index = mesh.morphTargetDictionary[targetName];
+    if (index === undefined) return;
+    mesh.morphTargetInfluences[index] = weight;
+  }
+
+  private setEyeMorph(targetName: string, weight: number) {
+    for (const meshName of EYE_MESHES) this.setMorph(meshName, targetName, weight);
+  }
+
+  private updateBlink(delta: number) {
+    if (this.mode === "sleepy") {
+      this.blinkWeight = 0;
+      return;
+    }
+
+    if (this.elapsed >= this.nextBlinkAt) {
+      this.blinkStartedAt = this.elapsed;
+      this.nextBlinkAt = this.elapsed + 2.6 + Math.random() * 3.4;
+    }
+
+    const duration = 0.15;
+    const progress = this.elapsed - this.blinkStartedAt;
+    const target = progress >= 0 && progress <= duration ? Math.sin((progress / duration) * Math.PI) : 0;
+    this.blinkWeight += (target - this.blinkWeight) * Math.min(1, delta * 40);
+  }
+
+  /** Damped spring for the two ear chains; VRM uses its own SpringBone instead. */
+  private updateEars(delta: number) {
+    if (!this.hasEarBones()) return;
+    if (this.vrm?.springBoneManager?.joints.size) return;
+
+    const happy = this.elapsed < this.happyUntil;
+    const listening = this.mode === "listening";
+    const sleepy = this.mode === "sleepy";
+
+    for (const side of ["L", "R"] as const) {
+      const sway = Math.sin(this.elapsed * (sleepy ? 0.7 : 1.25) + (side === "L" ? 0 : 0.9));
+      const direction = side === "L" ? 1 : -1;
+      const baseTarget = sleepy ? -0.42 : listening ? 0.1 : sway * 0.16;
+      const bounce = happy ? Math.sin(this.elapsed * 16 + (side === "L" ? 0 : 0.6)) * 0.2 : 0;
+      const target = baseTarget + bounce + direction * (listening ? 0.06 : 0);
+
+      const state = this.earState[side];
+      const stiffness = sleepy ? 26 : 42;
+      const damping = 8.5;
+      state.velocity += (target - state.angle) * stiffness * delta;
+      state.velocity *= Math.max(0, 1 - damping * delta);
+      state.angle += state.velocity * delta;
+
+      for (const [segmentIndex, segment] of EAR_SEGMENTS.entries()) {
+        const bone = this.bones.get(`Ear_${side}_${segment}`);
+        if (!bone) continue;
+        const falloff = 0.42 + segmentIndex * 0.38;
+        bone.rotation.x = state.angle * falloff * 0.55;
+        bone.rotation.z = direction * state.angle * falloff * 0.22;
+      }
+    }
+  }
+
+  private updateBody(delta: number) {
+    const breathing = this.mode === "sleepy" ? 0.55 : 1.35;
+    const amplitude = this.mode === "sleepy" ? 0.02 : 0.013;
+    const bob = Math.sin(this.elapsed * breathing) * amplitude;
+
+    this.root.position.y = bob;
+
+    const head = this.poseRig.head;
+    if (head) {
+      const tilt = this.mode === "listening" ? -0.12 : 0;
+      const targetX = Math.sin(this.elapsed * 0.85) * 0.06 + tilt;
+      head.rotation.x += (targetX - head.rotation.x) * Math.min(1, delta * 6);
+      head.rotation.y = Math.sin(this.elapsed * 0.55) * 0.13;
+      head.rotation.z = Math.sin(this.elapsed * 0.42) * 0.02;
+    }
+
+    const chest = this.poseRig.chest;
+    if (chest) {
+      chest.rotation.x = Math.sin(this.elapsed * breathing * 0.5) * 0.012;
+    }
+
+    const armLeft = this.poseRig.armLeft;
+    const armRight = this.poseRig.armRight;
+    if (armLeft && armRight) {
+      const happy = this.elapsed < this.happyUntil;
+      const swing = happy ? Math.sin(this.elapsed * 15) * 0.32 : Math.sin(this.elapsed * 1.3) * 0.06;
+      armLeft.rotation.z = -0.2 - swing;
+      armRight.rotation.z = 0.2 + swing * 0.7;
+    }
+  }
+
+  /** Apply an expression through VRM's manager, or morph weights for plain GLB. */
+  private applyExpression(name: string, weight: number) {
+    const manager = this.vrm?.expressionManager;
+    if (manager && manager.getExpression(name)) {
+      manager.setValue(name, weight);
+      return;
+    }
+
+    for (const [meshName, targetName] of MORPH_EXPRESSIONS[name] ?? []) {
+      this.setMorph(meshName, targetName, weight);
+    }
+  }
+
+  private updateExpressions() {
+    if (this.expressionHold) return;
+
+    const happy = this.elapsed < this.happyUntil ? 1 : 0;
+    const surprised = this.elapsed < this.surprisedUntil ? 1 : 0;
+    const sleepy = this.mode === "sleepy" ? 1 : 0;
+
+    this.applyExpression("happy", happy * 0.9 * (1 - surprised));
+    this.applyExpression("surprised", surprised);
+    this.applyExpression("sleepy", sleepy);
+    this.applyExpression("blink", this.mode === "sleepy" ? 0 : this.blinkWeight);
+  }
+
+  private renderFrame() {
+    if (this.disposed) return;
+
+    const delta = Math.min(this.clock.getDelta(), 0.05);
+    this.elapsed += delta;
+
+    if (this.mixer) {
+      this.updateAnimation(delta);
+    } else {
+      this.updateBlink(delta);
+      this.updateBody(delta);
+      this.updateEars(delta);
+      this.updateExpressions();
+    }
+    const speakingWeight = !this.expressionHold && !this.animationPaused && (this.speaking || this.speakingApplied)
+      ? this.speaking ? 0.2 + Math.abs(Math.sin(this.elapsed * 13)) * 0.45 : 0
+      : null;
+    const speakingManager = this.vrm?.expressionManager;
+    const managedMouth = Boolean(speakingManager?.getExpression("aa"));
+    if (speakingWeight !== null && managedMouth) speakingManager?.setValue("aa", speakingWeight);
+
+    if (this.vrm) {
+      this.vrm.update(delta);
+    }
+    if (speakingWeight !== null) {
+      // A custom VRM may not register an aa expression. In that case a named
+      // mouth morph is the fallback, after VRM has updated its own bindings.
+      if (!managedMouth) this.setMorph("Mouth", "aa", speakingWeight);
+      this.speakingApplied = this.speaking;
+    }
+
+    if (!this.animationPaused) this.updateCameraFraming(delta);
+    this.shadow.scale.set(1 + Math.sin(this.elapsed * 1.35) * 0.02, 0.5, 1);
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  playHappy() {
+    this.happyUntil = this.elapsed + 1.4;
+    if (this.mixer) this.playClip("Happy");
+  }
+
+  playSurprised() {
+    this.surprisedUntil = this.elapsed + 0.9;
+    for (const side of ["L", "R"] as const) {
+      this.earState[side].velocity += (side === "L" ? 1 : -1) * 3.4;
+    }
+  }
+
+  private isAvatarHit(clientX: number, clientY: number): boolean {
+    const rect = this.canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+
+    this.pointer.set(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    this.raycaster.setFromCamera(this.pointer, this.camera);
+
+    const target = this.model ?? this.fallback.group;
+    const hits = this.raycaster.intersectObject(target, true);
+    if (hits.length > 0) return true;
+
+    // Fall back to the silhouette bounds so a near-miss on a thin edge still
+    // counts as a tap on the character.
+    const point = this.raycaster.ray.at(5.0, new THREE.Vector3());
+    return this.modelBounds.containsPoint(point);
+  }
+
+  private handlePointerDown = (event: PointerEvent) => {
+    if (event.button !== 0 || !this.isAvatarHit(event.clientX, event.clientY)) return;
+    this.pointerStart = { x: event.screenX, y: event.screenY };
+  };
+
+  private handlePointerMove = (event: PointerEvent) => {
+    if (!this.pointerStart) return;
+
+    const dx = event.screenX - this.pointerStart.x;
+    const dy = event.screenY - this.pointerStart.y;
+    if (Math.hypot(dx, dy) <= 6) return;
+
+    this.pointerStart = null;
+    if (isTauri()) {
+      void getCurrentWindow().startDragging().catch((error) => {
+        console.warn("Window drag failed:", error);
+      });
+    }
+  };
+
+  private handlePointerUp = () => {
+    if (!this.pointerStart) return;
+    this.pointerStart = null;
+    this.playHappy();
+    this.callbacks.onTap();
+  };
+
+  private handlePointerCancel = () => {
+    this.pointerStart = null;
+  };
+
+  private handleDoubleClick = (event: MouseEvent) => {
+    if (!this.isAvatarHit(event.clientX, event.clientY)) return;
+    this.playSurprised();
+    this.callbacks.onStatus("乌萨奇被吓到了 · 耳朵竖起");
+  };
+
+  private resize() {
+    const width = Math.max(1, this.canvas.clientWidth);
+    const height = Math.max(1, this.canvas.clientHeight);
+    this.renderer.setSize(width, height, false);
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+  }
+
+  private detachModel() {
+    if (!this.model) return;
+    this.mixer?.stopAllAction();
+    this.mixer?.uncacheRoot(this.model);
+    this.mixer = null;
+    this.updateCameraFraming(0, true);
+    this.clips.clear();
+    this.baseActions.clear();
+    this.faceActions.clear();
+    this.currentClip = null;
+    this.animationPaused = false;
+    this.bindingErrors = [];
+    this.surpriseFaceOverride = false;
+    this.root.position.y = 0;
+    this.root.remove(this.model);
+    disposeObject3D(this.model);
+    this.model = null;
+    this.vrm = null;
+    this.bones.clear();
+    this.morphMeshes.clear();
+    this.fallback.group.visible = true;
+  }
+
+  dispose() {
+    this.disposed = true;
+    this.renderer.setAnimationLoop(null);
+    this.resizeObserver.disconnect();
+
+    this.canvas.removeEventListener("pointerdown", this.handlePointerDown);
+    this.canvas.removeEventListener("dblclick", this.handleDoubleClick);
+    window.removeEventListener("pointermove", this.handlePointerMove);
+    window.removeEventListener("pointerup", this.handlePointerUp);
+    window.removeEventListener("pointercancel", this.handlePointerCancel);
+
+    this.detachModel();
+    disposeObject3D(this.fallback.group);
+    this.renderer.dispose();
+  }
+}
+
+function disposeObject3D(root: THREE.Object3D) {
+  root.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+
+    object.geometry.dispose();
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of materials) {
+      for (const value of Object.values(material)) {
+        if (value instanceof THREE.Texture) value.dispose();
+      }
+      material.dispose();
+    }
+  });
+}

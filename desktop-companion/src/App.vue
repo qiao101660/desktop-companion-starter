@@ -1,0 +1,192 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from "vue";
+import { onMounted } from "vue";
+import { isTauri } from "@tauri-apps/api/core";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import AvatarStage from "./components/AvatarStage.vue";
+import type { UsagiAvatarInfo, UsagiMode } from "./avatar/UsagiScene";
+
+type StageApi = {
+  loadModel: (file: File) => Promise<unknown>;
+  setMode: (mode: UsagiMode) => void;
+};
+
+const stageRef = ref<StageApi | null>(null);
+const fileInput = ref<HTMLInputElement | null>(null);
+
+const status = ref("正在加载乌萨奇…");
+const bubble = ref("今天也一起学习吧！");
+const mode = ref<UsagiMode>("idle");
+const info = ref<UsagiAvatarInfo | null>(null);
+const isDesktop = ref(false);
+// Scale the full 420×680 design together, not just the model, so the feet,
+// speech bubble and controls retain their spacing in a compact desktop window.
+const viewport = ref({ width: window.innerWidth, height: window.innerHeight });
+const shellStyle = computed(() => {
+  const { width, height } = viewport.value;
+  const scale = Math.min(1, width / 420, height / 680);
+  return {
+    width: `${width / scale}px`,
+    height: `${height / scale}px`,
+    transform: `scale(${scale})`,
+    transformOrigin: "top left"
+  };
+});
+function updateViewport() {
+  viewport.value = { width: window.innerWidth, height: window.innerHeight };
+}
+let bubbleTimer: ReturnType<typeof setTimeout> | undefined;
+
+const MODES: Array<{ id: UsagiMode; label: string; bubble: string }> = [
+  { id: "idle", label: "清醒", bubble: "今天也一起学习吧！" },
+  { id: "listening", label: "倾听", bubble: "我在听哦，你说吧。" },
+  { id: "sleepy", label: "困倦", bubble: "有点困了…可以陪我一会儿吗？" }
+];
+
+const TAP_LINES = [
+  "嘿！被你发现啦。",
+  "摸头成功！",
+  "我在认真陪你学习哦。",
+  "再摸一下也可以。",
+  "ヤハ！今天也要加油！"
+];
+
+onMounted(() => {
+  isDesktop.value = isTauri();
+  window.addEventListener("resize", updateViewport);
+});
+
+function openModelPicker() {
+  fileInput.value?.click();
+}
+
+async function onModelSelected(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) return;
+
+  try {
+    await stageRef.value?.loadModel(file);
+    showBubble("新伙伴登场！");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    showBubble(`模型加载失败：${message}`);
+  } finally {
+    input.value = "";
+  }
+}
+
+function onStatus(message: string) {
+  status.value = message;
+}
+
+function onReady(next: UsagiAvatarInfo) {
+  info.value = next;
+}
+
+function onError(message: string) {
+  status.value = message;
+}
+
+function onAvatarTap() {
+  const line = TAP_LINES[Math.floor(Math.random() * TAP_LINES.length)] ?? "你好呀！";
+  showBubble(line);
+}
+
+function selectMode(next: UsagiMode) {
+  mode.value = next;
+  stageRef.value?.setMode(next);
+  const entry = MODES.find((item) => item.id === next);
+  if (entry) showBubble(entry.bubble);
+}
+
+function showBubble(message: string) {
+  bubble.value = message;
+  if (bubbleTimer) clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => {
+    bubble.value = "";
+  }, 2400);
+}
+
+async function minimizeWindow() {
+  if (isTauri()) {
+    await getCurrentWindow().minimize();
+  }
+}
+
+async function closeWindow() {
+  if (isTauri()) {
+    await getCurrentWindow().close();
+  }
+}
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", updateViewport);
+  if (bubbleTimer) clearTimeout(bubbleTimer);
+});
+</script>
+
+<template>
+  <main class="companion-shell" :style="shellStyle">
+    <AvatarStage
+      ref="stageRef"
+      class="avatar-stage"
+      @status="onStatus"
+      @ready="onReady"
+      @error="onError"
+      @tap="onAvatarTap"
+    />
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">USAGI</span>
+        <span class="brand-subtitle">DESKTOP COMPANION</span>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="tool-button import-button" title="导入 VRM / GLB 模型" @click.stop="openModelPicker">
+          <span aria-hidden="true">＋</span>
+          <span>导入角色</span>
+        </button>
+        <button class="tool-button window-button" title="最小化" @click.stop="minimizeWindow">－</button>
+        <button class="tool-button window-button close-button" title="关闭" @click.stop="closeWindow">×</button>
+      </div>
+    </header>
+
+    <input
+      ref="fileInput"
+      class="file-input"
+      type="file"
+      accept=".vrm,.glb,model/gltf-binary"
+      @change="onModelSelected"
+    />
+
+    <Transition name="bubble">
+      <div v-if="bubble" class="speech-bubble">{{ bubble }}</div>
+    </Transition>
+
+    <div class="mood-bar">
+      <button
+        v-for="item in MODES"
+        :key="item.id"
+        class="mood-chip"
+        :class="{ active: mode === item.id }"
+        :aria-pressed="mode === item.id"
+        @click.stop="selectMode(item.id)"
+      >
+        {{ item.label }}
+      </button>
+      <span v-if="info" class="asset-chip" :title="info.label">
+        {{ info.format.toUpperCase() }} · {{ info.bones }} 骨
+      </span>
+    </div>
+
+    <div class="bottom-hud">
+      <span class="status-dot"></span>
+      <span class="status-text">{{ status }}</span>
+      <span class="hud-divider">·</span>
+      <span class="hint-text">拖动角色移动窗口 · 单击互动 · 双击惊讶</span>
+    </div>
+  </main>
+</template>
