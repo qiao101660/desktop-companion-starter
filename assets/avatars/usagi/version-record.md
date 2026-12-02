@@ -1,4 +1,33 @@
-# 版本与产物记录 — 乌萨奇 v2.1.0
+# 版本与产物记录 — 乌萨奇 v3.0.0
+
+记录日期：2026-12-02（Asia/Shanghai）。v3 按用户三视图（正/侧/背）对齐：新增白色蓬松尾巴、运行时卡通描边，并适配 Blender 5.3 中文本地化节点名。v2.1/v2.0 的历史记录保留在下方。
+
+## v3.0 三视图对齐增量
+
+- **白色蓬松尾巴**：`create_usagi.py` 新增 `TailWhite` (#FFFFFF) 材质；尾巴由黄色光滑椭球改为 1 个核心球 + 9 个环绕小球簇，`join` 成单一 `Tail` 网格，保持 23 骨绑定、导出列表与 VRM 链路不变。位置按三视图下移至 `(0, 0.42, 0.46)`，侧面/背面可见，正面被身体遮挡。
+- **卡通描边**：`UsagiScene.ts` 新增背面外扩（inverted hull）描边，通过 `onBeforeCompile` 顶点位移实现，共享原网格 geometry 与 skeleton，因此骨骼动画、VRM SpringBone、表情 morph 均自动跟随。眼、眉、腮红、嘴、内耳因本身是深色线条/贴片被排除。`setOutline(boolean)` 可开关；`AvatarStage.vue` 已暴露该 API。
+- **Blender 5.3 适配**：材质节点按 type (`BSDF_PRINCIPLED`) 而非本地化显示名查找，解决中文环境「原理化 BSDF」导致的构建失败。
+- **构建顺序**：`create_usagi.py` → `create_animations.py`（五段动画必须单独注入，否则 GLB 无 clips）→ `create_vrm.py` → `npm run assets:sync`。
+
+### v3 产物校验值（SHA-256）
+
+| 文件 | 字节 | SHA-256 |
+|---|---|---|
+| [usagi.glb](export/usagi.glb) | 2,425,692 | `758E31746DF40AC6AC62C15131BB1871C0053FA5684515D163F9FFB3FC18833A` |
+| [usagi.vrm](export/usagi.vrm) | 2,428,456 | `D717FF9EFAEC1274DCA9572E8907E2ACC6813ED0C75AB106E4FFDA7177860CF2` |
+| 桌面 GLB / VRM | 同上 | 已核对与导出目录一致 |
+
+### v3 验收结果
+
+- 浏览器 E2E：31 项通过（GLB + VRM 双路径），0 运行时错误。
+- 动画专门测试：24 项通过（真实 clip / speaking / hold / 动作安全构图）。
+- 像素级校验：全部通过，含倾听模式、VRM 渲染画面差异检查。
+- 描边开关对比：`tests/artifacts/outline/` 下 on/off 截图，4 个描边外壳生成正常，无运行时错误。
+- 原生 WebView 测试：本环境未通过——`WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=9333'` 在当前 Tauri 版本下未使 WebView2 监听该端口，测试脚本无法连接。属测试基础设施问题，非 v3 改动回归；浏览器端验证已覆盖核心功能。
+
+---
+
+# 历史版本 — 乌萨奇 v2.1.0
 
 记录日期：2026-11-27（Asia/Shanghai）。v2.1 只在已有绑定上增加真实动画和播放控制，不重建造型、几何或权重；v2.0 的视觉修订记录保留在下方。
 

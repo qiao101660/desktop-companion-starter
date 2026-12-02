@@ -61,10 +61,21 @@ def material(name, hex_color, roughness=0.78):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*[linear_channel(v) for v in rgb], 1)
     mat.use_nodes = True
-    principled = mat.node_tree.nodes.get("Principled BSDF")
-    principled.inputs["Base Color"].default_value = mat.diffuse_color
-    principled.inputs["Roughness"].default_value = roughness
-    principled.inputs["Specular IOR Level"].default_value = 0.28
+    # Blender 5.x localizes node names ("原理化 BSDF" under zh-CN), so look up
+    # by node type and socket identifier instead of display name.
+    principled = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if principled is None:
+        principled = mat.node_tree.nodes.new("ShaderNodeBsdfPrincipled")
+    base = principled.inputs.get("Base Color") or next(
+        (s for s in principled.inputs if s.identifier == "Base Color"), None
+    )
+    base.default_value = mat.diffuse_color
+    rough = next((s for s in principled.inputs if s.identifier == "Roughness"), None)
+    if rough:
+        rough.default_value = roughness
+    spec = next((s for s in principled.inputs if s.identifier == "Specular IOR Level"), None)
+    if spec:
+        spec.default_value = 0.28
     return mat
 
 
@@ -73,6 +84,8 @@ YELLOW = material("UsagiYellow", "#FFF0C3")
 PINK = material("InnerEarPink", "#F5B7C7", 0.9)
 INK = material("FaceInk", "#191713", 0.9)
 WHITE = material("EyeHighlight", "#FFFFFF", 0.9)
+# v3: fluffy white tail, distinct from the cream body (three-view reference).
+TAIL_WHITE = material("TailWhite", "#FFFFFF", 0.95)
 created = []
 
 
@@ -310,7 +323,9 @@ def stroke(name, points, radius, mat=INK):
 # Single-primitive eye meshes with vertex colors preserve the runtime morph names.
 eye_color_node = WHITE.node_tree.nodes.new("ShaderNodeVertexColor")
 eye_color_node.layer_name = "EyeColor"
-WHITE.node_tree.links.new(eye_color_node.outputs["Color"], WHITE.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
+white_principled = next((n for n in WHITE.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+white_base = next((s for s in white_principled.inputs if s.identifier == "Base Color"), None)
+WHITE.node_tree.links.new(eye_color_node.outputs["Color"], white_base)
 eye_glints = {}
 eyes = []
 for side, suffix in [(1, "L"), (-1, "R")]:
@@ -340,7 +355,26 @@ for side, suffix in [(1, "L"), (-1, "R")]:
     for index in range(4):
         x = side * 0.63 + (index - 1.5) * 0.068
         cheek_marks.append(stroke(f"Cheek_{suffix}_{index + 1}", [(x - 0.016, 1.365), (x + 0.016, 1.425)], 0.011))
-tail = uv_sphere("Tail", (0, 0.38, 0.54), (0.13, 0.14, 0.13), YELLOW, 24, 18)
+# v3 fluffy tail: a cluster of overlapping lobes joined into one mesh so the
+# rig/export pipeline still sees a single "Tail" object. Position follows the
+# three-view reference: behind the body, low, peeking between the feet.
+tail_center = (0, 0.42, 0.46)
+tail_lobes = [
+    uv_sphere("TailCore", tail_center, (0.145, 0.15, 0.145), TAIL_WHITE, 20, 14),
+]
+for i in range(9):
+    angle = math.tau * i / 9
+    radius = 0.11 + 0.018 * (i % 3)
+    lobe = uv_sphere(
+        f"TailPuff_{i}",
+        (radius * math.cos(angle), tail_center[1] + 0.03 * math.sin(angle), tail_center[2] + radius * math.sin(angle) * 0.85),
+        (0.082, 0.085, 0.082), TAIL_WHITE, 16, 12,
+    )
+    tail_lobes.append(lobe)
+select_only(tail_lobes)
+bpy.ops.object.join()
+tail = bpy.context.object
+tail.name = "Tail"
 
 
 def mouth_path(kind="neutral", samples=48):
@@ -591,7 +625,7 @@ for face_part in [*eyes, *brows, *cheek_marks, mouth, tail]:
     apply_weights(face_part)
 
 armature["character"] = "Usagi / 乌萨奇 (personal fan art)"
-armature["asset_version"] = "2.0.0"
+armature["asset_version"] = "3.0.0"
 armature["coordinate_note"] = "Blender Z-up, front=-Y; glTF Y-up, front=+Z; height 3.20 design units"
 armature["runtime_ear_bones"] = "Ear_L_Base,Ear_L_Mid,Ear_L_Tip,Ear_R_Base,Ear_R_Mid,Ear_R_Tip"
 
@@ -691,16 +725,16 @@ bones = [{"name": bone.name, "parent": bone.parent.name if bone.parent else None
 morph_targets = {obj.name: [key.name for key in obj.data.shape_keys.key_blocks if key.name != "Basis"] for obj in [*eyes, mouth]}
 report = {
     "asset": "Usagi personal fan art",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "blenderVersion": bpy.app.version_string,
     "objects": [{"name": obj.name, "type": obj.type, "vertices": len(obj.data.vertices) if obj.type == "MESH" else None, "polygons": len(obj.data.polygons) if obj.type == "MESH" else None} for obj in export_objects],
     "totalMeshVertices": sum(len(obj.data.vertices) for obj in export_objects if obj.type == "MESH"),
     "totalMeshPolygons": sum(len(obj.data.polygons) for obj in export_objects if obj.type == "MESH"),
     "bones": bones,
     "morphTargets": morph_targets,
-    "materials": [YELLOW.name, PINK.name, INK.name, WHITE.name],
-    "visualReference": "reference/user-reference.png (user supplied, local comparison only)",
-    "palette": {"body": "#FFF0C3", "pink": "#F5B7C7", "ink": "#191713"},
+    "materials": [YELLOW.name, PINK.name, INK.name, WHITE.name, TAIL_WHITE.name],
+    "visualReference": "reference/user-reference.png + three-view reference (user supplied, local comparison only)",
+    "palette": {"body": "#FFF0C3", "pink": "#F5B7C7", "ink": "#191713", "tail": "#FFFFFF"},
     "externalTextures": [],
     "frontBlender": "-Y",
     "upBlender": "+Z",

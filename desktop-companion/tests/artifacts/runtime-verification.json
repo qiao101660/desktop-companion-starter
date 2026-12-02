@@ -2,23 +2,23 @@
   "artifacts": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts",
   "silhouette": {
     "bbox": [
-      49,
-      80,
-      370,
-      548
+      43,
+      67,
+      376,
+      554
     ],
     "size": [
-      322,
-      469
+      334,
+      488
     ],
-    "widthHeightRatio": 0.687,
-    "areaRatio": 0.3629
+    "widthHeightRatio": 0.684,
+    "areaRatio": 0.3909
   },
   "ears": {
-    "row": 94,
+    "row": 81,
     "runs": [
       [
-        182,
+        183,
         207
       ],
       [
@@ -29,171 +29,171 @@
   },
   "eyes": [
     {
-      "pixels": 730,
+      "pixels": 808,
       "centroid": [
-        159,
-        317
+        157,
+        315
       ],
       "bbox": [
-        143,
-        302,
-        174,
-        332
+        141,
+        298,
+        173,
+        331
       ]
     },
     {
-      "pixels": 732,
+      "pixels": 809,
       "centroid": [
-        261,
-        317
+        264,
+        315
       ],
       "bbox": [
-        245,
-        302,
-        276,
-        332
+        247,
+        298,
+        280,
+        331
       ]
     }
   ],
   "brows": [
     {
-      "pixels": 648,
+      "pixels": 720,
       "centroid": [
-        129,
-        262
+        126,
+        257
       ],
       "bbox": [
-        102,
-        236,
-        173,
-        306
+        97,
+        230,
+        172,
+        303
       ]
     },
     {
-      "pixels": 643,
+      "pixels": 705,
       "centroid": [
-        289,
-        261
+        293,
+        257
       ],
       "bbox": [
-        246,
-        236,
-        317,
-        306
+        248,
+        230,
+        323,
+        303
       ]
     }
   ],
   "cheeks": [
     {
-      "pinkPixels": 866,
+      "pinkPixels": 1030,
       "hatches": [
         {
-          "pixels": 39,
+          "pixels": 44,
           "centroid": [
-            108,
-            348
-          ],
-          "bbox": [
-            105,
-            343,
-            111,
-            353
-          ]
-        },
-        {
-          "pixels": 39,
-          "centroid": [
-            128,
-            348
-          ],
-          "bbox": [
-            125,
-            343,
-            132,
-            353
-          ]
-        },
-        {
-          "pixels": 39,
-          "centroid": [
-            98,
-            348
-          ],
-          "bbox": [
-            95,
-            343,
-            101,
-            353
-          ]
-        },
-        {
-          "pixels": 39,
-          "centroid": [
-            118,
-            348
-          ],
-          "bbox": [
             115,
-            343,
+            347
+          ],
+          "bbox": [
+            111,
+            342,
+            118,
+            353
+          ]
+        },
+        {
+          "pixels": 41,
+          "centroid": [
+            94,
+            347
+          ],
+          "bbox": [
+            90,
+            342,
+            97,
+            353
+          ]
+        },
+        {
+          "pixels": 41,
+          "centroid": [
+            125,
+            348
+          ],
+          "bbox": [
             122,
+            343,
+            129,
+            353
+          ]
+        },
+        {
+          "pixels": 41,
+          "centroid": [
+            104,
+            348
+          ],
+          "bbox": [
+            101,
+            342,
+            107,
             353
           ]
         }
       ]
     },
     {
-      "pinkPixels": 896,
+      "pinkPixels": 1052,
       "hatches": [
         {
-          "pixels": 39,
+          "pixels": 44,
           "centroid": [
-            311,
-            348
+            316,
+            347
           ],
           "bbox": [
-            308,
-            343,
-            315,
+            313,
+            342,
+            320,
             352
           ]
         },
         {
-          "pixels": 38,
+          "pixels": 41,
           "centroid": [
-            322,
+            295,
+            347
+          ],
+          "bbox": [
+            292,
+            342,
+            299,
+            353
+          ]
+        },
+        {
+          "pixels": 41,
+          "centroid": [
+            306,
             348
           ],
           "bbox": [
-            318,
+            302,
             343,
-            325,
+            309,
+            353
+          ]
+        },
+        {
+          "pixels": 40,
+          "centroid": [
+            327,
+            347
+          ],
+          "bbox": [
+            323,
+            342,
+            330,
             352
-          ]
-        },
-        {
-          "pixels": 38,
-          "centroid": [
-            291,
-            348
-          ],
-          "bbox": [
-            288,
-            343,
-            294,
-            353
-          ]
-        },
-        {
-          "pixels": 38,
-          "centroid": [
-            301,
-            348
-          ],
-          "bbox": [
-            298,
-            343,
-            305,
-            353
           ]
         }
       ]
@@ -201,89 +201,89 @@
   ],
   "mouth": {
     "resting": {
-      "pixels": 308,
-      "height": 31,
-      "width": 34,
+      "pixels": 337,
+      "height": 32,
+      "width": 36,
       "bbox": [
-        194,
+        193,
         354,
-        227,
-        384
+        228,
+        385
       ],
       "roi": [
-        177,
-        344,
-        248,
-        417
+        176,
+        342,
+        250,
+        418
       ],
-      "relativeHeight": 0.0661,
-      "relativeWidth": 0.1056
+      "relativeHeight": 0.0656,
+      "relativeWidth": 0.1078
     },
     "happy": {
       "pixels": 258,
-      "height": 25,
+      "height": 26,
       "width": 31,
       "bbox": [
         196,
-        351,
+        350,
         226,
         375
       ],
       "roi": [
-        179,
-        351,
-        245,
-        415
+        180,
+        349,
+        244,
+        413
       ],
-      "relativeHeight": 0.0602,
-      "relativeWidth": 0.1044
+      "relativeHeight": 0.0639,
+      "relativeWidth": 0.1051
     },
-    "normalizedShapeDifference": 0.8592
+    "normalizedShapeDifference": 0.8652
   },
   "diffs": {
-    "idleMotion": 0.42571,
-    "happy": 0.46161,
-    "sleepy": 0.38208,
-    "listening": 0.48303,
-    "vrm": 0.43453
+    "idleMotion": 0.37345,
+    "happy": 0.48262,
+    "sleepy": 0.3877,
+    "listening": 0.50313,
+    "vrm": 0.44924
   },
   "checks": [
     {
       "check": "角色出现在画面中",
       "ok": true,
-      "detail": 82621
+      "detail": 88995
     },
     {
       "check": "角色不会填满整窗（< 45%）",
       "ok": true,
-      "detail": 82621
+      "detail": 88995
     },
     {
       "check": "角色水平居中（偏差 < 12% 宽度）",
       "ok": true,
       "detail": [
-        49,
-        80,
-        370,
-        548
+        43,
+        67,
+        376,
+        554
       ]
     },
     {
       "check": "角色高度占 60%–95% 可视区",
       "ok": true,
-      "detail": 469
+      "detail": 488
     },
     {
       "check": "宽圆融合身形（宽高比 0.62–0.78）",
       "ok": true,
-      "detail": 0.687
+      "detail": 0.684
     },
     {
       "check": "顶部有两只独立耳朵",
       "ok": true,
       "detail": [
         [
-          182,
+          183,
           207
         ],
         [
@@ -297,7 +297,7 @@
       "ok": true,
       "detail": [
         [
-          182,
+          183,
           207
         ],
         [
@@ -311,16 +311,16 @@
       "ok": true,
       "detail": [
         {
-          "pixels": 730,
+          "pixels": 808,
           "centroid": [
-            159,
-            317
+            157,
+            315
           ],
           "bbox": [
-            143,
-            302,
-            174,
-            332
+            141,
+            298,
+            173,
+            331
           ]
         }
       ]
@@ -329,39 +329,39 @@
       "check": "left 眼睛近圆且尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 730,
+        "pixels": 808,
         "centroid": [
-          159,
-          317
+          157,
+          315
         ],
         "bbox": [
-          143,
-          302,
-          174,
-          332
+          141,
+          298,
+          173,
+          331
         ]
       }
     },
     {
       "check": "left 黑眼内有浅色高光",
       "ok": true,
-      "detail": 41
+      "detail": 44
     },
     {
       "check": "right 圆黑眼存在",
       "ok": true,
       "detail": [
         {
-          "pixels": 732,
+          "pixels": 809,
           "centroid": [
-            261,
-            317
+            264,
+            315
           ],
           "bbox": [
-            245,
-            302,
-            276,
-            332
+            247,
+            298,
+            280,
+            331
           ]
         }
       ]
@@ -370,46 +370,46 @@
       "check": "right 眼睛近圆且尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 732,
+        "pixels": 809,
         "centroid": [
-          261,
-          317
+          264,
+          315
         ],
         "bbox": [
-          245,
-          302,
-          276,
-          332
+          247,
+          298,
+          280,
+          331
         ]
       }
     },
     {
       "check": "right 黑眼内有浅色高光",
       "ok": true,
-      "detail": 40
+      "detail": 43
     },
     {
       "check": "双眼居中且间距符合参考",
       "ok": true,
       "detail": [
-        159,
-        261
+        157,
+        264
       ]
     },
     {
       "check": "left 大弧眉",
       "ok": true,
       "detail": {
-        "pixels": 648,
+        "pixels": 720,
         "centroid": [
-          129,
-          262
+          126,
+          257
         ],
         "bbox": [
-          102,
-          236,
-          173,
-          306
+          97,
+          230,
+          172,
+          303
         ]
       }
     },
@@ -417,57 +417,57 @@
       "check": "left 粉腮红及四条黑纹",
       "ok": true,
       "detail": {
-        "pinkPixels": 866,
+        "pinkPixels": 1030,
         "hatches": [
           {
-            "pixels": 39,
+            "pixels": 44,
             "centroid": [
-              108,
-              348
-            ],
-            "bbox": [
-              105,
-              343,
-              111,
-              353
-            ]
-          },
-          {
-            "pixels": 39,
-            "centroid": [
-              128,
-              348
-            ],
-            "bbox": [
-              125,
-              343,
-              132,
-              353
-            ]
-          },
-          {
-            "pixels": 39,
-            "centroid": [
-              98,
-              348
-            ],
-            "bbox": [
-              95,
-              343,
-              101,
-              353
-            ]
-          },
-          {
-            "pixels": 39,
-            "centroid": [
-              118,
-              348
-            ],
-            "bbox": [
               115,
-              343,
+              347
+            ],
+            "bbox": [
+              111,
+              342,
+              118,
+              353
+            ]
+          },
+          {
+            "pixels": 41,
+            "centroid": [
+              94,
+              347
+            ],
+            "bbox": [
+              90,
+              342,
+              97,
+              353
+            ]
+          },
+          {
+            "pixels": 41,
+            "centroid": [
+              125,
+              348
+            ],
+            "bbox": [
               122,
+              343,
+              129,
+              353
+            ]
+          },
+          {
+            "pixels": 41,
+            "centroid": [
+              104,
+              348
+            ],
+            "bbox": [
+              101,
+              342,
+              107,
               353
             ]
           }
@@ -478,16 +478,16 @@
       "check": "right 大弧眉",
       "ok": true,
       "detail": {
-        "pixels": 643,
+        "pixels": 705,
         "centroid": [
-          289,
-          261
+          293,
+          257
         ],
         "bbox": [
-          246,
-          236,
-          317,
-          306
+          248,
+          230,
+          323,
+          303
         ]
       }
     },
@@ -495,58 +495,58 @@
       "check": "right 粉腮红及四条黑纹",
       "ok": true,
       "detail": {
-        "pinkPixels": 896,
+        "pinkPixels": 1052,
         "hatches": [
           {
-            "pixels": 39,
+            "pixels": 44,
             "centroid": [
-              311,
-              348
+              316,
+              347
             ],
             "bbox": [
-              308,
-              343,
-              315,
+              313,
+              342,
+              320,
               352
             ]
           },
           {
-            "pixels": 38,
+            "pixels": 41,
             "centroid": [
-              322,
+              295,
+              347
+            ],
+            "bbox": [
+              292,
+              342,
+              299,
+              353
+            ]
+          },
+          {
+            "pixels": 41,
+            "centroid": [
+              306,
               348
             ],
             "bbox": [
-              318,
+              302,
               343,
-              325,
+              309,
+              353
+            ]
+          },
+          {
+            "pixels": 40,
+            "centroid": [
+              327,
+              347
+            ],
+            "bbox": [
+              323,
+              342,
+              330,
               352
-            ]
-          },
-          {
-            "pixels": 38,
-            "centroid": [
-              291,
-              348
-            ],
-            "bbox": [
-              288,
-              343,
-              294,
-              353
-            ]
-          },
-          {
-            "pixels": 38,
-            "centroid": [
-              301,
-              348
-            ],
-            "bbox": [
-              298,
-              343,
-              305,
-              353
             ]
           }
         ]
@@ -556,23 +556,23 @@
       "check": "待机下垂 omega 嘴部局部尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 308,
-        "height": 31,
-        "width": 34,
+        "pixels": 337,
+        "height": 32,
+        "width": 36,
         "bbox": [
-          194,
+          193,
           354,
-          227,
-          384
+          228,
+          385
         ],
         "roi": [
-          177,
-          344,
-          248,
-          417
+          176,
+          342,
+          250,
+          418
         ],
-        "relativeHeight": 0.0661,
-        "relativeWidth": 0.1056
+        "relativeHeight": 0.0656,
+        "relativeWidth": 0.1078
       }
     },
     {
@@ -580,22 +580,22 @@
       "ok": true,
       "detail": {
         "pixels": 258,
-        "height": 25,
+        "height": 26,
         "width": 31,
         "bbox": [
           196,
-          351,
+          350,
           226,
           375
         ],
         "roi": [
-          179,
-          351,
-          245,
-          415
+          180,
+          349,
+          244,
+          413
         ],
-        "relativeHeight": 0.0602,
-        "relativeWidth": 0.1044
+        "relativeHeight": 0.0639,
+        "relativeWidth": 0.1051
       }
     },
     {
@@ -603,70 +603,70 @@
       "ok": true,
       "detail": {
         "resting": {
-          "pixels": 308,
-          "height": 31,
-          "width": 34,
+          "pixels": 337,
+          "height": 32,
+          "width": 36,
           "bbox": [
-            194,
+            193,
             354,
-            227,
-            384
+            228,
+            385
           ],
           "roi": [
-            177,
-            344,
-            248,
-            417
+            176,
+            342,
+            250,
+            418
           ],
-          "relativeHeight": 0.0661,
-          "relativeWidth": 0.1056
+          "relativeHeight": 0.0656,
+          "relativeWidth": 0.1078
         },
         "happy": {
           "pixels": 258,
-          "height": 25,
+          "height": 26,
           "width": 31,
           "bbox": [
             196,
-            351,
+            350,
             226,
             375
           ],
           "roi": [
-            179,
-            351,
-            245,
-            415
+            180,
+            349,
+            244,
+            413
           ],
-          "relativeHeight": 0.0602,
-          "relativeWidth": 0.1044
+          "relativeHeight": 0.0639,
+          "relativeWidth": 0.1051
         },
-        "normalizedShapeDifference": 0.8592
+        "normalizedShapeDifference": 0.8652
       }
     },
     {
       "check": "待机动画持续产生变化",
       "ok": true,
-      "detail": 0.42571
+      "detail": 0.37345
     },
     {
       "check": "点击后画面明显变化",
       "ok": true,
-      "detail": 0.46161
+      "detail": 0.48262
     },
     {
       "check": "困倦模式画面不同",
       "ok": true,
-      "detail": 0.38208
+      "detail": 0.3877
     },
     {
       "check": "倾听模式画面不同",
       "ok": true,
-      "detail": 0.48303
+      "detail": 0.50313
     },
     {
       "check": "VRM 渲染画面可用",
       "ok": true,
-      "detail": 0.43453
+      "detail": 0.44924
     }
   ],
   "failures": [],

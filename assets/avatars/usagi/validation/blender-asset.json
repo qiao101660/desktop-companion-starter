@@ -1,6 +1,6 @@
 {
   "asset": "Usagi personal fan art",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "blenderVersion": "5.3.0",
   "objects": [
     {
@@ -132,12 +132,12 @@
     {
       "name": "Tail",
       "type": "MESH",
-      "vertices": 410,
-      "polygons": 432
+      "vertices": 1864,
+      "polygons": 2008
     }
   ],
-  "totalMeshVertices": 33248,
-  "totalMeshPolygons": 33242,
+  "totalMeshVertices": 34702,
+  "totalMeshPolygons": 34818,
   "bones": [
     {
       "name": "UsagiRoot",
@@ -497,13 +497,15 @@
     "UsagiYellow",
     "InnerEarPink",
     "FaceInk",
-    "EyeHighlight"
+    "EyeHighlight",
+    "TailWhite"
   ],
-  "visualReference": "reference/user-reference.png (user supplied, local comparison only)",
+  "visualReference": "reference/user-reference.png + three-view reference (user supplied, local comparison only)",
   "palette": {
     "body": "#FFF0C3",
     "pink": "#F5B7C7",
-    "ink": "#191713"
+    "ink": "#191713",
+    "tail": "#FFFFFF"
   },
   "externalTextures": [],
   "frontBlender": "-Y",
