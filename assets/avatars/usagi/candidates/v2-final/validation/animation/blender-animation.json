@@ -1,0 +1,140 @@
+{
+  "version": "2.1.0",
+  "fps": 30,
+  "sourceRig": "UsagiRig",
+  "restFloor": -0.0017455635825172067,
+  "geometryRebuilt": false,
+  "clips": [
+    {
+      "name": "Idle",
+      "duration": 4.0,
+      "loop": true,
+      "actions": [
+        {
+          "owner": "UsagiRig",
+          "action": "Idle_UsagiRig",
+          "frames": [
+            1.0,
+            121.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Blink",
+      "duration": 0.2,
+      "loop": false,
+      "actions": [
+        {
+          "owner": "Key",
+          "action": "Blink_Key",
+          "frames": [
+            1.0,
+            7.0
+          ]
+        },
+        {
+          "owner": "Key.001",
+          "action": "Blink_Key.001",
+          "frames": [
+            1.0,
+            7.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EarWiggle",
+      "duration": 1.2,
+      "loop": false,
+      "actions": [
+        {
+          "owner": "UsagiRig",
+          "action": "EarWiggle_UsagiRig",
+          "frames": [
+            1.0,
+            37.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Happy",
+      "duration": 1.4,
+      "loop": false,
+      "actions": [
+        {
+          "owner": "UsagiRig",
+          "action": "Happy_UsagiRig",
+          "frames": [
+            1.0,
+            43.0
+          ]
+        },
+        {
+          "owner": "Key.002",
+          "action": "Happy_Key.002",
+          "frames": [
+            1.0,
+            43.0
+          ]
+        },
+        {
+          "owner": "Key",
+          "action": "Happy_Key",
+          "frames": [
+            1.0,
+            43.0
+          ]
+        },
+        {
+          "owner": "Key.001",
+          "action": "Happy_Key.001",
+          "frames": [
+            1.0,
+            43.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sleep",
+      "duration": 4.0,
+      "loop": true,
+      "actions": [
+        {
+          "owner": "UsagiRig",
+          "action": "Sleep_UsagiRig",
+          "frames": [
+            1.0,
+            121.0
+          ]
+        },
+        {
+          "owner": "Key.002",
+          "action": "Sleep_Key.002",
+          "frames": [
+            1.0,
+            121.0
+          ]
+        },
+        {
+          "owner": "Key",
+          "action": "Sleep_Key",
+          "frames": [
+            1.0,
+            121.0
+          ]
+        },
+        {
+          "owner": "Key.001",
+          "action": "Sleep_Key.001",
+          "frames": [
+            1.0,
+            121.0
+          ]
+        }
+      ]
+    }
+  ]
+}

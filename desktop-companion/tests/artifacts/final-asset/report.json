@@ -1,0 +1,250 @@
+{
+  "errors": [],
+  "shipped": {
+    "stats": {
+      "memory": {
+        "geometries": 35,
+        "textures": 4
+      },
+      "render": {
+        "calls": 22,
+        "triangles": 69052,
+        "points": 0,
+        "lines": 0
+      },
+      "programs": 5,
+      "canvas": {
+        "width": 440,
+        "height": 700
+      }
+    },
+    "morph": {
+      "blink": {
+        "Eye_L.blink": 1,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 1,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "happy": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 1,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 1,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 1,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "surprised": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 1,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 1,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 1,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "sleepy": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 1,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 1,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 1,
+        "Mouth.aa": 0
+      }
+    },
+    "state": {
+      "bones": 23,
+      "height": 1.95,
+      "grounded": true,
+      "clips": [
+        "Blink",
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep"
+      ],
+      "bindingErrors": 0
+    }
+  },
+  "final": {
+    "stats": {
+      "memory": {
+        "geometries": 35,
+        "textures": 7
+      },
+      "render": {
+        "calls": 22,
+        "triangles": 69540,
+        "points": 0,
+        "lines": 0
+      },
+      "programs": 6,
+      "canvas": {
+        "width": 440,
+        "height": 700
+      }
+    },
+    "morph": {
+      "blink": {
+        "Eye_L.blink": 1,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 1,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "happy": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 1,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 1,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 1,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "surprised": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 1,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 1,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 1,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "sleepy": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 1,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 1,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 1,
+        "Mouth.aa": 0
+      }
+    },
+    "state": {
+      "bones": 23,
+      "height": 1.95,
+      "grounded": true,
+      "clips": [
+        "Blink",
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep"
+      ],
+      "bindingErrors": 0
+    }
+  },
+  "animationRegression": [
+    {
+      "mode": "idle",
+      "clips": 5,
+      "bindingErrors": 0,
+      "runningActions": 1,
+      "earMotion": [
+        0.0375,
+        0.0405
+      ]
+    },
+    {
+      "mode": "happy",
+      "clips": 5,
+      "bindingErrors": 0,
+      "runningActions": 1,
+      "earMotion": [
+        0.0385,
+        0.0398
+      ]
+    },
+    {
+      "mode": "sleep",
+      "clips": 5,
+      "bindingErrors": 0,
+      "runningActions": 1,
+      "earMotion": [
+        0.0381,
+        0.0401
+      ]
+    },
+    {
+      "mode": "surprised",
+      "clips": 5,
+      "bindingErrors": 0,
+      "runningActions": 1,
+      "earMotion": [
+        0.0391,
+        0.0392
+      ]
+    },
+    {
+      "mode": "angry",
+      "clips": 5,
+      "bindingErrors": 0,
+      "runningActions": 1,
+      "earMotion": [
+        0.0385,
+        0.0397
+      ]
+    }
+  ],
+  "morphParity": {
+    "blink": true,
+    "happy": true,
+    "surprised": true,
+    "sleepy": true
+  },
+  "checks": {
+    "bones_23": true,
+    "clips_match": true,
+    "grounded": true,
+    "no_binding_errors": true,
+    "morph_parity": true,
+    "draw_calls_unchanged": true,
+    "no_runtime_errors": true
+  }
+}

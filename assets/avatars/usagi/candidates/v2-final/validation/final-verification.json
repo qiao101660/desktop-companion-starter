@@ -1,0 +1,107 @@
+{
+  "bones": 23,
+  "bone_names": [
+    "Arm_L",
+    "Arm_R",
+    "BodyRoot",
+    "Chest",
+    "Ear_L_Base",
+    "Ear_L_Mid",
+    "Ear_L_Tip",
+    "Ear_R_Base",
+    "Ear_R_Mid",
+    "Ear_R_Tip",
+    "Foot_L",
+    "Foot_R",
+    "Forearm_L",
+    "Forearm_R",
+    "Hand_L",
+    "Hand_R",
+    "Head",
+    "Leg_L",
+    "Leg_R",
+    "Neck",
+    "Shin_L",
+    "Shin_R",
+    "UsagiRoot"
+  ],
+  "meshes": 21,
+  "actions": 12,
+  "action_names": [
+    "Blink_Key",
+    "Blink_Key.001",
+    "EarWiggle_UsagiRig",
+    "Happy_Key",
+    "Happy_Key.001",
+    "Happy_Key.002",
+    "Happy_UsagiRig",
+    "Idle_UsagiRig",
+    "Sleep_Key",
+    "Sleep_Key.001",
+    "Sleep_Key.002",
+    "Sleep_UsagiRig"
+  ],
+  "morph_Eye_L": 6,
+  "morph_Mouth": 11,
+  "bad_weight_vertices": 0,
+  "loose_samples": [],
+  "min_z_world": -0.0017,
+  "total_height": 3.2017,
+  "ground_contact_vertices": 112,
+  "mirror_mean_error": 0.001208,
+  "mirror_max_error": 0.031882,
+  "foot_outer_x": 0.4089,
+  "foot_width_L": 0.2624,
+  "foot_width_R": 0.2624,
+  "foot_symmetry_delta": 2e-06,
+  "outline_policy": "no-outline",
+  "plush_material_active": "C-soft",
+  "plush_normal_strength": 0.51,
+  "lighting_baseline": "v2-b3 (unchanged: warm ambient 0.50, exposure -1.0)",
+  "materials": [
+    "EyeHighlight",
+    "FaceInk",
+    "InnerEarPink",
+    "Plush_B_MatteVinyl",
+    "Plush_B_Pink",
+    "Plush_B_White",
+    "Plush_CSoft_MicroFuzz",
+    "Plush_CSoft_Pink",
+    "Plush_CSoft_White",
+    "Plush_C_MicroFuzz",
+    "Plush_C_Pink",
+    "Plush_C_White",
+    "TailWhite",
+    "UsagiYellow"
+  ],
+  "uv_layers_plush": {
+    "UsagiBody": [
+      "PlushUV"
+    ],
+    "Ear_L": [
+      "PlushUV"
+    ],
+    "Ear_R": [
+      "PlushUV"
+    ],
+    "InnerEar_L": [
+      "PlushUV"
+    ],
+    "InnerEar_R": [
+      "PlushUV"
+    ],
+    "Tail": [
+      "PlushUV"
+    ]
+  },
+  "blend_texts": [
+    "Usagi Animation Controls.py"
+  ],
+  "lights": [
+    "BellyBounce",
+    "EarRim",
+    "FillSoftbox",
+    "KeySoftbox",
+    "SideKicker"
+  ]
+}
