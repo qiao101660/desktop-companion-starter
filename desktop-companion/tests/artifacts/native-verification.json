@@ -1,0 +1,126 @@
+{
+  "candidates": [
+    2429852
+  ],
+  "window": {
+    "hwnd": 2429852,
+    "rect": [
+      1274,
+      442,
+      1474,
+      766
+    ],
+    "size": [
+      200,
+      324
+    ],
+    "topmost": true,
+    "visible": true,
+    "minimized": false
+  },
+  "desktopScreenshot": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\native-window.png",
+  "webview": {
+    "size": [
+      250,
+      405
+    ],
+    "creamRatio": 0.2933,
+    "pinkRatio": 0.0316,
+    "contentRatio": 0.4995,
+    "characterBox": [
+      24,
+      38,
+      226,
+      330
+    ]
+  },
+  "checks": [
+    {
+      "check": "找到 Desktop Companion 原生窗口",
+      "ok": true,
+      "detail": [
+        2429852
+      ]
+    },
+    {
+      "check": "紧凑窗口尺寸约为 200x324",
+      "ok": true,
+      "detail": [
+        200,
+        324
+      ]
+    },
+    {
+      "check": "窗口可见且未最小化",
+      "ok": true,
+      "detail": {
+        "hwnd": 2429852,
+        "rect": [
+          1274,
+          442,
+          1474,
+          766
+        ],
+        "size": [
+          200,
+          324
+        ],
+        "topmost": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "check": "窗口保持置顶",
+      "ok": true,
+      "detail": "0x240118"
+    },
+    {
+      "check": "存在 WebView 截图（由 native-webview-e2e.mjs 生成）",
+      "ok": true,
+      "detail": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\native-webview.png"
+    },
+    {
+      "check": "WebView 画面含透明区域",
+      "ok": true,
+      "detail": 0.4995
+    },
+    {
+      "check": "WebView 渲染出奶油浅黄主体",
+      "ok": true,
+      "detail": 0.2933
+    },
+    {
+      "check": "WebView 可见粉色耳内/腮红",
+      "ok": true,
+      "detail": 0.0316
+    },
+    {
+      "check": "角色水平居中",
+      "ok": true,
+      "detail": [
+        24,
+        38,
+        226,
+        330
+      ]
+    },
+    {
+      "check": "角色高度占 55%–95%",
+      "ok": true,
+      "detail": [
+        24,
+        38,
+        226,
+        330
+      ]
+    },
+    {
+      "check": "原生窗口保留宽圆身形比例",
+      "ok": true,
+      "detail": 0.693
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

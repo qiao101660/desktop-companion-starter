@@ -1,0 +1,7647 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "exactly-five-named-clips",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "23-skin-joints-preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "materials-unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "inverse-bind-matrices-unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "neutral-initial-morphs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "node-names-preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Blush_LMesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_LMesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_LMesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_LMesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_LMesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_LMesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Blush_LMesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Blush_RMesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_RMesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_RMesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_RMesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_RMesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Blush_RMesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Blush_RMesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Brow_L",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_L:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_L:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_L:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_L:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_L:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Brow_L",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Brow_R",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_R:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_R:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_R:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_R:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Brow_R:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Brow_R",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_L_1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_1:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_1:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_1:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_1:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_1:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_L_1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_L_2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_2:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_2:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_2:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_2:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_2:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_L_2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_L_3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_3:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_3:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_3:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_3:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_3:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_L_3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_L_4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_4:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_4:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_4:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_4:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_L_4:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_L_4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_R_1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_1:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_1:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_1:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_1:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_1:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_R_1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_R_2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_2:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_2:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_2:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_2:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_2:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_R_2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_R_3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_3:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_3:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_3:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_3:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_3:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_R_3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Cheek_R_4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_4:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_4:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_4:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_4:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Cheek_R_4:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Cheek_R_4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Ear_L_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_L_Mesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_L_Mesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_L_Mesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_L_Mesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_L_Mesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Ear_L_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Ear_R_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_R_Mesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_R_Mesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_R_Mesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_R_Mesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Ear_R_Mesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Ear_R_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Sphere.006",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.006:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.006:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.006:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.006:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.006:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Sphere.006",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.006:0:0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.006:0:1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.006:0:2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.006:0:3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.006:0:4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.006:0:5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Sphere.009",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.009:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.009:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.009:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.009:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.009:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Sphere.009",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.009:0:0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.009:0:1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.009:0:2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.009:0:3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.009:0:4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Sphere.009:0:5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:InnerEar_L_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_L_Mesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_L_Mesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_L_Mesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_L_Mesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_L_Mesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:InnerEar_L_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:InnerEar_R_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_R_Mesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_R_Mesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_R_Mesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_R_Mesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:InnerEar_R_Mesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:InnerEar_R_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Mouth_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Mouth_Mesh:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Mouth_Mesh:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Mouth_Mesh:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Mouth_Mesh:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Mouth_Mesh:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Mouth_Mesh",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:9",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-deltas:Mouth_Mesh:0:10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:Sphere.012",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.012:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.012:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.012:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.012:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:Sphere.012:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:Sphere.012",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "primitive-count:ContinuousSilhouette",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:ContinuousSilhouette:0:POSITION",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:ContinuousSilhouette:0:NORMAL",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:ContinuousSilhouette:0:JOINTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:ContinuousSilhouette:0:WEIGHTS_0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged:ContinuousSilhouette:0:indices",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "morph-names:ContinuousSilhouette",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:EarWiggle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:EarWiggle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:EarWiggle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duration:EarWiggle",
+      "passed": true,
+      "detail": 1.2000000476837158
+    },
+    {
+      "name": "has-real-movement:EarWiggle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Happy:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Happy:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Happy:Eye_L",
+      "passed": true,
+      "detail": 0.8999999761581421
+    },
+    {
+      "name": "finite:Happy:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Happy:Eye_R",
+      "passed": true,
+      "detail": 0.8999999761581421
+    },
+    {
+      "name": "finite:Happy:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Happy:Mouth",
+      "passed": true,
+      "detail": 0.8999999761581421
+    },
+    {
+      "name": "finite:Happy:Mouth:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Happy:Mouth:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duration:Happy",
+      "passed": true,
+      "detail": 1.399999976158142
+    },
+    {
+      "name": "has-real-movement:Happy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "jump-root-translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Idle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Idle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Idle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Idle:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duration:Idle",
+      "passed": true,
+      "detail": 4.0
+    },
+    {
+      "name": "has-real-movement:Idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:UsagiRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:UsagiRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:UsagiRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:BodyRoot:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:BodyRoot:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:BodyRoot:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Chest:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Chest:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Chest:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Arm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Arm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Arm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Forearm_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Forearm_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Forearm_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Hand_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Hand_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Hand_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Arm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Arm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Arm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Forearm_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Forearm_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Forearm_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Hand_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Hand_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Hand_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Neck:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Neck:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Neck:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Head:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Head:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Head:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_L_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Base:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Base:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Base:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Mid:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Mid:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Mid:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Tip:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Tip:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Ear_R_Tip:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Leg_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Leg_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Leg_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Shin_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Shin_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Shin_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Foot_L:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Foot_L:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Foot_L:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Leg_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Leg_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Leg_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Shin_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Shin_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Shin_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Foot_R:translation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Foot_R:rotation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "seamless-loop:Sleep:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only-bones-transform:Sleep:Foot_R:scale",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Sleep:Eye_L",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "name": "seamless-loop:Sleep:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Sleep:Eye_R",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "name": "seamless-loop:Sleep:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Sleep:Mouth",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "name": "seamless-loop:Sleep:Mouth:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "finite:Sleep:Mouth:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Sleep:Mouth:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duration:Sleep",
+      "passed": true,
+      "detail": 4.0
+    },
+    {
+      "name": "has-real-movement:Sleep",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sleep-has-root-pose",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Blink:Eye_L",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "name": "finite:Blink:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Blink:Eye_L:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authored-morph-peak:Blink:Eye_R",
+      "passed": true,
+      "detail": 1.0
+    },
+    {
+      "name": "finite:Blink:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ordered-time:Blink:Eye_R:weights",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duration:Blink",
+      "passed": true,
+      "detail": 0.20000000298023224
+    },
+    {
+      "name": "has-real-movement:Blink",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "clips": [
+    {
+      "name": "EarWiggle",
+      "duration": 1.2000000476837158,
+      "channels": [
+        {
+          "node": "UsagiRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "scale",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Chest",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Arm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Arm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Head",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 37
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        }
+      ]
+    },
+    {
+      "name": "Happy",
+      "duration": 1.399999976158142,
+      "channels": [
+        {
+          "node": "UsagiRoot",
+          "path": "translation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "scale",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Chest",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Arm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Arm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Head",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Leg_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Foot_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Leg_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "rotation",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Foot_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Eye_L",
+          "path": "weights",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Eye_R",
+          "path": "weights",
+          "animated": true,
+          "keys": 43
+        },
+        {
+          "node": "Mouth",
+          "path": "weights",
+          "animated": true,
+          "keys": 43
+        }
+      ]
+    },
+    {
+      "name": "Idle",
+      "duration": 4.0,
+      "channels": [
+        {
+          "node": "UsagiRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "scale",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Chest",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Arm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Arm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Head",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        }
+      ]
+    },
+    {
+      "name": "Sleep",
+      "duration": 4.0,
+      "channels": [
+        {
+          "node": "UsagiRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "UsagiRoot",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "BodyRoot",
+          "path": "scale",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Chest",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Chest",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Arm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Forearm_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Hand_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Neck",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Head",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Head",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_L_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_L_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_L_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_R_Base",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_R_Mid",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "rotation",
+          "animated": true,
+          "keys": 121
+        },
+        {
+          "node": "Ear_R_Tip",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_L",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Leg_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Shin_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "translation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "rotation",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Foot_R",
+          "path": "scale",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Eye_L",
+          "path": "weights",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Eye_R",
+          "path": "weights",
+          "animated": false,
+          "keys": 2
+        },
+        {
+          "node": "Mouth",
+          "path": "weights",
+          "animated": false,
+          "keys": 2
+        }
+      ]
+    },
+    {
+      "name": "Blink",
+      "duration": 0.20000000298023224,
+      "channels": [
+        {
+          "node": "Eye_L",
+          "path": "weights",
+          "animated": true,
+          "keys": 7
+        },
+        {
+          "node": "Eye_R",
+          "path": "weights",
+          "animated": true,
+          "keys": 7
+        }
+      ]
+    }
+  ],
+  "glbSHA256": "0116d5d693be175c1a0de8e358a46b8ce1c8f5566fde6303580825f5fc961733"
+}

@@ -1,0 +1,674 @@
+{
+  "artifacts": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts",
+  "silhouette": {
+    "bbox": [
+      49,
+      80,
+      370,
+      548
+    ],
+    "size": [
+      322,
+      469
+    ],
+    "widthHeightRatio": 0.687,
+    "areaRatio": 0.3629
+  },
+  "ears": {
+    "row": 94,
+    "runs": [
+      [
+        182,
+        207
+      ],
+      [
+        216,
+        240
+      ]
+    ]
+  },
+  "eyes": [
+    {
+      "pixels": 730,
+      "centroid": [
+        159,
+        317
+      ],
+      "bbox": [
+        143,
+        302,
+        174,
+        332
+      ]
+    },
+    {
+      "pixels": 732,
+      "centroid": [
+        261,
+        317
+      ],
+      "bbox": [
+        245,
+        302,
+        276,
+        332
+      ]
+    }
+  ],
+  "brows": [
+    {
+      "pixels": 648,
+      "centroid": [
+        129,
+        262
+      ],
+      "bbox": [
+        102,
+        236,
+        173,
+        306
+      ]
+    },
+    {
+      "pixels": 643,
+      "centroid": [
+        289,
+        261
+      ],
+      "bbox": [
+        246,
+        236,
+        317,
+        306
+      ]
+    }
+  ],
+  "cheeks": [
+    {
+      "pinkPixels": 866,
+      "hatches": [
+        {
+          "pixels": 39,
+          "centroid": [
+            108,
+            348
+          ],
+          "bbox": [
+            105,
+            343,
+            111,
+            353
+          ]
+        },
+        {
+          "pixels": 39,
+          "centroid": [
+            128,
+            348
+          ],
+          "bbox": [
+            125,
+            343,
+            132,
+            353
+          ]
+        },
+        {
+          "pixels": 39,
+          "centroid": [
+            98,
+            348
+          ],
+          "bbox": [
+            95,
+            343,
+            101,
+            353
+          ]
+        },
+        {
+          "pixels": 39,
+          "centroid": [
+            118,
+            348
+          ],
+          "bbox": [
+            115,
+            343,
+            122,
+            353
+          ]
+        }
+      ]
+    },
+    {
+      "pinkPixels": 896,
+      "hatches": [
+        {
+          "pixels": 39,
+          "centroid": [
+            311,
+            348
+          ],
+          "bbox": [
+            308,
+            343,
+            315,
+            352
+          ]
+        },
+        {
+          "pixels": 38,
+          "centroid": [
+            322,
+            348
+          ],
+          "bbox": [
+            318,
+            343,
+            325,
+            352
+          ]
+        },
+        {
+          "pixels": 38,
+          "centroid": [
+            291,
+            348
+          ],
+          "bbox": [
+            288,
+            343,
+            294,
+            353
+          ]
+        },
+        {
+          "pixels": 38,
+          "centroid": [
+            301,
+            348
+          ],
+          "bbox": [
+            298,
+            343,
+            305,
+            353
+          ]
+        }
+      ]
+    }
+  ],
+  "mouth": {
+    "resting": {
+      "pixels": 308,
+      "height": 31,
+      "width": 34,
+      "bbox": [
+        194,
+        354,
+        227,
+        384
+      ],
+      "roi": [
+        177,
+        344,
+        248,
+        417
+      ],
+      "relativeHeight": 0.0661,
+      "relativeWidth": 0.1056
+    },
+    "happy": {
+      "pixels": 258,
+      "height": 25,
+      "width": 31,
+      "bbox": [
+        196,
+        351,
+        226,
+        375
+      ],
+      "roi": [
+        179,
+        351,
+        245,
+        415
+      ],
+      "relativeHeight": 0.0602,
+      "relativeWidth": 0.1044
+    },
+    "normalizedShapeDifference": 0.8592
+  },
+  "diffs": {
+    "idleMotion": 0.42571,
+    "happy": 0.46161,
+    "sleepy": 0.38208,
+    "listening": 0.48303,
+    "vrm": 0.43453
+  },
+  "checks": [
+    {
+      "check": "角色出现在画面中",
+      "ok": true,
+      "detail": 82621
+    },
+    {
+      "check": "角色不会填满整窗（< 45%）",
+      "ok": true,
+      "detail": 82621
+    },
+    {
+      "check": "角色水平居中（偏差 < 12% 宽度）",
+      "ok": true,
+      "detail": [
+        49,
+        80,
+        370,
+        548
+      ]
+    },
+    {
+      "check": "角色高度占 60%–95% 可视区",
+      "ok": true,
+      "detail": 469
+    },
+    {
+      "check": "宽圆融合身形（宽高比 0.62–0.78）",
+      "ok": true,
+      "detail": 0.687
+    },
+    {
+      "check": "顶部有两只独立耳朵",
+      "ok": true,
+      "detail": [
+        [
+          182,
+          207
+        ],
+        [
+          216,
+          240
+        ]
+      ]
+    },
+    {
+      "check": "细耳并拢（总跨度 < 32% 头宽）",
+      "ok": true,
+      "detail": [
+        [
+          182,
+          207
+        ],
+        [
+          216,
+          240
+        ]
+      ]
+    },
+    {
+      "check": "left 圆黑眼存在",
+      "ok": true,
+      "detail": [
+        {
+          "pixels": 730,
+          "centroid": [
+            159,
+            317
+          ],
+          "bbox": [
+            143,
+            302,
+            174,
+            332
+          ]
+        }
+      ]
+    },
+    {
+      "check": "left 眼睛近圆且尺寸合理",
+      "ok": true,
+      "detail": {
+        "pixels": 730,
+        "centroid": [
+          159,
+          317
+        ],
+        "bbox": [
+          143,
+          302,
+          174,
+          332
+        ]
+      }
+    },
+    {
+      "check": "left 黑眼内有浅色高光",
+      "ok": true,
+      "detail": 41
+    },
+    {
+      "check": "right 圆黑眼存在",
+      "ok": true,
+      "detail": [
+        {
+          "pixels": 732,
+          "centroid": [
+            261,
+            317
+          ],
+          "bbox": [
+            245,
+            302,
+            276,
+            332
+          ]
+        }
+      ]
+    },
+    {
+      "check": "right 眼睛近圆且尺寸合理",
+      "ok": true,
+      "detail": {
+        "pixels": 732,
+        "centroid": [
+          261,
+          317
+        ],
+        "bbox": [
+          245,
+          302,
+          276,
+          332
+        ]
+      }
+    },
+    {
+      "check": "right 黑眼内有浅色高光",
+      "ok": true,
+      "detail": 40
+    },
+    {
+      "check": "双眼居中且间距符合参考",
+      "ok": true,
+      "detail": [
+        159,
+        261
+      ]
+    },
+    {
+      "check": "left 大弧眉",
+      "ok": true,
+      "detail": {
+        "pixels": 648,
+        "centroid": [
+          129,
+          262
+        ],
+        "bbox": [
+          102,
+          236,
+          173,
+          306
+        ]
+      }
+    },
+    {
+      "check": "left 粉腮红及四条黑纹",
+      "ok": true,
+      "detail": {
+        "pinkPixels": 866,
+        "hatches": [
+          {
+            "pixels": 39,
+            "centroid": [
+              108,
+              348
+            ],
+            "bbox": [
+              105,
+              343,
+              111,
+              353
+            ]
+          },
+          {
+            "pixels": 39,
+            "centroid": [
+              128,
+              348
+            ],
+            "bbox": [
+              125,
+              343,
+              132,
+              353
+            ]
+          },
+          {
+            "pixels": 39,
+            "centroid": [
+              98,
+              348
+            ],
+            "bbox": [
+              95,
+              343,
+              101,
+              353
+            ]
+          },
+          {
+            "pixels": 39,
+            "centroid": [
+              118,
+              348
+            ],
+            "bbox": [
+              115,
+              343,
+              122,
+              353
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "right 大弧眉",
+      "ok": true,
+      "detail": {
+        "pixels": 643,
+        "centroid": [
+          289,
+          261
+        ],
+        "bbox": [
+          246,
+          236,
+          317,
+          306
+        ]
+      }
+    },
+    {
+      "check": "right 粉腮红及四条黑纹",
+      "ok": true,
+      "detail": {
+        "pinkPixels": 896,
+        "hatches": [
+          {
+            "pixels": 39,
+            "centroid": [
+              311,
+              348
+            ],
+            "bbox": [
+              308,
+              343,
+              315,
+              352
+            ]
+          },
+          {
+            "pixels": 38,
+            "centroid": [
+              322,
+              348
+            ],
+            "bbox": [
+              318,
+              343,
+              325,
+              352
+            ]
+          },
+          {
+            "pixels": 38,
+            "centroid": [
+              291,
+              348
+            ],
+            "bbox": [
+              288,
+              343,
+              294,
+              353
+            ]
+          },
+          {
+            "pixels": 38,
+            "centroid": [
+              301,
+              348
+            ],
+            "bbox": [
+              298,
+              343,
+              305,
+              353
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "待机下垂 omega 嘴部局部尺寸合理",
+      "ok": true,
+      "detail": {
+        "pixels": 308,
+        "height": 31,
+        "width": 34,
+        "bbox": [
+          194,
+          354,
+          227,
+          384
+        ],
+        "roi": [
+          177,
+          344,
+          248,
+          417
+        ],
+        "relativeHeight": 0.0661,
+        "relativeWidth": 0.1056
+      }
+    },
+    {
+      "check": "开心 嘴部局部尺寸合理",
+      "ok": true,
+      "detail": {
+        "pixels": 258,
+        "height": 25,
+        "width": 31,
+        "bbox": [
+          196,
+          351,
+          226,
+          375
+        ],
+        "roi": [
+          179,
+          351,
+          245,
+          415
+        ],
+        "relativeHeight": 0.0602,
+        "relativeWidth": 0.1044
+      }
+    },
+    {
+      "check": "开心与待机嘴形真实不同（排除平移）",
+      "ok": true,
+      "detail": {
+        "resting": {
+          "pixels": 308,
+          "height": 31,
+          "width": 34,
+          "bbox": [
+            194,
+            354,
+            227,
+            384
+          ],
+          "roi": [
+            177,
+            344,
+            248,
+            417
+          ],
+          "relativeHeight": 0.0661,
+          "relativeWidth": 0.1056
+        },
+        "happy": {
+          "pixels": 258,
+          "height": 25,
+          "width": 31,
+          "bbox": [
+            196,
+            351,
+            226,
+            375
+          ],
+          "roi": [
+            179,
+            351,
+            245,
+            415
+          ],
+          "relativeHeight": 0.0602,
+          "relativeWidth": 0.1044
+        },
+        "normalizedShapeDifference": 0.8592
+      }
+    },
+    {
+      "check": "待机动画持续产生变化",
+      "ok": true,
+      "detail": 0.42571
+    },
+    {
+      "check": "点击后画面明显变化",
+      "ok": true,
+      "detail": 0.46161
+    },
+    {
+      "check": "困倦模式画面不同",
+      "ok": true,
+      "detail": 0.38208
+    },
+    {
+      "check": "倾听模式画面不同",
+      "ok": true,
+      "detail": 0.48303
+    },
+    {
+      "check": "VRM 渲染画面可用",
+      "ok": true,
+      "detail": 0.43453
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

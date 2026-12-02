@@ -1,0 +1,213 @@
+{
+  "asset": "export/usagi.vrm",
+  "specVersion": "1.0",
+  "bytes": 2317068,
+  "licenseUrl": "https://vrm.dev/licenses/1.0/",
+  "humanoid": {
+    "hips": 22,
+    "spine": 15,
+    "chest": 14,
+    "neck": 13,
+    "head": 12,
+    "leftUpperArm": 2,
+    "leftLowerArm": 1,
+    "leftHand": 0,
+    "rightUpperArm": 5,
+    "rightLowerArm": 4,
+    "rightHand": 3,
+    "leftUpperLeg": 18,
+    "leftLowerLeg": 17,
+    "leftFoot": 16,
+    "rightUpperLeg": 21,
+    "rightLowerLeg": 20,
+    "rightFoot": 19
+  },
+  "humanoidCount": 17,
+  "expressions": {
+    "preset": [
+      "aa",
+      "angry",
+      "blink",
+      "ee",
+      "happy",
+      "ih",
+      "oh",
+      "ou",
+      "surprised"
+    ],
+    "custom": [
+      "excited",
+      "sad",
+      "sleepy"
+    ]
+  },
+  "expressionBinds": {
+    "preset": {
+      "blink": [
+        {
+          "node": 37,
+          "index": 0,
+          "weight": 1.0
+        },
+        {
+          "node": 38,
+          "index": 0,
+          "weight": 1.0
+        }
+      ],
+      "happy": [
+        {
+          "node": 37,
+          "index": 1,
+          "weight": 1.0
+        },
+        {
+          "node": 38,
+          "index": 1,
+          "weight": 1.0
+        },
+        {
+          "node": 41,
+          "index": 0,
+          "weight": 1.0
+        }
+      ],
+      "surprised": [
+        {
+          "node": 37,
+          "index": 2,
+          "weight": 1.0
+        },
+        {
+          "node": 38,
+          "index": 2,
+          "weight": 1.0
+        },
+        {
+          "node": 41,
+          "index": 3,
+          "weight": 1.0
+        }
+      ],
+      "angry": [
+        {
+          "node": 37,
+          "index": 4,
+          "weight": 1.0
+        },
+        {
+          "node": 38,
+          "index": 4,
+          "weight": 1.0
+        },
+        {
+          "node": 41,
+          "index": 1,
+          "weight": 1.0
+        }
+      ],
+      "aa": [
+        {
+          "node": 41,
+          "index": 6,
+          "weight": 1.0
+        }
+      ],
+      "ih": [
+        {
+          "node": 41,
+          "index": 7,
+          "weight": 1.0
+        }
+      ],
+      "ou": [
+        {
+          "node": 41,
+          "index": 8,
+          "weight": 1.0
+        }
+      ],
+      "ee": [
+        {
+          "node": 41,
+          "index": 9,
+          "weight": 1.0
+        }
+      ],
+      "oh": [
+        {
+          "node": 41,
+          "index": 10,
+          "weight": 1.0
+        }
+      ]
+    },
+    "custom": {
+      "sleepy": [
+        {
+          "node": 37,
+          "index": 3,
+          "weight": 1.0
+        },
+        {
+          "node": 38,
+          "index": 3,
+          "weight": 1.0
+        },
+        {
+          "node": 41,
+          "index": 4,
+          "weight": 1.0
+        }
+      ],
+      "sad": [
+        {
+          "node": 41,
+          "index": 2,
+          "weight": 1.0
+        }
+      ],
+      "excited": [
+        {
+          "node": 37,
+          "index": 5,
+          "weight": 1.0
+        },
+        {
+          "node": 38,
+          "index": 5,
+          "weight": 1.0
+        },
+        {
+          "node": 41,
+          "index": 5,
+          "weight": 1.0
+        }
+      ]
+    }
+  },
+  "springs": [
+    {
+      "name": "ear.L",
+      "joints": [
+        8,
+        7,
+        6
+      ]
+    },
+    {
+      "name": "ear.R",
+      "joints": [
+        11,
+        10,
+        9
+      ]
+    }
+  ],
+  "cameras": 0,
+  "extensionsUsed": [
+    "KHR_materials_specular",
+    "VRMC_vrm",
+    "VRMC_springBone"
+  ]
+}

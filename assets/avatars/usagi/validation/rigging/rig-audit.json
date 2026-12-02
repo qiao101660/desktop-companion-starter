@@ -1,0 +1,670 @@
+{
+  "source": "D:\\code\\desktop-companion-starter\\assets\\avatars\\usagi\\source\\usagi_rigged.blend",
+  "blender": "5.3.0",
+  "armature": "UsagiRig",
+  "boneCount": 23,
+  "bones": [
+    {
+      "name": "UsagiRoot",
+      "parent": null,
+      "deform": true
+    },
+    {
+      "name": "BodyRoot",
+      "parent": "UsagiRoot",
+      "deform": true
+    },
+    {
+      "name": "Chest",
+      "parent": "BodyRoot",
+      "deform": true
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "deform": true
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "deform": true
+    },
+    {
+      "name": "Ear_L_Base",
+      "parent": "Head",
+      "deform": true
+    },
+    {
+      "name": "Ear_L_Mid",
+      "parent": "Ear_L_Base",
+      "deform": true
+    },
+    {
+      "name": "Ear_L_Tip",
+      "parent": "Ear_L_Mid",
+      "deform": true
+    },
+    {
+      "name": "Ear_R_Base",
+      "parent": "Head",
+      "deform": true
+    },
+    {
+      "name": "Ear_R_Mid",
+      "parent": "Ear_R_Base",
+      "deform": true
+    },
+    {
+      "name": "Ear_R_Tip",
+      "parent": "Ear_R_Mid",
+      "deform": true
+    },
+    {
+      "name": "Arm_L",
+      "parent": "Chest",
+      "deform": true
+    },
+    {
+      "name": "Forearm_L",
+      "parent": "Arm_L",
+      "deform": true
+    },
+    {
+      "name": "Hand_L",
+      "parent": "Forearm_L",
+      "deform": true
+    },
+    {
+      "name": "Arm_R",
+      "parent": "Chest",
+      "deform": true
+    },
+    {
+      "name": "Forearm_R",
+      "parent": "Arm_R",
+      "deform": true
+    },
+    {
+      "name": "Hand_R",
+      "parent": "Forearm_R",
+      "deform": true
+    },
+    {
+      "name": "Leg_L",
+      "parent": "UsagiRoot",
+      "deform": true
+    },
+    {
+      "name": "Shin_L",
+      "parent": "Leg_L",
+      "deform": true
+    },
+    {
+      "name": "Foot_L",
+      "parent": "Shin_L",
+      "deform": true
+    },
+    {
+      "name": "Leg_R",
+      "parent": "UsagiRoot",
+      "deform": true
+    },
+    {
+      "name": "Shin_R",
+      "parent": "Leg_R",
+      "deform": true
+    },
+    {
+      "name": "Foot_R",
+      "parent": "Shin_R",
+      "deform": true
+    }
+  ],
+  "actionsBeforeAnimationStage": [],
+  "meshes": [
+    {
+      "name": "UsagiBody",
+      "vertices": 24160,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        0.9999999590218067,
+        1.0000000447034836
+      ],
+      "weightedBones": [
+        "Arm_L",
+        "Arm_R",
+        "BodyRoot",
+        "Foot_L",
+        "Foot_R",
+        "Forearm_L",
+        "Forearm_R",
+        "Head",
+        "Leg_L",
+        "Leg_R",
+        "Shin_L",
+        "Shin_R"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Ear_L",
+      "vertices": 792,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        0.9999999403953552,
+        1.0000000298023224
+      ],
+      "weightedBones": [
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Ear_R",
+      "vertices": 792,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        0.9999999403953552,
+        1.0000000298023224
+      ],
+      "weightedBones": [
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "InnerEar_L",
+      "vertices": 598,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        0.9999999701976776,
+        1.0000000298023224
+      ],
+      "weightedBones": [
+        "Ear_L_Base",
+        "Ear_L_Mid",
+        "Ear_L_Tip"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "InnerEar_R",
+      "vertices": 598,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        0.9999999701976776,
+        1.0000000298023224
+      ],
+      "weightedBones": [
+        "Ear_R_Base",
+        "Ear_R_Mid",
+        "Ear_R_Tip"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Brow_L",
+      "vertices": 650,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Blush_L",
+      "vertices": 289,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_L_1",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_L_2",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_L_3",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_L_4",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Brow_R",
+      "vertices": 650,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Blush_R",
+      "vertices": 289,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_R_1",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_R_2",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_R_3",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Cheek_R_4",
+      "vertices": 170,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": []
+    },
+    {
+      "name": "Mouth",
+      "vertices": 384,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "happy",
+        "angry",
+        "sad",
+        "surprised",
+        "sleepy",
+        "excited",
+        "aa",
+        "ih",
+        "ou",
+        "ee",
+        "oh"
+      ]
+    },
+    {
+      "name": "Eye_L",
+      "vertices": 1138,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "blink",
+        "happy",
+        "surprised",
+        "sleepy",
+        "angry",
+        "excited"
+      ]
+    },
+    {
+      "name": "Eye_R",
+      "vertices": 1138,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "Head"
+      ],
+      "shapeKeys": [
+        "Basis",
+        "blink",
+        "happy",
+        "surprised",
+        "sleepy",
+        "angry",
+        "excited"
+      ]
+    },
+    {
+      "name": "Tail",
+      "vertices": 410,
+      "parent": "UsagiRig",
+      "armatureModifiers": [
+        {
+          "name": "Usagi armature deformation",
+          "target": "UsagiRig",
+          "viewport": true,
+          "render": true
+        }
+      ],
+      "unweightedVertices": 0,
+      "weightSumRange": [
+        1.0,
+        1.0
+      ],
+      "weightedBones": [
+        "BodyRoot"
+      ],
+      "shapeKeys": []
+    }
+  ],
+  "poseTests": [
+    {
+      "name": "independent-ear-L",
+      "rotatedBone": "Ear_L_Mid",
+      "degrees": 30,
+      "earMaxDisplacement": 0.33136127509807806,
+      "oppositeEarMaxDisplacement": 0.0,
+      "passed": true
+    },
+    {
+      "name": "independent-ear-R",
+      "rotatedBone": "Ear_R_Mid",
+      "degrees": 30,
+      "earMaxDisplacement": 0.33136127509807806,
+      "oppositeEarMaxDisplacement": 0.0,
+      "passed": true
+    },
+    {
+      "name": "body-root-skin-deformation",
+      "maxDisplacement": 0.1000001432373094,
+      "passed": true
+    },
+    {
+      "name": "foot-L-skin-deformation",
+      "maxDisplacement": 0.061073419974707416,
+      "passed": true
+    },
+    {
+      "name": "foot-R-skin-deformation",
+      "maxDisplacement": 0.061073416162400015,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

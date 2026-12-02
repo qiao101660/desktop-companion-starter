@@ -1,0 +1,27 @@
+# Node
+node_modules/
+dist/
+.vite/
+.vite-temp/
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+
+# Python / Blender
+__pycache__/
+*.blend1
+*.blend2
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# WorkBuddy system files
+.dsh-acl-recovery/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

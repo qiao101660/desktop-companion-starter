@@ -1,0 +1,4533 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "GLB uses mixer",
+      "ok": true,
+      "detail": {
+        "driver": "mixer",
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Blink",
+            "duration": 0.20000000298023224,
+            "tracks": [
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "EarWiggle",
+            "duration": 1.2000000476837158,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Happy",
+            "duration": 1.399999976158142,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "Sleep",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          }
+        ],
+        "currentClip": "Happy",
+        "activeActions": [
+          {
+            "name": "Idle:body",
+            "time": 0.14869999999925493,
+            "weight": 0.3240908980369568,
+            "running": true
+          },
+          {
+            "name": "Happy:body",
+            "time": 0.14869999999925493,
+            "weight": 0.6759091019630432,
+            "running": true
+          },
+          {
+            "name": "Happy:face",
+            "time": 0.14869999999925493,
+            "weight": 1,
+            "running": true
+          }
+        ],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": false,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            5.904354130010382
+          ],
+          "target": [
+            0,
+            0.876956570230849,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.90486,
+            -0.29256,
+            -0.29392,
+            0.09613
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.90486,
+            0.29256,
+            0.29392,
+            0.09613
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00344,
+            0.00615,
+            -0.00002,
+            0.99998
+          ],
+          "Ear_L_Base": [
+            0.00084,
+            -0.00782,
+            -0.00338,
+            0.99996
+          ],
+          "Ear_L_Mid": [
+            0.00161,
+            0.00001,
+            0.00738,
+            0.99997
+          ],
+          "Ear_L_Tip": [
+            0.00229,
+            0.00001,
+            0.01033,
+            0.99994
+          ],
+          "Ear_R_Base": [
+            0.00345,
+            0.00781,
+            -0.00085,
+            0.99996
+          ],
+          "Ear_R_Mid": [
+            0.00615,
+            -0.00008,
+            -0.01439,
+            0.99988
+          ],
+          "Ear_R_Tip": [
+            0.00873,
+            -0.00016,
+            -0.02014,
+            0.99976
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      }
+    },
+    {
+      "name": "five named clips",
+      "ok": true,
+      "detail": [
+        {
+          "name": "Idle",
+          "duration": 4,
+          "tracks": [
+            "UsagiRoot.position",
+            "UsagiRoot.quaternion",
+            "UsagiRoot.scale",
+            "BodyRoot.position",
+            "BodyRoot.quaternion",
+            "BodyRoot.scale",
+            "Chest.position",
+            "Chest.quaternion",
+            "Chest.scale",
+            "Arm_L.position",
+            "Arm_L.quaternion",
+            "Arm_L.scale",
+            "Forearm_L.position",
+            "Forearm_L.quaternion",
+            "Forearm_L.scale",
+            "Hand_L.position",
+            "Hand_L.quaternion",
+            "Hand_L.scale",
+            "Arm_R.position",
+            "Arm_R.quaternion",
+            "Arm_R.scale",
+            "Forearm_R.position",
+            "Forearm_R.quaternion",
+            "Forearm_R.scale",
+            "Hand_R.position",
+            "Hand_R.quaternion",
+            "Hand_R.scale",
+            "Neck.position",
+            "Neck.quaternion",
+            "Neck.scale",
+            "Head.position",
+            "Head.quaternion",
+            "Head.scale",
+            "Ear_L_Base.position",
+            "Ear_L_Base.quaternion",
+            "Ear_L_Base.scale",
+            "Ear_L_Mid.position",
+            "Ear_L_Mid.quaternion",
+            "Ear_L_Mid.scale",
+            "Ear_L_Tip.position",
+            "Ear_L_Tip.quaternion",
+            "Ear_L_Tip.scale",
+            "Ear_R_Base.position",
+            "Ear_R_Base.quaternion",
+            "Ear_R_Base.scale",
+            "Ear_R_Mid.position",
+            "Ear_R_Mid.quaternion",
+            "Ear_R_Mid.scale",
+            "Ear_R_Tip.position",
+            "Ear_R_Tip.quaternion",
+            "Ear_R_Tip.scale",
+            "Leg_L.position",
+            "Leg_L.quaternion",
+            "Leg_L.scale",
+            "Shin_L.position",
+            "Shin_L.quaternion",
+            "Shin_L.scale",
+            "Foot_L.position",
+            "Foot_L.quaternion",
+            "Foot_L.scale",
+            "Leg_R.position",
+            "Leg_R.quaternion",
+            "Leg_R.scale",
+            "Shin_R.position",
+            "Shin_R.quaternion",
+            "Shin_R.scale",
+            "Foot_R.position",
+            "Foot_R.quaternion",
+            "Foot_R.scale"
+          ]
+        },
+        {
+          "name": "Blink",
+          "duration": 0.20000000298023224,
+          "tracks": [
+            "Eye_L.morphTargetInfluences",
+            "Eye_R.morphTargetInfluences"
+          ]
+        },
+        {
+          "name": "EarWiggle",
+          "duration": 1.2000000476837158,
+          "tracks": [
+            "UsagiRoot.position",
+            "UsagiRoot.quaternion",
+            "UsagiRoot.scale",
+            "BodyRoot.position",
+            "BodyRoot.quaternion",
+            "BodyRoot.scale",
+            "Chest.position",
+            "Chest.quaternion",
+            "Chest.scale",
+            "Arm_L.position",
+            "Arm_L.quaternion",
+            "Arm_L.scale",
+            "Forearm_L.position",
+            "Forearm_L.quaternion",
+            "Forearm_L.scale",
+            "Hand_L.position",
+            "Hand_L.quaternion",
+            "Hand_L.scale",
+            "Arm_R.position",
+            "Arm_R.quaternion",
+            "Arm_R.scale",
+            "Forearm_R.position",
+            "Forearm_R.quaternion",
+            "Forearm_R.scale",
+            "Hand_R.position",
+            "Hand_R.quaternion",
+            "Hand_R.scale",
+            "Neck.position",
+            "Neck.quaternion",
+            "Neck.scale",
+            "Head.position",
+            "Head.quaternion",
+            "Head.scale",
+            "Ear_L_Base.position",
+            "Ear_L_Base.quaternion",
+            "Ear_L_Base.scale",
+            "Ear_L_Mid.position",
+            "Ear_L_Mid.quaternion",
+            "Ear_L_Mid.scale",
+            "Ear_L_Tip.position",
+            "Ear_L_Tip.quaternion",
+            "Ear_L_Tip.scale",
+            "Ear_R_Base.position",
+            "Ear_R_Base.quaternion",
+            "Ear_R_Base.scale",
+            "Ear_R_Mid.position",
+            "Ear_R_Mid.quaternion",
+            "Ear_R_Mid.scale",
+            "Ear_R_Tip.position",
+            "Ear_R_Tip.quaternion",
+            "Ear_R_Tip.scale",
+            "Leg_L.position",
+            "Leg_L.quaternion",
+            "Leg_L.scale",
+            "Shin_L.position",
+            "Shin_L.quaternion",
+            "Shin_L.scale",
+            "Foot_L.position",
+            "Foot_L.quaternion",
+            "Foot_L.scale",
+            "Leg_R.position",
+            "Leg_R.quaternion",
+            "Leg_R.scale",
+            "Shin_R.position",
+            "Shin_R.quaternion",
+            "Shin_R.scale",
+            "Foot_R.position",
+            "Foot_R.quaternion",
+            "Foot_R.scale"
+          ]
+        },
+        {
+          "name": "Happy",
+          "duration": 1.399999976158142,
+          "tracks": [
+            "UsagiRoot.position",
+            "UsagiRoot.quaternion",
+            "UsagiRoot.scale",
+            "BodyRoot.position",
+            "BodyRoot.quaternion",
+            "BodyRoot.scale",
+            "Chest.position",
+            "Chest.quaternion",
+            "Chest.scale",
+            "Arm_L.position",
+            "Arm_L.quaternion",
+            "Arm_L.scale",
+            "Forearm_L.position",
+            "Forearm_L.quaternion",
+            "Forearm_L.scale",
+            "Hand_L.position",
+            "Hand_L.quaternion",
+            "Hand_L.scale",
+            "Arm_R.position",
+            "Arm_R.quaternion",
+            "Arm_R.scale",
+            "Forearm_R.position",
+            "Forearm_R.quaternion",
+            "Forearm_R.scale",
+            "Hand_R.position",
+            "Hand_R.quaternion",
+            "Hand_R.scale",
+            "Neck.position",
+            "Neck.quaternion",
+            "Neck.scale",
+            "Head.position",
+            "Head.quaternion",
+            "Head.scale",
+            "Ear_L_Base.position",
+            "Ear_L_Base.quaternion",
+            "Ear_L_Base.scale",
+            "Ear_L_Mid.position",
+            "Ear_L_Mid.quaternion",
+            "Ear_L_Mid.scale",
+            "Ear_L_Tip.position",
+            "Ear_L_Tip.quaternion",
+            "Ear_L_Tip.scale",
+            "Ear_R_Base.position",
+            "Ear_R_Base.quaternion",
+            "Ear_R_Base.scale",
+            "Ear_R_Mid.position",
+            "Ear_R_Mid.quaternion",
+            "Ear_R_Mid.scale",
+            "Ear_R_Tip.position",
+            "Ear_R_Tip.quaternion",
+            "Ear_R_Tip.scale",
+            "Leg_L.position",
+            "Leg_L.quaternion",
+            "Leg_L.scale",
+            "Shin_L.position",
+            "Shin_L.quaternion",
+            "Shin_L.scale",
+            "Foot_L.position",
+            "Foot_L.quaternion",
+            "Foot_L.scale",
+            "Leg_R.position",
+            "Leg_R.quaternion",
+            "Leg_R.scale",
+            "Shin_R.position",
+            "Shin_R.quaternion",
+            "Shin_R.scale",
+            "Foot_R.position",
+            "Foot_R.quaternion",
+            "Foot_R.scale",
+            "Eye_L.morphTargetInfluences",
+            "Eye_R.morphTargetInfluences",
+            "Mouth.morphTargetInfluences"
+          ]
+        },
+        {
+          "name": "Sleep",
+          "duration": 4,
+          "tracks": [
+            "UsagiRoot.position",
+            "UsagiRoot.quaternion",
+            "UsagiRoot.scale",
+            "BodyRoot.position",
+            "BodyRoot.quaternion",
+            "BodyRoot.scale",
+            "Chest.position",
+            "Chest.quaternion",
+            "Chest.scale",
+            "Arm_L.position",
+            "Arm_L.quaternion",
+            "Arm_L.scale",
+            "Forearm_L.position",
+            "Forearm_L.quaternion",
+            "Forearm_L.scale",
+            "Hand_L.position",
+            "Hand_L.quaternion",
+            "Hand_L.scale",
+            "Arm_R.position",
+            "Arm_R.quaternion",
+            "Arm_R.scale",
+            "Forearm_R.position",
+            "Forearm_R.quaternion",
+            "Forearm_R.scale",
+            "Hand_R.position",
+            "Hand_R.quaternion",
+            "Hand_R.scale",
+            "Neck.position",
+            "Neck.quaternion",
+            "Neck.scale",
+            "Head.position",
+            "Head.quaternion",
+            "Head.scale",
+            "Ear_L_Base.position",
+            "Ear_L_Base.quaternion",
+            "Ear_L_Base.scale",
+            "Ear_L_Mid.position",
+            "Ear_L_Mid.quaternion",
+            "Ear_L_Mid.scale",
+            "Ear_L_Tip.position",
+            "Ear_L_Tip.quaternion",
+            "Ear_L_Tip.scale",
+            "Ear_R_Base.position",
+            "Ear_R_Base.quaternion",
+            "Ear_R_Base.scale",
+            "Ear_R_Mid.position",
+            "Ear_R_Mid.quaternion",
+            "Ear_R_Mid.scale",
+            "Ear_R_Tip.position",
+            "Ear_R_Tip.quaternion",
+            "Ear_R_Tip.scale",
+            "Leg_L.position",
+            "Leg_L.quaternion",
+            "Leg_L.scale",
+            "Shin_L.position",
+            "Shin_L.quaternion",
+            "Shin_L.scale",
+            "Foot_L.position",
+            "Foot_L.quaternion",
+            "Foot_L.scale",
+            "Leg_R.position",
+            "Leg_R.quaternion",
+            "Leg_R.scale",
+            "Shin_R.position",
+            "Shin_R.quaternion",
+            "Shin_R.scale",
+            "Foot_R.position",
+            "Foot_R.quaternion",
+            "Foot_R.scale",
+            "Eye_L.morphTargetInfluences",
+            "Eye_R.morphTargetInfluences",
+            "Mouth.morphTargetInfluences"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all tracks bind",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "Idle moves actual bones",
+      "ok": true,
+      "detail": {
+        "a": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.9059,
+            -0.28933,
+            -0.29358,
+            0.09717
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.9059,
+            0.28933,
+            0.29358,
+            0.09717
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00163,
+            0.00292,
+            0,
+            0.99999
+          ],
+          "Ear_L_Base": [
+            0.00284,
+            -0.00783,
+            -0.00569,
+            0.99995
+          ],
+          "Ear_L_Mid": [
+            0.00502,
+            0.00002,
+            0.0035,
+            0.99998
+          ],
+          "Ear_L_Tip": [
+            0.00712,
+            0.00004,
+            0.0049,
+            0.99996
+          ],
+          "Ear_R_Base": [
+            0.01093,
+            0.00781,
+            -0.00023,
+            0.99991
+          ],
+          "Ear_R_Mid": [
+            0.01901,
+            -0.00025,
+            -0.01326,
+            0.99973
+          ],
+          "Ear_R_Tip": [
+            0.02696,
+            -0.0005,
+            -0.01856,
+            0.99946
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        },
+        "b": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.91045,
+            -0.27467,
+            -0.29197,
+            0.1019
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.91045,
+            0.27467,
+            0.29197,
+            0.1019
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00666,
+            0.01189,
+            -0.00008,
+            0.99991
+          ],
+          "Ear_L_Base": [
+            0.01176,
+            -0.0078,
+            0.00084,
+            0.9999
+          ],
+          "Ear_L_Mid": [
+            0.02044,
+            0.00029,
+            0.01426,
+            0.99969
+          ],
+          "Ear_L_Tip": [
+            0.029,
+            0.00058,
+            0.01996,
+            0.99938
+          ],
+          "Ear_R_Base": [
+            0.00485,
+            0.00783,
+            0.00421,
+            0.99995
+          ],
+          "Ear_R_Mid": [
+            0.0085,
+            -0.00005,
+            -0.00593,
+            0.99995
+          ],
+          "Ear_R_Tip": [
+            0.01206,
+            -0.0001,
+            -0.00831,
+            0.99989
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      }
+    },
+    {
+      "name": "Blink moves both eye morphs",
+      "ok": true,
+      "detail": {
+        "Eye_L.blink": 1,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 1,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      }
+    },
+    {
+      "name": "EarWiggle moves ear bones",
+      "ok": true,
+      "detail": {
+        "a": [
+          0.0448,
+          0.0421
+        ],
+        "b": [
+          0.2003,
+          -0.0846
+        ]
+      }
+    },
+    {
+      "name": "Happy drives face",
+      "ok": true,
+      "detail": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0.9,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0.9,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0.9,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      }
+    },
+    {
+      "name": "Sleep drives sleepy face",
+      "ok": true,
+      "detail": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 1,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 1,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 1,
+        "Mouth.aa": 0
+      }
+    },
+    {
+      "name": "Sleep changes root pose",
+      "ok": true,
+      "detail": [
+        0.51504,
+        0,
+        0,
+        0.85717
+      ]
+    },
+    {
+      "name": "Happy skinned bounds stay inside mini safe frame",
+      "ok": true,
+      "detail": [
+        {
+          "time": 0,
+          "bounds": {
+            "left": 31.876097470453736,
+            "top": 54.25369526448826,
+            "right": 168.12390252954629,
+            "bottom": 251.48902104840815,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.15,
+          "bounds": {
+            "left": 29.970640415294568,
+            "top": 63.47951767236058,
+            "right": 170.03041208848367,
+            "bottom": 251.70154417097928,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.35,
+          "bounds": {
+            "left": 31.79298931130351,
+            "top": 42.79611041630598,
+            "right": 168.20964785867918,
+            "bottom": 239.45694869226983,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.5,
+          "bounds": {
+            "left": 31.78417013569238,
+            "top": 35.66039468232146,
+            "right": 168.2174481946546,
+            "bottom": 232.88474146447612,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.75,
+          "bounds": {
+            "left": 31.835641256293677,
+            "top": 39.252125956998334,
+            "right": 168.16449664910243,
+            "bottom": 236.11077008355272,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 1.1,
+          "bounds": {
+            "left": 31.0402842800263,
+            "top": 58.334804363212086,
+            "right": 168.96227132885008,
+            "bottom": 251.59939111988982,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 1.39,
+          "bounds": {
+            "left": 31.862482353711208,
+            "top": 54.236662576544965,
+            "right": 168.13752915319114,
+            "bottom": 251.50900014869205,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sleep skinned bounds stay inside mini safe frame",
+      "ok": true,
+      "detail": [
+        {
+          "time": 0,
+          "bounds": {
+            "left": 11.155723346141533,
+            "top": 101.11101043089852,
+            "right": 188.84427665385846,
+            "bottom": 243.24917420669985,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.8,
+          "bounds": {
+            "left": 10.989533053986111,
+            "top": 100.88660235633922,
+            "right": 188.97942809149833,
+            "bottom": 243.95014016686937,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 2,
+          "bounds": {
+            "left": 11.1557233455562,
+            "top": 101.11101038815485,
+            "right": 188.8442766544438,
+            "bottom": 243.24917420683815,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 3.9,
+          "bounds": {
+            "left": 11.180612377837996,
+            "top": 100.9929271424112,
+            "right": 188.82482071582456,
+            "bottom": 243.13794227198252,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        }
+      ]
+    },
+    {
+      "name": "Happy returns to Idle",
+      "ok": true
+    },
+    {
+      "name": "expression hold survives animation frames",
+      "ok": true,
+      "detail": {
+        "Eye_L.blink": 1,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 1,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      }
+    },
+    {
+      "name": "surprised remains functional",
+      "ok": true
+    },
+    {
+      "name": "speaking drives actual mouth morph",
+      "ok": true
+    },
+    {
+      "name": "speaking stop and mode changes respect hold",
+      "ok": true,
+      "detail": 0.608
+    },
+    {
+      "name": "speaking resets after hold release",
+      "ok": true
+    },
+    {
+      "name": "hold preserves displayed mixer face",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "mini viewport unchanged",
+      "ok": true
+    },
+    {
+      "name": "VRM never receives raw-bone mixer",
+      "ok": true,
+      "detail": {
+        "driver": "vrm-procedural",
+        "clips": [],
+        "currentClip": null,
+        "activeActions": [],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": false,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            5
+          ],
+          "target": [
+            0,
+            0.87,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            -0.00263,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.88627,
+            -0.3448,
+            -0.2882,
+            0.11212
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.90149,
+            0.30279,
+            0.29315,
+            0.09846
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            -0.01532,
+            0.01378,
+            0.00765,
+            0.99976
+          ],
+          "Ear_L_Base": [
+            -0.6164,
+            0.0044,
+            0.78514,
+            0.05979
+          ],
+          "Ear_L_Mid": [
+            -0.04288,
+            0,
+            0.08403,
+            0.99554
+          ],
+          "Ear_L_Tip": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Ear_R_Base": [
+            -0.98253,
+            -0.00746,
+            -0.18368,
+            0.02905
+          ],
+          "Ear_R_Mid": [
+            -0.07135,
+            0,
+            -0.00273,
+            0.99745
+          ],
+          "Ear_R_Tip": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      }
+    },
+    {
+      "name": "VRM speaking survives expression manager",
+      "ok": true
+    },
+    {
+      "name": "reimport creates fresh mixer",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "no PropertyBinding warnings",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "no runtime exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "state": {
+    "initial": {
+      "format": "glb",
+      "mode": "idle",
+      "animation": {
+        "driver": "mixer",
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Blink",
+            "duration": 0.20000000298023224,
+            "tracks": [
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "EarWiggle",
+            "duration": 1.2000000476837158,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Happy",
+            "duration": 1.399999976158142,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "Sleep",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          }
+        ],
+        "currentClip": "Happy",
+        "activeActions": [
+          {
+            "name": "Idle:body",
+            "time": 0.14869999999925493,
+            "weight": 0.3240908980369568,
+            "running": true
+          },
+          {
+            "name": "Happy:body",
+            "time": 0.14869999999925493,
+            "weight": 0.6759091019630432,
+            "running": true
+          },
+          {
+            "name": "Happy:face",
+            "time": 0.14869999999925493,
+            "weight": 1,
+            "running": true
+          }
+        ],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": false,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            5.904354130010382
+          ],
+          "target": [
+            0,
+            0.876956570230849,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.90486,
+            -0.29256,
+            -0.29392,
+            0.09613
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.90486,
+            0.29256,
+            0.29392,
+            0.09613
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00344,
+            0.00615,
+            -0.00002,
+            0.99998
+          ],
+          "Ear_L_Base": [
+            0.00084,
+            -0.00782,
+            -0.00338,
+            0.99996
+          ],
+          "Ear_L_Mid": [
+            0.00161,
+            0.00001,
+            0.00738,
+            0.99997
+          ],
+          "Ear_L_Tip": [
+            0.00229,
+            0.00001,
+            0.01033,
+            0.99994
+          ],
+          "Ear_R_Base": [
+            0.00345,
+            0.00781,
+            -0.00085,
+            0.99996
+          ],
+          "Ear_R_Mid": [
+            0.00615,
+            -0.00008,
+            -0.01439,
+            0.99988
+          ],
+          "Ear_R_Tip": [
+            0.00873,
+            -0.00016,
+            -0.02014,
+            0.99976
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      },
+      "bones": 23,
+      "morphMeshes": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ],
+      "earRotations": [
+        0.0032,
+        0.0123
+      ],
+      "morphWeights": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0.9,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0.9,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0.9,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "modelCenteredX": true,
+      "hasModel": true,
+      "vrm": null
+    },
+    "happy": {
+      "format": "glb",
+      "mode": "idle",
+      "animation": {
+        "driver": "mixer",
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Blink",
+            "duration": 0.20000000298023224,
+            "tracks": [
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "EarWiggle",
+            "duration": 1.2000000476837158,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Happy",
+            "duration": 1.399999976158142,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "Sleep",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          }
+        ],
+        "currentClip": "Happy",
+        "activeActions": [
+          {
+            "name": "Happy:body",
+            "time": 0.5,
+            "weight": 1,
+            "running": false
+          },
+          {
+            "name": "Happy:face",
+            "time": 0.5,
+            "weight": 1,
+            "running": false
+          }
+        ],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": true,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            6.3
+          ],
+          "target": [
+            0,
+            0.88,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.85337,
+            -0.41968,
+            -0.30469,
+            0.05285
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.85337,
+            0.41968,
+            0.30469,
+            0.05285
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00547,
+            0.00977,
+            -0.00005,
+            0.99994
+          ],
+          "Ear_L_Base": [
+            0.03112,
+            -0.00783,
+            -0.00053,
+            0.99948
+          ],
+          "Ear_L_Mid": [
+            0.01421,
+            0.00017,
+            0.01173,
+            0.99983
+          ],
+          "Ear_L_Tip": [
+            -0.0462,
+            -0.00076,
+            0.0164,
+            0.9988
+          ],
+          "Ear_R_Base": [
+            0.03117,
+            0.00804,
+            0.00714,
+            0.99946
+          ],
+          "Ear_R_Mid": [
+            0.01421,
+            -0.00001,
+            -0.00071,
+            0.9999
+          ],
+          "Ear_R_Tip": [
+            -0.04621,
+            0.00005,
+            -0.001,
+            0.99893
+          ],
+          "Leg_L": [
+            0.99868,
+            0.024,
+            0.0259,
+            0.03739
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.45232,
+            -0.1204,
+            0.02069,
+            0.88345
+          ],
+          "Leg_R": [
+            0.99868,
+            -0.024,
+            -0.0259,
+            0.03739
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.45232,
+            0.1204,
+            -0.02069,
+            0.88345
+          ]
+        }
+      },
+      "bones": 23,
+      "morphMeshes": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ],
+      "earRotations": [
+        0.0284,
+        0.0284
+      ],
+      "morphWeights": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0.9,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0.9,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0.9,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "modelCenteredX": true,
+      "hasModel": true,
+      "vrm": null
+    },
+    "sleep": {
+      "format": "glb",
+      "mode": "idle",
+      "animation": {
+        "driver": "mixer",
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Blink",
+            "duration": 0.20000000298023224,
+            "tracks": [
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "EarWiggle",
+            "duration": 1.2000000476837158,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Happy",
+            "duration": 1.399999976158142,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "Sleep",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          }
+        ],
+        "currentClip": "Sleep",
+        "activeActions": [
+          {
+            "name": "Sleep:body",
+            "time": 0.8,
+            "weight": 1,
+            "running": false
+          },
+          {
+            "name": "Sleep:face",
+            "time": 0.8,
+            "weight": 1,
+            "running": false
+          }
+        ],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": true,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            6
+          ],
+          "target": [
+            0,
+            0.55,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0.51504,
+            0,
+            0,
+            0.85717
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.92921,
+            -0.20233,
+            -0.28307,
+            0.12451
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.92921,
+            0.20233,
+            0.28307,
+            0.12451
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            -0.06596,
+            0.01186,
+            0.00078,
+            0.99775
+          ],
+          "Ear_L_Base": [
+            -0.05487,
+            -0.01275,
+            0.0915,
+            0.99421
+          ],
+          "Ear_L_Mid": [
+            -0.11199,
+            -0.02154,
+            0.18763,
+            0.9756
+          ],
+          "Ear_L_Tip": [
+            -0.16666,
+            -0.04792,
+            0.27217,
+            0.94649
+          ],
+          "Ear_R_Base": [
+            -0.05487,
+            0.01275,
+            -0.0915,
+            0.99421
+          ],
+          "Ear_R_Mid": [
+            -0.11199,
+            0.02154,
+            -0.18763,
+            0.9756
+          ],
+          "Ear_R_Tip": [
+            -0.16666,
+            0.04792,
+            -0.27217,
+            0.94649
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      },
+      "bones": 23,
+      "morphMeshes": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ],
+      "earRotations": [
+        -0.2128,
+        -0.2128
+      ],
+      "morphWeights": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 1,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 1,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 1,
+        "Mouth.aa": 0
+      },
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "modelCenteredX": true,
+      "hasModel": true,
+      "vrm": null
+    },
+    "framing": {
+      "Happy": [
+        {
+          "time": 0,
+          "bounds": {
+            "left": 31.876097470453736,
+            "top": 54.25369526448826,
+            "right": 168.12390252954629,
+            "bottom": 251.48902104840815,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.15,
+          "bounds": {
+            "left": 29.970640415294568,
+            "top": 63.47951767236058,
+            "right": 170.03041208848367,
+            "bottom": 251.70154417097928,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.35,
+          "bounds": {
+            "left": 31.79298931130351,
+            "top": 42.79611041630598,
+            "right": 168.20964785867918,
+            "bottom": 239.45694869226983,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.5,
+          "bounds": {
+            "left": 31.78417013569238,
+            "top": 35.66039468232146,
+            "right": 168.2174481946546,
+            "bottom": 232.88474146447612,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.75,
+          "bounds": {
+            "left": 31.835641256293677,
+            "top": 39.252125956998334,
+            "right": 168.16449664910243,
+            "bottom": 236.11077008355272,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 1.1,
+          "bounds": {
+            "left": 31.0402842800263,
+            "top": 58.334804363212086,
+            "right": 168.96227132885008,
+            "bottom": 251.59939111988982,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 1.39,
+          "bounds": {
+            "left": 31.862482353711208,
+            "top": 54.236662576544965,
+            "right": 168.13752915319114,
+            "bottom": 251.50900014869205,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        }
+      ],
+      "Sleep": [
+        {
+          "time": 0,
+          "bounds": {
+            "left": 11.155723346141533,
+            "top": 101.11101043089852,
+            "right": 188.84427665385846,
+            "bottom": 243.24917420669985,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 0.8,
+          "bounds": {
+            "left": 10.989533053986111,
+            "top": 100.88660235633922,
+            "right": 188.97942809149833,
+            "bottom": 243.95014016686937,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 2,
+          "bounds": {
+            "left": 11.1557233455562,
+            "top": 101.11101038815485,
+            "right": 188.8442766544438,
+            "bottom": 243.24917420683815,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        },
+        {
+          "time": 3.9,
+          "bounds": {
+            "left": 11.180612377837996,
+            "top": 100.9929271424112,
+            "right": 188.82482071582456,
+            "bottom": 243.13794227198252,
+            "viewportWidth": 200,
+            "viewportHeight": 323.99554443359375
+          }
+        }
+      ]
+    },
+    "held": {
+      "format": "glb",
+      "mode": "idle",
+      "animation": {
+        "driver": "mixer",
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Blink",
+            "duration": 0.20000000298023224,
+            "tracks": [
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "EarWiggle",
+            "duration": 1.2000000476837158,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Happy",
+            "duration": 1.399999976158142,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "Sleep",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          }
+        ],
+        "currentClip": "Idle",
+        "activeActions": [
+          {
+            "name": "Idle:body",
+            "time": 0.348300000000745,
+            "weight": 1,
+            "running": true
+          }
+        ],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": false,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            5.053716285698544
+          ],
+          "target": [
+            0,
+            0.8704130076289177,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.90775,
+            -0.28348,
+            -0.29295,
+            0.09907
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.90775,
+            0.28348,
+            0.29295,
+            0.09907
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00364,
+            0.0065,
+            -0.00002,
+            0.99997
+          ],
+          "Ear_L_Base": [
+            0.0064,
+            -0.00783,
+            -0.00308,
+            0.99994
+          ],
+          "Ear_L_Mid": [
+            0.01118,
+            0.00009,
+            0.0078,
+            0.99991
+          ],
+          "Ear_L_Tip": [
+            0.01586,
+            0.00017,
+            0.01092,
+            0.99981
+          ],
+          "Ear_R_Base": [
+            0.01218,
+            0.0078,
+            -0.00115,
+            0.99989
+          ],
+          "Ear_R_Mid": [
+            0.02117,
+            -0.00031,
+            -0.01477,
+            0.99967
+          ],
+          "Ear_R_Tip": [
+            0.03002,
+            -0.00062,
+            -0.02067,
+            0.99934
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      },
+      "bones": 23,
+      "morphMeshes": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ],
+      "earRotations": [
+        0.0224,
+        0.0423
+      ],
+      "morphWeights": {
+        "Eye_L.blink": 1,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 1,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "modelCenteredX": true,
+      "hasModel": true,
+      "vrm": null
+    },
+    "vrm": {
+      "format": "vrm",
+      "mode": "idle",
+      "animation": {
+        "driver": "vrm-procedural",
+        "clips": [],
+        "currentClip": null,
+        "activeActions": [],
+        "bindingErrors": [],
+        "generation": 1,
+        "paused": false,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            5
+          ],
+          "target": [
+            0,
+            0.87,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            -0.00263,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.88627,
+            -0.3448,
+            -0.2882,
+            0.11212
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.90149,
+            0.30279,
+            0.29315,
+            0.09846
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            -0.01532,
+            0.01378,
+            0.00765,
+            0.99976
+          ],
+          "Ear_L_Base": [
+            -0.6164,
+            0.0044,
+            0.78514,
+            0.05979
+          ],
+          "Ear_L_Mid": [
+            -0.04288,
+            0,
+            0.08403,
+            0.99554
+          ],
+          "Ear_L_Tip": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Ear_R_Base": [
+            -0.98253,
+            -0.00746,
+            -0.18368,
+            0.02905
+          ],
+          "Ear_R_Mid": [
+            -0.07135,
+            0,
+            -0.00273,
+            0.99745
+          ],
+          "Ear_R_Tip": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      },
+      "bones": 23,
+      "morphMeshes": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ],
+      "earRotations": [
+        -0.0855,
+        -0.1428
+      ],
+      "morphWeights": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0.9,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0.9,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0.9,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "modelCenteredX": true,
+      "hasModel": true,
+      "vrm": {
+        "metaVersion": "1",
+        "name": "Usagi Desktop Companion (fan art)",
+        "licenseUrl": "https://vrm.dev/licenses/1.0/",
+        "humanoidBones": [
+          "hips",
+          "spine",
+          "head",
+          "leftUpperArm",
+          "leftLowerArm",
+          "leftHand",
+          "rightUpperArm",
+          "rightLowerArm",
+          "rightHand",
+          "leftUpperLeg",
+          "leftLowerLeg",
+          "leftFoot",
+          "rightUpperLeg",
+          "rightLowerLeg",
+          "rightFoot"
+        ],
+        "expressions": [
+          "blink",
+          "happy",
+          "surprised",
+          "sleepy"
+        ],
+        "springJoints": 4
+      }
+    },
+    "reimport": {
+      "format": "glb",
+      "mode": "idle",
+      "animation": {
+        "driver": "mixer",
+        "clips": [
+          {
+            "name": "Idle",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Blink",
+            "duration": 0.20000000298023224,
+            "tracks": [
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "EarWiggle",
+            "duration": 1.2000000476837158,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale"
+            ]
+          },
+          {
+            "name": "Happy",
+            "duration": 1.399999976158142,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          },
+          {
+            "name": "Sleep",
+            "duration": 4,
+            "tracks": [
+              "UsagiRoot.position",
+              "UsagiRoot.quaternion",
+              "UsagiRoot.scale",
+              "BodyRoot.position",
+              "BodyRoot.quaternion",
+              "BodyRoot.scale",
+              "Chest.position",
+              "Chest.quaternion",
+              "Chest.scale",
+              "Arm_L.position",
+              "Arm_L.quaternion",
+              "Arm_L.scale",
+              "Forearm_L.position",
+              "Forearm_L.quaternion",
+              "Forearm_L.scale",
+              "Hand_L.position",
+              "Hand_L.quaternion",
+              "Hand_L.scale",
+              "Arm_R.position",
+              "Arm_R.quaternion",
+              "Arm_R.scale",
+              "Forearm_R.position",
+              "Forearm_R.quaternion",
+              "Forearm_R.scale",
+              "Hand_R.position",
+              "Hand_R.quaternion",
+              "Hand_R.scale",
+              "Neck.position",
+              "Neck.quaternion",
+              "Neck.scale",
+              "Head.position",
+              "Head.quaternion",
+              "Head.scale",
+              "Ear_L_Base.position",
+              "Ear_L_Base.quaternion",
+              "Ear_L_Base.scale",
+              "Ear_L_Mid.position",
+              "Ear_L_Mid.quaternion",
+              "Ear_L_Mid.scale",
+              "Ear_L_Tip.position",
+              "Ear_L_Tip.quaternion",
+              "Ear_L_Tip.scale",
+              "Ear_R_Base.position",
+              "Ear_R_Base.quaternion",
+              "Ear_R_Base.scale",
+              "Ear_R_Mid.position",
+              "Ear_R_Mid.quaternion",
+              "Ear_R_Mid.scale",
+              "Ear_R_Tip.position",
+              "Ear_R_Tip.quaternion",
+              "Ear_R_Tip.scale",
+              "Leg_L.position",
+              "Leg_L.quaternion",
+              "Leg_L.scale",
+              "Shin_L.position",
+              "Shin_L.quaternion",
+              "Shin_L.scale",
+              "Foot_L.position",
+              "Foot_L.quaternion",
+              "Foot_L.scale",
+              "Leg_R.position",
+              "Leg_R.quaternion",
+              "Leg_R.scale",
+              "Shin_R.position",
+              "Shin_R.quaternion",
+              "Shin_R.scale",
+              "Foot_R.position",
+              "Foot_R.quaternion",
+              "Foot_R.scale",
+              "Eye_L.morphTargetInfluences",
+              "Eye_R.morphTargetInfluences",
+              "Mouth.morphTargetInfluences"
+            ]
+          }
+        ],
+        "currentClip": "Happy",
+        "activeActions": [
+          {
+            "name": "Idle:body",
+            "time": 0.1,
+            "weight": 0.5454545617103577,
+            "running": true
+          },
+          {
+            "name": "Happy:body",
+            "time": 0.1,
+            "weight": 0.4545454680919647,
+            "running": true
+          },
+          {
+            "name": "Happy:face",
+            "time": 0.1,
+            "weight": 1,
+            "running": true
+          }
+        ],
+        "bindingErrors": [],
+        "generation": 2,
+        "paused": false,
+        "speaking": false,
+        "framing": {
+          "position": [
+            0,
+            1.02,
+            5.715872346647611
+          ],
+          "target": [
+            0,
+            0.8755067103588278,
+            0
+          ]
+        },
+        "boneQuaternions": {
+          "UsagiRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "BodyRoot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Chest": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Arm_L": [
+            -0.90493,
+            -0.29235,
+            -0.2939,
+            0.0962
+          ],
+          "Forearm_L": [
+            -0.0334,
+            0.0527,
+            -0.08945,
+            0.99404
+          ],
+          "Hand_L": [
+            -0.00578,
+            -0.14023,
+            0.15389,
+            0.97807
+          ],
+          "Arm_R": [
+            -0.90493,
+            0.29235,
+            0.2939,
+            0.0962
+          ],
+          "Forearm_R": [
+            -0.0334,
+            -0.0527,
+            0.08945,
+            0.99404
+          ],
+          "Hand_R": [
+            -0.00578,
+            0.14023,
+            -0.15389,
+            0.97807
+          ],
+          "Neck": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "Head": [
+            0.00198,
+            0.00353,
+            -0.00001,
+            0.99999
+          ],
+          "Ear_L_Base": [
+            0.00099,
+            -0.00782,
+            -0.00526,
+            0.99996
+          ],
+          "Ear_L_Mid": [
+            0.00183,
+            0,
+            0.00424,
+            0.99999
+          ],
+          "Ear_L_Tip": [
+            0.0026,
+            0.00001,
+            0.00593,
+            0.99998
+          ],
+          "Ear_R_Base": [
+            0.00564,
+            0.00781,
+            -0.00032,
+            0.99995
+          ],
+          "Ear_R_Mid": [
+            0.00991,
+            -0.00013,
+            -0.01348,
+            0.99986
+          ],
+          "Ear_R_Tip": [
+            0.01406,
+            -0.00025,
+            -0.01887,
+            0.99972
+          ],
+          "Leg_L": [
+            -0.99938,
+            -0.02497,
+            -0.02497,
+            0.00062
+          ],
+          "Shin_L": [
+            -0.141,
+            0.05824,
+            -0.06536,
+            0.98613
+          ],
+          "Foot_L": [
+            -0.51816,
+            -0.12162,
+            0.01148,
+            0.84651
+          ],
+          "Leg_R": [
+            -0.99938,
+            0.02497,
+            0.02497,
+            0.00062
+          ],
+          "Shin_R": [
+            -0.141,
+            -0.05824,
+            0.06536,
+            0.98613
+          ],
+          "Foot_R": [
+            -0.51816,
+            0.12162,
+            -0.01148,
+            0.84651
+          ]
+        }
+      },
+      "bones": 23,
+      "morphMeshes": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ],
+      "earRotations": [
+        0.0037,
+        0.0198
+      ],
+      "morphWeights": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0.9,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0.9,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0.9,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      },
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "modelCenteredX": true,
+      "hasModel": true,
+      "vrm": null
+    }
+  }
+}
