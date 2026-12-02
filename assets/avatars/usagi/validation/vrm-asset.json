@@ -1,7 +1,7 @@
 {
   "asset": "export/usagi.vrm",
   "specVersion": "1.0",
-  "bytes": 2428456,
+  "bytes": 2428452,
   "licenseUrl": "https://vrm.dev/licenses/1.0/",
   "humanoid": {
     "hips": 22,

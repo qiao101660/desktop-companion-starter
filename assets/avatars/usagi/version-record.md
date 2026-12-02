@@ -13,9 +13,13 @@
 
 | 文件 | 字节 | SHA-256 |
 |---|---|---|
-| [usagi.glb](export/usagi.glb) | 2,425,692 | `758E31746DF40AC6AC62C15131BB1871C0053FA5684515D163F9FFB3FC18833A` |
-| [usagi.vrm](export/usagi.vrm) | 2,428,456 | `D717FF9EFAEC1274DCA9572E8907E2ACC6813ED0C75AB106E4FFDA7177860CF2` |
+| [usagi.glb](export/usagi.glb) | 2,425,688 | `20A0704998B11E2296270F29183008A59C54F0B367CC7EF4C4E774C8A6F21EA4` |
+| [usagi.vrm](export/usagi.vrm) | 2,428,452 | `4FBD4A4325351217B192C0E2B5718AFD8AD5345091C2933724597F88465D8A48` |
 | 桌面 GLB / VRM | 同上 | 已核对与导出目录一致 |
+
+### v3.1 嘴巴勾方向修正（2026-12-02）
+
+用户指出嘴巴顺序反了。对照三视图，参考的 ω 下方勾从偏左位置向下、底部向右弯、末端朝右上勾起；v3 的勾是水平镜像的（末端朝左上）。`create_usagi.py` 中 `mouth_path("neutral")` 将勾段控制点的 x 取反完成镜像，路径拓扑与点数不变，11 个 morph target 顶点对应关系保持稳定。重新生成 GLB/VRM 后：浏览器 E2E 31 项、动画 24 项、像素校验全部通过。
 
 ### v3 验收结果
 

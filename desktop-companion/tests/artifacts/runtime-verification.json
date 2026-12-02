@@ -2,34 +2,34 @@
   "artifacts": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts",
   "silhouette": {
     "bbox": [
-      43,
-      67,
-      376,
-      554
+      42,
+      65,
+      377,
+      555
     ],
     "size": [
-      334,
-      488
+      336,
+      491
     ],
     "widthHeightRatio": 0.684,
-    "areaRatio": 0.3909
+    "areaRatio": 0.3962
   },
   "ears": {
-    "row": 81,
+    "row": 79,
     "runs": [
       [
-        183,
+        182,
         207
       ],
       [
-        216,
-        240
+        215,
+        239
       ]
     ]
   },
   "eyes": [
     {
-      "pixels": 808,
+      "pixels": 819,
       "centroid": [
         157,
         315
@@ -42,13 +42,13 @@
       ]
     },
     {
-      "pixels": 809,
+      "pixels": 822,
       "centroid": [
         264,
         315
       ],
       "bbox": [
-        247,
+        248,
         298,
         280,
         331
@@ -57,14 +57,14 @@
   ],
   "brows": [
     {
-      "pixels": 720,
+      "pixels": 722,
       "centroid": [
         126,
         257
       ],
       "bbox": [
         97,
-        230,
+        229,
         172,
         303
       ]
@@ -72,101 +72,101 @@
     {
       "pixels": 705,
       "centroid": [
-        293,
+        294,
         257
       ],
       "bbox": [
-        248,
+        249,
         230,
-        323,
+        324,
         303
       ]
     }
   ],
   "cheeks": [
     {
-      "pinkPixels": 1030,
+      "pinkPixels": 1095,
       "hatches": [
         {
-          "pixels": 44,
+          "pixels": 43,
           "centroid": [
-            115,
+            93,
             347
           ],
           "bbox": [
-            111,
+            89,
+            342,
+            96,
+            353
+          ]
+        },
+        {
+          "pixels": 43,
+          "centroid": [
+            114,
+            348
+          ],
+          "bbox": [
+            110,
             342,
             118,
             353
           ]
         },
         {
-          "pixels": 41,
+          "pixels": 43,
           "centroid": [
-            94,
-            347
+            103,
+            348
           ],
           "bbox": [
-            90,
+            100,
             342,
-            97,
+            107,
             353
           ]
         },
         {
-          "pixels": 41,
+          "pixels": 42,
           "centroid": [
             125,
             348
           ],
           "bbox": [
-            122,
-            343,
-            129,
-            353
-          ]
-        },
-        {
-          "pixels": 41,
-          "centroid": [
-            104,
-            348
-          ],
-          "bbox": [
-            101,
+            121,
             342,
-            107,
+            128,
             353
           ]
         }
       ]
     },
     {
-      "pinkPixels": 1052,
+      "pinkPixels": 1117,
       "hatches": [
         {
-          "pixels": 44,
+          "pixels": 42,
           "centroid": [
-            316,
-            347
+            296,
+            348
           ],
           "bbox": [
-            313,
-            342,
-            320,
-            352
+            292,
+            343,
+            299,
+            353
           ]
         },
         {
           "pixels": 41,
           "centroid": [
-            295,
+            317,
             347
           ],
           "bbox": [
-            292,
+            314,
             342,
-            299,
+            320,
             353
           ]
         },
@@ -177,22 +177,22 @@
             348
           ],
           "bbox": [
-            302,
+            303,
             343,
-            309,
+            310,
             353
           ]
         },
         {
-          "pixels": 40,
+          "pixels": 41,
           "centroid": [
-            327,
+            328,
             347
           ],
           "bbox": [
-            323,
+            324,
             342,
-            330,
+            331,
             352
           ]
         }
@@ -201,13 +201,13 @@
   ],
   "mouth": {
     "resting": {
-      "pixels": 337,
-      "height": 32,
-      "width": 36,
+      "pixels": 361,
+      "height": 31,
+      "width": 38,
       "bbox": [
-        193,
-        354,
-        228,
+        192,
+        355,
+        229,
         385
       ],
       "roi": [
@@ -216,15 +216,15 @@
         250,
         418
       ],
-      "relativeHeight": 0.0656,
-      "relativeWidth": 0.1078
+      "relativeHeight": 0.0631,
+      "relativeWidth": 0.1131
     },
     "happy": {
-      "pixels": 258,
+      "pixels": 264,
       "height": 26,
-      "width": 31,
+      "width": 32,
       "bbox": [
-        196,
+        195,
         350,
         226,
         375
@@ -232,46 +232,46 @@
       "roi": [
         180,
         349,
-        244,
-        413
+        245,
+        414
       ],
-      "relativeHeight": 0.0639,
-      "relativeWidth": 0.1051
+      "relativeHeight": 0.0628,
+      "relativeWidth": 0.1074
     },
-    "normalizedShapeDifference": 0.8652
+    "normalizedShapeDifference": 0.873
   },
   "diffs": {
-    "idleMotion": 0.37345,
-    "happy": 0.48262,
-    "sleepy": 0.3877,
-    "listening": 0.50313,
-    "vrm": 0.44924
+    "idleMotion": 0.34094,
+    "happy": 0.48187,
+    "sleepy": 0.39961,
+    "listening": 0.50292,
+    "vrm": 0.44827
   },
   "checks": [
     {
       "check": "角色出现在画面中",
       "ok": true,
-      "detail": 88995
+      "detail": 90202
     },
     {
       "check": "角色不会填满整窗（< 45%）",
       "ok": true,
-      "detail": 88995
+      "detail": 90202
     },
     {
       "check": "角色水平居中（偏差 < 12% 宽度）",
       "ok": true,
       "detail": [
-        43,
-        67,
-        376,
-        554
+        42,
+        65,
+        377,
+        555
       ]
     },
     {
       "check": "角色高度占 60%–95% 可视区",
       "ok": true,
-      "detail": 488
+      "detail": 491
     },
     {
       "check": "宽圆融合身形（宽高比 0.62–0.78）",
@@ -283,12 +283,12 @@
       "ok": true,
       "detail": [
         [
-          183,
+          182,
           207
         ],
         [
-          216,
-          240
+          215,
+          239
         ]
       ]
     },
@@ -297,12 +297,12 @@
       "ok": true,
       "detail": [
         [
-          183,
+          182,
           207
         ],
         [
-          216,
-          240
+          215,
+          239
         ]
       ]
     },
@@ -311,7 +311,7 @@
       "ok": true,
       "detail": [
         {
-          "pixels": 808,
+          "pixels": 819,
           "centroid": [
             157,
             315
@@ -329,7 +329,7 @@
       "check": "left 眼睛近圆且尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 808,
+        "pixels": 819,
         "centroid": [
           157,
           315
@@ -345,20 +345,20 @@
     {
       "check": "left 黑眼内有浅色高光",
       "ok": true,
-      "detail": 44
+      "detail": 45
     },
     {
       "check": "right 圆黑眼存在",
       "ok": true,
       "detail": [
         {
-          "pixels": 809,
+          "pixels": 822,
           "centroid": [
             264,
             315
           ],
           "bbox": [
-            247,
+            248,
             298,
             280,
             331
@@ -370,13 +370,13 @@
       "check": "right 眼睛近圆且尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 809,
+        "pixels": 822,
         "centroid": [
           264,
           315
         ],
         "bbox": [
-          247,
+          248,
           298,
           280,
           331
@@ -386,7 +386,7 @@
     {
       "check": "right 黑眼内有浅色高光",
       "ok": true,
-      "detail": 43
+      "detail": 47
     },
     {
       "check": "双眼居中且间距符合参考",
@@ -400,14 +400,14 @@
       "check": "left 大弧眉",
       "ok": true,
       "detail": {
-        "pixels": 720,
+        "pixels": 722,
         "centroid": [
           126,
           257
         ],
         "bbox": [
           97,
-          230,
+          229,
           172,
           303
         ]
@@ -417,57 +417,57 @@
       "check": "left 粉腮红及四条黑纹",
       "ok": true,
       "detail": {
-        "pinkPixels": 1030,
+        "pinkPixels": 1095,
         "hatches": [
           {
-            "pixels": 44,
+            "pixels": 43,
             "centroid": [
-              115,
+              93,
               347
             ],
             "bbox": [
-              111,
+              89,
+              342,
+              96,
+              353
+            ]
+          },
+          {
+            "pixels": 43,
+            "centroid": [
+              114,
+              348
+            ],
+            "bbox": [
+              110,
               342,
               118,
               353
             ]
           },
           {
-            "pixels": 41,
+            "pixels": 43,
             "centroid": [
-              94,
-              347
+              103,
+              348
             ],
             "bbox": [
-              90,
+              100,
               342,
-              97,
+              107,
               353
             ]
           },
           {
-            "pixels": 41,
+            "pixels": 42,
             "centroid": [
               125,
               348
             ],
             "bbox": [
-              122,
-              343,
-              129,
-              353
-            ]
-          },
-          {
-            "pixels": 41,
-            "centroid": [
-              104,
-              348
-            ],
-            "bbox": [
-              101,
+              121,
               342,
-              107,
+              128,
               353
             ]
           }
@@ -480,13 +480,13 @@
       "detail": {
         "pixels": 705,
         "centroid": [
-          293,
+          294,
           257
         ],
         "bbox": [
-          248,
+          249,
           230,
-          323,
+          324,
           303
         ]
       }
@@ -495,31 +495,31 @@
       "check": "right 粉腮红及四条黑纹",
       "ok": true,
       "detail": {
-        "pinkPixels": 1052,
+        "pinkPixels": 1117,
         "hatches": [
           {
-            "pixels": 44,
+            "pixels": 42,
             "centroid": [
-              316,
-              347
+              296,
+              348
             ],
             "bbox": [
-              313,
-              342,
-              320,
-              352
+              292,
+              343,
+              299,
+              353
             ]
           },
           {
             "pixels": 41,
             "centroid": [
-              295,
+              317,
               347
             ],
             "bbox": [
-              292,
+              314,
               342,
-              299,
+              320,
               353
             ]
           },
@@ -530,22 +530,22 @@
               348
             ],
             "bbox": [
-              302,
+              303,
               343,
-              309,
+              310,
               353
             ]
           },
           {
-            "pixels": 40,
+            "pixels": 41,
             "centroid": [
-              327,
+              328,
               347
             ],
             "bbox": [
-              323,
+              324,
               342,
-              330,
+              331,
               352
             ]
           }
@@ -556,13 +556,13 @@
       "check": "待机下垂 omega 嘴部局部尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 337,
-        "height": 32,
-        "width": 36,
+        "pixels": 361,
+        "height": 31,
+        "width": 38,
         "bbox": [
-          193,
-          354,
-          228,
+          192,
+          355,
+          229,
           385
         ],
         "roi": [
@@ -571,19 +571,19 @@
           250,
           418
         ],
-        "relativeHeight": 0.0656,
-        "relativeWidth": 0.1078
+        "relativeHeight": 0.0631,
+        "relativeWidth": 0.1131
       }
     },
     {
       "check": "开心 嘴部局部尺寸合理",
       "ok": true,
       "detail": {
-        "pixels": 258,
+        "pixels": 264,
         "height": 26,
-        "width": 31,
+        "width": 32,
         "bbox": [
-          196,
+          195,
           350,
           226,
           375
@@ -591,11 +591,11 @@
         "roi": [
           180,
           349,
-          244,
-          413
+          245,
+          414
         ],
-        "relativeHeight": 0.0639,
-        "relativeWidth": 0.1051
+        "relativeHeight": 0.0628,
+        "relativeWidth": 0.1074
       }
     },
     {
@@ -603,13 +603,13 @@
       "ok": true,
       "detail": {
         "resting": {
-          "pixels": 337,
-          "height": 32,
-          "width": 36,
+          "pixels": 361,
+          "height": 31,
+          "width": 38,
           "bbox": [
-            193,
-            354,
-            228,
+            192,
+            355,
+            229,
             385
           ],
           "roi": [
@@ -618,15 +618,15 @@
             250,
             418
           ],
-          "relativeHeight": 0.0656,
-          "relativeWidth": 0.1078
+          "relativeHeight": 0.0631,
+          "relativeWidth": 0.1131
         },
         "happy": {
-          "pixels": 258,
+          "pixels": 264,
           "height": 26,
-          "width": 31,
+          "width": 32,
           "bbox": [
-            196,
+            195,
             350,
             226,
             375
@@ -634,39 +634,39 @@
           "roi": [
             180,
             349,
-            244,
-            413
+            245,
+            414
           ],
-          "relativeHeight": 0.0639,
-          "relativeWidth": 0.1051
+          "relativeHeight": 0.0628,
+          "relativeWidth": 0.1074
         },
-        "normalizedShapeDifference": 0.8652
+        "normalizedShapeDifference": 0.873
       }
     },
     {
       "check": "待机动画持续产生变化",
       "ok": true,
-      "detail": 0.37345
+      "detail": 0.34094
     },
     {
       "check": "点击后画面明显变化",
       "ok": true,
-      "detail": 0.48262
+      "detail": 0.48187
     },
     {
       "check": "困倦模式画面不同",
       "ok": true,
-      "detail": 0.3877
+      "detail": 0.39961
     },
     {
       "check": "倾听模式画面不同",
       "ok": true,
-      "detail": 0.50313
+      "detail": 0.50292
     },
     {
       "check": "VRM 渲染画面可用",
       "ok": true,
-      "detail": 0.44924
+      "detail": 0.44827
     }
   ],
   "failures": [],

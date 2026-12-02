@@ -381,11 +381,15 @@ def mouth_path(kind="neutral", samples=48):
     base_z = 1.33
     if kind == "neutral":
         # Tiny omega with the characteristic hanging hooked lower lip.
+        # v4: the hook segment is mirrored horizontally vs v3 — it now hangs
+        # from the left of centre and curls to the RIGHT, matching the user's
+        # reference. Topology (point count/order) is unchanged from v3 so the
+        # 11 morph targets keep their exact vertex correspondence.
         controls = [(-0.105, 0.025), (-0.078, -0.035), (-0.040, -0.042),
                     (0, -0.005), (0.040, -0.042), (0.078, -0.035), (0.105, 0.025),
-                    (0.078, -0.035), (0.017, -0.048), (0.017, -0.115),
-                    (-0.012, -0.145), (-0.041, -0.126), (-0.012, -0.158),
-                    (0.028, -0.145), (0.035, -0.112), (0.017, -0.048),
+                    (0.078, -0.035), (-0.017, -0.048), (-0.017, -0.115),
+                    (0.012, -0.145), (0.041, -0.126), (0.012, -0.158),
+                    (-0.028, -0.145), (-0.035, -0.112), (-0.017, -0.048),
                     (0, -0.005), (-0.040, -0.042), (-0.078, -0.035)]
         # Arc-length sampling keeps the 48-vertex-path morph topology stable.
         chain = [Vector((x, base_z + z)) for x, z in controls]
