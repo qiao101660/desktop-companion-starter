@@ -108,6 +108,8 @@ export class UsagiScene {
   private pointerStart: { x: number; y: number } | null = null;
   private disposed = false;
   private expressionHold = false;
+  private outlineMeshes: THREE.Mesh[] = [];
+  private outlineEnabled = true;
   private info: UsagiAvatarInfo = {
     format: "fallback",
     label: "占位角色",
@@ -240,6 +242,7 @@ export class UsagiScene {
 
     this.modelBounds = new THREE.Box3().setFromObject(sceneObject);
     this.indexRig(sceneObject);
+    this.addOutline(sceneObject);
     this.setupAnimations(gltf.animations);
     this.fallback.group.visible = false;
 
@@ -297,6 +300,68 @@ export class UsagiScene {
       armLeft: pick("leftUpperArm", "Arm_L"),
       armRight: pick("rightUpperArm", "Arm_R")
     };
+  }
+
+  /**
+   * Cartoon outline via inverted hull: a slightly enlarged back-face shell
+   * rendered behind each solid mesh. The shell shares the source geometry and
+   * skeleton so bone animation and VRM SpringBone drive it in lockstep.
+   * Face detail meshes (eyes/brows/blush/mouth) are already dark line art and
+   * are skipped, otherwise their shells would read as black blobs.
+   */
+  private addOutline(root: THREE.Object3D) {
+    if (!this.outlineEnabled) return;
+    const width = 0.018; // local-space; ~0.6% of the normalized character height
+    const skip = /^(Eye_|Brow_|Blush_|Cheek_|Mouth|InnerEar_)/;
+
+    // Collect first, add later: adding shells during traverse would let the
+    // walker visit each new shell and recurse into an infinite outline chain.
+    const sources: THREE.Mesh[] = [];
+    root.traverse((child) => {
+      const source = child as THREE.Mesh;
+      if (source.isMesh && !skip.test(source.name) && !source.name.includes("__outline")) {
+        sources.push(source);
+      }
+    });
+
+    for (const source of sources) {
+      const material = new THREE.MeshBasicMaterial({
+        color: 0x191713,
+        side: THREE.BackSide,
+        fog: false,
+        toneMapped: false
+      });
+      material.onBeforeCompile = (shader) => {
+        shader.vertexShader = shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>\ntransformed += normalize(normal) * ${width.toFixed(4)};`
+        );
+      };
+      material.customProgramCacheKey = () => "usagi-outline-v1";
+
+      let outline: THREE.Mesh;
+      if ((source as THREE.SkinnedMesh).isSkinnedMesh) {
+        const skinned = source as THREE.SkinnedMesh;
+        const shell = new THREE.SkinnedMesh(source.geometry, material);
+        shell.skeleton = skinned.skeleton;
+        shell.bindMatrix.copy(skinned.bindMatrix);
+        shell.bindMatrixInverse.copy(skinned.bindMatrixInverse);
+        outline = shell;
+      } else {
+        outline = new THREE.Mesh(source.geometry, material);
+      }
+      outline.name = `${source.name}__outline`;
+      outline.frustumCulled = false;
+      outline.renderOrder = (source.renderOrder || 0) - 1;
+      source.add(outline);
+      this.outlineMeshes.push(outline);
+    }
+  }
+
+  /** Toggle the cartoon outline on the currently loaded model. */
+  setOutline(enabled: boolean) {
+    this.outlineEnabled = enabled;
+    for (const mesh of this.outlineMeshes) mesh.visible = enabled;
   }
 
   /** Imported raw-bone actions are deliberately never attached to a VRM. */
@@ -902,6 +967,7 @@ export class UsagiScene {
     this.vrm = null;
     this.bones.clear();
     this.morphMeshes.clear();
+    this.outlineMeshes.length = 0;
     this.fallback.group.visible = true;
   }
 

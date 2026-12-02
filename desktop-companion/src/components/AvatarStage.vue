@@ -68,7 +68,11 @@ function setSpeaking(active: boolean) {
   engine.value?.setSpeaking(active);
 }
 
-defineExpose({ loadModel, setMode, getInfo, setSpeaking });
+function setOutline(enabled: boolean) {
+  engine.value?.setOutline(enabled);
+}
+
+defineExpose({ loadModel, setMode, getInfo, setSpeaking, setOutline });
 </script>
 
 <template>
