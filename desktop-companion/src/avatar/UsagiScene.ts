@@ -109,7 +109,9 @@ export class UsagiScene {
   private disposed = false;
   private expressionHold = false;
   private outlineMeshes: THREE.Mesh[] = [];
+  private outlineShaders = new Set<{ uniforms: Record<string, { value: number }> }>();
   private outlineEnabled = true;
+  private outlineWidth = 0.018;
   private info: UsagiAvatarInfo = {
     format: "fallback",
     label: "占位角色",
@@ -311,7 +313,7 @@ export class UsagiScene {
    */
   private addOutline(root: THREE.Object3D) {
     if (!this.outlineEnabled) return;
-    const width = 0.018; // local-space; ~0.6% of the normalized character height
+    const width = this.outlineWidth; // local-space; ~0.6% of the normalized character height
     const skip = /^(Eye_|Brow_|Blush_|Cheek_|Mouth|InnerEar_)/;
 
     // Collect first, add later: adding shells during traverse would let the
@@ -332,12 +334,15 @@ export class UsagiScene {
         toneMapped: false
       });
       material.onBeforeCompile = (shader) => {
+        shader.uniforms.uOutlineWidth = { value: this.outlineWidth };
+        shader.vertexShader = "uniform float uOutlineWidth;\n" + shader.vertexShader;
         shader.vertexShader = shader.vertexShader.replace(
           "#include <begin_vertex>",
-          `#include <begin_vertex>\ntransformed += normalize(normal) * ${width.toFixed(4)};`
+          "#include <begin_vertex>\ntransformed += normalize(normal) * uOutlineWidth;"
         );
+        this.outlineShaders.add(shader);
       };
-      material.customProgramCacheKey = () => "usagi-outline-v1";
+      material.customProgramCacheKey = () => "usagi-outline-v2";
 
       let outline: THREE.Mesh;
       if ((source as THREE.SkinnedMesh).isSkinnedMesh) {
@@ -362,6 +367,15 @@ export class UsagiScene {
   setOutline(enabled: boolean) {
     this.outlineEnabled = enabled;
     for (const mesh of this.outlineMeshes) mesh.visible = enabled;
+  }
+
+  /** Adjust outline width live (local-space units) for A/B visual comparison. */
+  setOutlineWidth(width: number) {
+    this.outlineWidth = width;
+    for (const shader of this.outlineShaders) {
+      const uniform = shader.uniforms.uOutlineWidth;
+      if (uniform) uniform.value = width;
+    }
   }
 
   /** Imported raw-bone actions are deliberately never attached to a VRM. */
@@ -968,6 +982,7 @@ export class UsagiScene {
     this.bones.clear();
     this.morphMeshes.clear();
     this.outlineMeshes.length = 0;
+    this.outlineShaders.clear();
     this.fallback.group.visible = true;
   }
 

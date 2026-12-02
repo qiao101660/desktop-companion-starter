@@ -1,0 +1,54 @@
+{
+  "A": {
+    "bones": 23,
+    "meshes": 21,
+    "actions": 12,
+    "action_names": [
+      "Blink_Key",
+      "Blink_Key.001",
+      "EarWiggle_UsagiRig",
+      "Happy_Key",
+      "Happy_Key.001",
+      "Happy_Key.002",
+      "Happy_UsagiRig",
+      "Idle_UsagiRig",
+      "Sleep_Key",
+      "Sleep_Key.001",
+      "Sleep_Key.002",
+      "Sleep_UsagiRig"
+    ],
+    "morph_Eye_L": 6,
+    "morph_Mouth": 11,
+    "bad_weight_vertices": 0,
+    "outline_policy": "reduced-outline",
+    "blend_texts": [
+      "Usagi Animation Controls.py"
+    ]
+  },
+  "B": {
+    "bones": 23,
+    "meshes": 21,
+    "actions": 12,
+    "action_names": [
+      "Blink_Key",
+      "Blink_Key.001",
+      "EarWiggle_UsagiRig",
+      "Happy_Key",
+      "Happy_Key.001",
+      "Happy_Key.002",
+      "Happy_UsagiRig",
+      "Idle_UsagiRig",
+      "Sleep_Key",
+      "Sleep_Key.001",
+      "Sleep_Key.002",
+      "Sleep_UsagiRig"
+    ],
+    "morph_Eye_L": 6,
+    "morph_Mouth": 11,
+    "bad_weight_vertices": 0,
+    "outline_policy": "no-outline",
+    "blend_texts": [
+      "Usagi Animation Controls.py"
+    ]
+  }
+}

@@ -72,7 +72,11 @@ function setOutline(enabled: boolean) {
   engine.value?.setOutline(enabled);
 }
 
-defineExpose({ loadModel, setMode, getInfo, setSpeaking, setOutline });
+function setOutlineWidth(width: number) {
+  engine.value?.setOutlineWidth(width);
+}
+
+defineExpose({ loadModel, setMode, getInfo, setSpeaking, setOutline, setOutlineWidth });
 </script>
 
 <template>
