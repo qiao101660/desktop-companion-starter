@@ -110,7 +110,10 @@ export class UsagiScene {
   private expressionHold = false;
   private outlineMeshes: THREE.Mesh[] = [];
   private outlineShaders = new Set<{ uniforms: Record<string, { value: number }> }>();
-  private outlineEnabled = true;
+  // V2-B baseline (frozen): no silhouette outline. Character readability comes
+  // from PBR lighting and ambient occlusion. Face line art (eyes/brows/mouth/
+  // blush) is real geometry and stays dark regardless of this setting.
+  private outlineEnabled = false;
   private outlineWidth = 0.018;
   private info: UsagiAvatarInfo = {
     format: "fallback",
