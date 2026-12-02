@@ -1,0 +1,224 @@
+{
+  "variants": {
+    "A": {
+      "stats": {
+        "memory": {
+          "geometries": 35,
+          "textures": 5
+        },
+        "render": {
+          "calls": 22,
+          "triangles": 69380,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 5,
+        "canvas": {
+          "width": 440,
+          "height": 700
+        }
+      },
+      "bones": 23,
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "animations": [
+        "Blink",
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep"
+      ],
+      "bindingErrors": 0,
+      "morphWeightsSample": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      }
+    },
+    "B": {
+      "stats": {
+        "memory": {
+          "geometries": 35,
+          "textures": 6
+        },
+        "render": {
+          "calls": 22,
+          "triangles": 69380,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 5,
+        "canvas": {
+          "width": 440,
+          "height": 700
+        }
+      },
+      "bones": 23,
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "animations": [
+        "Blink",
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep"
+      ],
+      "bindingErrors": 0,
+      "morphWeightsSample": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      }
+    },
+    "C": {
+      "stats": {
+        "memory": {
+          "geometries": 35,
+          "textures": 9
+        },
+        "render": {
+          "calls": 22,
+          "triangles": 69380,
+          "points": 0,
+          "lines": 0
+        },
+        "programs": 6,
+        "canvas": {
+          "width": 440,
+          "height": 700
+        }
+      },
+      "bones": 23,
+      "modelHeight": 1.95,
+      "modelGrounded": true,
+      "animations": [
+        "Blink",
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep"
+      ],
+      "bindingErrors": 0,
+      "morphWeightsSample": {
+        "Eye_L.blink": 0,
+        "Eye_L.happy": 0,
+        "Eye_L.surprised": 0,
+        "Eye_L.sleepy": 0,
+        "Eye_R.blink": 0,
+        "Eye_R.happy": 0,
+        "Eye_R.surprised": 0,
+        "Eye_R.sleepy": 0,
+        "Mouth.happy": 0,
+        "Mouth.surprised": 0,
+        "Mouth.sleepy": 0,
+        "Mouth.aa": 0
+      }
+    }
+  },
+  "errors": [],
+  "baseline": {
+    "memory": {
+      "geometries": 35,
+      "textures": 4
+    },
+    "render": {
+      "calls": 22,
+      "triangles": 69052,
+      "points": 0,
+      "lines": 0
+    },
+    "programs": 5,
+    "canvas": {
+      "width": 440,
+      "height": 700
+    },
+    "info": {
+      "format": "glb",
+      "bones": 23
+    }
+  },
+  "animationRegression": {
+    "clipNames": [
+      "Idle",
+      "Blink",
+      "EarWiggle",
+      "Happy",
+      "Sleep"
+    ],
+    "results": [
+      {
+        "mode": "idle",
+        "clips": 5,
+        "bindingErrors": 0,
+        "running": 1,
+        "earMotion": [
+          0.0304,
+          0.0429
+        ],
+        "morphSample": false
+      },
+      {
+        "mode": "happy",
+        "clips": 5,
+        "bindingErrors": 0,
+        "running": 1,
+        "earMotion": [
+          0.0279,
+          0.043
+        ],
+        "morphSample": false
+      },
+      {
+        "mode": "sleep",
+        "clips": 5,
+        "bindingErrors": 0,
+        "running": 1,
+        "earMotion": [
+          0.0304,
+          0.0429
+        ],
+        "morphSample": false
+      },
+      {
+        "mode": "surprised",
+        "clips": 5,
+        "bindingErrors": 0,
+        "running": 1,
+        "earMotion": [
+          0.0304,
+          0.0429
+        ],
+        "morphSample": false
+      },
+      {
+        "mode": "angry",
+        "clips": 5,
+        "bindingErrors": 0,
+        "running": 1,
+        "earMotion": [
+          0.0279,
+          0.043
+        ],
+        "morphSample": false
+      }
+    ]
+  }
+}

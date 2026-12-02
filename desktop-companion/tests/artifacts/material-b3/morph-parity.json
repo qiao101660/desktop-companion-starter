@@ -1,0 +1,119 @@
+{
+  "shipped": {
+    "blink": {
+      "Eye_L.blink": 1,
+      "Eye_L.happy": 0.9,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 1,
+      "Eye_R.happy": 0.9,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 0.9,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "happy": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 1,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 1,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 1,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "surprised": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 1,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 1,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 1,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "sleepy": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 1,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 1,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 1,
+      "Mouth.aa": 0
+    }
+  },
+  "b3_C": {
+    "blink": {
+      "Eye_L.blink": 1,
+      "Eye_L.happy": 0.9,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 1,
+      "Eye_R.happy": 0.9,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 0.9,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "happy": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 1,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 1,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 1,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "surprised": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 1,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 1,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 1,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "sleepy": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 1,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 1,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 1,
+      "Mouth.aa": 0
+    }
+  },
+  "errors": []
+}

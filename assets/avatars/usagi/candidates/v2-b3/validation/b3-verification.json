@@ -1,0 +1,88 @@
+{
+  "bones": 23,
+  "bone_names": [
+    "Arm_L",
+    "Arm_R",
+    "BodyRoot",
+    "Chest",
+    "Ear_L_Base",
+    "Ear_L_Mid",
+    "Ear_L_Tip",
+    "Ear_R_Base",
+    "Ear_R_Mid",
+    "Ear_R_Tip",
+    "Foot_L",
+    "Foot_R",
+    "Forearm_L",
+    "Forearm_R",
+    "Hand_L",
+    "Hand_R",
+    "Head",
+    "Leg_L",
+    "Leg_R",
+    "Neck",
+    "Shin_L",
+    "Shin_R",
+    "UsagiRoot"
+  ],
+  "meshes": 21,
+  "actions": 12,
+  "action_names": [
+    "Blink_Key",
+    "Blink_Key.001",
+    "EarWiggle_UsagiRig",
+    "Happy_Key",
+    "Happy_Key.001",
+    "Happy_Key.002",
+    "Happy_UsagiRig",
+    "Idle_UsagiRig",
+    "Sleep_Key",
+    "Sleep_Key.001",
+    "Sleep_Key.002",
+    "Sleep_UsagiRig"
+  ],
+  "morph_Eye_L": 6,
+  "morph_Mouth": 11,
+  "bad_weight_vertices": 0,
+  "body_min_z_world": -0.0008,
+  "total_height": 3.2008,
+  "outline_policy": "no-outline",
+  "plush_material_active": "C",
+  "plush_uv_cube_size": 0.8,
+  "materials": [
+    "EyeHighlight",
+    "FaceInk",
+    "InnerEarPink",
+    "Plush_B_MatteVinyl",
+    "Plush_B_Pink",
+    "Plush_B_White",
+    "Plush_C_MicroFuzz",
+    "Plush_C_Pink",
+    "Plush_C_White",
+    "TailWhite",
+    "UsagiYellow"
+  ],
+  "uv_layers_plush": {
+    "UsagiBody": [
+      "PlushUV"
+    ],
+    "Ear_L": [
+      "PlushUV"
+    ],
+    "Ear_R": [
+      "PlushUV"
+    ],
+    "InnerEar_L": [
+      "PlushUV"
+    ],
+    "InnerEar_R": [
+      "PlushUV"
+    ],
+    "Tail": [
+      "PlushUV"
+    ]
+  },
+  "blend_texts": [
+    "Usagi Animation Controls.py"
+  ]
+}

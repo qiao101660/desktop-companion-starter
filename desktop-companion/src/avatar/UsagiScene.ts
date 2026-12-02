@@ -697,6 +697,32 @@ export class UsagiScene {
     };
   }
 
+  /**
+   * GPU resource snapshot for material/size regression checks (dev only).
+   * Mirrors what the renderer actually holds upload-on-demand, so texture and
+   * geometry counters are a fair proxy for VRAM pressure between variants.
+   */
+  getRenderStats() {
+    const info = this.renderer.info;
+    return {
+      memory: {
+        geometries: info.memory.geometries,
+        textures: info.memory.textures
+      },
+      render: {
+        calls: info.render.calls,
+        triangles: info.render.triangles,
+        points: info.render.points,
+        lines: info.render.lines
+      },
+      programs: info.programs?.length ?? 0,
+      canvas: {
+        width: this.renderer.domElement.width,
+        height: this.renderer.domElement.height
+      }
+    };
+  }
+
   /** Force an expression for verification; returns the applied weight. */
   debugSetExpression(name: string, value: number): number {
     const manager = this.vrm?.expressionManager;
