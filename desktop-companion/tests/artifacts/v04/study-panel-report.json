@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-03T07:35:07.643Z",
+  "runAt": "2026-12-03T12:10:04.633Z",
   "viewport": {
     "width": 240,
     "height": 380,
@@ -15,7 +15,7 @@
     {
       "name": "1 学习面板可见，且包含今日累计、目标、百分比、轮次、场景四类信息",
       "ok": true,
-      "detail": "学习陪伴\n未开始\n00:00\n/ 45:00\n今日\n0 秒\n目标\n45 分钟\n完成\n0%\n轮次 —\n待机\nVS Code 确认中\n学习软件确认中\n开始\n完成 0 轮\n记录 0\n预览"
+      "detail": "学习陪伴\n未开始\n和乌萨奇一起，专注一小会儿\n⚙\n设置\n本轮专注\n/ 45:00\n00:00\n第 — 轮\n已完成 0%\n\n准备好就开始，我会陪你完成这一轮。\n\n今天累计\n0 秒\n完成轮次\n0 轮\n本次目标\n45 分钟\n当前\nVS Code 确认中\n待机\n学习软件确认中\n▶\n开始专注\n更多信息"
     },
     {
       "name": "2 初始今日累计为零，轮次为空",
@@ -37,9 +37,9 @@
       "name": "4 面板显示的累计时间与后端快照完全一致",
       "ok": true,
       "detail": {
-        "shownElapsed": "02:02",
-        "expectedElapsed": "02:02",
-        "backendMs": 122000
+        "shownElapsed": "02:03",
+        "expectedElapsed": "02:03",
+        "backendMs": 123000
       }
     },
     {
@@ -54,8 +54,8 @@
       "name": "6 距离提醒的剩余时间随学习递减",
       "ok": true,
       "detail": {
-        "until": "42:58",
-        "backend": 2578000
+        "until": "42:57",
+        "backend": 2577000
       }
     },
     {
@@ -70,8 +70,8 @@
       "name": "8 暂停期间学习时间冻结",
       "ok": true,
       "detail": {
-        "before": 122000,
-        "after": 122000
+        "before": 123000,
+        "after": 123000
       }
     },
     {
@@ -80,7 +80,7 @@
       "detail": {
         "state": "running",
         "ms": 126000,
-        "pausedMs": 122000
+        "pausedMs": 123000
       }
     },
     {
@@ -115,7 +115,7 @@
       "name": "13 闩锁关闭时面板提示需要离开或手动开始",
       "ok": true,
       "detail": {
-        "note": "需要离开一下再回来，或点开始"
+        "note": "✓本轮已完成。离开学习软件再回来会自动开始下一轮，也可以直接开始。"
       }
     },
     {
@@ -157,7 +157,7 @@
       "ok": true,
       "detail": {
         "state": "running",
-        "until": 299000
+        "until": 300000
       }
     },
     {
@@ -165,7 +165,7 @@
       "ok": true,
       "detail": {
         "away": "paused",
-        "until": 298000
+        "until": 299000
       }
     },
     {
@@ -173,7 +173,7 @@
       "ok": true,
       "detail": {
         "state": "on_break",
-        "remaining": 300000,
+        "remaining": 299000,
         "total": 300000
       }
     },
@@ -181,14 +181,14 @@
       "name": "21 休息期间显示倒计时，学习时间冻结",
       "ok": true,
       "detail": {
-        "clock": "05:00"
+        "clock": "04:59"
       }
     },
     {
       "name": "22 休息倒计时递减，学习时间不变",
       "ok": true,
       "detail": {
-        "before": 300000,
+        "before": 299000,
         "after": 269000
       }
     },
@@ -457,7 +457,7 @@
           200,
           324
         ],
-        "panelWidth": 184,
+        "panelWidth": 180,
         "drawerRight": 196,
         "overflow": 0
       }

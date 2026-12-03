@@ -175,6 +175,28 @@ pub fn awareness_skip_break(managed: State<'_, ManagedAwareness>) -> CommandOutc
     finish(managed, UiCommand::SkipBreak)
 }
 
+/// Debug-only shortcut for the native IPC acceptance run.
+///
+/// It still travels through the same command queue and tracker, and the
+/// reminder is raised by `maybe_raise_reminder`; only the 45-minute wait is
+/// skipped. Release builds return an error and cannot move a round.
+#[tauri::command]
+pub fn awareness_debug_force_break_due(
+    managed: State<'_, ManagedAwareness>,
+) -> CommandOutcome {
+    if !cfg!(debug_assertions) {
+        return CommandOutcome {
+            ok: false,
+            snapshot: managed.state.snapshot(),
+            error: Some(CommandError::new(
+                "debug_only",
+                "调试命令只在开发构建中可用",
+            )),
+        };
+    }
+    finish(managed, UiCommand::DebugForceBreakDue)
+}
+
 // --- history ----------------------------------------------------------------
 
 /// Clear the stored rounds. `confirm` must be true; the panel asks first.
@@ -225,10 +247,19 @@ fn finish(managed: State<'_, ManagedAwareness>, command: UiCommand) -> CommandOu
 /// live: every sampler tick publishes a snapshot and any cue it raised.
 #[cfg(windows)]
 pub fn start_awareness(app: &AppHandle) -> Arc<AwarenessState> {
-    let data_dir = app
-        .path()
-        .app_data_dir()
-        .unwrap_or_else(|_| std::env::temp_dir().join("usagi-companion"));
+    // The native acceptance run points this at a temporary directory so it never
+    // touches the user's real settings or study history. Passed on the command
+    // line rather than the environment, which some launchers do not forward.
+    // Normal launches keep using Tauri's app-data directory.
+    let data_dir = std::env::args()
+        .skip(1)
+        .find_map(|arg| arg.strip_prefix("--data-dir=").map(std::path::PathBuf::from))
+        .or_else(|| std::env::var_os("USAGI_DATA_DIR").map(std::path::PathBuf::from))
+        .unwrap_or_else(|| {
+            app.path()
+                .app_data_dir()
+                .unwrap_or_else(|_| std::env::temp_dir().join("usagi-companion"))
+        });
     let state = Arc::new(AwarenessState::production(&data_dir));
 
     let sink = state.clone();

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T01:17:48.010Z",
+  "generatedAt": "2026-12-03T11:58:06.473Z",
   "total": 18,
   "passed": 18,
   "failed": 0,
@@ -20,13 +20,13 @@
         "label": "左耳",
         "active": true,
         "center": [
-          0.0769,
-          1.6364,
-          0.0076
+          0.083,
+          1.6347,
+          0.0007
         ],
         "screen": [
-          230,
-          145
+          227,
+          188
         ],
         "shape": "chain",
         "proxies": 4
@@ -77,7 +77,7 @@
         {
           "type": "tap",
           "region": "Head",
-          "durationMs": 1,
+          "durationMs": 2,
           "strokes": 0,
           "source": "pointer"
         }
@@ -86,7 +86,9 @@
     {
       "name": "双击同时触发惊讶表情",
       "ok": true,
-      "detail": {}
+      "detail": {
+        "peak": 1
+      }
     },
     {
       "name": "按住 720ms 触发 holdStart",
@@ -97,14 +99,14 @@
           {
             "type": "holdEnd",
             "region": "Head",
-            "durationMs": 732,
+            "durationMs": 738,
             "strokes": 0,
             "source": "pointer"
           },
           {
             "type": "holdStart",
             "region": "Head",
-            "durationMs": 574,
+            "durationMs": 567,
             "strokes": 0,
             "source": "pointer"
           }
@@ -118,14 +120,14 @@
         {
           "type": "holdEnd",
           "region": "Head",
-          "durationMs": 732,
+          "durationMs": 738,
           "strokes": 0,
           "source": "pointer"
         },
         {
           "type": "holdStart",
           "region": "Head",
-          "durationMs": 574,
+          "durationMs": 567,
           "strokes": 0,
           "source": "pointer"
         }
@@ -139,7 +141,7 @@
           {
             "type": "pet",
             "region": "Head",
-            "durationMs": 243,
+            "durationMs": 193,
             "strokes": 0,
             "source": "pointer"
           }
@@ -164,14 +166,14 @@
           {
             "type": "dragEnd",
             "region": "Head",
-            "durationMs": 258,
+            "durationMs": 498,
             "strokes": 0,
             "source": "pointer"
           },
           {
             "type": "dragStart",
             "region": "Head",
-            "durationMs": 73,
+            "durationMs": 223,
             "strokes": 0,
             "source": "pointer"
           }
@@ -186,14 +188,14 @@
           {
             "type": "dragEnd",
             "region": "Head",
-            "durationMs": 258,
+            "durationMs": 498,
             "strokes": 0,
             "source": "pointer"
           },
           {
             "type": "dragStart",
             "region": "Head",
-            "durationMs": 73,
+            "durationMs": 223,
             "strokes": 0,
             "source": "pointer"
           }
@@ -215,12 +217,12 @@
       "ok": true,
       "detail": {
         "left": {
-          "L": 0.3975,
+          "L": 0.4077,
           "R": 0
         },
         "right": {
           "L": 0,
-          "R": 0.3995
+          "R": 0.4141
         }
       }
     },
@@ -285,12 +287,12 @@
       "active": true,
       "center": [
         0,
-        1.0087,
+        1.0073,
         0.0126
       ],
       "screen": [
         210,
-        305
+        314
       ],
       "shape": "ellipsoid",
       "proxies": 1
@@ -300,13 +302,13 @@
       "label": "左耳",
       "active": true,
       "center": [
-        0.0769,
-        1.6364,
-        0.0076
+        0.083,
+        1.6347,
+        0.0007
       ],
       "screen": [
-        230,
-        145
+        227,
+        188
       ],
       "shape": "chain",
       "proxies": 4
@@ -316,13 +318,13 @@
       "label": "右耳",
       "active": true,
       "center": [
-        -0.0769,
-        1.6364,
-        0.0076
+        -0.0775,
+        1.6349,
+        -0.0027
       ],
       "screen": [
-        190,
-        145
+        194,
+        188
       ],
       "shape": "chain",
       "proxies": 4
@@ -333,12 +335,12 @@
       "active": true,
       "center": [
         0.39,
-        0.8537,
+        0.8523,
         0.2426
       ],
       "screen": [
-        314,
-        346
+        292,
+        347
       ],
       "shape": "ellipsoid",
       "proxies": 1
@@ -349,12 +351,12 @@
       "active": true,
       "center": [
         -0.39,
-        0.8537,
+        0.8523,
         0.2426
       ],
       "screen": [
-        106,
-        346
+        128,
+        347
       ],
       "shape": "ellipsoid",
       "proxies": 1
@@ -365,12 +367,12 @@
       "active": true,
       "center": [
         0,
-        0.386,
+        0.3845,
         0.0076
       ],
       "screen": [
         210,
-        463
+        440
       ],
       "shape": "ellipsoid",
       "proxies": 1
@@ -381,12 +383,12 @@
       "active": true,
       "center": [
         0.5116,
-        0.4761,
+        0.4747,
         0.0136
       ],
       "screen": [
-        340,
-        440
+        313,
+        422
       ],
       "shape": "chain",
       "proxies": 2
@@ -397,12 +399,12 @@
       "active": true,
       "center": [
         -0.5116,
-        0.4761,
+        0.4747,
         0.0136
       ],
       "screen": [
-        80,
-        440
+        107,
+        422
       ],
       "shape": "chain",
       "proxies": 2
@@ -413,12 +415,12 @@
       "active": true,
       "center": [
         0.1827,
-        0.0624,
+        0.061,
         0.0319
       ],
       "screen": [
-        256,
-        545
+        247,
+        505
       ],
       "shape": "ellipsoid",
       "proxies": 1
@@ -429,12 +431,12 @@
       "active": true,
       "center": [
         -0.1827,
-        0.0624,
+        0.061,
         0.0319
       ],
       "screen": [
-        164,
-        545
+        173,
+        505
       ],
       "shape": "ellipsoid",
       "proxies": 1

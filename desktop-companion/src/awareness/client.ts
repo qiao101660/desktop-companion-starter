@@ -28,6 +28,50 @@ import type {
 export const EVENT_STATE = "awareness:state";
 export const EVENT_CUE = "awareness:cue";
 
+type IpcDebugStats = {
+  stateListenersRequested: number;
+  stateListenersLive: number;
+  stateListenersRegistered: number;
+  stateListenersUnsubscribed: number;
+  stateCancelledBeforeReady: number;
+  cueListenersRequested: number;
+  cueListenersLive: number;
+  cueListenersRegistered: number;
+  cueListenersUnsubscribed: number;
+  stateEvents: number;
+  cueEvents: number;
+  snapshotRequests: number;
+  snapshotRevisions: number[];
+  lastStateRevision: number | null;
+  streamIds: string[];
+  firstStateEventAtMs: number | null;
+};
+
+const debugStats: IpcDebugStats = {
+  stateListenersRequested: 0,
+  stateListenersLive: 0,
+  stateListenersRegistered: 0,
+  stateListenersUnsubscribed: 0,
+  stateCancelledBeforeReady: 0,
+  cueListenersRequested: 0,
+  cueListenersLive: 0,
+  cueListenersRegistered: 0,
+  cueListenersUnsubscribed: 0,
+  stateEvents: 0,
+  cueEvents: 0,
+  snapshotRequests: 0,
+  snapshotRevisions: [],
+  lastStateRevision: null,
+  streamIds: [],
+  firstStateEventAtMs: null
+};
+
+function noteStream(streamId: string) {
+  if (!debugStats.streamIds.includes(streamId)) {
+    debugStats.streamIds.push(streamId);
+  }
+}
+
 export interface AwarenessClient {
   /** Which transport is in use, for the panel's diagnostics line. */
   readonly transport: "tauri" | "mock";
@@ -45,11 +89,17 @@ export interface AwarenessClient {
   dismissBreak(): Promise<CommandOutcome>;
   skipBreak(): Promise<CommandOutcome>;
   clearHistory(confirm: boolean): Promise<CommandOutcome>;
-  /** Subscribe to pushed state. Returns an unsubscribe function. */
-  onState(handler: (snapshot: ContextSnapshot) => void): () => void;
-  /** Subscribe to pushed cues. Returns an unsubscribe function. */
-  onCue(handler: (cue: CompanionCue) => void): () => void;
+  /** Subscribe to pushed state and wait for the native listener to be ready. */
+  onState(handler: (snapshot: ContextSnapshot) => void): AwarenessSubscription;
+  /** Subscribe to pushed cues and wait for the native listener to be ready. */
+  onCue(handler: (cue: CompanionCue) => void): AwarenessSubscription;
 }
+
+export type AwarenessSubscription = {
+  /** Resolves only after the native event listener is registered. */
+  ready: Promise<void>;
+  dispose: () => void;
+};
 
 // --- Tauri transport --------------------------------------------------------
 
@@ -58,7 +108,17 @@ function tauriClient(): AwarenessClient {
     transport: "tauri",
     getConfig: () => invoke<AwarenessConfig>("awareness_get_config"),
     setConfig: (config) => invoke<CommandOutcome>("awareness_set_config", { config }),
-    getSnapshot: () => invoke<ContextSnapshot>("awareness_get_snapshot"),
+    getSnapshot: async () => {
+      debugStats.snapshotRequests += 1;
+      const snapshot = await invoke<ContextSnapshot>("awareness_get_snapshot");
+      debugStats.snapshotRevisions.push(snapshot.revision);
+      debugStats.lastStateRevision = Math.max(
+        debugStats.lastStateRevision ?? 0,
+        snapshot.revision
+      );
+      noteStream(snapshot.streamId);
+      return snapshot;
+    },
     takeCues: () => invoke<CompanionCue[]>("awareness_take_cues"),
     studyApps: () => invoke<StudyAppInfo[]>("awareness_study_apps"),
     startRound: () => invoke<CommandOutcome>("awareness_start_round"),
@@ -72,29 +132,76 @@ function tauriClient(): AwarenessClient {
     skipBreak: () => invoke<CommandOutcome>("awareness_skip_break"),
     clearHistory: (confirm) => invoke<CommandOutcome>("awareness_clear_history", { confirm }),
     onState: (handler) => {
+      debugStats.stateListenersRequested += 1;
       let dispose: (() => void) | undefined;
       let cancelled = false;
-      void listen<ContextSnapshot>(EVENT_STATE, ({ payload }) => handler(payload)).then((off) => {
+      let live = false;
+      const ready = listen<ContextSnapshot>(EVENT_STATE, ({ payload }) => {
+        debugStats.stateEvents += 1;
+        debugStats.firstStateEventAtMs ??= performance.now();
+        debugStats.lastStateRevision = Math.max(
+          debugStats.lastStateRevision ?? 0,
+          payload.revision
+        );
+        noteStream(payload.streamId);
+        handler(payload);
+      }).then((off) => {
         // The listener can resolve after the component unmounted; without this
         // the panel would keep a subscription per mount and greet twice.
-        if (cancelled) off();
-        else dispose = off;
+        if (cancelled) {
+          debugStats.stateCancelledBeforeReady += 1;
+          off();
+          return;
+        }
+        dispose = off;
+        live = true;
+        debugStats.stateListenersRegistered += 1;
+        debugStats.stateListenersLive += 1;
       });
-      return () => {
-        cancelled = true;
-        dispose?.();
+      return {
+        ready: ready.catch(() => undefined),
+        dispose: () => {
+          if (cancelled) return;
+          cancelled = true;
+          if (live) {
+            dispose?.();
+            live = false;
+            debugStats.stateListenersLive -= 1;
+            debugStats.stateListenersUnsubscribed += 1;
+          }
+        }
       };
     },
     onCue: (handler) => {
+      debugStats.cueListenersRequested += 1;
       let dispose: (() => void) | undefined;
       let cancelled = false;
-      void listen<CompanionCue>(EVENT_CUE, ({ payload }) => handler(payload)).then((off) => {
-        if (cancelled) off();
-        else dispose = off;
+      let live = false;
+      const ready = listen<CompanionCue>(EVENT_CUE, ({ payload }) => {
+        debugStats.cueEvents += 1;
+        handler(payload);
+      }).then((off) => {
+        if (cancelled) {
+          off();
+          return;
+        }
+        dispose = off;
+        live = true;
+        debugStats.cueListenersRegistered += 1;
+        debugStats.cueListenersLive += 1;
       });
-      return () => {
-        cancelled = true;
-        dispose?.();
+      return {
+        ready: ready.catch(() => undefined),
+        dispose: () => {
+          if (cancelled) return;
+          cancelled = true;
+          if (live) {
+            dispose?.();
+            live = false;
+            debugStats.cueListenersLive -= 1;
+            debugStats.cueListenersUnsubscribed += 1;
+          }
+        }
       };
     }
   };
@@ -604,24 +711,30 @@ export class MockAwareness implements AwarenessClient {
     return this.outcome(true);
   }
 
-  onState(handler: (snapshot: ContextSnapshot) => void): () => void {
+  onState(handler: (snapshot: ContextSnapshot) => void): AwarenessSubscription {
     this.stateHandlers.add(handler);
     this.observers += 1;
     this.startTicking();
     // Push the current state on subscribe, the way a Tauri listener plus an
     // initial `getSnapshot` would leave the panel.
     handler(this.snapshotNow());
-    return () => {
-      this.stateHandlers.delete(handler);
-      this.observers -= 1;
-      if (this.observers === 0) this.stopTicking();
+    return {
+      ready: Promise.resolve(),
+      dispose: () => {
+        this.stateHandlers.delete(handler);
+        this.observers -= 1;
+        if (this.observers === 0) this.stopTicking();
+      }
     };
   }
 
-  onCue(handler: (cue: CompanionCue) => void): () => void {
+  onCue(handler: (cue: CompanionCue) => void): AwarenessSubscription {
     this.cueHandlers.add(handler);
-    return () => {
-      this.cueHandlers.delete(handler);
+    return {
+      ready: Promise.resolve(),
+      dispose: () => {
+        this.cueHandlers.delete(handler);
+      }
     };
   }
 }
@@ -647,8 +760,17 @@ export function getClient(): AwarenessClient {
     singleton = isTauri() ? tauriClient() : new MockAwareness();
     // A handle the acceptance script drives. Present only when explicitly asked
     // for, so a production window carries no debug surface.
-    if (!isTauri() && (import.meta.env.DEV || new URLSearchParams(location.search).has("debug"))) {
-      (window as unknown as Record<string, unknown>).__usagiAwareness = singleton;
+    if (import.meta.env.DEV || new URLSearchParams(location.search).has("debug")) {
+      const debugWindow = window as unknown as Record<string, unknown>;
+      if (!isTauri()) debugWindow.__usagiAwareness = singleton;
+      debugWindow.__usagiAwarenessDebug = {
+        client: singleton,
+        stats: () => ({
+          ...debugStats,
+          snapshotRevisions: [...debugStats.snapshotRevisions],
+          streamIds: [...debugStats.streamIds]
+        })
+      };
     }
   }
   return singleton as AwarenessClient;

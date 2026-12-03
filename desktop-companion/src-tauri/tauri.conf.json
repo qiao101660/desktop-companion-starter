@@ -26,7 +26,8 @@
         "skipTaskbar": false,
         "shadow": false,
         "noRedirectionBitmap": true,
-        "backgroundColor": "#00000000"
+        "backgroundColor": "#00000000",
+        "create": false
       }
     ]
   },

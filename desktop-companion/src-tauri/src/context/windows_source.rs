@@ -163,6 +163,38 @@ impl ContextSource for WindowsContextSource {
     }
 }
 
+/// Forces every sample to look like study in one application.
+///
+/// The native IPC acceptance run drives the shipping window over CDP, so what is
+/// actually in the foreground is the test driver's own console — a non-study app.
+/// The tracker would then start a round and have the very next sample pause it
+/// again (`context_ineligible`), and every round assertion would fail for a
+/// reason that has nothing to do with the IPC path being tested. This wrapper
+/// keeps the real clock, the real idle counter and the real session state, and
+/// only substitutes the foreground and fullscreen fields.
+///
+/// It is installed only when the app is launched with `--force-scene=study`, so a
+/// normal launch still senses the real desktop.
+pub struct ForcedSceneSource {
+    inner: WindowsContextSource,
+    app: StudyApp,
+}
+
+impl ForcedSceneSource {
+    pub fn study(inner: WindowsContextSource, app: StudyApp) -> Self {
+        Self { inner, app }
+    }
+}
+
+impl ContextSource for ForcedSceneSource {
+    fn sample(&mut self) -> ContextSample {
+        let mut sample = self.inner.sample();
+        sample.foreground = Foreground::Study(self.app);
+        sample.exe = Some(self.app.exe_names()[0].to_string());
+        sample.fullscreen = false;
+        sample
+    }
+}
 /// The current session's connect and lock state, read from the OS.
 ///
 /// `Unknown` when the query fails: the classifier treats that as "no evidence"

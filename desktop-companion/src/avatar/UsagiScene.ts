@@ -601,12 +601,31 @@ export class UsagiScene {
     return { left: projected.min.x, top: projected.min.y, right: projected.max.x, bottom: projected.max.y, viewportWidth: rect.width, viewportHeight: rect.height };
   }
 
+  /**
+   * Put the face back on the clip that owns the current posture.
+   *
+   * `currentClip` is not the same thing as "the posture": transient clips
+   * (`Blink`, `EarWiggle`) take it over for a second and have no face track of
+   * their own. Resuming from `currentClip` alone therefore restored nothing
+   * whenever a wiggle had landed inside a forced expression — which is why the
+   * Sleep face could stay at 0 for ever after a surprise, and why that showed
+   * up as a hang rather than as a wrong value. When the current clip has no
+   * face action, fall back to the clip the mode implies; for `sleepy` the face
+   * is driven by `updateExpressions`, so leaving it alone is correct there.
+   */
   private resumeFaceAction() {
     if (!this.currentClip) return;
     const face = this.faceActions.get(this.currentClip);
     if (face) {
       face.reset().play();
       face.time = this.baseActions.get(this.currentClip)?.time ?? 0;
+      return;
+    }
+    if (this.mode === "sleepy") return;
+    const loop = this.faceActions.get("Idle");
+    if (loop) {
+      loop.reset().play();
+      loop.time = this.baseActions.get("Idle")?.time ?? 0;
     }
   }
 
@@ -662,8 +681,23 @@ export class UsagiScene {
   }
 
   setMode(mode: UsagiMode) {
+    const unchanged = this.mode === mode;
     this.mode = mode;
-    if (this.mixer) this.playClip(mode === "sleepy" ? "Sleep" : "Idle");
+    if (this.mixer) {
+      // A celebration is already playing. Restarting the loop here is what cut
+      // "开心摇耳" short: the study layer re-issues `setMode("idle")` on every
+      // command that touches the timer and on every sampler tick, and each call
+      // restarted Idle, taking the Happy clip down with it after ~380 ms
+      // instead of the 1.4 s it is meant to last. `updateAnimation` already
+      // retires Happy on its own schedule and falls back to the loop for the
+      // current mode, so the only thing needed here is to leave it alone.
+      //
+      // `sleepy` deliberately keeps the old unconditional behaviour: it is the
+      // rest posture, and a repeat request for it must still produce the Sleep
+      // clip (a hold released while the mode is already sleepy re-asserts it).
+      if (mode === "sleepy") this.playClip("Sleep");
+      else if (this.currentClip !== "Happy" && !unchanged) this.playClip("Idle");
+    }
     const label =
       mode === "listening" ? "倾听中 · 耳朵立起" : mode === "sleepy" ? "困倦中 · 慢慢呼吸" : "乌萨奇已就绪 · 点击互动";
     this.callbacks.onStatus(label);

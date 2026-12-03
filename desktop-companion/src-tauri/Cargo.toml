@@ -4,6 +4,10 @@ version = "0.1.0"
 description = "A transparent desktop anime AI companion"
 authors = ["you"]
 edition = "2021"
+# The app itself is `src/main.rs`; `src/bin/` holds harnesses the acceptance
+# scripts drive (a fixture window, a focus helper, the context probe). Without
+# this, `cargo run` refuses to pick one once a second binary exists.
+default-run = "desktop-companion"
 
 [lib]
 name = "desktop_companion_lib"
@@ -17,3 +21,14 @@ tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rusqlite = { version = "0.32", features = ["bundled"] }
+# Only used by `src/bin/wv2_loader.rs`, the probe that boots the WebView2
+# runtime through the official loader to tell a broken runtime apart from a
+# broken window configuration. Kept as ordinary dependencies because a
+# `[[bin]]` shares the package's dependency set.
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_WindowsAndMessaging",
+] }
+webview2-com = "0.39"

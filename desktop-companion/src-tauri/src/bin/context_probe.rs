@@ -1001,6 +1001,10 @@ struct TrackTimeline {
     )>,
 }
 
+/// Scenario helpers. Not every one is used by every check — they exist so a new
+/// check can describe its situation without writing a sample loop — so unused
+/// ones are expected rather than dead.
+#[allow(dead_code)]
 impl TrackTimeline {
     fn new() -> Self {
         Self {

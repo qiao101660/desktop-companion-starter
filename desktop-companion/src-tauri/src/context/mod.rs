@@ -59,8 +59,8 @@ pub use study::StudyApp;
 pub use win32::Rect;
 #[cfg(windows)]
 pub use windows_source::{
-    ensure_dpi_aware, process_basename, window_geometry, ForegroundRead, WindowGeometry,
-    WindowsContextSource,
+    ensure_dpi_aware, process_basename, window_geometry, ForcedSceneSource, ForegroundRead,
+    WindowGeometry, WindowsContextSource,
 };
 
 use serde::{Deserialize, Serialize};

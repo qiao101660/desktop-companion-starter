@@ -1,0 +1,182 @@
+{
+  "generatedAt": "2026-12-03T12:09:37.350Z",
+  "window": {
+    "w": 200,
+    "h": 324
+  },
+  "character": {
+    "default": {
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 324
+      },
+      "window": {
+        "w": 200,
+        "h": 324
+      },
+      "clipped": {
+        "top": false,
+        "bottom": false,
+        "left": false,
+        "right": false
+      }
+    },
+    "panelClosed": {
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 324
+      },
+      "window": {
+        "w": 200,
+        "h": 324
+      },
+      "clipped": {
+        "top": false,
+        "bottom": false,
+        "left": false,
+        "right": false
+      }
+    }
+  },
+  "dashboard": {
+    "empty": {
+      "state": "未开始",
+      "today": "0 秒",
+      "rounds": "0",
+      "primaryAction": "▶开始专注"
+    },
+    "afterRounds": {
+      "state": "未开始",
+      "today": "45 分钟",
+      "rounds": "2",
+      "primaryAction": "▶开始专注",
+      "visibleWithoutScroll": true
+    }
+  },
+  "settings": {
+    "drawer": {
+      "top": 62,
+      "bottom": 282
+    },
+    "saveVisible": true,
+    "toggles": 9
+  },
+  "linkage": [
+    {
+      "step": "StartRound 前",
+      "field": "mode",
+      "expect": "idle",
+      "actual": "idle",
+      "mode": "idle",
+      "clip": "Happy",
+      "note": "安静待机",
+      "ok": true
+    },
+    {
+      "step": "StartRound 后",
+      "field": "clip",
+      "expect": "Happy",
+      "actual": "Happy",
+      "mode": "idle",
+      "clip": "Happy",
+      "note": "开心摇耳（复用 Happy 片段）",
+      "ok": true
+    },
+    {
+      "step": "Running 稳定后",
+      "field": "clip",
+      "expect": "Idle",
+      "actual": "Idle",
+      "mode": "idle",
+      "clip": "Idle",
+      "note": "安静待机",
+      "ok": true
+    },
+    {
+      "step": "BreakDue",
+      "field": "clip",
+      "expect": "Happy",
+      "actual": "Happy",
+      "mode": "idle",
+      "clip": "Happy",
+      "note": "提醒时 Happy",
+      "ok": true
+    },
+    {
+      "step": "OnBreak",
+      "field": "mode",
+      "expect": "sleepy",
+      "actual": "sleepy",
+      "mode": "sleepy",
+      "clip": "Sleep",
+      "note": "休息动作（Sleep 片段）",
+      "ok": true
+    },
+    {
+      "step": "BreakFinished 后",
+      "field": "mode",
+      "expect": "idle",
+      "actual": "idle",
+      "mode": "idle",
+      "clip": "EarWiggle",
+      "note": "唤醒反馈后回待机",
+      "ok": true
+    },
+    {
+      "step": "FinishRound 后",
+      "field": "clip",
+      "expect": "Idle",
+      "actual": "Idle",
+      "mode": "idle",
+      "clip": "Idle",
+      "note": "恢复待机",
+      "ok": true
+    }
+  ],
+  "shots": [
+    {
+      "name": "ui-01-default-pet.png",
+      "note": "默认宠物模式：完整角色，无面板遮挡",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-01-default-pet.png"
+    },
+    {
+      "name": "ui-02-panel-open.png",
+      "note": "点学习图标展开面板",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-02-panel-open.png"
+    },
+    {
+      "name": "ui-03-panel-closed.png",
+      "note": "面板关闭后恢复完整角色",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-03-panel-closed.png"
+    },
+    {
+      "name": "ui-04-settings.png",
+      "note": "独立设置页",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-04-settings.png"
+    },
+    {
+      "name": "ui-05-round-started.png",
+      "note": "StartRound → 开心摇耳",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-05-round-started.png"
+    },
+    {
+      "name": "ui-06-break-due.png",
+      "note": "BreakDue → Happy",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-06-break-due.png"
+    },
+    {
+      "name": "ui-07-on-break.png",
+      "note": "OnBreak → 休息动作",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-07-on-break.png"
+    },
+    {
+      "name": "ui-08-dashboard-with-data.png",
+      "note": "两个轮次后：今日累计 / 当前轮次 / 主要操作",
+      "file": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-1\\ui-08-dashboard-with-data.png"
+    }
+  ]
+}

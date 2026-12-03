@@ -323,7 +323,28 @@ impl AwarenessState {
     /// impossible even if this is called from two threads.
     #[cfg(windows)]
     pub fn ensure_started(&self) {
-        self.ensure_started_with(Box::new(super::WindowsContextSource::with_system_clock()));
+        self.ensure_started_with(self.production_source());
+    }
+
+    /// The real sensor, optionally with its foreground reading forced.
+    ///
+    /// `--force-scene=study` is used by the native IPC acceptance run: it drives
+    /// the shipping window over CDP, so the foreground is the test driver's own
+    /// console rather than a study app, and without this every round would be
+    /// paused by the next sample. A normal launch passes no argument and senses
+    /// the real desktop.
+    fn production_source(&self) -> Box<dyn super::ContextSource + Send> {
+        let inner = super::WindowsContextSource::with_system_clock();
+        let forced = std::env::args()
+            .skip(1)
+            .find_map(|arg| arg.strip_prefix("--force-scene=").map(str::to_string));
+        match forced.as_deref() {
+            Some("study") => Box::new(super::ForcedSceneSource::study(
+                inner,
+                super::StudyApp::VsCode,
+            )),
+            _ => Box::new(inner),
+        }
     }
 
     /// Start with an injected source. The mock and the tests use this.
@@ -439,6 +460,7 @@ impl AwarenessState {
             UiCommand::SnoozeBreak => self.queue(TrackerCommand::SnoozeBreak),
             UiCommand::DismissBreak => self.queue(TrackerCommand::DismissBreak),
             UiCommand::SkipBreak => self.queue(TrackerCommand::SkipBreak),
+            UiCommand::DebugForceBreakDue => self.queue(TrackerCommand::DebugForceBreakDue),
             UiCommand::SetConfig(config) => self.set_config(config),
             UiCommand::ClearHistory { confirm } => self.clear_history(confirm),
         }
@@ -668,6 +690,8 @@ pub enum UiCommand {
     SnoozeBreak,
     DismissBreak,
     SkipBreak,
+    /// Test-only shortcut, reachable only through the guarded debug command.
+    DebugForceBreakDue,
     SetConfig(AwarenessConfig),
     ClearHistory { confirm: bool },
 }
@@ -843,8 +867,7 @@ fn record_if_finished(
         .and_then(|guard| guard.as_ref().map(|app| app.id().to_string()));
 
     let record = RoundRecord {
-        session_id: round.round_id.clone(),
-        started_at_ms: started_at,
+        session_id: round.round_id.clone(),        started_at_ms: started_at,
         ended_at_ms: wall_now,
         focus_duration_ms: round.focus_elapsed_ms as i64,
         ended_by: round.ended_by,
@@ -857,8 +880,7 @@ fn record_if_finished(
         if let Some(history) = guard.as_mut() {
             match history.record(&record) {
                 Ok(true) => wrote = Some(true),
-                Ok(false) => wrote = Some(false),
-                Err(error) => {
+                Ok(false) => wrote = Some(false),                Err(error) => {
                     if let Ok(mut note) = inner.history_note.lock() {
                         *note = Some(error.code().to_string());
                     }

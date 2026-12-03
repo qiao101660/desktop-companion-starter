@@ -56,6 +56,14 @@ export function useStudyPanel() {
   let streamId = "";
   let revision = -1;
   const disposers: Array<() => void> = [];
+  let disposed = false;
+
+  function disposeAll() {
+    if (disposed) return;
+    disposed = true;
+    for (const dispose of disposers) dispose();
+    disposers.length = 0;
+  }
 
   function apply(next: ContextSnapshot) {
     // A restarted backend has a new stream id; adopt it and reset the revision.
@@ -99,11 +107,19 @@ export function useStudyPanel() {
   }
 
   onMounted(async () => {
-    disposers.push(client.onState(apply));
-    disposers.push(client.onCue(pushCue));
+    const stateSubscription = client.onState(apply);
+    const cueSubscription = client.onCue(pushCue);
+    disposers.push(stateSubscription.dispose, cueSubscription.dispose);
+    // A page navigation destroys the Vue tree without calling onBeforeUnmount.
+    // Unlisten explicitly before the document goes away so the Rust event table
+    // cannot retain a callback into a dead document.
+    window.addEventListener("pagehide", disposeAll);
+    window.addEventListener("beforeunload", disposeAll);
     try {
-      // Order matters: subscribe first, then fetch, so a snapshot published
-      // between the two is not lost. The revision guard makes the overlap safe.
+      // Wait for the native listener registration itself, not merely for the
+      // call that starts it. Only then is it safe to take the initial snapshot:
+      // every tick after this point is either delivered or superseded by it.
+      await Promise.all([stateSubscription.ready, cueSubscription.ready]);
       const [initial, loadedConfig, appList, pending] = await Promise.all([
         client.getSnapshot(),
         client.getConfig(),
@@ -120,8 +136,9 @@ export function useStudyPanel() {
   });
 
   onBeforeUnmount(() => {
-    for (const dispose of disposers) dispose();
-    disposers.length = 0;
+    window.removeEventListener("pagehide", disposeAll);
+    window.removeEventListener("beforeunload", disposeAll);
+    disposeAll();
   });
 
   // --- derived --------------------------------------------------------------

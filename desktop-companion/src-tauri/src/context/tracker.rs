@@ -361,6 +361,10 @@ pub enum TrackerCommand {
     FinishRound,
     /// End the break early and finish the round.
     SkipBreak,
+    /// Debug-only time compression used by the native IPC acceptance run.
+    /// It moves the current round to its configured target and lets the real
+    /// reminder path raise the cue; it never fabricates a snapshot.
+    DebugForceBreakDue,
 }
 
 /// The study clock.
@@ -395,6 +399,15 @@ pub struct StudyTracker {
     /// break: that is `RoundEnd::BreakSkipped`.
     completed_breaks: u32,
     last_round: Option<FinishedRound>,
+    /// Set when a round just ended within the current tick and its summary has
+    /// not been dropped yet.
+    ///
+    /// A command that ends a round (`FinishRound`, `SkipBreak`, `AcceptBreak`
+    /// past its length) runs at the top of the sampler tick, and the sample that
+    /// follows it in the *same* tick may already open the next round and credit
+    /// it. Without this flag that sample would erase the summary before the
+    /// observer ever saw it, and the round would be counted but never persisted.
+    summary_pending: bool,
     /// Whether automatic rounds may open. See [`RestartGate`].
     gate: RestartGate,
     /// Set once the classifier has confirmed a stable non-study foreground since
@@ -430,6 +443,7 @@ impl StudyTracker {
             completed_sessions: 0,
             completed_breaks: 0,
             last_round: None,
+            summary_pending: false,
             gate: RestartGate::Open,
             departed: false,
             last_credit_at_ms: None,
@@ -506,7 +520,14 @@ impl StudyTracker {
             if !duplicate && self.state.accepts_study_credit() {
                 self.focus_elapsed_ms = self.focus_elapsed_ms.saturating_add(credit);
                 self.last_credit_at_ms = Some(input.at_ms);
-                self.last_round = None;
+                // The previous round's summary is dropped only once a *new*
+                // round has produced credit. Keep it when this tick is the one
+                // that ended a round: the command that ended it runs earlier in
+                // the tick and the observer has not been handed the summary yet.
+                if !self.summary_pending {
+                    self.last_round = None;
+                }
+                self.summary_pending = false;
             }
         }
 
@@ -522,7 +543,12 @@ impl StudyTracker {
                 }
             }
         } else if credit > 0 && self.state == TimerState::Running {
-            self.last_round = None;
+            // Nothing to do: the credit block above already decided whether the
+            // previous round's summary may be dropped, and it has to be the one
+            // place that decides. Clearing here as well would undo the
+            // "keep it for one more tick" decision it just made — that is the
+            // bug that made rounds ended by `SkipBreak` count but never reach
+            // the database.
         }
 
         // A round only exists if it has been started or if study was credited.
@@ -707,6 +733,15 @@ impl StudyTracker {
                 }
                 None
             }
+            TrackerCommand::DebugForceBreakDue => {
+                if self.state.has_round() && self.state != TimerState::OnBreak {
+                    self.focus_elapsed_ms = self.focus_elapsed_ms.max(self.config.focus_ms());
+                    self.next_reminder_at_focus_ms = Some(self.config.focus_ms());
+                    self.reminders_dismissed = false;
+                    return self.maybe_raise_reminder(self.state);
+                }
+                None
+            }
         }
     }
 
@@ -835,7 +870,10 @@ impl StudyTracker {
         // The previous round's summary survives the start of this one and is
         // cleared by the first credited sample instead (see `observe`), so a
         // freshly started but still empty round never erases what the user just
-        // finished reading.
+        // finished reading. `summary_pending` is deliberately *not* reset here:
+        // opening a round happens inside the same tick that ended the previous
+        // one (command → sample → observe), and clearing it here would drop the
+        // summary before the observer had a chance to persist it.
         let _ = at_ms;
         self.departed = false;
     }
@@ -847,6 +885,7 @@ impl StudyTracker {
                 focus_elapsed_ms: self.focus_elapsed_ms,
                 ended_by,
             });
+            self.summary_pending = true;
             // Counted by kind, and only when a round actually existed. A second
             // `FinishRound` with nothing open is a no-op, not a second session.
             //

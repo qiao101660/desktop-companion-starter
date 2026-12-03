@@ -9,6 +9,7 @@ import StudySettings from "./components/StudySettings.vue";
 import BreakReminder from "./components/BreakReminder.vue";
 import { useStudyPanel } from "./awareness/useStudyPanel";
 import type { UsagiAvatarInfo, UsagiMode } from "./avatar/UsagiScene";
+import type { TimerState } from "./awareness/types";
 
 type StageApi = {
   loadModel: (file: File) => Promise<unknown>;
@@ -113,38 +114,49 @@ function openSettings() {
  * all-public actions.
  *
  * The mapping is deliberately narrow: `setMode` chooses an existing clip
- * (`Idle` or `Sleep`) and the ear reaction is `touchEar`, which the interaction
- * layer already owns. Nothing writes a bone from here, so the "single writer"
- * rule from V0.3 still holds.
+ * (`Idle` or `Sleep`), `playHappy` reuses the Happy clip, and `touchEar` is the
+ * interaction layer's own ear impulse. Nothing writes a bone from here, so the
+ * "single writer" rule from V0.3 still holds.
  */
-const lastAnnounced = ref<string | null>(null);
+let lastTimerState: TimerState | null = null;
+let lastRoundId: string | null = null;
+let startEarSide: "L" | "R" = "L";
 
 watch(
-  () => {
-    const timer = study.timer.value;
-    const scene = study.scene.value;
-    return timer && scene ? `${timer.state}:${scene.scene}` : null;
-  },
-  (key) => {
-    if (key === null || key === lastAnnounced.value) return;
-    lastAnnounced.value = key;
-    const [state, scene] = key.split(":");
-    // Study is quiet on purpose: the character stays in its idle breathing loop
-    // and the ears keep their low-frequency motion from the engine.
-    if (state === "running" || state === "break_due") {
-      stageRef.value?.setMode("idle");
-      if (state === "break_due") {
-        // A small ear flick, not a jump: the reminder must not startle someone
-        // who is concentrating.
-        stageRef.value?.touchEar("L", 0.5);
-      }
-      return;
-    }
-    if (state === "on_break" || scene === "rest") {
+  () => study.timer.value,
+  (timer) => {
+    if (!timer) return;
+
+    const state = timer.state;
+    const roundId = timer.roundId;
+    const roundStarted = roundId !== null && roundId !== lastRoundId;
+    const roundEnded = roundId === null && lastRoundId !== null;
+
+    if (roundStarted) {
+      // StartRound: reuse Happy plus one ear flick. The combination reads as
+      // "乌萨奇抬头响应你", and the ear alternates so repeated starts do not
+      // look like the same frame replayed.
+      stageRef.value?.playHappy();
+      stageRef.value?.touchEar(startEarSide, 0.7);
+      startEarSide = startEarSide === "L" ? "R" : "L";
+      showBubble("开始专注啦，我陪你！");
+    } else if (state === "break_due" && lastTimerState !== "break_due") {
+      // BreakDue: Happy, not a startle. The reminder card carries the words.
+      stageRef.value?.playHappy();
+    } else if (state === "on_break") {
+      // OnBreak: the existing sleepy clip is the rest posture.
       stageRef.value?.setMode("sleepy");
-      return;
+    } else if (state === "running" || state === "paused") {
+      // Running is quiet on purpose; paused should also stop celebrating.
+      stageRef.value?.setMode("idle");
+    } else if (state === "stopped") {
+      // FinishRound (and the end of a break): back to the neutral idle loop.
+      stageRef.value?.setMode("idle");
+      if (roundEnded) showBubble("这一轮完成了，辛苦了。");
     }
-    stageRef.value?.setMode("idle");
+
+    lastTimerState = state;
+    lastRoundId = roundId;
   }
 );
 
@@ -169,6 +181,13 @@ watch(
     // A reminder and a finish both speak through the existing bubble: one
     // message area, no new panel.
     if (latest.kind === "break_finished") {
+      // BreakFinished: wake up from the rest clip, then flick an ear so the
+      // transition is visible even if the bubble is missed.
+      stageRef.value?.setMode("idle");
+      stageRef.value?.touchEar("R", 0.6);
+      showBubble(latest.message);
+    } else if (latest.kind === "break_reminder") {
+      stageRef.value?.playHappy();
       showBubble(latest.message);
     }
   }
@@ -284,12 +303,13 @@ onBeforeUnmount(() => {
         <button
           class="tool-button study-toggle"
           :class="{ active: studyOpen }"
-          title="学习陪伴"
+          title="打开或收起学习陪伴面板"
           data-role="study-toggle"
           :aria-pressed="studyOpen"
+          :aria-expanded="studyOpen"
           @click.stop="toggleStudyPanel"
         >
-          <span aria-hidden="true">◎</span>
+          <span aria-hidden="true">◷</span>
         </button>
         <button
           v-if="debugAvailable"
@@ -343,15 +363,10 @@ onBeforeUnmount(() => {
 
     <Transition name="drawer">
       <div v-if="studyOpen" class="study-drawer">
-        <StudyPanel :study="study" />
-        <button
-          class="settings-tab"
-          data-action="open-settings"
-          :class="{ active: settingsOpen }"
-          @click.stop="openSettings"
-        >
-          {{ settingsOpen ? "收起设置" : "设置" }}
-        </button>
+        <!-- One drawer, two pages. The dashboard and settings are never stacked:
+             the 200×324 window has no room for both, and the settings page is
+             now a deliberate destination rather than a footer tab. -->
+        <StudyPanel v-if="!settingsOpen" :study="study" @open-settings="openSettings" />
         <StudySettings v-if="settingsOpen" :study="study" @close="settingsOpen = false" />
       </div>
     </Transition>
