@@ -1,0 +1,49 @@
+{
+  "what": "A real locked session observed mid-development, kept as evidence for the claim that the sensor must read the session state rather than assume Active.",
+  "when": "2026-12-03, while building Day 2",
+  "why": "The lock screen (LockApp.exe) is itself a fullscreen window. Before the sensor queried the session state, a locked machine classified as dnd/fullscreen. The conclusion happened to be right -- nothing accrues either way -- so no result-only test would ever have caught the wrong reason.",
+  "before": {
+    "probe": "--scene-once (WindowsContextSource.session hardcoded to SessionState::Active)",
+    "sample": {
+      "foreground": { "kind": "other", "exe": "LockApp.exe" },
+      "idleMs": 839140,
+      "idleKnown": true,
+      "fullscreen": true,
+      "session": "active"
+    },
+    "verdict": {
+      "scene": "dnd",
+      "reason": "fullscreen",
+      "accruableMs": 0
+    }
+  },
+  "after": {
+    "probe": "--scene-once (session read via WTSQuerySessionInformationW)",
+    "sample": {
+      "foreground": { "kind": "other", "exe": "LockApp.exe" },
+      "idleMs": 1056734,
+      "idleKnown": true,
+      "fullscreen": true,
+      "session": "locked"
+    },
+    "verdict": {
+      "scene": "paused",
+      "reason": "session_inactive",
+      "accruableMs": 0
+    }
+  },
+  "unlocked_again": {
+    "sample": {
+      "foreground": { "kind": "other", "exe": "WorkBuddy-app.exe" },
+      "idleMs": 1937,
+      "idleKnown": true,
+      "fullscreen": false,
+      "session": "active"
+    },
+    "verdict": {
+      "scene": "idle",
+      "reason": "no_qualifying_window",
+      "accruableMs": 0
+    }
+  }
+}

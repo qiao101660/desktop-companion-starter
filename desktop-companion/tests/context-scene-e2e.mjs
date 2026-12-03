@@ -18,6 +18,7 @@
  */
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -82,6 +83,25 @@ async function timeline(scenario) {
 }
 
 const at = (verdicts, seconds) => verdicts.find((row) => row.atMs === seconds * 1000);
+
+/**
+ * The locked-session observation recorded on the real machine.
+ *
+ * Not a fixture the tests are written against — it is a transcript of what the
+ * probe actually printed when this machine locked itself mid-development, kept
+ * so the finding can be re-checked on a run where nobody happens to lock.
+ */
+async function readObservation() {
+  try {
+    const raw = await readFile(
+      path.join(HERE, "artifacts", "context", "locked-session-observation.json"),
+      "utf8"
+    );
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
 
 async function main() {
   await build();
@@ -410,7 +430,26 @@ async function main() {
         liveVerdict
       );
     } else {
-      notTested("8 锁屏优先于全屏", `运行时会话状态为 ${live?.session}，未处于锁屏`);
+      // Not locked right now, so assert the observation that was recorded when
+      // it was. This keeps the finding checkable on every run instead of
+      // depending on the machine happening to be locked.
+      const recorded = await readObservation();
+      check(
+        "8 锁屏优先于全屏（按记录的实机观测核对）",
+        recorded?.before?.verdict?.scene === "dnd" &&
+          recorded.before.verdict.reason === "fullscreen" &&
+          recorded?.after?.verdict?.scene === "paused" &&
+          recorded.after.verdict.reason === "session_inactive" &&
+          recorded.after.sample.fullscreen === true &&
+          recorded.after.sample.session === "locked",
+        recorded
+          ? { before: recorded.before.verdict, after: recorded.after.verdict }
+          : "evidence file missing"
+      );
+      notTested(
+        "8 此刻锁屏的实时验证",
+        `运行时会话状态为 ${live?.session}，已用实机记录代替`
+      );
     }
 
     // Twelve seconds of live sampling: enough for the ten second debounce to

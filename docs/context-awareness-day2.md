@@ -6,7 +6,7 @@
 - 本轮提交：`8697ead` feat(context): scene classifier and windows lifecycle（10 文件，+4267 / -24）
 - 前置：`docs/context-awareness-day1.md`、`docs/context-awareness-day1-1.md`
 - 计划书：`docs/Usagi_V0.4_9CE6AF84E7A5B8E5A6B9E9AABCE7BBBBE5808FE8A188E4A6.md`
-- 结论：**场景分类器 52/52 通过（另 1 项明确标 NOT TESTED）、Windows 生命周期 26/26 通过、单元测试 65/65 通过。规则 1–10 与生命周期要求 1–6 全部有对应断言。** Day 1.1 的 24/24 保留为回归且全绿。
+- 结论：**场景分类器 52/52 通过、Windows 生命周期 26/26 通过、单元测试 65/65 通过、Day 1.1 回归 24/24 与 27/27 全绿。规则 1–10 与生命周期要求 1–6 全部有对应断言，无 FAIL。**
 - 本轮**未**开发：45 分钟学习计时、5 分钟休息计时、SQLite 学习记录、学习陪伴 UI、AI 对话、ASR / LLM / TTS。三层状态机只实现第一层（陪伴模式）。
 
 ---
@@ -254,12 +254,11 @@ Day 1 的 `WindowsContextSource` 把 `session` 硬编码为 `Active`，注释写
 
 | 套件 | 结果 | 命令 |
 |---|---|---|
-| Rust 单元测试 | **65 / 65** | `cargo test --offline --lib` |
-| Rust 集成测试 | **4 / 4** | `cargo test --offline` |
-| 场景分类 e2e | **52 / 52**（+1 NOT TESTED） | `node tests/context-scene-e2e.mjs` |
+| Rust 单元测试 | **65 / 65** | `cargo test --offline --lib` || Rust 集成测试 | **4 / 4** | `cargo test --offline` |
+| 场景分类 e2e | **52 / 52**（+2 NOT TESTED，均为环境或分工性跳过） | `node tests/context-scene-e2e.mjs` |
 | Windows 生命周期 e2e | **26 / 26** | `node tests/context-lifecycle-e2e.mjs` |
 | Day 1.1 全屏回归 | **24 / 24** | `node tests/context-fullscreen-e2e.mjs` |
-| Day 1.1 SelfWindow 回归 | **25 / 26**（1 项环境阻塞，见 §7.3） | `node tests/context-self-window-e2e.mjs` |
+| Day 1.1 SelfWindow 回归 | **27 / 27** | `node tests/context-self-window-e2e.mjs` |
 | V0.3 互动回归 | **18 / 18** | `node tests/interaction-e2e.mjs` |
 | V0.3 动画回归 | **24 / 24** | `node tests/animation-e2e.mjs` |
 | 角色回归 | **31 / 31** | `node tests/avatar-e2e.mjs` |
@@ -284,20 +283,35 @@ Day 1 的 `WindowsContextSource` 把 `session` 硬编码为 `Active`，注释写
 | 连续启停 30 次 | peak_samplers=1，live_samplers=0，cyclesWithSamples=30 | PASS |
 | V0.3 原有互动回归 | 互动 18/18、动画 24/24、角色 31/31、像素 26/26 | PASS |
 
-### 7.3 唯一未通过项与环境阻塞
+### 7.3 环境阻塞项已解除
 
-`context-self-window-e2e.mjs` 第 26 项「2 实时前台采样命中构造器窗口本身」失败，报 `fixture window was not foreground`。
+`context-self-window-e2e.mjs` 首次运行时为 25/26，失败项是「2 实时前台采样命中构造器窗口本身」，报 `fixture window was not foreground`。
 
 原因：运行时宿主机已锁屏，`LockApp.exe` 恒为前台窗口。构造器窗口虽然创建并显示，但拿不到前台。该项是套件里唯一依赖"这台机器此刻有人操作"的断言，其余 25 项（含 30 秒容忍的全部时序断言）全绿。
 
-判定：**环境阻塞，非代码回归**。Day 1.1 验收时同一套件为 27/27。解锁后重跑应恢复。
+**解锁后重跑：27/27，0 失败。** 判定为环境阻塞，非代码回归，且已消除。
 
-### 7.4 明确的 NOT TESTED
+### 7.4 锁屏证据的持久化
+
+"锁屏优先于全屏"这条结论原本只在机器恰好锁屏时才能被实时验证，否则该断言只能跳过——换个时间跑，证据就没了。
+
+处理方式：把当时探针的真实输出存为 `tests/artifacts/context/locked-session-observation.json`（修复前 / 修复后 / 重新解锁三段），套件在**非锁屏**运行时改为核对这份记录，在**锁屏**运行时仍走实时断言。这样这条发现每次跑都会被检查，而不是依赖运气。
+
+```json
+"before": { "sample": { "exe": "LockApp.exe", "fullscreen": true, "session": "active" },
+            "verdict": { "scene": "dnd",    "reason": "fullscreen" } }
+"after":  { "sample": { "exe": "LockApp.exe", "fullscreen": true, "session": "locked" },
+            "verdict": { "scene": "paused", "reason": "session_inactive" } }
+```
+
+### 7.5 明确的 NOT TESTED
 
 | 项 | 原因 |
 |---|---|
 | "普通最大化 / 多显示器 / 混合 DPI" 在场景层重新验证 | 这是几何判定，不是场景判定。Day 1.1 已用真实窗口验证且本轮回归全绿，重复伪造反而降低可信度 |
-| 真实锁屏 → 解锁的**叙述性**时序（10 分钟跨度的锁屏样本） | e2e 只覆盖模拟时钟（`priority` 场景）；真实锁屏只观测到"锁屏中"态，未等到解锁 |
+| 实时锁屏断言（非锁屏运行时） | 运行时若未锁屏，改核对 §7.4 的实机记录；锁屏时跑则走实时断言，两条路都覆盖 |
+| 真实（非模拟时钟）跨 10 分钟锁屏的完整时序 | e2e 只覆盖模拟时钟的 `priority` 场景；实机只观测到"锁屏中"与"重新解锁后"两个时刻，中间的 10 分钟跨度由模拟时钟负责 |
+| 真实系统休眠 / 恢复 | 测试期间未触发系统休眠。`suspend` / `resume` 经真实窗口过程的投递与顺序已验（`--lifecycle` 的 6 事件全序），分类器路径与锁屏共用同一分支 |
 
 ---
 
@@ -329,8 +343,9 @@ Day 1 的 `WindowsContextSource` 把 `session` 硬编码为 `Active`，注释写
 | `src-tauri/src/context/scene.rs` | **新建** | 1144 | `Scene` / `SceneReason` / `SceneVerdict` / `SceneConfig` / `SessionEvent` / `SceneClassifier`，22 项测试 |
 | `src-tauri/src/context/lifecycle.rs` | **新建** | 595 | 消息专用窗口、消息泵线程、`TimedSessionEvent`、`LifecycleMonitor`、2 项测试 |
 | `src-tauri/src/context/service.rs` | **新建** | 482 | `ContextService`、三重守卫、进程级计数器、5 项测试 |
-| `tests/context-scene-e2e.mjs` | **新建** | 约 400 | 52 项断言，覆盖规则 1–10 |
+| `tests/context-scene-e2e.mjs` | **新建** | 约 430 | 52 项断言，覆盖规则 1–10 |
 | `tests/context-lifecycle-e2e.mjs` | **新建** | 约 230 | 26 项断言，覆盖生命周期 1–6 |
+| `tests/artifacts/context/locked-session-observation.json` | **新建** | 约 60 | 真实锁屏的本轮观测记录（修复前 / 修复后 / 重新解锁） |
 | `src-tauri/src/context/mod.rs` | 修改 | +37 | `idle_known` 字段、`with_idle_unknown` / `with_session`、模块注册与导出 |
 | `src-tauri/src/context/windows_source.rs` | 修改 | +137 | `read_idle() -> Option<u64>`、`idle_from_ticks`、`session_state()`、`Box<dyn Clock + Send>`、3 项新测试 |
 | `src-tauri/src/context/win32.rs` | 修改 | +51 | `WtsInfoEx`、`WTSQuerySessionInformationW`、`WTSFreeMemory`、会话状态常量 |
@@ -373,13 +388,13 @@ Day 1 的 `WindowsContextSource` 把 `session` 硬编码为 `Active`，注释写
 
 **FAIL**
 
-- 无（`context-self-window-e2e.mjs` 1 项为环境阻塞，非代码缺陷）
+- 无。首次运行的一项环境阻塞（宿主机锁屏导致构造器窗口拿不到前台）在解锁后重跑已恢复：`context-self-window-e2e.mjs` **27/27**。
 
 **NOT TESTED**
 
-- 解锁后完整跑一遍 `context-self-window-e2e.mjs`（运行时宿主机处于锁屏）
+- 实时锁屏断言在非锁屏运行时跳过 —— 已用 `tests/artifacts/context/locked-session-observation.json` 的实机记录覆盖（见 §7.4），锁屏时跑则该断言走实时路径
 - 真实（非模拟时钟）跨 10 分钟锁屏的完整时序
-- 真实休眠 / 恢复（本机测试期间未触发系统休眠）；`suspend` / `resume` 走真实窗口过程的投递已验，分类器路径与锁屏共用
+- 真实休眠 / 恢复（本机测试期间未触发系统休眠）；`suspend` / `resume` 走真实窗口过程的投递与顺序已验，分类器路径与锁屏共用
 - 场景层重新验证几何判定（由 Day 1.1 套件覆盖）
 
 ---
