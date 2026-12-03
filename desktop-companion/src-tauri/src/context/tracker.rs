@@ -330,15 +330,53 @@ pub struct TrackerSnapshot {
     pub restart_gate: RestartGate,
     /// Set when a round ended, cleared on the next round. Lets the UI show the
     /// summary of what just finished without keeping its own copy.
+    ///
+    /// Display only. It can be `None` while [`Self::finished_rounds`] is not
+    /// empty; that is the normal state of the tick right after a round ended,
+    /// when a new round has already started crediting.
     pub last_round: Option<FinishedRound>,
+    /// Rounds that ended and whose history row is not committed yet.
+    ///
+    /// Kept separate from `last_round` so that persistence never depends on a
+    /// value whose lifetime is tuned for the panel. Ordered oldest first.
+    pub finished_rounds: Vec<FinishedRound>,
 }
 
 /// The summary of a round that ended.
+///
+/// Produced by the tracker in two independent roles, which share this shape but
+/// not their lifetime:
+///
+/// * the *display summary* (`TrackerSnapshot::last_round`) is thrown away as
+///   soon as a new round starts producing credit, so the panel stops showing
+///   the finished round;
+/// * a *completion event* (`TrackerSnapshot::finished_rounds`) is a record the
+///   service still owes the database. It is never dropped by the tracker — only
+///   an explicit acknowledgement removes it — so a slow or failed write cannot
+///   lose it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FinishedRound {
     pub round_id: String,
     pub focus_elapsed_ms: u64,
     pub ended_by: RoundEnd,
+    /// A value that stays the same for every retry of this event and differs
+    /// from every other event, in this process and in any later one.
+    ///
+    /// This is what the history row is keyed on. `round_id` is a per-process
+    /// counter (`round-1`, `round-2`, …) so on its own it would collide across
+    /// restarts; `event_seq` comes from a counter the tracker is handed at
+    /// construction and that the store seeds from its own `meta` table.
+    pub event_seq: u64,
+}
+
+impl FinishedRound {
+    /// The id the history row is stored under.
+    ///
+    /// Both halves are stable: `round_id` names the round for a human reading
+    /// the database, `event_seq` makes it unique across launches.
+    pub fn session_id(&self) -> String {
+        format!("{}-e{}", self.round_id, self.event_seq)
+    }
 }
 
 /// A command from the UI.
@@ -365,6 +403,12 @@ pub enum TrackerCommand {
     /// It moves the current round to its configured target and lets the real
     /// reminder path raise the cue; it never fabricates a snapshot.
     DebugForceBreakDue,
+    /// Forget every completion event that has not been written yet.
+    ///
+    /// Only "clear the study log" sends this. The user asked for an empty log,
+    /// so a round that was still queued would otherwise be written on the next
+    /// tick and quietly bring a slice of the old total back.
+    DiscardPendingRounds,
 }
 
 /// The study clock.
@@ -398,16 +442,25 @@ pub struct StudyTracker {
     /// Breaks that ran their full length. A break cut short is not a completed
     /// break: that is `RoundEnd::BreakSkipped`.
     completed_breaks: u32,
+    /// Set when a round ended, cleared when a new round starts producing credit.
+    /// This is the *display* channel only. Nothing that has to be persisted reads
+    /// it: a new round may begin in the same tick that ended the previous one, and
+    /// a consumer of the display summary would then miss that round entirely.
     last_round: Option<FinishedRound>,
-    /// Set when a round just ended within the current tick and its summary has
-    /// not been dropped yet.
+    /// Rounds that ended and have not been acknowledged yet.
     ///
-    /// A command that ends a round (`FinishRound`, `SkipBreak`, `AcceptBreak`
-    /// past its length) runs at the top of the sampler tick, and the sample that
-    /// follows it in the *same* tick may already open the next round and credit
-    /// it. Without this flag that sample would erase the summary before the
-    /// observer ever saw it, and the round would be counted but never persisted.
-    summary_pending: bool,
+    /// A queue, not a single slot: two rounds can complete before the writer
+    /// gets a turn (a `FinishRound` command and a break that ran out on the very
+    /// next sample), and a single slot would silently keep only the last one.
+    /// Entries leave the queue for exactly one reason — [`Self::acknowledge`],
+    /// which the caller invokes after the row is committed. Nothing in
+    /// `begin_round`, `finish_round`, `observe` or `snapshot` removes them, so a
+    /// new round starting can never discard what an old one still owes.
+    pending_rounds: Vec<FinishedRound>,
+    /// Source of [`FinishedRound::event_seq`]. Seeded from the history store's
+    /// persisted serial so a value handed out by this process can never equal
+    /// one handed out by a previous one.
+    next_event_seq: u64,
     /// Whether automatic rounds may open. See [`RestartGate`].
     gate: RestartGate,
     /// Set once the classifier has confirmed a stable non-study foreground since
@@ -426,6 +479,16 @@ pub struct StudyTracker {
 
 impl StudyTracker {
     pub fn new(config: TrackerConfig) -> Self {
+        Self::with_event_serial(config, 1)
+    }
+
+    /// Build a tracker whose completion events start numbering at `first_event_seq`.
+    ///
+    /// The service passes the history store's persisted serial here. A tracker
+    /// built by `new` starts at one, which is right for a test and for a run with
+    /// persistence disabled; a real launch must pass the store's value, or the
+    /// first round of this launch would reuse the id of one from a previous one.
+    pub fn with_event_serial(config: TrackerConfig, first_event_seq: u64) -> Self {
         Self {
             config,
             state: TimerState::Stopped,
@@ -443,7 +506,8 @@ impl StudyTracker {
             completed_sessions: 0,
             completed_breaks: 0,
             last_round: None,
-            summary_pending: false,
+            pending_rounds: Vec::new(),
+            next_event_seq: first_event_seq.max(1),
             gate: RestartGate::Open,
             departed: false,
             last_credit_at_ms: None,
@@ -520,14 +584,18 @@ impl StudyTracker {
             if !duplicate && self.state.accepts_study_credit() {
                 self.focus_elapsed_ms = self.focus_elapsed_ms.saturating_add(credit);
                 self.last_credit_at_ms = Some(input.at_ms);
-                // The previous round's summary is dropped only once a *new*
-                // round has produced credit. Keep it when this tick is the one
-                // that ended a round: the command that ended it runs earlier in
-                // the tick and the observer has not been handed the summary yet.
-                if !self.summary_pending {
-                    self.last_round = None;
-                }
-                self.summary_pending = false;
+                // Clear the *display* summary only. Doing it here — on the first
+                // sample that credits a round, rather than when the round opened —
+                // keeps the finished round readable through the tick that ended it
+                // and through any empty round opened in that same tick.
+                //
+                // This line no longer has anything to do with persistence: the
+                // round that just ended is already in `pending_rounds`, which
+                // nothing on this path touches. That separation is what makes the
+                // "same tick ends one round and starts the next" case correct by
+                // construction instead of by a flag that has to be reset in the
+                // right order.
+                self.last_round = None;
             }
         }
 
@@ -543,12 +611,8 @@ impl StudyTracker {
                 }
             }
         } else if credit > 0 && self.state == TimerState::Running {
-            // Nothing to do: the credit block above already decided whether the
-            // previous round's summary may be dropped, and it has to be the one
-            // place that decides. Clearing here as well would undo the
-            // "keep it for one more tick" decision it just made — that is the
-            // bug that made rounds ended by `SkipBreak` count but never reach
-            // the database.
+            // Nothing to do: the credit block above is the one place that decides
+            // whether the previous round's display summary may be dropped.
         }
 
         // A round only exists if it has been started or if study was credited.
@@ -733,6 +797,14 @@ impl StudyTracker {
                 }
                 None
             }
+            TrackerCommand::DiscardPendingRounds => {
+                // The display summary is not touched: the panel is still showing
+                // the round the user just finished, and that is correct. Only
+                // the unwritten rows go, because the log they belong to was
+                // emptied on purpose.
+                self.pending_rounds.clear();
+                None
+            }
             TrackerCommand::DebugForceBreakDue => {
                 if self.state.has_round() && self.state != TimerState::OnBreak {
                     self.focus_elapsed_ms = self.focus_elapsed_ms.max(self.config.focus_ms());
@@ -777,7 +849,40 @@ impl StudyTracker {
             completed_breaks: self.completed_breaks,
             restart_gate: self.gate,
             last_round: self.last_round.clone(),
+            finished_rounds: self.pending_rounds.clone(),
         }
+    }
+
+    /// Rounds that ended and whose row is not in the database yet.
+    ///
+    /// The service reads this every tick and tries to write each entry; on
+    /// success it calls [`Self::acknowledge`] with the same `event_seq`. An entry
+    /// that failed stays here and is retried on the next tick, which is the whole
+    /// point of the queue.
+    pub fn finished_rounds(&self) -> &[FinishedRound] {
+        &self.pending_rounds
+    }
+
+    /// Mark one completion event as durable.
+    ///
+    /// Called only after the row committed. Idempotent, and tolerant of an id it
+    /// does not know (a double acknowledgement, or a clear-history that emptied
+    /// the queue first), because a writer that acknowledged twice must not be
+    /// able to panic a sampler thread.
+    pub fn acknowledge(&mut self, event_seq: u64) -> bool {
+        let before = self.pending_rounds.len();
+        self.pending_rounds.retain(|round| round.event_seq != event_seq);
+        self.pending_rounds.len() != before
+    }
+
+    /// Drop every unacknowledged completion event.
+    ///
+    /// Only "clear the study log" uses this: the user asked for the log to be
+    /// emptied, so rounds that were still waiting to be written must not
+    /// resurrect themselves afterwards. Returns what was dropped, so the caller
+    /// can report how much it discarded.
+    pub fn discard_pending(&mut self) -> Vec<FinishedRound> {
+        std::mem::take(&mut self.pending_rounds)
     }
 
     pub fn config(&self) -> TrackerConfig {
@@ -867,25 +972,31 @@ impl StudyTracker {
         // sample allowed to credit, and seeding it would make the duplicate
         // check reject exactly that one.
         self.last_credit_at_ms = None;
-        // The previous round's summary survives the start of this one and is
-        // cleared by the first credited sample instead (see `observe`), so a
-        // freshly started but still empty round never erases what the user just
-        // finished reading. `summary_pending` is deliberately *not* reset here:
-        // opening a round happens inside the same tick that ended the previous
-        // one (command → sample → observe), and clearing it here would drop the
-        // summary before the observer had a chance to persist it.
+        // The previous round's *display* summary survives the start of this one
+        // and is cleared by the first credited sample instead (see `observe`).
+        //
+        // `pending_rounds` is not touched here, deliberately. Starting a round is
+        // the one event most likely to happen while an older round is still
+        // unwritten, so this is exactly the place where clearing it would lose a
+        // session.
         let _ = at_ms;
         self.departed = false;
     }
 
     fn finish_round(&mut self, ended_by: RoundEnd) {
         if let Some(round_id) = self.round_id.clone() {
-            self.last_round = Some(FinishedRound {
+            let event_seq = self.next_event_seq;
+            self.next_event_seq += 1;
+            let finished = FinishedRound {
                 round_id,
                 focus_elapsed_ms: self.focus_elapsed_ms,
                 ended_by,
-            });
-            self.summary_pending = true;
+                event_seq,
+            };
+            // Two channels, one source. The display copy is dropped by the next
+            // credited sample; the queued copy waits for an acknowledgement.
+            self.last_round = Some(finished.clone());
+            self.pending_rounds.push(finished);
             // Counted by kind, and only when a round actually existed. A second
             // `FinishRound` with nothing open is a no-op, not a second session.
             //

@@ -74,6 +74,18 @@ function setMode(mode: UsagiMode) {
   engine.value?.setMode(mode);
 }
 
+/**
+ * The mode `setMode` last stored.
+ *
+ * Exposed so the study layer can avoid re-issuing a mode that is already
+ * current: repeating `setMode("sleepy")` re-triggers the Sleep clip, and
+ * repeating `setMode("idle")` restarts the Idle loop. Callers that only want
+ * "make sure it is not slumped" need to read before writing.
+ */
+function getMode(): UsagiMode | null {
+  return engine.value?.getMode() ?? null;
+}
+
 function getInfo(): UsagiAvatarInfo | null {
   return engine.value?.getInfo() ?? null;
 }
@@ -118,6 +130,7 @@ function getInteractionState() {
 defineExpose({
   loadModel,
   setMode,
+  getMode,
   getInfo,
   setSpeaking,
   setOutline,

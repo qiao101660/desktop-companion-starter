@@ -186,35 +186,65 @@ impl StudyHistory {
         let _ = conn.pragma_update(None, "journal_mode", "WAL");
         let _ = conn.pragma_update(None, "synchronous", "NORMAL");
         conn.execute_batch(SCHEMA).map_err(|_| HistoryError::QueryFailed)?;
-        Ok(Self { conn })
+        let mut store = Self { conn };
+        // A file written before `meta.round_serial` existed carries ids but no
+        // counter. Seed the counter to the highest id already present, so the
+        // *next* id handed out is that value plus one and cannot collide.
+        let floor = store.highest_round_suffix()?;
+        store.adopt_serial_floor(floor)?;
+        Ok(store)
     }
 
-    /// Insert one finished round.
+    /// Insert one finished round, in an explicit transaction.
     ///
     /// `session_id` is the primary key, so a duplicate insert is ignored rather
     /// than counted twice. That is the database half of "no duplicate
     /// statistics": the tracker already refuses to end a round twice, and this
     /// makes the guarantee survive a retry.
+    ///
+    /// The write runs inside `BEGIN IMMEDIATE … COMMIT` rather than as a bare
+    /// autocommit statement. The caller acknowledges the round — drops it from
+    /// the pending queue — only on `Ok`, and the acknowledgement has to mean
+    /// "durable", not "the driver accepted the statement". An immediate
+    /// transaction also takes the write lock up front, so a second connection
+    /// cannot slip a competing write between this statement and its commit.
+    ///
+    /// `Ok(false)` means the row was already there: the insert was accepted and
+    /// committed, there was simply nothing new to add. That is a success as far
+    /// as the queue is concerned, and it is why a retry after a write that
+    /// actually landed is not reported as a loss.
     pub fn record(&mut self, record: &RoundRecord) -> Result<bool, HistoryError> {
         let stored = record.to_stored();
-        let inserted = self
-            .conn
-            .execute(
-                "INSERT OR IGNORE INTO rounds
-                   (session_id, local_day, started_at_ms, ended_at_ms,
-                    focus_duration_ms, completed_reason, application)
-                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-                params![
-                    stored.session_id,
-                    record.local_day,
-                    stored.started_at_ms,
-                    stored.ended_at_ms,
-                    stored.focus_duration_ms,
-                    stored.completed_reason,
-                    stored.application,
-                ],
-            )
+        self.conn
+            .execute_batch("BEGIN IMMEDIATE")
             .map_err(|_| HistoryError::QueryFailed)?;
+        let inserted = match self.conn.execute(
+            "INSERT OR IGNORE INTO rounds
+               (session_id, local_day, started_at_ms, ended_at_ms,
+                focus_duration_ms, completed_reason, application)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            params![
+                stored.session_id,
+                record.local_day,
+                stored.started_at_ms,
+                stored.ended_at_ms,
+                stored.focus_duration_ms,
+                stored.completed_reason,
+                stored.application,
+            ],
+        ) {
+            Ok(rows) => rows,
+            Err(_) => {
+                // Leave no transaction behind: a half-open write lock would
+                // turn every later retry into "database is locked".
+                let _ = self.conn.execute_batch("ROLLBACK");
+                return Err(HistoryError::QueryFailed);
+            }
+        };
+        if self.conn.execute_batch("COMMIT").is_err() {
+            let _ = self.conn.execute_batch("ROLLBACK");
+            return Err(HistoryError::QueryFailed);
+        }
         Ok(inserted > 0)
     }
 
@@ -310,6 +340,90 @@ impl StudyHistory {
             })
             .map(|count| count as u32)
             .map_err(|_| HistoryError::QueryFailed)
+    }
+
+    /// Take the next session serial, and persist it before handing it out.
+    ///
+    /// This is what makes a `session_id` unique across *restarts*. The tracker's
+    /// own round counter (`round-1`, `round-2`, …) restarts at one in every new
+    /// process, so two launches would both write a row called `round-1` and the
+    /// primary key would silently swallow the second one as a "duplicate". The
+    /// serial lives in the `meta` table instead: it is bumped and committed
+    /// before the value is returned, and `StudyHistory::open` seeds it past any
+    /// id that is already on disk.
+    ///
+    /// The read-modify-write is one statement, so two connections on the same
+    /// file cannot both read 7 and both return 8.
+    pub fn next_session_serial(&mut self) -> Result<u64, HistoryError> {
+        let mut out = 0u64;
+        self.conn
+            .query_row(
+                "INSERT INTO meta (key, value) VALUES ('round_serial', '1')
+                 ON CONFLICT(key) DO UPDATE SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT)
+                 RETURNING CAST(value AS INTEGER)",
+                [],
+                |row| row.get::<_, i64>(0),
+            )
+            .map(|value| {
+                out = value.max(1) as u64;
+            })
+            .map_err(|_| HistoryError::QueryFailed)?;
+        Ok(out)
+    }
+
+    /// The serial the store will hand out next. For tests and diagnostics.
+    pub fn current_session_serial(&self) -> Result<u64, HistoryError> {
+        self.conn
+            .query_row(
+                "SELECT CAST(value AS INTEGER) FROM meta WHERE key = 'round_serial'",
+                [],
+                |row| row.get::<_, i64>(0),
+            )
+            .optional()
+            .map_err(|_| HistoryError::QueryFailed)
+            .map(|value| value.unwrap_or(0).max(0) as u64)
+    }
+
+    /// Raise the stored serial so that `floor` is the smallest id still free.
+    ///
+    /// Called once at open: a database written by an older build has ids in it
+    /// but no `round_serial` row, and starting that counter at zero would hand
+    /// out `round-1` again over a row that is already there.
+    fn adopt_serial_floor(&mut self, floor: u64) -> Result<(), HistoryError> {
+        if floor == 0 {
+            return Ok(());
+        }
+        self.conn
+            .execute(
+                "INSERT INTO meta (key, value) VALUES ('round_serial', ?1)
+                 ON CONFLICT(key) DO UPDATE SET value = ?1
+                  WHERE CAST(value AS INTEGER) < ?1",
+                params![floor.to_string()],
+            )
+            .map_err(|_| HistoryError::QueryFailed)?;
+        Ok(())
+    }
+
+    /// The largest `round-N` id already on disk, if the table holds one.
+    ///
+    /// Only the plain `round-<n>` shape is counted. A hand-written or future id
+    /// with a different shape is left to the primary key to deduplicate.
+    fn highest_round_suffix(&self) -> Result<u64, HistoryError> {
+        self.conn
+            .query_row(
+                "SELECT session_id FROM rounds
+                  WHERE session_id GLOB 'round-[0-9]*'
+                  ORDER BY CAST(SUBSTR(session_id, 7) AS INTEGER) DESC
+                  LIMIT 1",
+                [],
+                |row| row.get::<_, String>(0),
+            )
+            .optional()
+            .map_err(|_| HistoryError::QueryFailed)
+            .map(|id| {
+                id.and_then(|id| id.strip_prefix("round-").and_then(|n| n.parse().ok()))
+                    .unwrap_or(0)
+            })
     }
 
     /// The first round the store knows about, for the "started at" clock in the

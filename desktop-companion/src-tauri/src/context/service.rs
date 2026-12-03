@@ -122,9 +122,23 @@ struct Shared {
     /// Cues the tracker has raised, waiting to be shown. Bounded; the consumer
     /// drains this each frame.
     cues: Mutex<Vec<TimedCue>>,
+    /// Completion-event ids the writer has committed, waiting for the sampler to
+    /// acknowledge them against the tracker.
+    ///
+    /// The tracker is owned by the sampler thread, so an id cannot be removed
+    /// from its queue by the thread that wrote the row. It goes through this
+    /// queue instead and is applied at the top of the next tick.
+    pending_acks: Mutex<Vec<u64>>,
     config: SceneConfig,
     tracker_config: TrackerConfig,
     interval: Duration,
+    /// The number the tracker's first completion event should carry.
+    ///
+    /// Comes from the history store's persisted serial, so an id is never reused
+    /// across launches. One here is right for the probe and for the tests, which
+    /// start from an empty store every run. Atomic because the sampler reads it
+    /// after `start` has handed `Shared` to the thread.
+    first_event_seq: AtomicU64,
 }
 
 impl Shared {
@@ -162,6 +176,22 @@ impl Shared {
                 guard.remove(0);
             }
             guard.push(TimedCue { cue, at_ms });
+        }
+    }
+
+    /// Queue a committed completion event for acknowledgement.
+    fn push_acks(&self, ids: Vec<u64>) {
+        if ids.is_empty() {
+            return;
+        }
+        if let Ok(mut guard) = self.pending_acks.lock() {
+            // Bounded for the same reason `cues` is: a consumer that stops
+            // draining must not turn this into a leak. Duplicates are harmless —
+            // acknowledging an id twice is a no-op — so clearing is safe.
+            if guard.len() > 256 {
+                guard.clear();
+            }
+            guard.extend(ids);
         }
     }
 }
@@ -206,9 +236,11 @@ impl ContextService {
                 pending_events: Mutex::new(Vec::new()),
                 pending_commands: Mutex::new(Vec::new()),
                 cues: Mutex::new(Vec::new()),
+                pending_acks: Mutex::new(Vec::new()),
                 config,
                 tracker_config,
                 interval,
+                first_event_seq: AtomicU64::new(1),
             }),
             sampler: None,
             observer: None,
@@ -223,6 +255,28 @@ impl ContextService {
     /// callback it uses, and replacing it mid-run would silently drop ticks.
     pub fn set_observer(&mut self, observer: Box<dyn Fn(&ServiceSnapshot) + Send>) {
         self.observer = Some(observer);
+    }
+
+    /// Seed the tracker's completion-event numbering.
+    ///
+    /// Must be called before `start`, like `set_observer`: the tracker is built
+    /// once, on the sampler thread, from what this struct holds at that moment.
+    /// The one caller is `AwarenessState`, which passes the history store's
+    /// persisted serial so an event id is unique across restarts.
+    pub fn set_event_serial(&mut self, first_event_seq: u64) {
+        self.shared
+            .first_event_seq
+            .store(first_event_seq.max(1), Ordering::SeqCst);
+    }
+
+    /// A handle the observer can use to acknowledge committed completion events.
+    ///
+    /// Returned as a closure rather than exposing `Shared` so the writer cannot
+    /// touch anything else: the only thing the observer thread is allowed to do
+    /// to the tracker is say "these ids are durable".
+    pub fn ack_sink(&self) -> Box<dyn Fn(Vec<u64>) + Send> {
+        let shared = self.shared.clone();
+        Box::new(move |ids: Vec<u64>| shared.push_acks(ids))
     }
 
     /// Send a command to the study tracker.
@@ -312,7 +366,8 @@ impl ContextService {
 
         let shared = self.shared.clone();
         let mut classifier = SceneClassifier::new(shared.config);
-        let mut tracker = StudyTracker::new(shared.tracker_config);
+        let first_event_seq = shared.first_event_seq.load(Ordering::SeqCst);
+        let mut tracker = StudyTracker::with_event_serial(shared.tracker_config, first_event_seq);
         let mut source = source;
         let observer = self.observer.take();
 
@@ -374,6 +429,24 @@ impl ContextService {
                         shared.push_cue(cue.clone(), verdict.at_ms);
                         tick_cues.push(TimedCue { cue, at_ms: verdict.at_ms });
                     }
+
+                    // Acknowledgements for rounds whose row committed on this
+                    // tick. Read *after* `observe`, because the observer that
+                    // writes the rows has just run on the previous tick's
+                    // callback and its verdict became visible here.
+                    //
+                    // Applied after `snapshot()` below would be one tick too
+                    // late for the queue to shrink before a caller reads it, so
+                    // it is applied right here, before the snapshot is taken.
+                    let acks: Vec<u64> = shared
+                        .pending_acks
+                        .lock()
+                        .map(|mut guard| std::mem::take(&mut *guard))
+                        .unwrap_or_default();
+                    for id in acks {
+                        tracker.acknowledge(id);
+                    }
+
                     let timer = tracker.snapshot();
 
                     TOTAL_SAMPLES.fetch_add(1, Ordering::SeqCst);

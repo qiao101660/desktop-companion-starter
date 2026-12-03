@@ -116,9 +116,6 @@ struct Inner {
     settings_note: Mutex<Option<String>>,
     /// A history failure, reported until the next successful write.
     history_note: Mutex<Option<String>>,
-    /// Fingerprint of the last (round_id, ended) pair recorded. Guards against
-    /// recording the same end twice if a snapshot is rebuilt.
-    last_recorded: Mutex<Option<(String, u64)>>,
     /// When the current round started, on the wall clock. Set by the sampler when
     /// a round opens.
     round_started_at_unix: Mutex<Option<(String, i64)>>,
@@ -131,6 +128,21 @@ struct Inner {
 }
 
 impl Inner {
+    /// The serial the tracker should start numbering completion events from.
+    ///
+    /// Reads it from the store, which persists it: the value returned here is
+    /// already committed, so a crash right after this call still leaves the next
+    /// launch starting past it.
+    ///
+    /// `None` means there is no store or it cannot be written. The caller then
+    /// leaves the tracker at its default, which is one: with no persistence the
+    /// ids only have to be unique within the process, and they are.
+    fn take_event_serial(&self) -> Option<u64> {
+        let mut guard = self.history.lock().ok()?;
+        let history = guard.as_mut()?;
+        history.next_session_serial().ok()
+    }
+
     fn counters(&self) -> AwarenessCounters {
         self.counters
             .lock()
@@ -221,7 +233,6 @@ impl AwarenessState {
                 local_day: Mutex::new(String::new()),
                 settings_note: Mutex::new(note),
                 history_note: Mutex::new(None),
-                last_recorded: Mutex::new(None),
                 round_started_at_unix: Mutex::new(None),
                 round_app: Mutex::new(None),
                 history: Mutex::new(history),
@@ -347,6 +358,15 @@ impl AwarenessState {
         }
     }
 
+    /// The serial the tracker should start numbering completion events from.
+    ///
+    /// Takes one from the store, which persists it before returning. That is
+    /// deliberate: the value is consumed before the first round exists, so a
+    /// crash between the two still leaves the next launch starting past it.
+    fn next_event_serial(&self) -> Option<u64> {
+        self.inner.take_event_serial()
+    }
+
     /// Start with an injected source. The mock and the tests use this.
     pub fn ensure_started_with(&self, mut source: Box<dyn super::ContextSource + Send>) {
         let config = self.config();
@@ -372,19 +392,38 @@ impl AwarenessState {
             config.tracker_config(),
             self.poll_interval,
         );
+        // Seed the tracker's event numbering from the store, so this launch can
+        // never hand out an id a previous launch already used. Taking a serial
+        // here also persists it, which is what makes the guarantee hold even if
+        // the process is killed before the first round ends.
+        if let Some(serial) = self.next_event_serial() {
+            service.set_event_serial(serial);
+        }
         // Two observers would be one too many: the service takes exactly one.
         // The state's own bookkeeping runs first (it fills `latest`), and the
         // caller's sink runs second, reading that filled state.
         let shared = self.inner.clone();
         let wall_clock = self.wall_clock.clone();
         let local_day_fn = self.local_day_fn.clone();
+        // The service owns the tracker, so the acknowledgement queue belongs to
+        // it too. Taking the handle before installing the observer keeps the
+        // observer from having to reach back into `service` while the service is
+        // running the callback.
+        let acks_sink = Some(service.ack_sink());
         let external = self
             .pending_observer
             .lock()
             .ok()
             .and_then(|mut guard| guard.take());
         service.set_observer(Box::new(move |snapshot: &ServiceSnapshot| {
-            on_sample(&shared, snapshot, &wall_clock, &local_day_fn);
+            let acks = on_sample(&shared, snapshot, &wall_clock, &local_day_fn);
+            // Hand the acknowledgements to the service, which owns the tracker.
+            // It applies them at the top of the next tick; until then the round
+            // is in both the queue and the database, which is the harmless
+            // direction to be wrong in.
+            if let Some(push) = acks_sink.as_ref() {
+                push(acks);
+            }
             if let Some(observer) = external.as_ref() {
                 observer(snapshot);
             }
@@ -583,7 +622,12 @@ impl AwarenessState {
         // back a few minutes later.
         if let Ok(guard) = self.service.lock() {
             if let Some(service) = guard.as_ref() {
-                service.send(TrackerCommand::FinishRound, (self.command_clock)());
+                let at_ms = (self.command_clock)();
+                service.send(TrackerCommand::FinishRound, at_ms);
+                // `FinishRound` puts the round it closed on the pending queue.
+                // Both commands are drained in order on the same tick, so this
+                // drops that round too — which is what "clear" means.
+                service.send(TrackerCommand::DiscardPendingRounds, at_ms);
             }
         }
 
@@ -609,9 +653,6 @@ impl AwarenessState {
             };
         }
         let _ = cleared;
-        if let Ok(mut guard) = self.inner.last_recorded.lock() {
-            *guard = None;
-        }
         // Drop the cached snapshot so the next one rebuilds `today` from the now
         // empty database rather than serving the stale total.
         if let Ok(mut guard) = self.inner.latest.lock() {
@@ -703,12 +744,15 @@ pub enum UiCommand {
 /// This is where the three layers meet in one direction only: the service
 /// reports what it has, this function decides what the panel sees and what the
 /// history records. Nothing here reads the desktop.
+///
+/// Returns the completion-event ids whose row is now committed, for the service
+/// to acknowledge against the tracker. Empty on almost every tick.
 fn on_sample(
     inner: &Arc<Inner>,
     service_snapshot: &ServiceSnapshot,
     wall_clock: &Arc<dyn Fn() -> i64 + Send + Sync>,
     local_day_fn: &Arc<dyn Fn() -> String + Send + Sync>,
-) {
+) -> Vec<u64> {
     let config = inner
         .config
         .lock()
@@ -722,10 +766,10 @@ fn on_sample(
     }
 
     let Some(timer) = service_snapshot.timer.as_ref() else {
-        return;
+        return Vec::new();
     };
 
-    record_if_finished(inner, &config, timer, &day, wall_now);
+    let acknowledged = record_if_finished(inner, &config, timer, &day, wall_now);
     track_round_context(inner, &service_snapshot.verdict, timer, wall_now);
 
     // Cues the tracker raised. The service queues them too; this is the path the
@@ -786,6 +830,8 @@ fn on_sample(
         snapshot.stream_id = stream;
         *guard = Some(snapshot);
     }
+
+    acknowledged
 }
 
 /// Note when the current round started, and which app it belongs to.
@@ -823,80 +869,107 @@ fn track_round_context(
     }
 }
 
-/// Write a round to the history when it has just ended.
+/// Write every finished round the tracker is still holding, then acknowledge it.
 ///
-/// Runs on every tick, so it must be a no-op when nothing ended. It is guarded
-/// twice: `last_round` is only present for one round, and `last_recorded` holds
-/// the (id, ended_at) pair so a rebuilt snapshot cannot write the same end twice.
+/// Runs on every tick and is a no-op when the queue is empty.
+///
+/// The contract with the tracker is deliberately one-directional: this function
+/// never constructs the set of rounds to write from anything except
+/// `timer.finished_rounds`, and it only calls `acknowledge` after
+/// `StudyHistory::record` returned `Ok`. Everything else follows from that:
+///
+/// * a round that ends while another is still unwritten is written on the same
+///   tick, in order, because both are in the queue;
+/// * a write that fails leaves its entry in the queue, so the next tick retries
+///   it — there is no separate "retry list" to keep in sync;
+/// * a write that succeeds but was already there (`Ok(false)`) is acknowledged
+///   too: the row exists, which is all the acknowledgement means.
+///
+/// The acknowledgement has to travel back into the tracker, which lives on the
+/// sampler thread, so the queue handed to this function is a snapshot and the
+/// outcome is returned as a list of ids for the caller to apply.
 fn record_if_finished(
     inner: &Arc<Inner>,
     config: &AwarenessConfig,
     timer: &TrackerSnapshot,
     day: &str,
     wall_now: i64,
-) {
-    let Some(round) = timer.last_round.as_ref() else {
-        return;
-    };
-    let key = (round.round_id.clone(), timer.completed_sessions as u64);
-    {
-        let mut guard = match inner.last_recorded.lock() {
-            Ok(guard) => guard,
-            Err(poisoned) => poisoned.into_inner(),
-        };
-        if guard.as_ref() == Some(&key) {
-            return;
-        }
-        *guard = Some(key);
+) -> Vec<u64> {
+    let mut acknowledged = Vec::new();
+    if timer.finished_rounds.is_empty() {
+        return acknowledged;
     }
 
-    let started_at = inner
-        .round_started_at_unix
-        .lock()
-        .ok()
-        .and_then(|guard| guard.clone())
-        .filter(|(id, _)| *id == round.round_id)
-        .map(|(_, at)| at)
-        // A round that ended before it was ever seen starting: treat its start as
-        // its end, so the duration column is never negative.
-        .unwrap_or(wall_now);
-    let application = inner
-        .round_app
-        .lock()
-        .ok()
-        .and_then(|guard| guard.as_ref().map(|app| app.id().to_string()));
-
-    let record = RoundRecord {
-        session_id: round.round_id.clone(),        started_at_ms: started_at,
-        ended_at_ms: wall_now,
-        focus_duration_ms: round.focus_elapsed_ms as i64,
-        ended_by: round.ended_by,
-        application: if config.enabled { application } else { None },
-        local_day: day.to_string(),
+    let started_at_for = |round_id: &str| -> i64 {
+        inner
+            .round_started_at_unix
+            .lock()
+            .ok()
+            .and_then(|guard| guard.clone())
+            .filter(|(id, _)| id == round_id)
+            .map(|(_, at)| at)
+            // A round that ended before it was ever seen starting: treat its
+            // start as its end, so the duration column is never negative.
+            .unwrap_or(wall_now)
+    };
+    let application = if config.enabled {
+        inner
+            .round_app
+            .lock()
+            .ok()
+            .and_then(|guard| guard.as_ref().map(|app| app.id().to_string()))
+    } else {
+        None
     };
 
-    let mut wrote = None;
-    if let Ok(mut guard) = inner.history.lock() {
-        if let Some(history) = guard.as_mut() {
-            match history.record(&record) {
-                Ok(true) => wrote = Some(true),
-                Ok(false) => wrote = Some(false),                Err(error) => {
-                    if let Ok(mut note) = inner.history_note.lock() {
-                        *note = Some(error.code().to_string());
-                    }
-                    return;
-                }
+    let mut guard = match inner.history.lock() {
+        Ok(guard) => guard,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    let Some(history) = guard.as_mut() else {
+        // No store at all: nothing can be written, so nothing is acknowledged.
+        // The queue keeps growing, which is the honest state — and `health_of`
+        // reports the degraded note that explains it.
+        return acknowledged;
+    };
+
+    let mut failure: Option<HistoryError> = None;
+    for round in &timer.finished_rounds {
+        let record = RoundRecord {
+            session_id: round.session_id(),
+            started_at_ms: started_at_for(&round.round_id),
+            ended_at_ms: wall_now,
+            focus_duration_ms: round.focus_elapsed_ms as i64,
+            ended_by: round.ended_by,
+            application: application.clone(),
+            local_day: day.to_string(),
+        };
+        match history.record(&record) {
+            // Committed, whether or not it was new. Both mean "the row is there".
+            Ok(true) => {
+                acknowledged.push(round.event_seq);
+                inner.bump(|counters| counters.rounds_recorded += 1);
+            }
+            Ok(false) => {
+                acknowledged.push(round.event_seq);
+                inner.bump(|counters| counters.rounds_duplicate += 1);
+            }
+            Err(error) => {
+                // Leave this round *and every later one* in the queue: writing
+                // them out of order would not be wrong, but stopping here keeps
+                // the retry order the same as the completion order, which makes
+                // a log of a failing store readable.
+                failure = Some(error);
+                break;
             }
         }
     }
+    drop(guard);
+
     if let Ok(mut note) = inner.history_note.lock() {
-        *note = None;
+        *note = failure.map(|error| error.code().to_string());
     }
-    inner.bump(|counters| match wrote {
-        Some(true) => counters.rounds_recorded += 1,
-        Some(false) => counters.rounds_duplicate += 1,
-        None => {}
-    });
+    acknowledged
 }
 
 fn health_of(inner: &Arc<Inner>, config: &AwarenessConfig) -> (Health, Option<String>) {
@@ -993,7 +1066,6 @@ mod tests {
             local_day: Mutex::new(String::new()),
             settings_note: Mutex::new(None),
             history_note: Mutex::new(None),
-            last_recorded: Mutex::new(None),
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
@@ -1014,7 +1086,6 @@ mod tests {
             local_day: Mutex::new(String::new()),
             settings_note: Mutex::new(None),
             history_note: Mutex::new(None),
-            last_recorded: Mutex::new(None),
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
@@ -1038,7 +1109,6 @@ mod tests {
             local_day: Mutex::new(String::new()),
             settings_note: Mutex::new(Some("settings_recovered".to_string())),
             history_note: Mutex::new(None),
-            last_recorded: Mutex::new(None),
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
@@ -1063,7 +1133,6 @@ mod tests {
             local_day: Mutex::new(String::new()),
             settings_note: Mutex::new(None),
             history_note: Mutex::new(None),
-            last_recorded: Mutex::new(None),
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),

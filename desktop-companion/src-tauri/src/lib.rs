@@ -38,23 +38,68 @@ fn profile_dir() -> Option<std::path::PathBuf> {
         .find_map(|arg| arg.strip_prefix("--profile-dir=").map(std::path::PathBuf::from))
 }
 
-/// Extra Chromium switches that keep the WebView2 browser process alive here.
+/// Chromium switches the app always passes.
 ///
-/// Without them the browser starts, logs
-/// `FATAL:...gpu_data_manager_impl_private.cc:404: GPU process isn't usable.
-/// Goodbye.` and dies within ~0.5 s, so the window shows a blank white panel and
-/// every `awareness:state` event is delivered to a document that no longer
-/// exists. Two independent switches each fix it (measured: 14/14 samples alive
-/// at 500 ms intervals versus 0/14 without):
+/// These disable three Edge-only browser UI overlays (the ellipsis menu, the PDF
+/// toolbar and SmartScreen's page overlay). None of them is a GPU or sandbox
+/// switch, and none of them narrows isolation: they hide furniture the app does
+/// not want in a 200×324 borderless panel.
+const BASE_FLAGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection";
+
+/// The GPU-sandbox workaround, opt-in only.
 ///
-/// * `--no-sandbox` — no sandboxed GPU/renderer child is spawned at all.
-/// * `--disable-gpu-sandbox` — keeps the GPU process but drops its sandbox,
-///   which is the part that was failing to launch.
-/// * `--in-process-gpu` — the GPU thread runs inside the browser process.
+/// History, so the next person does not have to rediscover it. On this machine
+/// the stock configuration starts a WebView2 whose browser process stays up but
+/// never navigates: `/json/list` reports `"url": ""`, no renderer child is
+/// spawned, and the panel is a white rectangle that receives no `awareness:state`
+/// event. The switch matrix below was re-measured for this round using *page
+/// load* rather than process liveness — see `docs/webview2-diagnostics.md` for why
+/// that distinction mattered:
 ///
-/// `--no-sandbox` is the cheapest and the one this project ships with: the app
-/// only ever loads its own bundled assets, never remote content.
-const GPU_FLAGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --no-sandbox";
+/// | flags                          | page loaded |
+/// |--------------------------------|-------------|
+/// | (none, stock sandbox)          | no          |
+/// | `--disable-gpu-sandbox`        | no          |
+/// | `--in-process-gpu`             | no          |
+/// | `--no-sandbox --disable-gpu`   | yes         |
+/// | `--no-sandbox --use-angle=d3d11` | yes       |
+/// | `--no-sandbox --use-angle=swiftshader` | yes |
+/// | `--no-sandbox`                 | yes         |
+///
+/// Two facts follow. The renderer is what needs the sandbox dropped — a GPU-only
+/// exemption does nothing, whatever the GPU backend. And the GPU backend itself is
+/// irrelevant: d3d11, SwiftShader and no-GPU-at-all all load, so this is not a
+/// driver fault.
+///
+/// **The default is still the stock, fully sandboxed configuration.** These
+/// switches do not reach a normal launch: they are applied only when the launch
+/// asks for them (`--gpu-fallback`) or when a debug port is open
+/// (`--debug-port`, which the acceptance and screenshot runs use). That keeps the
+/// diagnostic knobs out of the shipping configuration.
+const FALLBACK_FLAGS: &str = "--no-sandbox";
+
+/// Whether this launch asked for the GPU-sandbox fallback.
+///
+/// Two triggers, both explicit:
+///
+/// * `--gpu-fallback` — a human debugging a blank window passes this;
+/// * `--debug-port=<n>` — the automated runs open a DevTools endpoint, and a
+///   browser that dies half a second in makes every one of them fail for a
+///   reason unrelated to what they are testing. Tying the fallback to the debug
+///   port rather than to `cfg!(debug_assertions)` means a release build driven
+///   over CDP behaves the same as a debug one.
+fn wants_fallback() -> bool {
+    match std::env::var("USAGI_GPU_FALLBACK").as_deref() {
+        // Escape hatch for a diagnostic run: `USAGI_GPU_FALLBACK=0` forces the
+        // stock configuration even when a debug port is open.
+        Ok("0") | Ok("off") => return false,
+        Ok("1") | Ok("on") => return true,
+        _ => {}
+    }
+    std::env::args()
+        .skip(1)
+        .any(|arg| arg == "--gpu-fallback" || arg.starts_with("--debug-port="))
+}
 
 /// Build the main window.
 ///
@@ -91,10 +136,14 @@ fn create_main_window(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewWin
         builder = builder.data_directory(dir);
     }
 
-    let browser_args = match debug_port() {
-        Some(port) => format!("--remote-debugging-port={port} {GPU_FLAGS}"),
-        None => GPU_FLAGS.to_string(),
-    };
+    let mut browser_args = String::from(BASE_FLAGS);
+    if let Some(port) = debug_port() {
+        browser_args.push_str(&format!(" --remote-debugging-port={port}"));
+    }
+    if wants_fallback() {
+        browser_args.push(' ');
+        browser_args.push_str(FALLBACK_FLAGS);
+    }
     builder = builder.additional_browser_args(&browser_args);
 
     if debug_port().is_some() && profile_dir().is_none() {

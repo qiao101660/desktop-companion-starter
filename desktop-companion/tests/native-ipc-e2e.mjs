@@ -94,15 +94,186 @@ const dataDir = dataDirFor("day41");
 const profileDir = profileDirFor("day41");
 const historyFile = path.join(dataDir, "study-history.sqlite3");
 
+/**
+ * Launch the app with the stock sandbox and report whether the page came up.
+ *
+ * The acceptance run itself has to inject `--no-sandbox` (see
+ * `docs/webview2-diagnostics.md`), which means every number below describes the
+ * *diagnostic* environment. This probe measures the other one, so the review can
+ * see both in the same JSON instead of taking "35/35" to mean "the shipping
+ * configuration works". It costs about half a minute and changes nothing.
+ *
+ * Skipped with `USAGI_SANDBOX_PROBE=0`; on by default because it is the honest
+ * half of the answer.
+ */
+/**
+ * How many `msedgewebview2.exe` helpers belong to a given debug port.
+ *
+ * Used to tell "the app never started" apart from "the app started and never
+ * rendered" — the two look identical from the port side, and only the second is
+ * a WebView2 finding. `null` when the query itself fails.
+ */
+async function countWebviewProcs(port) {
+  const { execFile } = await import("node:child_process");
+  const raw = await new Promise((resolve, reject) => {
+    execFile(
+      "powershell.exe",
+      [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        `@(Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" |
+           Where-Object { $_.CommandLine -and $_.CommandLine.Contains('remote-debugging-port=${port}') }).Count`
+      ],
+      { timeout: 15000 },
+      (error, stdout) => (error ? reject(error) : resolve(stdout))
+    );
+  });
+  const count = Number.parseInt(String(raw).trim(), 10);
+  return Number.isFinite(count) ? count : null;
+}
+
+async function probeStockSandbox() {
+  if (process.env.USAGI_SANDBOX_PROBE === "0") return { skipped: true };
+  const probePort = debugPort + 40;
+  const probeData = dataDirFor("day41-sandbox");
+  const probeProfile = profileDirFor("day41-sandbox");
+  let child = null;
+  let page = null;
+  const startedAt = Date.now();
+  try {
+    // `gpuFallback: false` is the point: no `--no-sandbox` is added, so this is
+    // what a double-click produces apart from the DevTools port.
+    child = await startApp({
+      dataDir: probeData,
+      profileDir: probeProfile,
+      port: probePort,
+      gpuFallback: false,
+      timeout: 40000
+    });
+  } catch (error) {
+    // `startApp` waits for the DevTools *port* to answer. In the stock
+    // configuration it often never does, while `msedgewebview2.exe` helpers are
+    // spawned and stay alive — so the finding is "the browser lives but
+    // publishes no endpoint", which is the same fact as "no page target". The
+    // count is recorded separately, and phrased to match whatever it is: the
+    // helpers do exit on their own in this configuration, so a hardcoded
+    // "alive" sentence can be wrong by the time it is read.
+    const alive = await countWebviewProcs(probePort).catch(() => null);
+    return {
+      loaded: false,
+      verdict: "no-page",
+      error: String(error?.message ?? error),
+      webviewProcsAtProbe: alive,
+      note:
+        "The stock sandboxed configuration does not display the app: the DevTools endpoint never binds, so no page target is ever published. This matches configuration A in webview2-diagnostics.json. See docs/webview2-diagnostics.md."
+    };
+  }
+
+  // `startApp` waits for the DevTools *port*, which exists even when the page
+  // never navigates. Give the window a further window to navigate, then read the
+  // target.
+  const deadline = Date.now() + 25000;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${probePort}/json/list`, {
+        signal: AbortSignal.timeout(1500)
+      });
+      const targets = response.ok ? await response.json() : [];
+      const target = targets.find((t) => t.type === "page");
+      page = { title: target?.title ?? null, url: target?.url ?? null };
+      // `about:blank` is a page target that exists and has not loaded anything.
+      // Treating a non-empty `url` as success counted it as loaded, which is the
+      // same trap as counting a live browser process as a working window.
+      if (target?.url && target.url !== "about:blank") break;
+    } catch {
+      /* retry */
+    }
+    await wait(500);
+  }
+
+  // Whether a renderer child exists — the mechanism behind a blank panel.
+  let tree = { total: 0, renderer: 0, gpu: 0 };
+  try {
+    const { execFile } = await import("node:child_process");
+    const raw = await new Promise((resolve) => {
+      execFile(
+        "powershell.exe",
+        [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          `Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" |
+             Where-Object { $_.CommandLine -and $_.CommandLine.Contains('remote-debugging-port=${probePort}') } |
+             ForEach-Object { if ($_.CommandLine.Contains('--type=renderer')) {'renderer'}
+                              elseif ($_.CommandLine.Contains('--type=gpu-process')) {'gpu'}
+                              elseif ($_.CommandLine.Contains('--type=')) {'other'}
+                              else {'browser'} }`
+        ],
+        { timeout: 20000, windowsHide: true },
+        (_e, stdout) => resolve(stdout ?? "")
+      );
+    });
+    const lines = raw
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    tree = {
+      total: lines.length,
+      renderer: lines.filter((l) => l === "renderer").length,
+      gpu: lines.filter((l) => l === "gpu").length
+    };
+  } catch {
+    /* the tree is diagnostic, not the verdict */
+  }
+
+  await stopApp(child);
+  const navigated = Boolean(page?.url && page.url !== "about:blank");
+  const rendered = tree.renderer > 0;
+  // `tree` is read *after* the wait, so it catches the helpers that spawned and
+  // exited; a second count here catches the ones still standing at the end.
+  // The stock configuration has produced both totals across runs, and a report
+  // that only ever says "0 processes" invites the reading "the app never
+  // launched", which is not what happens.
+  const stillAlive = await countWebviewProcs(probePort).catch(() => null);
+  return {
+    // Both conditions, because either one alone has been misleading: a page
+    // target can exist as `about:blank`, and a renderer can exist while the
+    // navigation has not finished.
+    loaded: navigated && rendered,
+    navigated,
+    rendererPresent: rendered,
+    title: page?.title ?? null,
+    url: page?.url ?? null,
+    elapsedMs: Date.now() - startedAt,
+    childProcesses: { ...tree, stillAliveAtExit: stillAlive },
+    devtoolsEndpoint: Boolean(page),
+    verdict: navigated && rendered ? "loaded" : "no-page",
+    note:
+      navigated && rendered
+        ? "The stock sandbox displayed the app on this machine."
+        : "The stock sandbox did not display the app: no navigation and no renderer child. The DevTools endpoint may or may not bind — both have been observed — but neither case yields a page. See docs/webview2-diagnostics.md."
+  };
+}
+
 // Vite serves the debug build's `devUrl`; the app is driven directly so this
 // script owns both lifetimes and can restart the window mid-run.
 let vite = null;
 let app = null;
 let b = null;
+let sandboxProbe = null;
 
 try {
   vite = await ensureVite();
   console.log("vite ready");
+
+  console.log("probing the stock sandbox configuration…");
+  sandboxProbe = await probeStockSandbox();
+  console.log(
+    `stock sandbox: ${sandboxProbe.skipped ? "skipped" : sandboxProbe.loaded ? "loaded" : "NO PAGE"}` +
+      (sandboxProbe.loaded ? "" : "  ← the 35 checks below do not describe this configuration")
+  );
+
   app = await startApp({ dataDir, profileDir, port: debugPort });
   console.log("app + devtools ready");
   // --- 0. transport ---------------------------------------------------------
@@ -502,6 +673,21 @@ try {
     debugPort,
     dataDir,
     historyFile,
+    // The run below happens in the diagnostic environment (`--no-sandbox`,
+    // injected because `--debug-port` is present). `stockSandbox` is the other
+    // environment, measured separately so the two are never conflated.
+    environments: {
+      diagnostic: {
+        flags: "--debug-port=<port> + --no-sandbox (auto)",
+        description: "Every check in this file runs here.",
+        results: {
+          pass: results.filter((r) => r.status === "PASS").length,
+          fail: results.filter((r) => r.status === "FAIL").length,
+          notTested: results.filter((r) => r.status === "NOT TESTED").length
+        }
+      },
+      stockSandbox: sandboxProbe
+    },
     totals: {
       pass: results.filter((r) => r.status === "PASS").length,
       fail: results.filter((r) => r.status === "FAIL").length,

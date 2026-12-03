@@ -14,6 +14,8 @@ import type { TimerState } from "./awareness/types";
 type StageApi = {
   loadModel: (file: File) => Promise<unknown>;
   setMode: (mode: UsagiMode) => void;
+  /** The mode last stored, so a mode already in effect is not re-asserted. */
+  getMode: () => UsagiMode | null;
   runInteractionAction: (action: DebugAction) => boolean;
   setHitRegionsVisible: (visible: boolean) => void;
   /** Existing public celebration entry point; no new clip is introduced. */
@@ -136,6 +138,14 @@ watch(
       // StartRound: reuse Happy plus one ear flick. The combination reads as
       // "乌萨奇抬头响应你", and the ear alternates so repeated starts do not
       // look like the same frame replayed.
+      //
+      // The mode is reset to `idle` first, and this is not cosmetic: the branch
+      // is taken instead of the `running` one, so without it a round that began
+      // right after a break (skipBreak opens the next round in the same tick)
+      // inherited the `sleepy` rest posture and stayed slumped for the whole
+      // round. A first-ever start is already `idle`, so the guard keeps the
+      // call from restarting the Idle clip needlessly on that path.
+      if (stageRef.value?.getMode?.() !== "idle") stageRef.value?.setMode("idle");
       stageRef.value?.playHappy();
       stageRef.value?.touchEar(startEarSide, 0.7);
       startEarSide = startEarSide === "L" ? "R" : "L";
@@ -148,10 +158,18 @@ watch(
       stageRef.value?.setMode("sleepy");
     } else if (state === "running" || state === "paused") {
       // Running is quiet on purpose; paused should also stop celebrating.
-      stageRef.value?.setMode("idle");
+      if (lastTimerState !== state) stageRef.value?.setMode("idle");
     } else if (state === "stopped") {
       // FinishRound (and the end of a break): back to the neutral idle loop.
-      stageRef.value?.setMode("idle");
+      //
+      // Guarded by `lastTimerState`, because the sampler pushes a snapshot every
+      // two seconds and this branch would otherwise re-assert `idle` on each one.
+      // A repeated `setMode("idle")` is not free: it restarts the Idle clip, and
+      // it also overwrites a mode the animation layer set for its own reasons
+      // (the debug surface in `AvatarStage` calls `setMode` directly). The
+      // character then snapped back from Sleep to Idle about two seconds after a
+      // test asked for it, which is what made the animation suite flaky.
+      if (lastTimerState !== state) stageRef.value?.setMode("idle");
       if (roundEnded) showBubble("这一轮完成了，辛苦了。");
     }
 

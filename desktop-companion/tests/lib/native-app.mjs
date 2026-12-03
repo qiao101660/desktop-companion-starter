@@ -151,7 +151,16 @@ export async function startApp({
   port = debugPort,
   timeout = 120000,
   keepData = false,
-  headless = true
+  headless = true,
+  /** Pass `--gpu-fallback` (the GPU-sandbox workaround). See `docs/webview2-diagnostics.md`. */
+  gpuFallback = true,
+  /**
+   * Drop `--debug-port` entirely, so the launch is what a user's double-click
+   * produces: stock sandbox, no DevTools endpoint. Used to measure whether the
+   * sandboxed configuration survives; the run then has no CDP to drive and is
+   * judged by process liveness instead.
+   */
+  bare = false
 } = {}) {
   if (!existsSync(exePath)) {
     throw new Error(`找不到 ${exePath}，请先 cargo build`);
@@ -165,7 +174,7 @@ export async function startApp({
   // A restart must find the SQLite file from the previous run; a cold start must
   // not inherit one, or "today's total" would begin above zero.
   if (!keepData) await clearDir(dataDir);
-  if (!(await viteAlive())) {
+  if (!bare && !(await viteAlive())) {
     throw new Error("Vite 未运行（1420 无响应）；请先 ensureVite()");
   }
   // A stale profile can hold a lock from a killed predecessor.
@@ -180,24 +189,36 @@ export async function startApp({
     logFd = openSync(path.join(dataDir, "usagi-app.log"), "w");
   }
 
-  const args = [
-    `--debug-port=${port}`,
-    `--data-dir=${dataDir}`,
-    `--profile-dir=${profileDir}`,
-    "--force-scene=study"
-  ];
+  const args = [`--data-dir=${dataDir}`, `--profile-dir=${profileDir}`, "--force-scene=study"];
+  if (!bare) args.unshift(`--debug-port=${port}`);
+  if (gpuFallback) args.push("--gpu-fallback");
   // `--headless` hides the window and stops it floating on top. Screenshot runs
   // need the opposite: `visible(false)` makes the compositor stop producing
   // frames, so `Page.captureScreenshot` returns blank.
   if (headless) args.push("--headless");
 
+  // Passing `--debug-port` makes the app enable its own GPU fallback (see
+  // `wants_fallback` in `lib.rs`). A run that wants the *stock* configuration
+  // while still having CDP must say so out loud, which is what this variable is
+  // for. Without it, `gpuFallback: false` would silently still be sandboxless.
+  const env = { ...process.env };
+  if (!gpuFallback) env.USAGI_GPU_FALLBACK = "0";
+  else delete env.USAGI_GPU_FALLBACK;
+
   const child = spawn(exePath, args, {
     cwd: appDir,
     stdio: process.env.USAGI_APP_STDIO === "file" ? ["ignore", logFd, logFd] : "ignore",
-    windowsHide: true
+    windowsHide: true,
+    env
   });
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
+    if (bare) {
+      // No port to poll. Give the browser half a minute to die if it is going to,
+      // then hand back whatever is left.
+      await wait(20000);
+      break;
+    }
     if (await portAlive(port)) {
       return child;
     }
@@ -206,7 +227,8 @@ export async function startApp({
     }
     await wait(400);
   }
-  throw new Error(`WebView2 DevTools 端口 ${port} 在 ${timeout}ms 内未就绪`);
+  if (!bare) throw new Error(`WebView2 DevTools 端口 ${port} 在 ${timeout}ms 内未就绪`);
+  return child;
 }
 
 /**

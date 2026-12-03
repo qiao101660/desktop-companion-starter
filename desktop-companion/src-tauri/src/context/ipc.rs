@@ -530,6 +530,7 @@ impl ContextSnapshot {
             completed_breaks: 0,
             restart_gate: RestartGate::Open,
             last_round: None,
+            finished_rounds: Vec::new(),
         };
         Self {
             schema_version: SCHEMA_VERSION,
@@ -619,6 +620,7 @@ mod tests {
             completed_breaks: 0,
             restart_gate: RestartGate::Open,
             last_round: None,
+            finished_rounds: Vec::new(),
         }
     }
 

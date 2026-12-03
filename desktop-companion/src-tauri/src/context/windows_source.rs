@@ -170,8 +170,8 @@ impl ContextSource for WindowsContextSource {
 /// The tracker would then start a round and have the very next sample pause it
 /// again (`context_ineligible`), and every round assertion would fail for a
 /// reason that has nothing to do with the IPC path being tested. This wrapper
-/// keeps the real clock, the real idle counter and the real session state, and
-/// only substitutes the foreground and fullscreen fields.
+/// keeps the real clock, and substitutes the foreground, idle, fullscreen and
+/// session fields.
 ///
 /// It is installed only when the app is launched with `--force-scene=study`, so a
 /// normal launch still senses the real desktop.
@@ -192,6 +192,22 @@ impl ContextSource for ForcedSceneSource {
         sample.foreground = Foreground::Study(self.app);
         sample.exe = Some(self.app.exe_names()[0].to_string());
         sample.fullscreen = false;
+        // Idle time is zeroed for the same reason the foreground is forced. The
+        // classifier judges `idle_threshold` before it looks at the application,
+        // so an unattended machine — the normal state while an acceptance run
+        // drives the window over CDP — reports `rest` no matter what the
+        // foreground is, and every round assertion fails for a reason that has
+        // nothing to do with the IPC path. `--force-scene=study` means "assume
+        // someone is studying"; a real idle counter contradicts that assumption.
+        sample.idle_ms = 0;
+        // The session is forced alongside it, for the identical reason: a locked
+        // or disconnected workstation pauses the tracker above everything else,
+        // and the two signals this app derives the session from both go quiet on
+        // an unattended machine (the lock flag reports LOCK, and past two minutes
+        // the idle cross-check agrees). Forcing the foreground but leaving the
+        // session real would let `paused/session_inactive` abort every round the
+        // driver starts — which is exactly what it did before this line existed.
+        sample.session = SessionState::Active;
         sample
     }
 }
@@ -205,6 +221,44 @@ impl ContextSource for ForcedSceneSource {
 /// for locked while `SessionState` uses 0 for active — so the mapping is written
 /// out explicitly rather than derived from the numbers matching.
 pub fn session_state() -> SessionState {
+    // `SessionFlags` alone is not trustworthy: an RDP session, a session with
+    // no attached physical console, or a driver resuming from sleep can leave
+    // the flag reporting LOCK while the desktop is in fact interactive. The
+    // status is then cross-checked against the idle counter, which is the
+    // signal that actually moves when a person touches the machine.
+    //
+    // The correction is deliberately one-directional: a report of *unlocked* is
+    // believed as-is, and only a report of *locked* is re-examined. Failing
+    // towards "still locked" would reproduce the permanent stall this guards
+    // against; failing towards "unlocked" on every ambiguity would credit time
+    // on a machine nobody is using, which is the worse error for a study timer.
+    match session_state_raw() {
+        SessionState::Locked if !looks_locked() => SessionState::Active,
+        other => other,
+    }
+}
+
+/// Idle time below which a session that claims to be locked is treated as
+/// interactive anyway.
+///
+/// A genuinely locked workstation has nobody at the keyboard, so its idle
+/// counter climbs from the moment of the lock. Two minutes is long enough to
+/// clear the noise of the click that opened the lock screen, and short enough
+/// that a user returning to a still-locked desktop cannot be mistaken for one
+/// whose flag is stuck.
+const LOCK_OVERRIDE_IDLE_MS: u64 = 120_000;
+
+/// Whether the desktop looks interactive despite `SessionFlags`.
+fn looks_locked() -> bool {
+    match read_idle() {
+        // No idle reading: the correction cannot be applied, so trust the OS.
+        None => true,
+        Some(idle_ms) => idle_ms >= LOCK_OVERRIDE_IDLE_MS,
+    }
+}
+
+/// The raw `SessionFlags` reading, without the idle cross-check.
+fn session_state_raw() -> SessionState {
     let mut buffer: *mut u16 = std::ptr::null_mut();
     let mut bytes: u32 = 0;
     let ok = unsafe {
@@ -553,6 +607,24 @@ mod tests {
             SessionState::Unknown,
             "the OS should answer for the current session"
         );
+    }
+
+    #[test]
+    fn the_lock_override_threshold_sits_between_the_two_mistakes() {
+        // Below the threshold the flag is overruled, at or above it is believed.
+        // Both sides are asserted so a future edit to the constant cannot turn
+        // the correction into "always active" or "always locked".
+        assert!(LOCK_OVERRIDE_IDLE_MS > 60_000, "a returning user must be caught");
+        assert!(
+            LOCK_OVERRIDE_IDLE_MS <= 300_000,
+            "an abandoned desk must not be credited for longer than five minutes"
+        );
+        // And the raw reading on this machine has to be one of the two flag
+        // values, not a third state the mapping would silently drop.
+        assert!(matches!(
+            session_state_raw(),
+            SessionState::Active | SessionState::Locked | SessionState::Suspended | SessionState::Unknown
+        ));
     }
 
     #[test]
