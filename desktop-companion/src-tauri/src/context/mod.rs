@@ -19,6 +19,7 @@
 
 pub mod clock;
 mod mock;
+mod self_window;
 mod study;
 #[cfg(windows)]
 mod win32;
@@ -27,9 +28,15 @@ mod windows_source;
 
 pub use clock::{Clock, MockClock, SystemClock};
 pub use mock::MockContextSource;
+pub use self_window::{ContextConfig, GreetingGate, SelfWindowGrace, SelfWindowState};
 pub use study::StudyApp;
 #[cfg(windows)]
-pub use windows_source::{process_basename, ForegroundRead, WindowsContextSource};
+pub use win32::Rect;
+#[cfg(windows)]
+pub use windows_source::{
+    ensure_dpi_aware, process_basename, window_geometry, ForegroundRead, WindowGeometry,
+    WindowsContextSource,
+};
 
 use serde::{Deserialize, Serialize};
 

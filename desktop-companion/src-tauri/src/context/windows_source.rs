@@ -31,6 +31,34 @@ pub struct ForegroundRead {
     pub fullscreen: bool,
 }
 
+/// Everything the fullscreen rule looks at, exposed so a test can assert on the
+/// inputs as well as the verdict.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WindowGeometry {
+    pub hwnd: win32::HWND,
+    /// Window frame including the composed shadow, when DWM will report it.
+    pub frame: win32::Rect,
+    /// The monitor's *full* rectangle. Never the work area: a taskbar is not a
+    /// reason to call a window non-fullscreen, so `rcWork` is carried separately
+    /// for diagnostics only and is never compared against.
+    pub monitor: win32::Rect,
+    /// Work area of the same monitor, reported for diagnostics only.
+    pub work_area: win32::Rect,
+    pub zoomed: bool,
+    pub minimized: bool,
+    /// Verdict of the production rule.
+    pub fullscreen: bool,
+}
+
+impl WindowGeometry {
+    /// What the rule would say if the work area had been used instead of the
+    /// monitor rectangle. Recorded so the difference is visible rather than
+    /// asserted in prose.
+    pub fn fullscreen_if_work_area(&self) -> bool {
+        covers_within(self.frame, self.work_area, FULLSCREEN_TOLERANCE_PX)
+    }
+}
+
 pub struct WindowsContextSource {
     self_pid: u32,
     clock: Box<dyn Clock>,
@@ -49,10 +77,20 @@ impl WindowsContextSource {
         Self::new(Box::new(super::SystemClock))
     }
 
-    /// Read the foreground window without a clock. Used by the probe binary and
-    /// by tests that only care about recognition.
+    /// Read the current foreground window. Equivalent to
+    /// `classify_window(GetForegroundWindow(), self_pid)`.
     pub fn read_foreground(self_pid: u32) -> ForegroundRead {
         let hwnd = unsafe { win32::GetForegroundWindow() };
+        Self::classify_window(hwnd, self_pid)
+    }
+
+    /// Classify a specific window as if it were in front.
+    ///
+    /// Split out from [`Self::read_foreground`] so a test can hand in a window it
+    /// created itself. The only thing this skips is the `GetForegroundWindow`
+    /// call; PID resolution, self-window matching, image-name lookup and the
+    /// fullscreen rule are all the production path.
+    pub fn classify_window(hwnd: win32::HWND, self_pid: u32) -> ForegroundRead {
         if hwnd == 0 {
             return ForegroundRead {
                 foreground: Foreground::Unknown,
@@ -69,6 +107,8 @@ impl WindowsContextSource {
             };
         };
 
+        // Compared by process id, never by window title: a title is localised,
+        // user-editable in some apps, and may not exist at all for a bare window.
         if pid == self_pid {
             return ForegroundRead {
                 foreground: Foreground::SelfWindow,
@@ -183,31 +223,58 @@ fn idle_ms() -> u64 {
 
 /// True when `hwnd` covers its monitor completely and is not merely maximised.
 fn is_fullscreen(hwnd: win32::HWND) -> bool {
+    window_geometry(hwnd).is_some_and(|geometry| geometry.fullscreen)
+}
+
+/// Window frame, monitor rectangle and the verdict that combines them.
+///
+/// Returning the inputs alongside the answer lets a test show *why* a window was
+/// judged the way it was, instead of only comparing a boolean.
+///
+/// **Precondition**: the calling process must already be DPI aware (see
+/// [`ensure_dpi_aware`], which [`WindowsContextSource::new`] calls). There is no
+/// way to detect this from here, and a non-aware caller gets virtualised monitor
+/// rectangles that do not match the window rectangle.
+pub fn window_geometry(hwnd: win32::HWND) -> Option<WindowGeometry> {
     if hwnd == 0 {
-        return false;
-    }
-    // A maximised window covers the monitor too once shadows are counted in, so
-    // the ordinary "maximise" case has to be rejected explicitly.
-    if unsafe { win32::IsZoomed(hwnd) } != 0 {
-        return false;
+        return None;
     }
 
-    let Some(window_rect) = window_frame_rect(hwnd) else {
-        return false;
-    };
-    let monitor = unsafe { win32::MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST) };
-    if monitor == 0 {
-        return false;
+    let frame = window_frame_rect(hwnd)?;
+
+    let monitor_handle = unsafe { win32::MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST) };
+    if monitor_handle == 0 {
+        return None;
     }
     let mut info = MonitorInfo {
         cb_size: size_of::<MonitorInfo>() as u32,
         ..Default::default()
     };
-    if unsafe { win32::GetMonitorInfoW(monitor, &mut info) } == 0 {
-        return false;
+    if unsafe { win32::GetMonitorInfoW(monitor_handle, &mut info) } == 0 {
+        return None;
     }
 
-    covers_within(window_rect, info.rc_monitor, FULLSCREEN_TOLERANCE_PX)
+    // Read the window state after the geometry so the flags describe the same
+    // moment as the rectangles.
+    let zoomed = unsafe { win32::IsZoomed(hwnd) } != 0;
+    let minimized = unsafe { win32::IsIconic(hwnd) } != 0;
+
+    // A maximised window covers the monitor too once shadows are counted in, so
+    // the ordinary "maximise" case has to be rejected explicitly rather than
+    // being inferred from the rectangle. A minimised window is never fullscreen,
+    // and its rectangle sits far off-screen anyway.
+    let fullscreen =
+        !zoomed && !minimized && covers_within(frame, info.rc_monitor, FULLSCREEN_TOLERANCE_PX);
+
+    Some(WindowGeometry {
+        hwnd,
+        frame,
+        monitor: info.rc_monitor,
+        work_area: info.rc_work,
+        zoomed,
+        minimized,
+        fullscreen,
+    })
 }
 
 /// Window rectangle including the composed frame, falling back to the raw rect.
@@ -243,12 +310,16 @@ fn covers_within(rect: Rect, screen: Rect, tolerance: i32) -> bool {
 
 /// Declare per-monitor DPI awareness before any window geometry is compared.
 ///
-/// This is not optional. On a scaled display the OS virtualises window
+/// This is not optional. On a scaled display the OS virtualises monitor
 /// rectangles for a non-aware process, so `GetWindowRect` and `GetMonitorInfoW`
 /// are answered in different coordinate spaces and a genuinely full-screen
-/// window fails the comparison. It is harmless when the host already set a mode
-/// (Tauri does), because the second call simply fails and is ignored.
-fn ensure_dpi_aware() {
+/// window fails the comparison — measured on this machine as a 1920×1080 window
+/// against a 1536×864 monitor report, a 1.25× mismatch.
+///
+/// It is harmless when the host already set a mode (Tauri does), because the
+/// second call simply fails and is ignored. Must run before any window is
+/// created; calling it later cannot fix rectangles already in flight.
+pub fn ensure_dpi_aware() {
     // DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 is -4.
     let ok = unsafe { win32::SetProcessDpiAwarenessContext(-4) };
     if ok != 0 {

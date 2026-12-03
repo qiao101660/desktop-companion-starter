@@ -13,7 +13,7 @@ pub type HMONITOR = isize;
 
 /// `RECT`
 #[repr(C)]
-#[derive(Clone, Copy, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Rect {
     pub left: i32,
     pub top: i32,
@@ -73,6 +73,7 @@ extern "system" {
     pub fn GetWindowThreadProcessId(hwnd: HWND, process_id: *mut u32) -> u32;
     pub fn GetWindowRect(hwnd: HWND, rect: *mut Rect) -> i32;
     pub fn IsZoomed(hwnd: HWND) -> i32;
+    pub fn IsIconic(hwnd: HWND) -> i32;
     pub fn GetLastInputInfo(info: *mut LastInputInfo) -> i32;
     pub fn MonitorFromWindow(hwnd: HWND, flags: u32) -> HMONITOR;
     pub fn GetMonitorInfoW(monitor: HMONITOR, info: *mut MonitorInfo) -> i32;
