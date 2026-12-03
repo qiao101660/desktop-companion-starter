@@ -36,12 +36,13 @@ pub use clock::{Clock, MockClock, SystemClock};
 pub use lifecycle::{LifecycleHealth, LifecycleMonitor, TimedSessionEvent};
 pub use mock::MockContextSource;
 pub use scene::{
-    Scene, SceneClassifier, SceneConfig, SceneReason, SceneVerdict, SessionEvent,
+    ForegroundStability, Scene, SceneClassifier, SceneConfig, SceneReason, SceneVerdict,
+    SessionEvent,
 };
 pub use self_window::{ContextConfig, GreetingGate, SelfWindowGrace, SelfWindowState};
 pub use tracker::{
-    FinishedRound, PauseReason, RoundEnd, StudyTracker, TimerCue, TimerState, TrackerCommand,
-    TrackerConfig, TrackerInput, TrackerSnapshot,
+    FinishedRound, PauseReason, RestartGate, RoundEnd, StudyTracker, TimerCue, TimerState,
+    TrackerCommand, TrackerConfig, TrackerInput, TrackerSnapshot,
 };
 pub use service::{ContextService, ServiceSnapshot, ServiceStats, StartOutcome, TimedCue};
 pub use study::StudyApp;

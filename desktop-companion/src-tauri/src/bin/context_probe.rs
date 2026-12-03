@@ -19,6 +19,11 @@
 //!   real classifier *and* the real study timer, printing only state changes and
 //!   reminders. Scenarios: `boundary`, `snooze`, `break`, `pause`, `switch`,
 //!   `gap`, `finish`. A 45-minute round replays in milliseconds.
+//! * `--restart-gate-timeline --scenario NAME` — replay the same classifier and
+//!   timer, printing a line only when the restart gate, the foreground
+//!   stability or the timer state changes. Scenarios: `manual-finish`,
+//!   `stable-other`, `quick-return`, `stable-return`, `self-window`, `unknown`,
+//!   `fullscreen`, `manual-start`, `app-switch`.
 //! * `--lifecycle` — start the real session-notification window, post the six
 //!   lifecycle messages to it, and report what the window procedure delivered.
 //! * `--service-cycles N` — start and stop the production sampling service N
@@ -31,10 +36,11 @@
 
 use desktop_companion_lib::context::{
     ensure_dpi_aware, process_basename, Clock, ContextSample, ContextService, ContextSource,
-    Foreground, GreetingGate, LifecycleMonitor, MockClock, PauseReason, Scene, SceneClassifier,
-    SceneConfig, SceneReason, SceneVerdict, SelfWindowGrace, SelfWindowState, ServiceStats,
-    SessionEvent, SessionState, StudyApp, StudyTracker, TimedSessionEvent, TimerCue, TimerState,
-    TrackerCommand, TrackerConfig, TrackerInput, WindowsContextSource,
+    Foreground, ForegroundStability, GreetingGate, LifecycleMonitor, MockClock, PauseReason,
+    RestartGate, Scene, SceneClassifier, SceneConfig, SceneReason, SceneVerdict, SelfWindowGrace,
+    SelfWindowState, ServiceStats, SessionEvent, SessionState, StudyApp, StudyTracker,
+    TimedSessionEvent, TimerCue, TimerState, TrackerCommand, TrackerConfig, TrackerInput,
+    WindowsContextSource,
 };
 
 fn main() {
@@ -108,6 +114,15 @@ fn main() {
     if has("--scene-timeline") {
         let scenario = value("--scenario").unwrap_or_else(|| "debounce".to_string());
         if !scene_timeline(&scenario) {
+            eprintln!("unknown scenario: {scenario}");
+            std::process::exit(2);
+        }
+        return;
+    }
+
+    if has("--restart-gate-timeline") {
+        let scenario = value("--scenario").unwrap_or_else(|| "manual-finish".to_string());
+        if !restart_gate_timeline(&scenario) {
             eprintln!("unknown scenario: {scenario}");
             std::process::exit(2);
         }
@@ -977,6 +992,13 @@ struct TrackTimeline {
     reminders: u32,
     finishes: u32,
     printed_state: Option<(TimerState, Option<String>, Option<PauseReason>)>,
+    /// Last printed `(gate, stability, state, round)` for the gate timeline.
+    printed_gate: Option<(
+        RestartGate,
+        ForegroundStability,
+        TimerState,
+        Option<String>,
+    )>,
 }
 
 impl TrackTimeline {
@@ -992,6 +1014,7 @@ impl TrackTimeline {
             reminders: 0,
             finishes: 0,
             printed_state: None,
+            printed_gate: None,
         }
     }
 
@@ -1039,6 +1062,27 @@ impl TrackTimeline {
     fn self_window_for_seconds(&mut self, seconds: u64) {
         for _ in 0..seconds {
             self.tick(ContextSample::on(&self.clock, Foreground::SelfWindow));
+        }
+    }
+
+    /// An unreadable foreground for `seconds`.
+    fn unknown_for_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::on(&self.clock, Foreground::Unknown));
+        }
+    }
+
+    /// A study sample flagged fullscreen for `seconds`: the DND case.
+    fn fullscreen_for_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::studying(&self.clock, StudyApp::VsCode).with_fullscreen(true));
+        }
+    }
+
+    /// Study in a *different* whitelisted application for `seconds`.
+    fn study_other_app_for_seconds(&mut self, app: StudyApp, seconds: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::studying(&self.clock, app));
         }
     }
 
@@ -1150,19 +1194,141 @@ impl TrackTimeline {
         );
     }
 
+    // ---- restart gate -------------------------------------------------
+
+    /// One sample, printing a line whenever the restart gate, the foreground
+    /// stability or the timer state changes.
+    ///
+    /// The gate timeline prints transitions only: a manual finish followed by
+    /// thirty minutes of the same IDE is thirty minutes of "nothing happened",
+    /// and what a reader needs to see is the two or three moments where
+    /// something did.
+    fn gate_tick(&mut self, sample: ContextSample) {
+        self.at_ms += 1_000;
+        let sample = ContextSample {
+            at_ms: self.at_ms,
+            ..sample
+        };
+        let verdict = self.classifier.observe(&sample);
+        if let Some(cue) = self.tracker.observe(TrackerInput::from_verdict(&verdict)) {
+            self.report_cue(cue);
+        }
+
+        let snapshot = self.tracker.snapshot();
+        let key = (
+            snapshot.restart_gate,
+            verdict.foreground_stability,
+            snapshot.state,
+            snapshot.round_id.clone(),
+        );
+        if self.printed_gate.as_ref() == Some(&key) {
+            return;
+        }
+        self.printed_gate = Some(key);
+        println!(
+            "{{\"event\":\"gate\",\"atMs\":{},\"wall\":\"{}\",\"scene\":\"{}\",\"reason\":\"{}\",\"stability\":\"{}\",\"gate\":\"{}\",\"state\":\"{}\",\"round\":{},\"focusMs\":{},\"sessions\":{},\"breaks\":{}}}",
+            self.at_ms,
+            clock_label(self.at_ms),
+            verdict.scene.as_str(),
+            verdict.reason.as_str(),
+            verdict.foreground_stability.as_str(),
+            snapshot.restart_gate.as_str(),
+            snapshot.state.as_str(),
+            json_option_string(snapshot.round_id.as_deref()),
+            snapshot.focus_elapsed_ms,
+            snapshot.completed_sessions,
+            snapshot.completed_breaks
+        );
+    }
+
+    fn gate_study_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.gate_tick(ContextSample::studying(&self.clock, StudyApp::VsCode));
+        }
+    }
+
+    fn gate_other_app_seconds(&mut self, app: StudyApp, seconds: u64) {
+        for _ in 0..seconds {
+            self.gate_tick(ContextSample::studying(&self.clock, app));
+        }
+    }
+
+    fn gate_away_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.gate_tick(ContextSample::on(&self.clock, Foreground::Other));
+        }
+    }
+
+    fn gate_self_window_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.gate_tick(ContextSample::on(&self.clock, Foreground::SelfWindow));
+        }
+    }
+
+    fn gate_unknown_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.gate_tick(ContextSample::on(&self.clock, Foreground::Unknown));
+        }
+    }
+
+    fn gate_fullscreen_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.gate_tick(ContextSample::studying(&self.clock, StudyApp::VsCode).with_fullscreen(true));
+        }
+    }
+
+    fn gate_command(&mut self, name: &str, command: TrackerCommand) {
+        if let Some(cue) = self.tracker.command(command, self.at_ms) {
+            self.report_cue(cue);
+        }
+        let snapshot = self.tracker.snapshot();
+        println!(
+            "{{\"event\":\"gate_command\",\"atMs\":{},\"wall\":\"{}\",\"command\":\"{}\",\"gate\":\"{}\",\"state\":\"{}\",\"round\":{},\"sessions\":{},\"breaks\":{}}}",
+            self.at_ms,
+            clock_label(self.at_ms),
+            name,
+            snapshot.restart_gate.as_str(),
+            snapshot.state.as_str(),
+            json_option_string(snapshot.round_id.as_deref()),
+            snapshot.completed_sessions,
+            snapshot.completed_breaks
+        );
+        self.printed_gate = None;
+    }
+
+    /// Print unconditionally, as a labelled reference point.
+    fn gate_milestone(&mut self, label: &str) {
+        let snapshot = self.tracker.snapshot();
+        println!(
+            "{{\"event\":\"gate_milestone\",\"label\":\"{}\",\"atMs\":{},\"wall\":\"{}\",\"gate\":\"{}\",\"state\":\"{}\",\"round\":{},\"focusMs\":{},\"sessions\":{},\"breaks\":{}}}",
+            label,
+            self.at_ms,
+            clock_label(self.at_ms),
+            snapshot.restart_gate.as_str(),
+            snapshot.state.as_str(),
+            json_option_string(snapshot.round_id.as_deref()),
+            snapshot.focus_elapsed_ms,
+            snapshot.completed_sessions,
+            snapshot.completed_breaks
+        );
+    }
+
     /// The final line of every run, so a caller can assert on the totals
     /// without replaying the whole timeline.
     fn summary(&self) {
         let snapshot = self.tracker.snapshot();
         println!(
-            "{{\"event\":\"summary\",\"atMs\":{},\"state\":\"{}\",\"round\":{},\"focusMs\":{},\"reminders\":{},\"finished\":{},\"wallSeconds\":{}}}",
+            "{{\"event\":\"summary\",\"atMs\":{},\"state\":\"{}\",\"round\":{},\"focusMs\":{},\"reminders\":{},\"finished\":{},\"wallSeconds\":{},\"gate\":\"{}\",\"sessions\":{},\"breaks\":{}}}",
             self.at_ms,
             snapshot.state.as_str(),
             json_option_string(snapshot.round_id.as_deref()),
             snapshot.focus_elapsed_ms,
             self.reminders,
             self.finishes,
-            self.at_ms / 1_000
+            self.at_ms / 1_000,
+            snapshot.restart_gate.as_str(),
+            snapshot.completed_sessions,
+            snapshot.completed_breaks
         );
     }
 }
@@ -1174,11 +1340,136 @@ fn json_option_string(value: Option<&str>) -> String {
     }
 }
 
+/// Elapsed time as `MM:SS`, measured from the start of the run.
+///
+/// Every timeline starts one second before its origin, so the first sample is
+/// at `-00:01`; reporting wall clock keeps a reader oriented through a script
+/// that skips thirty minutes in a single line.
+fn clock_label(at_ms: u64) -> String {
+    let origin = 1_000_000u64.saturating_sub(1_000);
+    let elapsed = at_ms.saturating_sub(origin);
+    format!("{:02}:{:02}", elapsed / 60_000, (elapsed / 1_000) % 60)
+}
+
 fn json_option_u64(value: Option<u64>) -> String {
     match value {
         Some(number) => number.to_string(),
         None => "null".to_string(),
     }
+}
+
+/// Replay a restart-gate scenario through the real classifier and the real
+/// tracker, printing only the moments where something changed.
+///
+/// The point of these scenarios is to watch the two facts the gate is built on
+/// arrive and be ignored in the right order:
+///
+/// * `manual-finish` — finish by hand, then stay in the IDE for thirty minutes.
+///   The gate must never open.
+/// * `stable-other` — finish, leave for a browser for a minute. Only the
+///   `stable_other` transition matters; nothing else happens.
+/// * `quick-return` — finish, nine seconds away, straight back. Nine seconds was
+///   never a departure, so the round stays stopped.
+/// * `stable-return` — finish, a real departure, and a return that opens round 2.
+/// * `self-window` — finish, then twenty seconds on the pet and forty. Neither
+///   is a departure.
+/// * `unknown` — finish, then an unreadable foreground for a minute.
+/// * `fullscreen` — finish, then a fullscreen study window.
+/// * `manual-start` — finish, then an explicit start while still in the IDE.
+fn restart_gate_timeline(scenario: &str) -> bool {
+    let mut t = TrackTimeline::new();
+
+    match scenario {
+        "manual-finish" => {
+            t.gate_study_seconds(60);
+            t.gate_milestone("one minute of study");
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            t.gate_milestone("just after finishing");
+            // Thirty minutes in the same IDE, one sample per second. Only the
+            // opening transition prints: nothing else changes.
+            t.gate_study_seconds(30 * 60);
+            t.gate_milestone("30 minutes later, same IDE");
+        }
+        "stable-other" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            // Ten seconds to become `stable_other`, then a minute of nothing.
+            t.gate_away_seconds(60);
+            t.gate_milestone("one minute in a browser");
+        }
+        "quick-return" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            // Nine seconds away: still `candidate_other` for all of it.
+            t.gate_away_seconds(9);
+            t.gate_milestone("nine seconds away");
+            t.gate_study_seconds(5);
+            t.gate_milestone("back in the IDE");
+        }
+        "stable-return" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            t.gate_away_seconds(30);
+            t.gate_milestone("thirty seconds away");
+            // Ten seconds of `candidate_study` before the return is confirmed.
+            t.gate_study_seconds(10);
+            t.gate_milestone("back in the IDE, still debouncing");
+            t.gate_study_seconds(1);
+            t.gate_milestone("back in the IDE, round 2");
+        }
+        "self-window" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            t.gate_self_window_seconds(20);
+            t.gate_milestone("20 s on the pet (inside the tolerance)");
+            t.gate_self_window_seconds(20);
+            t.gate_milestone("40 s on the pet (past the tolerance)");
+            t.gate_study_seconds(15);
+            t.gate_milestone("back in the IDE");
+        }
+        "unknown" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            t.gate_unknown_seconds(60);
+            t.gate_milestone("a minute of unreadable foreground");
+            t.gate_study_seconds(15);
+            t.gate_milestone("back in the IDE");
+        }
+        "fullscreen" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            t.gate_fullscreen_seconds(60);
+            t.gate_milestone("a minute of fullscreen");
+            t.gate_study_seconds(15);
+            t.gate_milestone("back in the IDE");
+        }
+        "manual-start" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            // Still in the IDE, still stopped. An explicit start is the one
+            // thing that opens a round without a departure.
+            t.gate_study_seconds(30);
+            t.gate_command("start", TrackerCommand::StartRound);
+            t.gate_milestone("after an explicit start");
+            t.gate_study_seconds(5);
+            t.gate_milestone("five seconds into round 2");
+        }
+        // A whitelist switch: two study applications trading the foreground is
+        // not a departure, however long it goes on.
+        "app-switch" => {
+            t.gate_study_seconds(60);
+            t.gate_command("finish", TrackerCommand::FinishRound);
+            for _ in 0..3 {
+                t.gate_other_app_seconds(StudyApp::Clion, 30);
+                t.gate_other_app_seconds(StudyApp::VsCode, 30);
+            }
+            t.gate_milestone("three minutes of switching between IDEs");
+        }
+        _ => return false,
+    }
+
+    t.summary();
+    true
 }
 
 /// Drives the real [`SceneClassifier`] over a scripted timeline.

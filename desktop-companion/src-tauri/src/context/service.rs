@@ -687,16 +687,16 @@ mod tests {
         service.send(TrackerCommand::FinishRound, u64::MAX / 2);
         let deadline = std::time::Instant::now() + Duration::from_secs(3);
         let mut finished = 0;
-        let mut round = None;
+        let mut stopped = false;
         while std::time::Instant::now() < deadline {
             if let Some(snapshot) = service.snapshot() {
                 if let Some(timer) = snapshot.timer {
-                    finished = timer.finished_rounds;
-                    round = timer.round_id;
-                    // `Stopped` is not observable while the IDE stays in front:
-                    // the very next sample opens `round-2`. A finished-round
-                    // count is what tells the two apart.
-                    if finished > 0 && round.as_deref() == Some("round-2") {
+                    finished = timer.completed_sessions;
+                    // The IDE keeps the foreground for the whole run, so the
+                    // gate holds the tracker at `stopped`: that state is now
+                    // observable, and it is the thing worth asserting.
+                    stopped = timer.state == crate::context::TimerState::Stopped;
+                    if finished > 0 && stopped {
                         break;
                     }
                 }
@@ -705,6 +705,9 @@ mod tests {
         }
         service.stop();
         assert!(finished > 0, "FinishRound must reach the tracker");
-        assert_eq!(round.as_deref(), Some("round-2"), "and the next round is new");
+        assert!(
+            stopped,
+            "and the tracker must stay stopped while the IDE stays in front"
+        );
     }
 }

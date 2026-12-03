@@ -31,7 +31,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use super::scene::{Scene, SceneReason, SceneVerdict};
+use super::scene::{ForegroundStability, Scene, SceneReason, SceneVerdict};
 
 /// The five states a round can be in.
 ///
@@ -121,6 +121,40 @@ impl PauseReason {
     /// user takes it back. Everything else is a condition that can end on its own.
     pub fn clears_automatically(self) -> bool {
         !matches!(self, Self::ManualPause)
+    }
+}
+
+/// Whether a round may open on its own.
+///
+/// A round that the user finished by hand must not come back the instant the
+/// next sample lands — the IDE is still in front, nothing has changed, and a new
+/// round appearing one second later reads as "the button did nothing". This gate
+/// is the memory of that decision.
+///
+/// Plan §5.4 states it as: the same study application staying in front does not
+/// open a new round; only a manual start, or leaving the study context and
+/// coming back, does.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RestartGate {
+    /// No round was finished by hand, so study credit may open one directly.
+    Open,
+    /// A round was finished by hand. The gate stays shut until either
+    /// `StartRound` arrives or the classifier confirms a stable departure from
+    /// study and a stable return.
+    AwaitingDeparture,
+}
+
+impl RestartGate {
+    pub fn is_open(self) -> bool {
+        matches!(self, Self::Open)
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Open => "open",
+            Self::AwaitingDeparture => "awaiting_departure",
+        }
     }
 }
 
@@ -224,6 +258,14 @@ pub struct TrackerInput {
     pub reason: SceneReason,
     /// True when this sample closed an unobservable gap.
     pub gap_trusted: bool,
+    /// How settled the foreground is, as judged by the classifier.
+    ///
+    /// This is the whole of what the restart gate needs, and the reason the
+    /// tracker no longer counts samples of its own: `scene`, `reason` and
+    /// `stable` cannot tell "the user went to a browser" from "an IDE is still
+    /// arriving", because `stable` describes the *study application* only. The
+    /// classifier runs the debounce, so the classifier answers the question.
+    pub foreground_stability: ForegroundStability,
 }
 
 impl TrackerInput {
@@ -235,6 +277,7 @@ impl TrackerInput {
             scene: verdict.scene,
             reason: verdict.reason,
             gap_trusted: verdict.gap_trusted,
+            foreground_stability: verdict.foreground_stability,
         }
     }
 
@@ -260,6 +303,7 @@ impl TrackerInput {
             Scene::Unavailable => Some(PauseReason::Unavailable),
         }
     }
+
 }
 
 /// What the UI reads.
@@ -277,8 +321,13 @@ pub struct TrackerSnapshot {
     pub break_remaining_ms: Option<u64>,
     /// The reminder the user has not answered yet, if any.
     pub pending_reminder: Option<TimerCue>,
-    /// How many rounds were completed since the tracker was created.
-    pub finished_rounds: u32,
+    /// Study rounds ended so far, by any of the three ways a round can end.
+    pub completed_sessions: u32,
+    /// Breaks that ran their full length. A skipped break is not counted here.
+    pub completed_breaks: u32,
+    /// Whether automatic rounds may open. `AwaitingDeparture` after a manual
+    /// finish; see [`RestartGate`].
+    pub restart_gate: RestartGate,
     /// Set when a round ended, cleared on the next round. Lets the UI show the
     /// summary of what just finished without keeping its own copy.
     pub last_round: Option<FinishedRound>,
@@ -339,8 +388,22 @@ pub struct StudyTracker {
     break_started_at_ms: Option<u64>,
     break_last_at_ms: Option<u64>,
     pending_reminder: Option<TimerCue>,
-    finished_rounds: u32,
+    /// Study rounds the user brought to an end. A round counts once, no matter
+    /// how many times `FinishRound` is pressed while there is nothing to finish.
+    completed_sessions: u32,
+    /// Breaks that ran their full length. A break cut short is not a completed
+    /// break: that is `RoundEnd::BreakSkipped`.
+    completed_breaks: u32,
     last_round: Option<FinishedRound>,
+    /// Whether automatic rounds may open. See [`RestartGate`].
+    gate: RestartGate,
+    /// Set once the classifier has confirmed a stable non-study foreground since
+    /// the gate shut. A stable return is only then a *return*; without this a
+    /// gate that never saw the user leave would open on the first stray sample.
+    ///
+    /// This is a fact the classifier reports, not a count this layer keeps — see
+    /// [`TrackerInput::foreground_stability`] for why the distinction matters.
+    departed: bool,
     // --- guards against double-counting and time travel -------------------
     /// The timestamp of the last sample that contributed credit.
     last_credit_at_ms: Option<u64>,
@@ -364,8 +427,11 @@ impl StudyTracker {
             break_started_at_ms: None,
             break_last_at_ms: None,
             pending_reminder: None,
-            finished_rounds: 0,
+            completed_sessions: 0,
+            completed_breaks: 0,
             last_round: None,
+            gate: RestartGate::Open,
+            departed: false,
             last_credit_at_ms: None,
             last_seen_at_ms: None,
         }
@@ -423,6 +489,13 @@ impl StudyTracker {
             self.state = TimerState::Running;
             self.pause_reason = None;
         }
+
+        // --- the restart gate ---------------------------------------------
+        // Advanced *before* crediting, so the sample that is itself a confirmed
+        // return both opens the gate and opens the round. Doing it afterwards
+        // would have that sample fall through `ensure_round` with the gate still
+        // shut, costing one extra second of silence on every return.
+        self.advance_gate(&input);
 
         if credit > 0 {
             self.ensure_round(input.at_ms);
@@ -550,6 +623,10 @@ impl StudyTracker {
                     if self.state == TimerState::OnBreak {
                         self.finish_round(RoundEnd::BreakSkipped);
                     }
+                    // An explicit start always wins: it is the user saying "I am
+                    // studying now", which is the whole point of the gate having
+                    // an escape hatch.
+                    self.open_gate();
                     self.begin_round(at_ms);
                 }
                 None
@@ -661,7 +738,9 @@ impl StudyTracker {
                 None
             },
             pending_reminder: self.pending_reminder.clone(),
-            finished_rounds: self.finished_rounds,
+            completed_sessions: self.completed_sessions,
+            completed_breaks: self.completed_breaks,
+            restart_gate: self.gate,
             last_round: self.last_round.clone(),
         }
     }
@@ -671,9 +750,68 @@ impl StudyTracker {
     }
 
     fn ensure_round(&mut self, at_ms: u64) {
-        if self.state == TimerState::Stopped {
+        // The gate is checked here rather than at every call site, so nothing
+        // can open a round without passing it.
+        if self.state == TimerState::Stopped && self.gate.is_open() {
             self.begin_round(at_ms);
         }
+    }
+
+    /// Move the restart gate one sample forward.
+    ///
+    /// The gate is a two-fact machine and nothing more: the classifier says the
+    /// foreground was stably something other than a study app (a departure), and
+    /// later says it is stably a study app again (a return). Both facts arrive
+    /// already debounced, so this is not a place to count samples — see
+    /// [`TrackerInput::foreground_stability`].
+    ///
+    /// The asymmetry is deliberate: a departure is *remembered*, while a return
+    /// only matters once one has been seen. Without the memory, an ambiguous
+    /// stretch (our own window, a lock, a stale sample) followed by a study
+    /// sample would look like a return from a trip that never happened, and the
+    /// gate would open on the first stray `StableStudy` after a manual finish —
+    /// which is the bug this whole mechanism exists to prevent.
+    fn advance_gate(&mut self, input: &TrackerInput) {
+        if self.gate.is_open() {
+            // Nothing to clear; keep the memory empty so a later manual finish
+            // starts from a clean slate.
+            self.departed = false;
+            return;
+        }
+
+        if !input.gap_trusted {
+            // A sample across an unobservable gap proves nothing either way.
+            return;
+        }
+
+        match input.foreground_stability {
+            // A known non-study application, held past the debounce. The one
+            // fact that clears the gate.
+            ForegroundStability::StableOther => {
+                self.departed = true;
+            }
+            // Back in a study app, and the classifier is sure. Only a *return*
+            // if a departure was seen first.
+            ForegroundStability::StableStudy(_) => {
+                if self.departed {
+                    self.open_gate();
+                }
+            }
+            // Everything else — a debounce in progress on either side, our own
+            // window, a locked session, an unreadable foreground — is silence.
+            // It neither proves departure nor cancels one already proven.
+            ForegroundStability::CandidateStudy(_)
+            | ForegroundStability::CandidateOther
+            | ForegroundStability::SelfWindowRetained
+            | ForegroundStability::SelfWindowExpired
+            | ForegroundStability::Unknown
+            | ForegroundStability::SessionInactive => {}
+        }
+    }
+
+    fn open_gate(&mut self) {
+        self.gate = RestartGate::Open;
+        self.departed = false;
     }
 
     fn begin_round(&mut self, at_ms: u64) {
@@ -694,8 +832,12 @@ impl StudyTracker {
         // sample allowed to credit, and seeding it would make the duplicate
         // check reject exactly that one.
         self.last_credit_at_ms = None;
+        // The previous round's summary survives the start of this one and is
+        // cleared by the first credited sample instead (see `observe`), so a
+        // freshly started but still empty round never erases what the user just
+        // finished reading.
         let _ = at_ms;
-        self.last_round = None;
+        self.departed = false;
     }
 
     fn finish_round(&mut self, ended_by: RoundEnd) {
@@ -705,7 +847,24 @@ impl StudyTracker {
                 focus_elapsed_ms: self.focus_elapsed_ms,
                 ended_by,
             });
-            self.finished_rounds += 1;
+            // Counted by kind, and only when a round actually existed. A second
+            // `FinishRound` with nothing open is a no-op, not a second session.
+            //
+            // Every end of a round is a completed study session, because a round
+            // that reached its break target (or was ended early) is exactly what
+            // the product counts as "one study session". The break counter is a
+            // separate question: only a break that ran its full length counts,
+            // so a skipped one increments the session but not the break.
+            self.completed_sessions += 1;
+            if ended_by == RoundEnd::BreakCompleted {
+                self.completed_breaks += 1;
+            }
+        }
+        // Only a round the user ended by hand leaves the gate shut. A break that
+        // ran out, or was skipped, is a natural end and arms the next round.
+        if ended_by == RoundEnd::Finished {
+            self.gate = RestartGate::AwaitingDeparture;
+            self.departed = false;
         }
         self.state = TimerState::Stopped;
         self.round_id = None;
@@ -878,6 +1037,36 @@ mod tests {
             }
         }
 
+        /// Sit in our own window for `seconds`, one sample per second.
+        fn self_window_for(&mut self, seconds: u64) {
+            for _ in 0..seconds {
+                self.second(ContextSample::on(&self.clock, Foreground::SelfWindow));
+            }
+        }
+
+        /// An unreadable foreground for `seconds`.
+        fn unknown_for(&mut self, seconds: u64) {
+            for _ in 0..seconds {
+                self.second(ContextSample::on(&self.clock, Foreground::Unknown));
+            }
+        }
+
+        /// A study sample flagged fullscreen for `seconds`: the DND case.
+        fn fullscreen_for(&mut self, app: StudyApp, seconds: u64) {
+            for _ in 0..seconds {
+                self.second(ContextSample::studying(&self.clock, app).with_fullscreen(true));
+            }
+        }
+
+        /// Apply a session event and then `seconds` of study samples, which is
+        /// what a locked or suspended machine looks like to the classifier.
+        fn session_for(&mut self, event: SessionEvent, app: StudyApp, seconds: u64) {
+            self.classifier.on_session_event(event, self.at_ms);
+            for _ in 0..seconds {
+                self.second(ContextSample::studying(&self.clock, app));
+            }
+        }
+
         /// Samples whose timestamps the harness sets itself. Used where the
         /// clock must stall or jump rather than tick.
         fn sample_at(&mut self, at_ms: u64, foreground: Foreground) -> SceneVerdict {
@@ -1031,16 +1220,26 @@ mod tests {
         assert_eq!(h.tracker.focus_elapsed_ms(), before, "away time is not study");
         assert_eq!(h.tracker.round_id(), Some("round-1"));
 
-        // Coming back must run the debounce again before crediting.
+        // Coming back resumes the same round: the study context survived the
+        // visit to the other application, so no new round is created. The
+        // debounce is owed again, though, so the first ten seconds credit
+        // nothing even though the state is `running` throughout.
         h.study_seconds(StudyApp::VsCode, 10);
         assert_eq!(
             h.tracker.focus_elapsed_ms(),
             before,
             "the second debounce credits nothing"
         );
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Paused,
+            "the debounce is not study, so the pause holds"
+        );
+        assert_eq!(h.tracker.round_id(), Some("round-1"), "one round, not two");
+
         h.study_seconds(StudyApp::VsCode, 1);
         assert_eq!(h.tracker.focus_elapsed_ms(), before + 1_000);
-        assert_eq!(h.tracker.state(), TimerState::Running);
+        assert_eq!(h.tracker.state(), TimerState::Running, "same round resumes");
     }
 
     #[test]
@@ -1227,25 +1426,26 @@ mod tests {
 
         assert_eq!(h.tracker.state(), TimerState::Stopped);
         assert_eq!(h.tracker.round_id(), None);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "a manual finish closes the gate"
+        );
 
-        // The IDE is still the foreground window the whole time.
-        h.study_for(StudyApp::VsCode, 5);
+        // The IDE is still the foreground window for the next thirty minutes,
+        // one sample per second. Plan §5.4: that alone must not open a round.
+        h.study_seconds(StudyApp::VsCode, 30 * 60);
         assert_eq!(
             h.tracker.state(),
-            TimerState::Running,
-            "a round does start again once study is credited"
+            TimerState::Stopped,
+            "the same app staying in front does not restart the round"
         );
+        assert_eq!(h.tracker.round_id(), None);
+        assert_eq!(h.tracker.focus_elapsed_ms(), 0);
         assert_eq!(
-            h.tracker.round_id(),
-            Some("round-2"),
-            "and it must be a NEW round, not the finished one resumed"
-        );
-        // The classifier never lost the context, so the new round needs no
-        // second debounce and starts crediting on its first sample.
-        assert_eq!(
-            h.tracker.focus_elapsed_ms(),
-            5 * 60 * 1_000,
-            "the new round counts from zero"
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "an hour of uninterrupted IDE does not open the gate"
         );
     }
 
@@ -1294,9 +1494,16 @@ mod tests {
         h.other_for(10);
         assert_eq!(h.tracker.pause_reason(), Some(PauseReason::ContextIneligible));
 
-        // Back in the study app. The debounce restarts, so ten samples are not
-        // enough: the eleventh is the first stable one.
-        h.study_seconds(StudyApp::VsCode, 11);
+        // Back in the study app. The debounce is owed again, and the pause only
+        // lifts once the scene is `study`: the tenth sample is the turning
+        // point, and no command is needed.
+        h.study_seconds(StudyApp::VsCode, 10);
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Paused,
+            "the debounce is not study, so the pause holds"
+        );
+        h.study_seconds(StudyApp::VsCode, 1);
         assert_eq!(h.tracker.state(), TimerState::Running, "no command needed");
     }
 
@@ -1410,5 +1617,405 @@ mod tests {
         assert!(!TimerState::Paused.accepts_study_credit());
         assert!(!TimerState::OnBreak.accepts_study_credit());
         assert!(!TimerState::Stopped.accepts_study_credit());
+    }
+
+    // ======================================================================
+    // The restart gate (plan §5.4).
+    //
+    // After a manual finish the round must not come back on its own while the
+    // same application keeps the foreground. Two things open it again: an
+    // explicit start, or a departure the classifier is sure about followed by a
+    // stable return.
+    // ======================================================================
+
+    /// Study for a couple of minutes and then press finish, leaving the harness
+    /// ready to drive the gate.
+    fn finish_a_round_by_hand(h: &mut Harness) {
+        h.study_for(StudyApp::VsCode, 2);
+        assert_eq!(h.tracker.state(), TimerState::Running);
+        h.command(TrackerCommand::FinishRound);
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+        assert_eq!(h.tracker.snapshot().restart_gate, RestartGate::AwaitingDeparture);
+    }
+
+    #[test]
+    fn gate_1_the_ide_staying_in_front_for_thirty_minutes_keeps_the_round_stopped() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+        let completed = h.tracker.snapshot().completed_sessions;
+
+        h.study_seconds(StudyApp::VsCode, 30 * 60);
+
+        assert_eq!(h.tracker.state(), TimerState::Stopped, "still stopped");
+        assert_eq!(h.tracker.round_id(), None, "no round was created");
+        assert_eq!(h.tracker.focus_elapsed_ms(), 0, "and nothing was credited");
+        assert_eq!(
+            h.tracker.snapshot().completed_sessions,
+            completed,
+            "no new session was opened, so none was completed either"
+        );
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture
+        );
+    }
+
+    #[test]
+    fn gate_2_an_explicit_start_opens_a_new_round_while_the_ide_stays_in_front() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        h.command(TrackerCommand::StartRound);
+        assert_eq!(h.tracker.state(), TimerState::Running);
+        assert_eq!(h.tracker.round_id(), Some("round-2"));
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::Open,
+            "an explicit start leaves the gate open"
+        );
+
+        h.study_seconds(StudyApp::VsCode, 1);
+        assert_eq!(h.tracker.focus_elapsed_ms(), 1_000);
+    }
+
+    #[test]
+    fn gate_3_leaving_for_another_application_and_returning_opens_a_new_round() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        // A stable departure: ten seconds in another application.
+        h.other_for(11);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "leaving while stopped does not open a round by itself"
+        );
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+
+        // Coming back: the debounce is owed again, and the tenth second is the
+        // first stable one. That sample both opens the gate and opens the round.
+        h.study_seconds(StudyApp::VsCode, 10);
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "a candidate return opens nothing"
+        );
+        h.study_seconds(StudyApp::VsCode, 1);
+        assert_eq!(h.tracker.state(), TimerState::Running);
+        assert_eq!(
+            h.tracker.round_id(),
+            Some("round-2"),
+            "the return opens a new round"
+        );
+        // Counting starts at zero and one second lands: the eleven samples span
+        // ten seconds, nine of which were the debounce, and only the interval
+        // after the tenth sample is credited.
+        assert_eq!(h.tracker.focus_elapsed_ms(), 1_000);
+    }
+
+    #[test]
+    fn gate_4_our_own_window_does_not_lift_the_gate_however_long_it_stays() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        // Two minutes in our own window: well past the thirty-second tolerance,
+        // so the context is dropped, but the user never went anywhere.
+        h.self_window_for(120);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "our own window is not a departure"
+        );
+
+        h.study_seconds(StudyApp::VsCode, 11);
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "a return from our own window does not open a round"
+        );
+        assert_eq!(h.tracker.round_id(), None);
+    }
+
+    #[test]
+    fn gate_5_an_unknown_foreground_does_not_lift_the_gate() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        h.unknown_for(120);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "'could not tell' is not 'they left'"
+        );
+
+        h.study_seconds(StudyApp::VsCode, 11);
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+        assert_eq!(h.tracker.round_id(), None);
+    }
+
+    #[test]
+    fn gate_6_a_locked_or_suspended_session_does_not_lift_the_gate() {
+        for event in [SessionEvent::Lock, SessionEvent::Suspend] {
+            let mut h = Harness::new();
+            finish_a_round_by_hand(&mut h);
+
+            h.session_for(event, StudyApp::VsCode, 120);
+            assert_eq!(
+                h.tracker.snapshot().restart_gate,
+                RestartGate::AwaitingDeparture,
+                "{event:?} is the machine leaving, not the user"
+            );
+
+            // Unlock and keep studying: still no round.
+            h.classifier
+                .on_session_event(SessionEvent::Unlock, h.at_ms);
+            h.study_seconds(StudyApp::VsCode, 11);
+            assert_eq!(h.tracker.state(), TimerState::Stopped, "after {event:?}");
+            assert_eq!(h.tracker.round_id(), None);
+        }
+    }
+
+    #[test]
+    fn gate_7_fullscreen_dnd_does_not_lift_the_gate() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        h.fullscreen_for(StudyApp::VsCode, 120);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "a fullscreen IDE is still the same session"
+        );
+
+        h.study_seconds(StudyApp::VsCode, 11);
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+        assert_eq!(h.tracker.round_id(), None);
+    }
+
+    #[test]
+    fn gate_8_a_stale_sample_does_not_lift_the_gate() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        // Ten minutes with no samples: the next one closes an untrusted gap. It
+        // arrives on another application, but a gap is not evidence — the user
+        // may have been in the IDE the whole time.
+        let next = h.at_ms + 600_000;
+        let gap = h.sample_at(next, Foreground::Other);
+        assert!(!gap.gap_trusted);
+        assert_eq!(gap.foreground_stability, ForegroundStability::SessionInactive);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "a gap says nothing about where the user went"
+        );
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+
+        // One more sample only. If the gap had been believed, this single sample
+        // of study would read as a return and open the round; it must not.
+        h.study_seconds(StudyApp::VsCode, 1);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "an untrusted sample must not count as a departure"
+        );
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "no departure was ever confirmed, so there is nothing to return from"
+        );
+
+        // The gate still works normally afterwards: the real departure is still
+        // needed, and still enough. The stale sample above dropped the study
+        // context, so the return owes a full debounce again.
+        h.other_for(11);
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "a departure on its own does not open a round"
+        );
+        h.study_seconds(StudyApp::VsCode, 11);
+        assert_eq!(h.tracker.state(), TimerState::Running);
+        assert_eq!(h.tracker.round_id(), Some("round-2"));
+    }
+
+    #[test]
+    fn gate_9_nine_seconds_away_then_returning_does_not_open_a_new_round() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        // Nine seconds in another application: ten samples, one second short of
+        // the debounce, so the classifier is still reporting a candidate.
+        h.other_for(10);
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "a candidate departure opens nothing"
+        );
+
+        h.study_seconds(StudyApp::VsCode, 3);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "nine seconds away was never confirmed, so there is no return"
+        );
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "the IDE staying in front still must not restart the round"
+        );
+        assert_eq!(h.tracker.round_id(), None);
+    }
+
+    #[test]
+    fn gate_10_the_candidate_study_phase_of_a_return_is_not_read_as_a_departure() {
+        // This is the defect the classifier fix exists for. Returning to a study
+        // application passes through `idle / no_qualifying_window` while it
+        // debounces, which is the very same verdict a browser produces. If the
+        // gate read the scene alone it would call that stretch a departure and
+        // open the round the instant the debounce completed — with no
+        // `StableOther` ever seen. The context here was dropped, so the return
+        // really does owe a full ten seconds.
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        // Our own window past the tolerance: the context is dropped, but this is
+        // not a departure.
+        h.self_window_for(45);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "our own window is never a departure"
+        );
+
+        // Back on the IDE: ten seconds of `CandidateStudy`, then `StableStudy`.
+        // The candidate stretch must not be mistaken for leaving, and the stable
+        // sample must not open the gate either — no departure was ever seen.
+        h.study_seconds(StudyApp::VsCode, 11);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "a return that never had a departure does not open the gate"
+        );
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+        assert_eq!(h.tracker.round_id(), None);
+    }
+
+    #[test]
+    fn gate_13_switching_between_two_study_applications_does_not_lift_the_gate() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+
+        // Move to a different whitelisted application: still studying, so the
+        // round continues — but it was ended by hand, so no new one may open.
+        h.study_seconds(StudyApp::Clion, 30);
+        assert_eq!(
+            h.tracker.snapshot().restart_gate,
+            RestartGate::AwaitingDeparture,
+            "another study app is not a departure"
+        );
+        assert_eq!(h.tracker.state(), TimerState::Stopped);
+        assert_eq!(h.tracker.round_id(), None);
+        assert_eq!(h.tracker.focus_elapsed_ms(), 0);
+
+        // And back again, repeatedly. Six switches, a minute each.
+        for _ in 0..3 {
+            h.study_seconds(StudyApp::VsCode, 60);
+            h.study_seconds(StudyApp::PyCharm, 60);
+        }
+        assert_eq!(
+            h.tracker.state(),
+            TimerState::Stopped,
+            "switching between study apps never restarts the round"
+        );
+        assert_eq!(h.tracker.snapshot().completed_sessions, 1);
+    }
+
+    #[test]
+    fn stats_9_finishing_twice_counts_one_session() {
+        let mut h = Harness::new();
+        finish_a_round_by_hand(&mut h);
+        assert_eq!(h.tracker.snapshot().completed_sessions, 1);
+
+        // Nothing is open, so these are no-ops.
+        h.command(TrackerCommand::FinishRound);
+        h.command(TrackerCommand::FinishRound);
+        h.command(TrackerCommand::FinishRound);
+
+        assert_eq!(
+            h.tracker.snapshot().completed_sessions,
+            1,
+            "a finish with nothing open is not a second session"
+        );
+        assert_eq!(h.tracker.snapshot().completed_breaks, 0);
+    }
+
+    #[test]
+    fn stats_10_a_completed_break_counts_once_and_a_skipped_one_does_not() {
+        // A break that runs out: one completed break, one completed session.
+        let mut h = Harness::new();
+        h.study_exactly(StudyApp::VsCode, 45);
+        h.command(TrackerCommand::AcceptBreak);
+        h.other_for(5 * 60);
+        assert_eq!(h.tracker.snapshot().completed_breaks, 1);
+        assert_eq!(h.tracker.snapshot().completed_sessions, 1);
+
+        // A break cut short: one completed session, no completed break.
+        let mut h = Harness::new();
+        h.study_exactly(StudyApp::VsCode, 45);
+        h.command(TrackerCommand::AcceptBreak);
+        h.other_for(60);
+        h.command(TrackerCommand::SkipBreak);
+        assert_eq!(h.tracker.snapshot().completed_breaks, 0, "skipped is not completed");
+        assert_eq!(h.tracker.snapshot().completed_sessions, 1);
+    }
+
+    #[test]
+    fn gate_11_a_new_round_gets_a_fresh_id() {
+        let mut h = Harness::new();
+        h.study_for(StudyApp::VsCode, 1);
+        assert_eq!(h.tracker.round_id(), Some("round-1"));
+        h.command(TrackerCommand::FinishRound);
+        h.command(TrackerCommand::StartRound);
+        assert_eq!(h.tracker.round_id(), Some("round-2"));
+
+        h.study_for(StudyApp::VsCode, 1);
+        h.command(TrackerCommand::FinishRound);
+        // A gate-opened round gets an id from the same counter. Eleven timed
+        // samples are the ten seconds a stable departure needs.
+        h.other_for(11);
+        h.study_seconds(StudyApp::VsCode, 11);
+        assert_eq!(
+            h.tracker.round_id(),
+            Some("round-3"),
+            "a gate-opened round has its own id too"
+        );
+    }
+
+    #[test]
+    fn gate_12_the_last_summary_survives_a_new_round_starting() {
+        let mut h = Harness::new();
+        h.study_for(StudyApp::VsCode, 3);
+        let finished_ms = h.tracker.focus_elapsed_ms();
+        h.command(TrackerCommand::FinishRound);
+        assert_eq!(
+            h.tracker.snapshot().last_round.as_ref().map(|r| r.focus_elapsed_ms),
+            Some(finished_ms),
+            "the summary keeps its own total"
+        );
+
+        // A new round starts: the summary must not be overwritten by the fresh,
+        // still-empty round.
+        h.command(TrackerCommand::StartRound);
+        assert_eq!(h.tracker.focus_elapsed_ms(), 0);
+        let summary = h.tracker.snapshot().last_round.expect("summary still there");
+        assert_eq!(summary.round_id, "round-1");
+        assert_eq!(summary.focus_elapsed_ms, finished_ms);
+        assert_eq!(summary.ended_by, RoundEnd::Finished);
+
+        // And once the new round starts crediting, the summary is cleared: it
+        // describes what just ended, not what is running now.
+        h.study_seconds(StudyApp::VsCode, 1);
+        assert_eq!(h.tracker.focus_elapsed_ms(), 1_000);
     }
 }

@@ -56,9 +56,83 @@ pub enum Scene {
     Unavailable,
 }
 
-impl Scene {
-    /// Whether time in this scene may ever count as study.
+/// How settled the foreground currently is, and on what.
+///
+/// [`Scene`] answers "what is the user doing"; this answers "how sure are we".
+/// The two are separate because the same scene can be reached two very different
+/// ways: `Scene::Idle` is what both "the user switched to a browser" and "a study
+/// application has just come back and is still being confirmed" look like. A
+/// consumer that needs to tell those apart — the study timer's restart gate is
+/// the first one — cannot recover the difference from `scene`, from `reason`, or
+/// from `stable`, because `stable` only ever describes the *study* application.
+///
+/// The classifier is the only layer that runs the debounce, so it is the only
+/// layer that can answer this. Every state below is a fact about the classifier's
+/// own bookkeeping, not a fresh query of the operating system.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ForegroundStability {
+    /// A study application is in front but has not held long enough yet. It may
+    /// still be replaced by anything else, so it proves nothing.
+    CandidateStudy(StudyApp),
+    /// A known non-study application is in front but has not held long enough
+    /// yet. Symmetric with [`Self::CandidateStudy`]: the user has probably gone,
+    /// but "probably" is not enough to end a session.
+    CandidateOther,
+    /// A study application has passed the debounce. This is the only state in
+    /// which study time accrues.
+    StableStudy(StudyApp),
+    /// A known non-study application has passed the debounce. **This is the only
+    /// state that proves the user left the study context.**
+    StableOther,
+    /// Our own window is in front, still inside the tolerance. Holds the study
+    /// context; never proves a departure.
+    SelfWindowRetained,
+    /// Our own window has been in front past the tolerance. The context is
+    /// dropped, but the user did not go anywhere — they were petting the rabbit.
+    /// Deliberately **not** [`Self::StableOther`].
+    SelfWindowExpired,
+    /// The foreground window could not be resolved.
+    Unknown,
+    /// The session is locked, suspended or disconnected; or the reading is stale
+    /// because a lifecycle event overtook it.
+    SessionInactive,
+}
+
+impl ForegroundStability {
+    /// Whether this is the confirmed "the user is somewhere else" state.
     ///
+    /// True for exactly one variant. Rest counts too when it is reached through
+    /// the idle threshold — that path reports [`Self::StableOther`] as well,
+    /// because an idle machine with a browser in front is not studying either.
+    pub fn is_stable_other(self) -> bool {
+        matches!(self, Self::StableOther)
+    }
+
+    /// Whether this is a confirmed study application.
+    pub fn study_app(self) -> Option<StudyApp> {
+        match self {
+            Self::StableStudy(app) | Self::CandidateStudy(app) => Some(app),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::CandidateStudy(_) => "candidate_study",
+            Self::CandidateOther => "candidate_other",
+            Self::StableStudy(_) => "stable_study",
+            Self::StableOther => "stable_other",
+            Self::SelfWindowRetained => "self_window_retained",
+            Self::SelfWindowExpired => "self_window_expired",
+            Self::Unknown => "unknown",
+            Self::SessionInactive => "session_inactive",
+        }
+    }
+}
+
+impl Scene {
+    /// Whether time in this scene may ever count as study.    ///
     /// `Study` is the only scene that can, and even then only when the sample
     /// itself is trustworthy — see [`SceneVerdict::study_allowed`].
     pub fn can_accrue(self) -> bool {
@@ -109,6 +183,25 @@ pub enum SceneReason {
     StaleSample,
 }
 
+impl SceneReason {
+    /// Stable identifier, for diagnostics and for the probe's JSON lines.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::NoQualifyingWindow => "no_qualifying_window",
+            Self::StableStudyApp => "stable_study_app",
+            Self::StudyAppSwitched => "study_app_switched",
+            Self::SelfWindowRetained => "self_window_retained",
+            Self::SelfWindowExpired => "self_window_expired",
+            Self::IdleThreshold => "idle_threshold",
+            Self::Fullscreen => "fullscreen",
+            Self::FullscreenSettling => "fullscreen_settling",
+            Self::SessionInactive => "session_inactive",
+            Self::SensorUnavailable => "sensor_unavailable",
+            Self::StaleSample => "stale_sample",
+        }
+    }
+}
+
 /// One classified instant.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SceneVerdict {
@@ -131,6 +224,12 @@ pub struct SceneVerdict {
     pub at_ms: u64,
     /// Our own window state, for diagnostics and for the greeting rules.
     pub self_window: SelfWindowState,
+    /// How settled the foreground is. See [`ForegroundStability`].
+    ///
+    /// `stable` above answers "is a study application confirmed"; this answers
+    /// the broader question and is the one a consumer should use when it needs
+    /// to distinguish "left the study context" from "not arrived yet".
+    pub foreground_stability: ForegroundStability,
 }
 
 impl SceneVerdict {
@@ -252,6 +351,11 @@ pub struct SceneClassifier {
     grace: SelfWindowGrace,
     /// The app being timed towards stability, and when it appeared.
     candidate: Option<(StudyApp, u64)>,
+    /// When a known non-study application first appeared, and how many samples
+    /// it has held. The mirror of `candidate`, for the other direction: a browser
+    /// that has been in front for ten seconds is a departure, one that flickered
+    /// past for one sample is not.
+    other_candidate_since_ms: Option<u64>,
     /// The app the current context belongs to.
     study_app: Option<StudyApp>,
     /// True while a study application is confirmed, not still settling.
@@ -280,6 +384,7 @@ impl SceneClassifier {
             config,
             grace,
             candidate: None,
+            other_candidate_since_ms: None,
             study_app: None,
             stable: false,
             dnd: false,
@@ -332,8 +437,15 @@ impl SceneClassifier {
         self.fresh_after_ms = Some(at_ms);
     }
 
-    /// Forget every streak but keep the study application, which is what makes
-    /// "continue the same round after a short interruption" possible.
+    /// Forget every study streak but keep the study application, which is what
+    /// makes "continue the same round after a short interruption" possible.
+    ///
+    /// `other_candidate_since_ms` is deliberately not touched: it measures how
+    /// long the *foreground* has been something other than a study app, which is
+    /// not a study streak. Clearing it here would restart the non-study debounce
+    /// on every single sample of the same browser, so it could never elapse.
+    /// [`SceneClassifier::reset_tracking`] callers that end a non-study stretch
+    /// clear it themselves, in the branch that leaves that stretch.
     fn reset_tracking(&mut self) {
         self.candidate = None;
         self.stable = false;
@@ -359,6 +471,7 @@ impl SceneClassifier {
         let session = self.session_override.unwrap_or(sample.session);
 
         let verdict = if stale {
+            self.other_candidate_since_ms = None;
             SceneVerdict {
                 scene: Scene::Unavailable,
                 reason: SceneReason::StaleSample,
@@ -369,10 +482,12 @@ impl SceneClassifier {
                 stable: false,
                 at_ms: sample.at_ms,
                 self_window,
+                foreground_stability: ForegroundStability::Unknown,
             }
         } else if session != SessionState::Active {
             // Locked, suspended, disconnected or unknown session. Highest
             // priority: no foreground reading can override this.
+            self.other_candidate_since_ms = None;
             self.reset_tracking();
             SceneVerdict {
                 scene: if session == SessionState::Unknown {
@@ -392,6 +507,7 @@ impl SceneClassifier {
                 stable: false,
                 at_ms: sample.at_ms,
                 self_window,
+                foreground_stability: ForegroundStability::Unknown,
             }
         } else {
             self.classify_active(sample, gap_ms, gap_trusted, self_window)
@@ -403,8 +519,99 @@ impl SceneClassifier {
             self.fresh_after_ms = None;
         }
         self.last_at_ms = Some(sample.at_ms);
+
+        // Fill in the stability verdict last, so every return path above gets one
+        // without threading it through each of them. It is derived from the
+        // scene, the reason and the classifier's own streaks — nothing here
+        // re-reads the operating system.
+        let mut verdict = verdict;
+        verdict.foreground_stability =
+            self.stability_of(&verdict.scene, verdict.reason, verdict.self_window);
+
         self.last = Some(verdict.clone());
         verdict
+    }
+
+    /// Map a finished verdict onto [`ForegroundStability`].
+    ///
+    /// The rule that carries the weight is the one for `Scene::Idle`: it is
+    /// `CandidateOther` until the debounce is satisfied and `StableOther` after.
+    /// That single distinction is what lets the timing layer tell "the user has
+    /// gone to a browser" from "a study application is still coming back".
+    fn stability_of(
+        &self,
+        scene: &Scene,
+        reason: SceneReason,
+        self_window: SelfWindowState,
+    ) -> ForegroundStability {
+        // Our own window wins over the scene: inside the tolerance it reports
+        // `Scene::Study` (the context is held) and past it a bare `Idle`, and in
+        // neither case is it a departure.
+        if !matches!(self_window, SelfWindowState::NotSelf) {
+            return match self_window {
+                SelfWindowState::WithinGrace { .. } => ForegroundStability::SelfWindowRetained,
+                _ => ForegroundStability::SelfWindowExpired,
+            };
+        }
+
+        match scene {
+            Scene::Study => {
+                // `observe_study_app` only reports `Study` once the debounce has
+                // been satisfied, so a study scene is always a stable one.
+                match self.study_app {
+                    Some(app) => ForegroundStability::StableStudy(app),
+                    // Defensive: a study scene without an app cannot be trusted.
+                    None => ForegroundStability::Unknown,
+                }
+            }
+            Scene::Idle => match reason {
+                // A study application that is still inside its debounce.
+                SceneReason::NoQualifyingWindow => match self.candidate {
+                    Some((app, _)) => ForegroundStability::CandidateStudy(app),
+                    None => match self.other_candidate_since_ms {
+                        // A non-study application that is still inside *its*
+                        // debounce.
+                        Some(since) if !self.other_is_stable(since) => {
+                            ForegroundStability::CandidateOther
+                        }
+                        // Held long enough to be believed.
+                        Some(_) => ForegroundStability::StableOther,
+                        // No candidate at all: this sample is itself the first
+                        // sighting, so nothing is stable yet.
+                        None => ForegroundStability::CandidateOther,
+                    },
+                },
+                _ => ForegroundStability::CandidateOther,
+            },
+            // Rest is a departure in the only sense that matters here: nobody is
+            // studying. It is reached through the idle threshold, which requires
+            // real time, so it is as stable as a non-study window. `reason` is
+            // `IdleThreshold`, so it never reaches the arms above; named for
+            // completeness because a future reason must not silently become a
+            // departure.
+            Scene::Rest => match reason {
+                SceneReason::IdleThreshold => ForegroundStability::StableOther,
+                _ => ForegroundStability::CandidateOther,
+            },
+            Scene::Dnd => match reason {
+                // A settled fullscreen window is a real, confirmed foreground —
+                // but the timer treats it as "not a departure", which it decides
+                // for itself. Report it as a candidate so nothing downstream can
+                // mistake it for the user having left.
+                SceneReason::Fullscreen => ForegroundStability::CandidateOther,
+                _ => ForegroundStability::CandidateOther,
+            },
+            Scene::Paused => ForegroundStability::SessionInactive,
+            Scene::Unavailable => match reason {
+                SceneReason::StaleSample => ForegroundStability::SessionInactive,
+                _ => ForegroundStability::Unknown,
+            },
+        }
+    }
+
+    /// Whether the non-study streak started at `since_ms` has run long enough.
+    fn other_is_stable(&self, since_ms: u64) -> bool {
+        self.current_at_ms.saturating_sub(since_ms) >= self.config.study_stable_ms()
     }
 
     fn gap_is_trusted(&self, gap_ms: u64) -> bool {
@@ -425,6 +632,7 @@ impl SceneClassifier {
         //    an untrusted gap all mean "we do not know what is happening", and
         //    guessing would be the one thing this layer must never do.
         if sample.foreground == Foreground::Unknown || !sample.idle_known {
+            self.other_candidate_since_ms = None;
             self.reset_tracking();
             return self.mk(
                 Scene::Unavailable,
@@ -439,6 +647,7 @@ impl SceneClassifier {
             );
         }
         if !gap_trusted {
+            self.other_candidate_since_ms = None;
             self.reset_tracking();
             return self.mk(
                 Scene::Unavailable,
@@ -459,6 +668,7 @@ impl SceneClassifier {
         if fullscreen_now {
             self.dnd = true;
             self.dnd_quiet = 0;
+            self.other_candidate_since_ms = None;
             self.reset_tracking();
             return self.mk(
                 Scene::Dnd,
@@ -501,6 +711,7 @@ impl SceneClassifier {
         if sample.idle_ms >= self.config.idle_rest_ms() {
             // Entering rest drops the streaks: coming back requires the same
             // stability as a fresh start.
+            self.other_candidate_since_ms = None;
             self.reset_tracking();
             return self.mk(
                 Scene::Rest,
@@ -517,6 +728,7 @@ impl SceneClassifier {
 
         // 4. Our own window. Holds the *context* but never credits time.
         if sample.foreground == Foreground::SelfWindow {
+            self.other_candidate_since_ms = None;
             return match self_window {
                 SelfWindowState::WithinGrace { .. } if self.stable => {
                     // The round continues; the pet interaction does not count.
@@ -562,15 +774,32 @@ impl SceneClassifier {
             };
         }
 
-        // 5. The study application itself.
+        // 5. The study application itself. Whatever non-study stretch was in
+        //    progress is over, so its clock is dropped.
         if let Some(app) = sample.foreground.study_app() {
+            self.other_candidate_since_ms = None;
             return self.observe_study_app(app, gap_ms, gap_trusted, self_window);
         }
 
         // 6. Anything else: auto-study loses its qualification immediately, with
         //    no debounce and no hold. The accumulated round is untouched — the
-        //    `study_app` context survives — but this sample credits nothing.
+        //    `study_app` context survives — but this sample credits nothing, and
+        //    the study streak is dropped, so a return has to earn its ten
+        //    seconds again.
+        //
+        //    The *foreground* is nevertheless debounced separately, so that a
+        //    consumer can tell a real switch from a window manager briefly
+        //    reporting the wrong thing. This sample's scene is `Idle` either
+        //    way; only the reported `foreground_stability` differs.
+        //
+        //    `reset_tracking` leaves the non-study clock alone on purpose (see
+        //    its comment), so this branch starts it only on the first sample of
+        //    the stretch. Restarting it here on every sample would mean the
+        //    debounce never elapses.
         self.reset_tracking();
+        if self.other_candidate_since_ms.is_none() {
+            self.other_candidate_since_ms = Some(at_ms);
+        }
         self.mk(
             Scene::Idle,
             SceneReason::NoQualifyingWindow,
@@ -607,6 +836,12 @@ impl SceneClassifier {
             stable,
             at_ms,
             self_window,
+            // Filled in by `observe` once the scene is final. Every constructor
+            // path funnels through `mk`, so deriving it there would mean
+            // threading the same four inputs through a dozen call sites for no
+            // benefit; deriving it once at the exit is both cheaper and harder
+            // to get wrong.
+            foreground_stability: ForegroundStability::Unknown,
         }
     }
 
@@ -860,13 +1095,35 @@ mod tests {
     }
 
     #[test]
-    fn returning_to_study_needs_the_full_debounce_again() {
+    fn a_glance_away_keeps_the_study_app_but_drops_its_stability() {
+        // A visit to another application does not drop the *context* — the
+        // round continues across a quick look at a browser — but it does drop
+        // the stability, so the return has to earn its ten seconds again.
         let mut t = Timeline::new(SceneConfig::default());
         t.study_for(StudyApp::VsCode, 11);
         t.other_for(Foreground::Other, 3);
+        let back = t.observe(ContextSample::studying(&t.clock, StudyApp::VsCode));
+        assert_eq!(back.scene, Scene::Idle, "the debounce is owed again");
+        assert_eq!(back.study_app, Some(StudyApp::VsCode), "the context survives");
+        assert_eq!(
+            back.foreground_stability,
+            ForegroundStability::CandidateStudy(StudyApp::VsCode)
+        );
+    }
+
+    #[test]
+    fn returning_to_study_needs_the_full_debounce_again_after_the_context_is_dropped() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        // Past the self-window tolerance the context is dropped.
+        t.other_for(Foreground::SelfWindow, 32);
         // Back on the IDE: it must earn ten seconds again.
         let mut last = t.observe(ContextSample::studying(&t.clock, StudyApp::VsCode));
         assert_eq!(last.scene, Scene::Idle);
+        assert_eq!(
+            last.foreground_stability,
+            ForegroundStability::CandidateStudy(StudyApp::VsCode)
+        );
         for _ in 1..10 {
             t.advance(1_000);
             last = t.observe(ContextSample::studying(&t.clock, StudyApp::VsCode));
@@ -875,6 +1132,239 @@ mod tests {
         t.advance(1_000);
         last = t.observe(ContextSample::studying(&t.clock, StudyApp::VsCode));
         assert_eq!(last.scene, Scene::Study, "10s is enough");
+    }
+
+    // ---- foreground stability ------------------------------------------
+    //
+    // The contract these tests pin down is the one the timing layer relies on:
+    // `scene`, `reason` and `stable` cannot distinguish "the user went to a
+    // browser" from "an IDE is still arriving", because `stable` describes the
+    // *study application* only. `foreground_stability` is what distinguishes
+    // them, and it must never call anything `stable_other` unless the debounce
+    // has actually elapsed.
+
+    #[test]
+    fn leaving_for_another_application_is_a_candidate_before_it_is_stable() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.advance(1_000);
+        // The first sample on another application is the first sighting: the
+        // debounce has not started, let alone finished.
+        let first = t.observe(t.sample(Foreground::Other));
+        assert_eq!(first.scene, Scene::Idle, "{first:?}");
+        assert_eq!(
+            first.foreground_stability,
+            ForegroundStability::CandidateOther
+        );
+        // Nine more seconds of samples: the streak is at 9 s, one short of the
+        // threshold. `other_for(n)` starts at the current instant, so it spans
+        // `n - 1` seconds.
+        let nine = t.other_for(Foreground::Other, 10);
+        assert_eq!(
+            nine.foreground_stability,
+            ForegroundStability::CandidateOther,
+            "{nine:?}"
+        );
+        // The tenth second settles it.
+        t.advance(1_000);
+        let ten = t.observe(t.sample(Foreground::Other));
+        assert_eq!(
+            ten.foreground_stability,
+            ForegroundStability::StableOther,
+            "{ten:?}"
+        );
+        // The scene itself never changed; only the confidence did.
+        assert_eq!(ten.scene, Scene::Idle);
+        assert_eq!(ten.reason, SceneReason::NoQualifyingWindow);
+    }
+
+    #[test]
+    fn a_returning_study_app_is_a_candidate_until_it_is_confirmed() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.other_for(Foreground::Other, 12);
+        t.advance(1_000);
+        // Back on the IDE. A visit to another application drops the study
+        // streak, so the return is a `candidate_study` first and a
+        // `stable_study` only after the ten seconds are earned again.
+        let back = t.observe(ContextSample::studying(&t.clock, StudyApp::VsCode));
+        assert_eq!(back.scene, Scene::Idle);
+        assert_eq!(
+            back.foreground_stability,
+            ForegroundStability::CandidateStudy(StudyApp::VsCode)
+        );
+        let stable = t.study_for(StudyApp::VsCode, 11);
+        assert_eq!(stable.scene, Scene::Study);
+        assert_eq!(
+            stable.foreground_stability,
+            ForegroundStability::StableStudy(StudyApp::VsCode)
+        );
+    }
+
+    #[test]
+    fn an_ide_still_debouncing_is_a_candidate_study() {
+        let mut t = Timeline::new(SceneConfig::default());
+        let first = t.study_for(StudyApp::VsCode, 3);
+        assert_eq!(first.scene, Scene::Idle);
+        assert_eq!(
+            first.foreground_stability,
+            ForegroundStability::CandidateStudy(StudyApp::VsCode)
+        );
+        let stable = t.study_for(StudyApp::VsCode, 9); // total 11 s
+        assert_eq!(stable.scene, Scene::Study);
+        assert_eq!(
+            stable.foreground_stability,
+            ForegroundStability::StableStudy(StudyApp::VsCode)
+        );
+    }
+
+    #[test]
+    fn our_own_window_is_never_a_stable_other() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        // Inside the tolerance, then past it. Neither is a departure: the user
+        // is petting the rabbit, not leaving the desk. Thirty-one samples cover
+        // t+0 .. t+30 s, and the tolerance is reached at exactly 30 s; one more
+        // second tips it over.
+        let inside = t.other_for(Foreground::SelfWindow, 5);
+        assert_eq!(
+            inside.foreground_stability,
+            ForegroundStability::SelfWindowRetained
+        );
+        // 5 + 26 = 31 samples, i.e. t+0 .. t+29 s after the last study sample;
+        // raising it to 27 lands exactly on the 30 s boundary.
+        let at_thirty = t.other_for(Foreground::SelfWindow, 27);
+        assert_eq!(
+            at_thirty.self_window,
+            SelfWindowState::WithinGrace { held_ms: 30_000 },
+            "{at_thirty:?}"
+        );
+        assert_eq!(
+            at_thirty.foreground_stability,
+            ForegroundStability::SelfWindowRetained
+        );
+        t.advance(1_000);
+        let past = t.observe(t.sample(Foreground::SelfWindow));
+        assert_eq!(
+            past.foreground_stability,
+            ForegroundStability::SelfWindowExpired,
+            "{past:?}"
+        );
+        assert_ne!(past.foreground_stability, ForegroundStability::StableOther);
+    }
+
+    #[test]
+    fn an_unknown_foreground_is_never_a_stable_other() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        let unknown = t.other_for(Foreground::Unknown, 30);
+        assert_eq!(unknown.scene, Scene::Unavailable);
+        assert_eq!(unknown.foreground_stability, ForegroundStability::Unknown);
+    }
+
+    #[test]
+    fn a_locked_session_is_inactive_rather_than_other() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.advance(1_000);
+        let locked = t.observe(
+            t.sample(Foreground::Other)
+                .with_session(crate::context::SessionState::Locked),
+        );
+        assert_eq!(locked.scene, Scene::Paused);
+        assert_eq!(
+            locked.foreground_stability,
+            ForegroundStability::SessionInactive
+        );
+        // And it stays inactive while the lock holds. The lock is not an event
+        // here, just a property of each sample, so every sample reports it.
+        let mut last = locked;
+        for _ in 0..9 {
+            t.advance(1_000);
+            last = t.observe(
+                t.sample(Foreground::Other)
+                    .with_session(crate::context::SessionState::Locked),
+            );
+        }
+        assert_eq!(last.scene, Scene::Paused);
+        assert_eq!(
+            last.foreground_stability,
+            ForegroundStability::SessionInactive
+        );
+    }
+
+    #[test]
+    fn rest_is_a_stable_other_because_it_takes_real_time_to_reach() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.advance(1_000);
+        let resting = t.observe(
+            ContextSample::studying(&t.clock, StudyApp::VsCode).with_idle_ms(20 * 60 * 1_000),
+        );
+        assert_eq!(resting.scene, Scene::Rest);
+        assert_eq!(resting.foreground_stability, ForegroundStability::StableOther);
+    }
+
+    #[test]
+    fn a_fullscreen_window_is_never_a_stable_other() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.advance(1_000);
+        let dnd = t.observe(t.sample(Foreground::Other).with_fullscreen(true));
+        assert_eq!(dnd.scene, Scene::Dnd);
+        // Settled fullscreen is a confirmed foreground, but the timing layer
+        // decides for itself that it is not an absence — so it must not read as
+        // a departure.
+        assert_eq!(
+            dnd.foreground_stability,
+            ForegroundStability::CandidateOther
+        );
+    }
+
+    #[test]
+    fn a_stale_sample_is_inactive_rather_than_other() {
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.classifier
+            .on_session_event(SessionEvent::Resume, t.clock.monotonic_ms());
+        // A sample from before the resume.
+        let stale = t.observe(t.sample(Foreground::Other));
+        assert_eq!(stale.reason, SceneReason::StaleSample);
+        assert_eq!(
+            stale.foreground_stability,
+            ForegroundStability::SessionInactive
+        );
+    }
+
+    #[test]
+    fn any_other_foreground_ends_the_non_study_stretch() {
+        // The non-study clock measures one uninterrupted stretch. A glance at
+        // our own window ends it, so the debounce starts from zero afterwards —
+        // otherwise a browser visited once every nine seconds would eventually
+        // be believed even though the user never stayed put.
+        let mut t = Timeline::new(SceneConfig::default());
+        t.study_for(StudyApp::VsCode, 11);
+        t.other_for(Foreground::Other, 6);
+        t.advance(1_000);
+        let noise = t.observe(t.sample(Foreground::SelfWindow));
+        assert_eq!(
+            noise.foreground_stability,
+            ForegroundStability::SelfWindowRetained
+        );
+        // Five more seconds back in the browser is not ten: the stretch restarted.
+        let restart = t.other_for(Foreground::Other, 6);
+        assert_eq!(
+            restart.foreground_stability,
+            ForegroundStability::CandidateOther,
+            "the stretch restarted after the interruption: {restart:?}"
+        );
+        // Six more reaches ten from the restart point.
+        let settled = t.other_for(Foreground::Other, 6);
+        assert_eq!(
+            settled.foreground_stability,
+            ForegroundStability::StableOther,
+            "{settled:?}"
+        );
     }
 
     // ---- self window ---------------------------------------------------

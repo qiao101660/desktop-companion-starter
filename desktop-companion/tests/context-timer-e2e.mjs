@@ -88,6 +88,28 @@ const summary = (rows) => rows.find((row) => row.event === "summary");
 
 const milestone = (rows, label) => milestones(rows).find((row) => row.label === label);
 
+/** A restart-gate timeline: only the moments where something changed. */
+async function gateTimeline(scenario) {
+  return run(["--restart-gate-timeline", "--scenario", scenario]);
+}
+
+/** Every line that reports a gate state, transition or milestone. */
+const gateEvents = (rows) =>
+  rows.filter(
+    (row) =>
+      row.event === "gate" ||
+      row.event === "gate_command" ||
+      row.event === "gate_milestone"
+  );
+
+const gateCommand = (rows, command) =>
+  rows.find((row) => row.event === "gate_command" && row.command === command);
+
+const gateMilestone = (rows, label) =>
+  rows.find((row) => row.event === "gate_milestone" && row.label === label);
+
+const gateSummary = (rows) => rows.find((row) => row.event === "summary");
+
 async function main() {
   await build();
 
@@ -395,14 +417,16 @@ async function main() {
       justAfter?.round === null && justAfter?.state === "stopped",
       { round: justAfter?.round, state: justAfter?.state }
     );
+    // Plan §5.4: the same study application staying in front is not a reason to
+    // start again. Only an explicit start, or leaving and coming back, is.
     check(
-      "结束后继续学习会开一个新轮次 round-2，而不是复用 round-1",
-      later?.round === "round-2",
-      later?.round
+      "手动结束后同一学习应用持续前台，5 分钟仍然保持 stopped（§5.4）",
+      later?.round === null && later?.state === "stopped",
+      { round: later?.round, state: later?.state }
     );
     check(
-      "新轮次从 0 起算，5 分钟学习全部有效",
-      later?.focusMs === 300_000,
+      "保持 stopped 期间没有产生任何有效学习时间",
+      later?.focusMs === 0,
       later?.focusMs
     );
   }
@@ -433,6 +457,214 @@ async function main() {
     const rows = await timeline("pause");
     const seen = new Set(states(rows).map((row) => row.state));
     check("五态模型：手动暂停出现 paused", seen.has("paused"), [...seen]);
+  }
+
+  // --- the restart gate ---------------------------------------------------
+  //
+  // Plan §5.4 rebuilt around one fact the classifier now reports: how settled
+  // the foreground is. Every check below is a claim about *when* the gate may
+  // open, so each scenario is read as a transition log rather than totals.
+  {
+    const rows = await gateTimeline("manual-finish");
+    const finish = gateCommand(rows, "finish");
+    const after = gateMilestone(rows, "30 minutes later, same IDE");
+
+    check(
+      "闸门 手动结束后进入 awaiting_departure",
+      finish?.gate === "awaiting_departure" && finish?.state === "stopped",
+      { gate: finish?.gate, state: finish?.state }
+    );
+    check(
+      "闸门 完成计数只在结束时增加一次",
+      finish?.sessions === 1 && finish?.breaks === 0,
+      { sessions: finish?.sessions, breaks: finish?.breaks }
+    );
+    check(
+      "闸门 同一 IDE 持续前台 30 分钟仍保持 stopped（无限期）",
+      after?.gate === "awaiting_departure" &&
+        after?.state === "stopped" &&
+        after?.round === null,
+      { gate: after?.gate, state: after?.state, round: after?.round }
+    );
+    check(
+      "闸门 30 分钟内没有产生任何新轮次或有效时间",
+      after?.focusMs === 0 && after?.sessions === 1,
+      { focusMs: after?.focusMs, sessions: after?.sessions }
+    );
+    check(
+      "闸门 同一 IDE 持续前台时不会出现 stable_other",
+      !gateEvents(rows).some((row) => row.stability === "stable_other"),
+      gateEvents(rows).map((row) => row.stability)
+    );
+  }
+
+  {
+    const rows = await gateTimeline("stable-other");
+    const settled = gateEvents(rows).find((row) => row.stability === "stable_other");
+    const summaryRow = gateSummary(rows);
+
+    check(
+      "闸门 离开到已知其他应用，10 秒后成为 stable_other",
+      settled?.wall === "01:11",
+      settled?.wall
+    );
+    check(
+      "闸门 stable_other 之前必须先经过 candidate_other",
+      gateEvents(rows).findIndex((row) => row.stability === "candidate_other") <
+        gateEvents(rows).findIndex((row) => row.stability === "stable_other"),
+      gateEvents(rows).map((row) => row.stability)
+    );
+    check(
+      "闸门 只有离开、没有返回时不会开新轮",
+      summaryRow?.state === "stopped" && summaryRow?.round === null,
+      { state: summaryRow?.state, round: summaryRow?.round }
+    );
+  }
+
+  {
+    const rows = await gateTimeline("quick-return");
+    const summaryRow = gateSummary(rows);
+
+    check(
+      "闸门 离开 9 秒后返回：全程只有 candidate_other，从未 stable_other",
+      !gateEvents(rows).some((row) => row.stability === "stable_other"),
+      gateEvents(rows).map((row) => row.stability)
+    );
+    check(
+      "闸门 9 秒的快速返回不算有效离开，返回后仍为 stopped",
+      summaryRow?.state === "stopped" && summaryRow?.round === null,
+      { state: summaryRow?.state, round: summaryRow?.round }
+    );
+    check(
+      "闸门 快速返回不会产生 round-2",
+      !gateEvents(rows).some((row) => row.round === "round-2"),
+      gateEvents(rows).map((row) => row.round)
+    );
+  }
+
+  {
+    const rows = await gateTimeline("stable-return");
+    const back = gateEvents(rows).find((row) => row.round === "round-2");
+
+    check(
+      "闸门 先确认 stable_other、再稳定回到学习场景才开新轮",
+      Boolean(back) && back?.gate === "open" && back?.state === "running",
+      back
+    );
+    check(
+      "闸门 新轮次使用新的 round id",
+      back?.round === "round-2",
+      back?.round
+    );
+  }
+
+  {
+    const rows = await gateTimeline("self-window");
+    const summaryRow = gateSummary(rows);
+    const stabilities = gateEvents(rows).map((row) => row.stability);
+
+    check(
+      "闸门 自己的窗口在容忍期内报 self_window_retained",
+      stabilities.includes("self_window_retained"),
+      stabilities
+    );
+    check(
+      "闸门 自己的窗口超过容忍期报 self_window_expired",
+      stabilities.includes("self_window_expired"),
+      stabilities
+    );
+    check(
+      "闸门 自己的窗口无论多久都不报 stable_other",
+      !stabilities.includes("stable_other"),
+      stabilities
+    );
+    check(
+      "闸门 停留自己的窗口后回到 IDE 仍为 stopped",
+      summaryRow?.state === "stopped" && summaryRow?.round === null,
+      { state: summaryRow?.state, round: summaryRow?.round }
+    );
+  }
+
+  {
+    const rows = await gateTimeline("unknown");
+    const summaryRow = gateSummary(rows);
+    const stabilities = gateEvents(rows).map((row) => row.stability);
+
+    check(
+      "闸门 前台不可读时报 unknown",
+      stabilities.includes("unknown"),
+      stabilities
+    );
+    check(
+      "闸门 unknown 从不被当作 stable_other",
+      !stabilities.includes("stable_other"),
+      stabilities
+    );
+    check(
+      "闸门 一段 unknown 之后回到学习场景仍为 stopped",
+      summaryRow?.state === "stopped" && summaryRow?.round === null,
+      { state: summaryRow?.state, round: summaryRow?.round }
+    );
+  }
+
+  {
+    const rows = await gateTimeline("fullscreen");
+    const summaryRow = gateSummary(rows);
+    const stabilities = gateEvents(rows).map((row) => row.stability);
+
+    check(
+      "闸门 全屏 DND 期间场景为 dnd",
+      gateEvents(rows).some((row) => row.scene === "dnd"),
+      gateEvents(rows).map((row) => row.scene)
+    );
+    check(
+      "闸门 全屏 DND 从不被当作 stable_other",
+      !stabilities.includes("stable_other"),
+      stabilities
+    );
+    check(
+      "闸门 一段全屏之后回到学习场景仍为 stopped",
+      summaryRow?.state === "stopped" && summaryRow?.round === null,
+      { state: summaryRow?.state, round: summaryRow?.round }
+    );
+  }
+
+  {
+    const rows = await gateTimeline("manual-start");
+    const started = gateCommand(rows, "start");
+    const summaryRow = gateSummary(rows);
+
+    check(
+      "闸门 手动开始始终可以开新轮",
+      started?.gate === "open" && started?.round === "round-2",
+      { gate: started?.gate, round: started?.round }
+    );
+    check(
+      "闸门 手动开始后重新计时",
+      summaryRow?.round === "round-2" && summaryRow?.focusMs > 0,
+      { round: summaryRow?.round, focusMs: summaryRow?.focusMs }
+    );
+  }
+
+  {
+    const rows = await gateTimeline("app-switch");
+    const summaryRow = gateSummary(rows);
+
+    check(
+      "闸门 两个白名单应用之间切换不解除闩锁",
+      summaryRow?.gate === "awaiting_departure" && summaryRow?.state === "stopped",
+      { gate: summaryRow?.gate, state: summaryRow?.state }
+    );
+    check(
+      "闸门 白名单切换期间不产生 stable_other",
+      !gateEvents(rows).some((row) => row.stability === "stable_other"),
+      gateEvents(rows).map((row) => row.stability)
+    );
+    check(
+      "闸门 白名单切换不增加完成计数",
+      summaryRow?.state === "stopped",
+      summaryRow?.state
+    );
   }
 
   // --- the pause reasons -------------------------------------------------
