@@ -61,11 +61,11 @@ impl WindowGeometry {
 
 pub struct WindowsContextSource {
     self_pid: u32,
-    clock: Box<dyn Clock>,
+    clock: Box<dyn Clock + Send>,
 }
 
 impl WindowsContextSource {
-    pub fn new(clock: Box<dyn Clock>) -> Self {
+    pub fn new(clock: Box<dyn Clock + Send>) -> Self {
         ensure_dpi_aware();
         Self {
             self_pid: std::process::id(),
@@ -143,16 +143,79 @@ impl WindowsContextSource {
 impl ContextSource for WindowsContextSource {
     fn sample(&mut self) -> ContextSample {
         let read = Self::read_foreground(self.self_pid);
+        let idle = read_idle();
         ContextSample {
             at_ms: self.clock.monotonic_ms(),
             local_day: self.clock.local_day(),
             foreground: read.foreground,
             exe: read.exe,
-            idle_ms: idle_ms(),
+            idle_ms: idle.unwrap_or(0),
+            idle_known: idle.is_some(),
             fullscreen: read.fullscreen,
-            // Lock and suspend detection is not part of Day 1; an unlocked
-            // interactive desktop is the only state this sensor can assert.
-            session: SessionState::Active,
+            // Read from the OS on every sample rather than assumed. The
+            // lifecycle thread overrides this when it observes an event, but an
+            // event can be missed — the sampler may start while the screen is
+            // already locked, and a notification registered after the fact never
+            // arrives. Sampling the state means a missed notification costs one
+            // interval, not the rest of the session.
+            session: session_state(),
+        }
+    }
+}
+
+/// The current session's connect and lock state, read from the OS.
+///
+/// `Unknown` when the query fails: the classifier treats that as "no evidence"
+/// and stops accruing, which is the safe direction. Assuming `Active` on failure
+/// would credit time during exactly the conditions this is meant to detect.
+///
+/// The two flags are reported from opposite directions — `SessionFlags` uses 0
+/// for locked while `SessionState` uses 0 for active — so the mapping is written
+/// out explicitly rather than derived from the numbers matching.
+pub fn session_state() -> SessionState {
+    let mut buffer: *mut u16 = std::ptr::null_mut();
+    let mut bytes: u32 = 0;
+    let ok = unsafe {
+        win32::WTSQuerySessionInformationW(
+            0,
+            win32::WTS_CURRENT_SESSION,
+            win32::WTS_SESSION_INFO_EX,
+            &mut buffer,
+            &mut bytes,
+        )
+    };
+    if ok == 0 {
+        return SessionState::Unknown;
+    }
+    // Freed on every path below, including the early ones.
+    let _guard = WtsMemoryGuard(buffer);
+    if buffer.is_null() || (bytes as usize) < size_of::<win32::WtsInfoEx>() {
+        return SessionState::Unknown;
+    }
+
+    let info = unsafe { *(buffer as *const win32::WtsInfoEx) };
+    if info.session_state == win32::WTS_DISCONNECTED {
+        return SessionState::Suspended;
+    }
+    if info.session_state != win32::WTS_ACTIVE {
+        return SessionState::Unknown;
+    }
+    if info.session_flags == win32::WTS_SESSIONSTATE_LOCK {
+        return SessionState::Locked;
+    }
+    if info.session_flags == win32::WTS_SESSIONSTATE_UNLOCK {
+        return SessionState::Active;
+    }
+    SessionState::Unknown
+}
+
+/// Frees the buffer `WTSQuerySessionInformationW` handed out, once.
+struct WtsMemoryGuard(*mut u16);
+
+impl Drop for WtsMemoryGuard {
+    fn drop(&mut self) {
+        if !self.0.is_null() {
+            unsafe { win32::WTSFreeMemory(self.0 as *mut core::ffi::c_void) };
         }
     }
 }
@@ -204,21 +267,29 @@ pub fn process_basename(pid: u32) -> Option<String> {
 
 /// Milliseconds since the last keyboard or mouse input.
 ///
-/// Returns 0 when the value cannot be read, which reads as "active" rather than
-/// inventing idleness: an unreadable counter must never look like a break.
-fn idle_ms() -> u64 {
+/// `None` when the value cannot be read. The caller must not substitute zero:
+/// zero reads as "the user just typed", which would credit study time during a
+/// sensor failure.
+fn read_idle() -> Option<u64> {
     let mut info = win32::LastInputInfo {
         cb_size: size_of::<win32::LastInputInfo>() as u32,
         dw_time: 0,
     };
     let ok = unsafe { win32::GetLastInputInfo(&mut info) };
     if ok == 0 {
-        return 0;
+        return None;
     }
-    // Both sides are 32-bit tick counts that wrap every 49.7 days; wrapping
-    // subtraction yields the correct elapsed interval across the wrap.
     let now = unsafe { win32::GetTickCount() };
-    u64::from(now.wrapping_sub(info.dw_time))
+    Some(idle_from_ticks(now, info.dw_time))
+}
+
+/// Elapsed milliseconds between two 32-bit tick counts.
+///
+/// Both sides wrap every 49.7 days; wrapping subtraction yields the correct
+/// interval across the wrap. Split out so the wrap can be tested without waiting
+/// seven weeks.
+pub fn idle_from_ticks(now: u32, last_input: u32) -> u64 {
+    u64::from(now.wrapping_sub(last_input))
 }
 
 /// True when `hwnd` covers its monitor completely and is not merely maximised.
@@ -436,5 +507,45 @@ mod tests {
         assert_eq!(process_basename(0), None);
         // 0xFFFF_FFFF is not a live process id.
         assert_eq!(process_basename(u32::MAX), None);
+    }
+
+    #[test]
+    fn the_session_state_is_readable_and_not_unknown() {
+        // End-to-end: the WTSQuerySessionInformationW call, the buffer layout
+        // and the free-on-every-path guard. On a machine with an interactive
+        // desktop this must resolve to Active or Locked — never Unknown, which
+        // is the fallback that would silently disable every session rule.
+        let state = session_state();
+        assert_ne!(
+            state,
+            SessionState::Unknown,
+            "the OS should answer for the current session"
+        );
+    }
+
+    #[test]
+    fn the_session_info_header_has_the_layout_windows_expects() {
+        use std::mem::{align_of, size_of};
+        // WTSINFOEX_LEVEL1_W starts with level/reserved, then SessionId,
+        // SessionState, SessionFlags. The LARGE_INTEGER members later in the
+        // struct force 8-byte alignment, which is what puts the union at offset
+        // 8 — reading SessionFlags from a differently padded struct would report
+        // the lock state of whatever happened to sit there.
+        assert_eq!(size_of::<win32::WtsInfoEx>(), 24);
+        assert_eq!(align_of::<win32::WtsInfoEx>(), 8);
+    }
+
+    #[test]
+    fn locked_and_unlocked_are_distinct_flag_values() {
+        // The two lock flags are opposites, and neither is the value `session_state`
+        // treats as "give up". The numeric coincidence with `WTS_ACTIVE` (both 0)
+        // is exactly why the mapping in `session_state` spells the two enums out
+        // separately instead of comparing their raw numbers.
+        assert_eq!(win32::WTS_SESSIONSTATE_LOCK, 0);
+        assert_eq!(win32::WTS_SESSIONSTATE_UNLOCK, 1);
+        assert_ne!(
+            win32::WTS_DISCONNECTED, win32::WTS_SESSIONSTATE_UNLOCK,
+            "a disconnected session must not read as unlocked"
+        );
     }
 }

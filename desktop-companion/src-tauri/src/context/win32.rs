@@ -67,6 +67,43 @@ pub const MONITOR_DEFAULTTONEAREST: u32 = 2;
 /// `DWMWA_EXTENDED_FRAME_BOUNDS`
 pub const DWMWA_EXTENDED_FRAME_BOUNDS: u32 = 9;
 
+/// `WTS_INFO_CLASS::WTSSessionInfoEx`
+///
+/// The only class that carries `SessionFlags`, which is where the lock state
+/// lives. `WTSSessionInfo` reports the connect state alone and cannot tell a
+/// locked session from an unlocked one.
+pub const WTS_SESSION_INFO_EX: u32 = 25;
+
+/// `WTS_CURRENT_SESSION`
+pub const WTS_CURRENT_SESSION: u32 = 0xFFFF_FFFF;
+
+/// `WTS_CONNECTSTATE_CLASS::WTSActive`
+pub const WTS_ACTIVE: i32 = 0;
+/// `WTS_CONNECTSTATE_CLASS::WTSDisconnected`
+pub const WTS_DISCONNECTED: i32 = 4;
+
+/// `WTS_SESSIONSTATE_LOCK` / `WTS_SESSIONSTATE_UNLOCK`.
+pub const WTS_SESSIONSTATE_LOCK: i32 = 0;
+pub const WTS_SESSIONSTATE_UNLOCK: i32 = 1;
+
+/// The head of `WTSINFOEXW`, up to and including `SessionFlags`.
+///
+/// Only the first three fields of `WTSINFOEX_LEVEL1_W` are read; the rest are
+/// fixed-size strings and `LARGE_INTEGER` timestamps this layer has no use for.
+/// The union in `WTSINFOEXW` is 8-byte aligned because of those `LARGE_INTEGER`
+/// members, so `Level` is followed by four bytes of padding — getting that wrong
+/// would read the session id from the wrong offset and silently report a state
+/// for a session that is not this one.
+#[repr(C, align(8))]
+#[derive(Clone, Copy, Debug, Default)]
+pub struct WtsInfoEx {
+    pub level: u32,
+    pub reserved: u32,
+    pub session_id: u32,
+    pub session_state: i32,
+    pub session_flags: i32,
+}
+
 #[link(name = "user32")]
 extern "system" {
     pub fn GetForegroundWindow() -> HWND;
@@ -110,4 +147,18 @@ extern "system" {
         value: *mut core::ffi::c_void,
         size: u32,
     ) -> i32;
+}
+
+#[link(name = "wtsapi32")]
+extern "system" {
+    /// Reads a session property into a buffer the caller must free with
+    /// [`WTSFreeMemory`]. `server` is `WTS_CURRENT_SERVER_HANDLE`, which is null.
+    pub fn WTSQuerySessionInformationW(
+        server: HANDLE,
+        session_id: u32,
+        info_class: u32,
+        buffer: *mut *mut u16,
+        bytes_returned: *mut u32,
+    ) -> i32;
+    pub fn WTSFreeMemory(memory: *mut core::ffi::c_void);
 }

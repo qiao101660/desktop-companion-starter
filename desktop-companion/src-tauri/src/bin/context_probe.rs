@@ -11,14 +11,25 @@
 //!   were in front. Used by the self-window suite against a window it created.
 //! * `--grace-timeline --grace S` — replay a fixed self-window timeline through
 //!   the production grace rule and print each step's verdict.
+//! * `--scene-timeline --scenario NAME` — replay a scripted timeline through the
+//!   real scene classifier and print one verdict per sample. Scenarios:
+//!   `debounce`, `switch`, `self-window`, `idle`, `fullscreen`, `anomaly`,
+//!   `priority`.
+//! * `--lifecycle` — start the real session-notification window, post the six
+//!   lifecycle messages to it, and report what the window procedure delivered.
+//! * `--service-cycles N` — start and stop the production sampling service N
+//!   times, reporting the single-task counters afterwards.
+//! * `--scene-once` — one live sample classified by the real classifier.
 //!
 //! Output is JSON per line so a result can be pasted into a report without
 //! further parsing. Only the executable basename of the foreground window
 //! appears; no window title, path or content is read.
 
 use desktop_companion_lib::context::{
-    ensure_dpi_aware, process_basename, ContextSample, ContextSource, Foreground, GreetingGate,
-    MockClock, SelfWindowGrace, SelfWindowState, SessionState, StudyApp, WindowsContextSource,
+    ensure_dpi_aware, process_basename, Clock, ContextSample, ContextService, ContextSource,
+    Foreground, GreetingGate, LifecycleMonitor, MockClock, Scene, SceneClassifier, SceneConfig,
+    SceneReason, SceneVerdict, SelfWindowGrace, SelfWindowState, ServiceStats, SessionEvent,
+    SessionState, StudyApp, TimedSessionEvent, WindowsContextSource,
 };
 
 fn main() {
@@ -89,6 +100,15 @@ fn main() {
         return;
     }
 
+    if has("--scene-timeline") {
+        let scenario = value("--scenario").unwrap_or_else(|| "debounce".to_string());
+        if !scene_timeline(&scenario) {
+            eprintln!("unknown scenario: {scenario}");
+            std::process::exit(2);
+        }
+        return;
+    }
+
     if has("--grace-timeline") {
         let grace = value("--grace")
             .and_then(|raw| raw.parse::<u64>().ok())
@@ -97,24 +117,109 @@ fn main() {
         return;
     }
 
+    // Real lifecycle thread: registers with the OS, then feeds the registered
+    // window procedure the same messages the session manager would send. This is
+    // the only mode that exercises registration and the message pump together.
+    if has("--lifecycle") {
+        lifecycle_round_trip();
+        return;
+    }
+
+    // Real sampling service: start and stop the production service N times
+    // against the production Windows source.
+    if let Some(raw) = value("--service-cycles") {
+        let cycles = raw.parse::<u32>().unwrap_or(30);
+        service_cycles(cycles);
+        return;
+    }
+
+    // Two instances at once: only one may sample.
+    if has("--service-twins") {
+        service_twins();
+        return;
+    }
+
+    // Sustained run of the production service, for smoke and resource numbers.
+    if has("--service-run") {
+        let seconds = value("--seconds")
+            .and_then(|raw| raw.parse::<u64>().ok())
+            .unwrap_or(10);
+        let interval = value("--interval")
+            .and_then(|raw| raw.parse::<u64>().ok())
+            .unwrap_or(1_000);
+        service_run(seconds, interval);
+        return;
+    }
+
+    // A burst of events with nobody draining: proves the callback does not wait.
+    if let Some(raw) = value("--lifecycle-flood") {
+        let count = raw.parse::<usize>().unwrap_or(200);
+        lifecycle_flood(count);
+        return;
+    }
+
+    // One live sample through the real classifier: the only mode where the
+    // sensor, the classifier and the verdict are wired together end to end.
+    if has("--scene-once") {
+        let mut source = WindowsContextSource::with_system_clock();
+        let sample = source.sample();
+        print_sample(&sample);
+        let mut classifier = SceneClassifier::new(SceneConfig::default());
+        let verdict = classifier.observe(&sample);
+        print_verdict(&verdict);
+        return;
+    }
+
+    // Continuous live classification: proves the debounce against the real
+    // foreground and the real idle counter rather than against a script.
+    if has("--live-scene") {
+        let seconds = value("--seconds")
+            .and_then(|raw| raw.parse::<u64>().ok())
+            .unwrap_or(12);
+        live_scene(seconds);
+        return;
+    }
+
     let mut source = WindowsContextSource::with_system_clock();
     loop {
         let sample = source.sample();
-        println!(
-            "{{\"atMs\":{},\"day\":\"{}\",\"foreground\":{},\"idleMs\":{},\"fullscreen\":{},\"session\":\"{}\"}}",
-            sample.at_ms,
-            sample.local_day,
-            describe(sample.foreground, sample.exe.as_deref()),
-            sample.idle_ms,
-            sample.fullscreen,
-            session_name(sample.session)
-        );
+        print_sample(&sample);
 
         if has("--once") {
             return;
         }
         std::thread::sleep(std::time::Duration::from_millis(1000));
     }
+}
+
+/// Sample the live foreground once per second and classify each reading.
+///
+/// The sample is printed before its verdict so a reader can tell *why* a scene
+/// was reported, and so a suite can notice when the foreground moved mid-run
+/// and refuse to draw a conclusion from it.
+fn live_scene(seconds: u64) {
+    let mut source = WindowsContextSource::with_system_clock();
+    let mut classifier = SceneClassifier::new(SceneConfig::default());
+    for _ in 0..seconds {
+        let sample = source.sample();
+        print_sample(&sample);
+        let verdict = classifier.observe(&sample);
+        print_verdict(&verdict);
+        std::thread::sleep(std::time::Duration::from_millis(1000));
+    }
+}
+
+fn print_sample(sample: &ContextSample) {
+    println!(
+        "{{\"atMs\":{},\"day\":\"{}\",\"foreground\":{},\"idleMs\":{},\"idleKnown\":{},\"fullscreen\":{},\"session\":\"{}\"}}",
+        sample.at_ms,
+        sample.local_day,
+        describe(sample.foreground, sample.exe.as_deref()),
+        sample.idle_ms,
+        sample.idle_known,
+        sample.fullscreen,
+        session_name(sample.session)
+    );
 }
 
 /// Replay a fixed self-window scenario through the real rule.
@@ -216,5 +321,652 @@ fn json_string(value: Option<&str>) -> String {
     match value {
         Some(text) => format!("\"{text}\""),
         None => "null".to_string(),
+    }
+}
+
+/// One step of a replay: a sample to classify, or a lifecycle event to apply.
+enum Step {
+    Sample(ContextSample),
+    Event(SessionEvent, u64),
+}
+
+/// A scripted timeline on a mock clock.
+struct Script {
+    clock: MockClock,
+    steps: Vec<Step>,
+    last_second: u64,
+}
+
+impl Script {
+    fn new() -> Self {
+        Self {
+            clock: MockClock::at_midnight("2026-12-06"),
+            steps: Vec::new(),
+            last_second: 0,
+        }
+    }
+
+    /// Place a sample at an absolute second.
+    ///
+    /// The clock is moved **first** and the sample built from it afterwards, so
+    /// every sample carries the timestamp of its own second. Building the sample
+    /// before the advance would stamp it with the previous position, shifting
+    /// the whole timeline one second late — and the 8 s / 10 s boundary would
+    /// then never be reached at the second it claims to test.
+    fn at(&mut self, second: u64, build: impl FnOnce(&MockClock) -> ContextSample) {
+        let delta = second.saturating_sub(self.last_second);
+        if delta > 0 {
+            self.clock.advance(delta * 1_000);
+        }
+        self.last_second = second;
+        let sample = build(&self.clock);
+        self.steps.push(Step::Sample(sample));
+    }
+
+    /// A study application sampled once per second from second 0 to `seconds`.
+    fn stable_study(&mut self, seconds: u64) {
+        for second in 0..=seconds {
+            self.study(second, StudyApp::VsCode);
+        }
+    }
+
+    fn study(&mut self, second: u64, app: StudyApp) {
+        self.at(second, |clock| ContextSample::studying(clock, app));
+    }
+
+    fn idle(&mut self, second: u64, app: StudyApp, idle_ms: u64) {
+        self.at(second, |clock| {
+            ContextSample::studying(clock, app).with_idle_ms(idle_ms)
+        });
+    }
+
+    fn fullscreen(&mut self, second: u64, app: StudyApp) {
+        self.at(second, |clock| {
+            ContextSample::studying(clock, app).with_fullscreen(true)
+        });
+    }
+
+    /// A non-whitelisted application in front.
+    fn other(&mut self, second: u64) {
+        self.at(second, |clock| ContextSample::on(clock, Foreground::Other));
+    }
+
+    /// Our own window in front.
+    fn self_window(&mut self, second: u64) {
+        self.at(second, |clock| {
+            ContextSample::on(clock, Foreground::SelfWindow)
+        });
+    }
+
+    /// The foreground could not be resolved at all.
+    fn unknown(&mut self, second: u64) {
+        self.at(second, |clock| {
+            ContextSample::on(clock, Foreground::Unknown)
+        });
+    }
+
+    fn event(&mut self, event: SessionEvent) {
+        let at_ms = self.clock.monotonic_ms();
+        self.steps.push(Step::Event(event, at_ms));
+    }
+
+    fn replay(self) -> bool {
+        let mut classifier = SceneClassifier::new(SceneConfig::default());
+        for step in self.steps {
+            match step {
+                Step::Sample(sample) => {
+                    let verdict = classifier.observe(&sample);
+                    print_verdict(&verdict);
+                }
+                Step::Event(event, at_ms) => {
+                    classifier.on_session_event(event, at_ms);
+                    println!(
+                        "{{\"atMs\":{},\"event\":\"{}\"}}",
+                        at_ms,
+                        event_name(event)
+                    );
+                }
+            }
+        }
+        true
+    }
+}
+
+/// Send the six lifecycle events through the real registered window procedure.
+///
+/// This is the only mode that exercises the whole path: `WTSRegisterSessionNotification`
+/// against the real session manager, a real message-only window on its own
+/// thread, the real `WM_WTSSESSION_CHANGE` / `WM_POWERBROADCAST` decoding, and
+/// the channel out of the window procedure. Nothing here simulates the OS — the
+/// messages are posted to the window the OS itself would post to.
+fn lifecycle_round_trip() {
+    let mut monitor = LifecycleMonitor::start();
+    let before = monitor.health();
+    println!(
+        "{{\"stage\":\"started\",\"registered\":{},\"window\":{},\"lastError\":{}}}",
+        before.registered,
+        before.window,
+        match before.last_error {
+            Some(code) => code.to_string(),
+            None => "null".to_string(),
+        }
+    );
+
+    let plan = [
+        SessionEvent::Lock,
+        SessionEvent::Suspend,
+        SessionEvent::Resume,
+        SessionEvent::Disconnect,
+        SessionEvent::Connect,
+        SessionEvent::Unlock,
+    ];
+
+    let mut posted = 0u32;
+    for event in plan {
+        if monitor.post_session_event(event) {
+            posted += 1;
+        }
+    }
+
+    // The window procedure runs on its own thread, so delivery is asynchronous.
+    // Wait for all six, but never longer than five seconds: a hang here must
+    // surface as a failed assertion, not as a hung suite.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    let mut received: Vec<TimedSessionEvent> = Vec::new();
+    while received.len() < plan.len() && std::time::Instant::now() < deadline {
+        let batch = monitor.drain();
+        if batch.is_empty() {
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        } else {
+            received.extend(batch);
+        }
+    }
+
+    // Ordering matters: the classifier applies these in arrival order, and a
+    // reordered lock/unlock pair would resume a session that is still locked.
+    let ordered = plan
+        .iter()
+        .zip(received.iter())
+        .all(|(expected, actual)| actual.event == *expected);
+    let non_decreasing = received
+        .windows(2)
+        .all(|pair| pair[1].at_ms >= pair[0].at_ms);
+
+    println!(
+        "{{\"stage\":\"received\",\"posted\":{},\"events\":[{}],\"ordered\":{},\"timestampsMonotonic\":{}}}",
+        posted,
+        received
+            .iter()
+            .map(|timed| format!("\"{}\"", event_name(timed.event)))
+            .collect::<Vec<_>>()
+            .join(","),
+        ordered,
+        non_decreasing
+    );
+
+    monitor.stop();
+    // A second stop must not unregister twice; unregistering a window that is
+    // already gone is how a shutdown starts failing under load.
+    monitor.stop();
+    let after = monitor.health();
+    println!(
+        "{{\"stage\":\"stopped\",\"registered\":{},\"registrations\":{},\"unregistrations\":{},\"running\":{}}}",
+        after.registered,
+        after.registrations,
+        after.unregistrations,
+        monitor.is_running()
+    );
+}
+
+/// Start and stop the production service `cycles` times.
+///
+/// Each cycle asks for a second sampler while the first is live, which must be
+/// refused, and stops twice, which must be idempotent. The global counters are
+/// reported so the suite can assert that no cycle ever produced two tasks.
+fn service_cycles(cycles: u32) {
+    let before = ServiceStats::read();
+    let mut service = ContextService::new(
+        SceneConfig::default(),
+        std::time::Duration::from_millis(50),
+    );
+
+    let mut started = 0u32;
+    let mut duplicates_refused = 0u32;
+    let mut second_starts_accepted = 0u32;
+    let mut cycles_with_samples = 0u32;
+    let mut registered = false;
+
+    for cycle in 0..cycles {
+        if service.start().started() {
+            started += 1;
+        }
+        // Whether the *service* owns a registered session watcher, not just the
+        // standalone monitor: a service that samples without registering would
+        // never hear about a lock.
+        if cycle == 0 {
+            registered = service
+                .lifecycle_health()
+                .map(|health| health.registered)
+                .unwrap_or(false);
+        }
+        // A second start while the first is live: must be refused.
+        if service.start().started() {
+            second_starts_accepted += 1;
+        } else {
+            duplicates_refused += 1;
+        }
+
+        // Long enough for at least one tick at a 50 ms interval. The counter is
+        // cumulative across cycles, so growth — not the reading — is the signal.
+        let before_cycle = service.sample_count();
+        std::thread::sleep(std::time::Duration::from_millis(90));
+        if service.sample_count() > before_cycle {
+            cycles_with_samples += 1;
+        }
+
+        service.stop();
+        // Idempotent stop, as a page reload would do.
+        service.stop();
+    }
+
+    let after = ServiceStats::read();
+    println!(
+        "{{\"cycles\":{},\"started\":{},\"duplicatesRefused\":{},\"secondStartsAccepted\":{},\"cyclesWithSamples\":{},\"samplesTotal\":{},\"sessionRegistered\":{},\"peakSamplers\":{},\"liveSamplers\":{},\"totalStarts\":{},\"totalSamples\":{},\"totalStartsDelta\":{},\"running\":{}}}",
+        cycles,
+        started,
+        duplicates_refused,
+        second_starts_accepted,
+        cycles_with_samples,
+        service.sample_count(),
+        registered,
+        after.peak_samplers,
+        after.live_samplers,
+        after.total_starts,
+        after.total_samples,
+        after.total_starts.saturating_sub(before.total_starts),
+        service.is_running()
+    );
+}
+
+/// Post many lifecycle events without draining, and time the posting.
+///
+/// The window procedure's only job is to timestamp and hand the event on. If it
+/// waited for a consumer — a mutex held by the sampler, a blocking send, a
+/// synchronous call into the UI — the posting thread would stall here. The
+/// elapsed time is therefore a direct measurement of "the callback does not
+/// block", not an assertion about the design.
+fn lifecycle_flood(count: usize) {
+    let mut monitor = LifecycleMonitor::start();
+    let started = std::time::Instant::now();
+    let mut posted = 0u32;
+    for index in 0..count {
+        let event = if index % 2 == 0 {
+            SessionEvent::Lock
+        } else {
+            SessionEvent::Unlock
+        };
+        if monitor.post_session_event(event) {
+            posted += 1;
+        }
+    }
+    let post_ms = started.elapsed().as_millis();
+
+    // Drain until the flood has come through, or give up after five seconds.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    let mut delivered = 0usize;
+    while delivered < count as usize && std::time::Instant::now() < deadline {
+        let batch = monitor.drain();
+        if batch.is_empty() {
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        } else {
+            delivered += batch.len();
+        }
+    }
+
+    monitor.stop();
+    println!(
+        "{{\"requested\":{},\"posted\":{},\"postMs\":{},\"delivered\":{}}}",
+        count, posted, post_ms, delivered
+    );
+}
+
+/// Two service instances in one process, started in sequence.
+///
+/// The per-instance flag cannot catch this case: each instance is perfectly
+/// entitled to think it is the only one. Only the process-level counter can
+/// refuse the second, which is what keeps a page reload from leaving two
+/// samplers running against one sensor.
+fn service_twins() {
+    let mut first = ContextService::new(
+        SceneConfig::default(),
+        std::time::Duration::from_millis(50),
+    );
+    let mut second = ContextService::new(
+        SceneConfig::default(),
+        std::time::Duration::from_millis(50),
+    );
+
+    let first_started = first.start().started();
+    let second_started = second.start().started();
+    let stats = ServiceStats::read();
+
+    std::thread::sleep(std::time::Duration::from_millis(150));
+    let first_samples = first.sample_count();
+    let second_samples = second.sample_count();
+
+    first.stop();
+    second.stop();
+
+    println!(
+        "{{\"firstStarted\":{},\"secondStarted\":{},\"peakSamplers\":{},\"liveSamplers\":{},\"firstSamples\":{},\"secondSamples\":{},\"firstRunning\":{},\"secondRunning\":{}}}",
+        first_started,
+        second_started,
+        stats.peak_samplers,
+        stats.live_samplers,
+        first_samples,
+        second_samples,
+        first.is_running(),
+        second.is_running()
+    );
+}
+
+/// This process's own CPU time and memory footprint.
+///
+/// Measured from inside so the number belongs to the sampling loop and nothing
+/// else, and so it can be reproduced by anyone who runs the probe rather than
+/// being a figure copied out of a one-off session.
+mod usage {
+    use std::mem;
+
+    #[repr(C)]
+    #[derive(Clone, Copy, Default)]
+    struct FileTime {
+        low: u32,
+        high: u32,
+    }
+
+    impl FileTime {
+        /// 100 ns ticks to milliseconds.
+        fn millis(self) -> f64 {
+            let ticks = (u64::from(self.high) << 32) | u64::from(self.low);
+            ticks as f64 / 10_000.0
+        }
+    }
+
+    #[repr(C)]
+    struct ProcessMemoryCounters {
+        cb: u32,
+        page_fault_count: u32,
+        peak_working_set_size: usize,
+        working_set_size: usize,
+        quota_peak_paged_pool_usage: usize,
+        quota_paged_pool_usage: usize,
+        quota_peak_non_paged_pool_usage: usize,
+        quota_non_paged_pool_usage: usize,
+        pagefile_usage: usize,
+        peak_pagefile_usage: usize,
+    }
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetCurrentProcess() -> isize;
+        fn GetProcessTimes(
+            process: isize,
+            creation: *mut FileTime,
+            exit: *mut FileTime,
+            kernel: *mut FileTime,
+            user: *mut FileTime,
+        ) -> i32;
+        fn K32GetProcessMemoryInfo(
+            process: isize,
+            counters: *mut ProcessMemoryCounters,
+            cb: u32,
+        ) -> i32;
+    }
+
+    pub struct Usage {
+        pub cpu_ms: f64,
+        pub peak_working_set: u64,
+        pub working_set: u64,
+    }
+
+    pub fn read() -> Usage {
+        unsafe {
+            let process = GetCurrentProcess();
+            let (mut creation, mut exit, mut kernel, mut user) = (
+                FileTime::default(),
+                FileTime::default(),
+                FileTime::default(),
+                FileTime::default(),
+            );
+            let times_ok =
+                GetProcessTimes(process, &mut creation, &mut exit, &mut kernel, &mut user) != 0;
+
+            let mut counters = ProcessMemoryCounters {
+                cb: mem::size_of::<ProcessMemoryCounters>() as u32,
+                page_fault_count: 0,
+                peak_working_set_size: 0,
+                working_set_size: 0,
+                quota_peak_paged_pool_usage: 0,
+                quota_paged_pool_usage: 0,
+                quota_peak_non_paged_pool_usage: 0,
+                quota_non_paged_pool_usage: 0,
+                pagefile_usage: 0,
+                peak_pagefile_usage: 0,
+            };
+            let memory_ok = K32GetProcessMemoryInfo(process, &mut counters, counters.cb) != 0;
+
+            Usage {
+                cpu_ms: if times_ok {
+                    kernel.millis() + user.millis()
+                } else {
+                    0.0
+                },
+                peak_working_set: if memory_ok {
+                    counters.peak_working_set_size as u64
+                } else {
+                    0
+                },
+                working_set: if memory_ok {
+                    counters.working_set_size as u64
+                } else {
+                    0
+                },
+            }
+        }
+    }
+}
+
+/// Run the production service for a fixed number of seconds.
+///
+/// Used both as a smoke test ("does the shipped wiring produce verdicts on its
+/// own?") and as the workload for the resource measurement: the process cost of
+/// this mode is the cost of the sampling loop with nothing else running.
+fn service_run(seconds: u64, interval_ms: u64) {
+    let mut service = ContextService::new(
+        SceneConfig::default(),
+        std::time::Duration::from_millis(interval_ms),
+    );
+    let before = usage::read();
+    let started_at = std::time::Instant::now();
+    let started = service.start();
+
+    let deadline = started_at + std::time::Duration::from_secs(seconds);
+    while std::time::Instant::now() < deadline {
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+
+    let snapshot = service.snapshot();
+    let samples = service.sample_count();
+    let health = service.lifecycle_health();
+    service.stop();
+
+    let after = usage::read();
+    let wall_ms = started_at.elapsed().as_millis();
+    let expected = seconds * 1_000 / interval_ms.max(1);
+    let cpu_ms = (after.cpu_ms - before.cpu_ms).max(0.0);
+    println!(
+        "{{\"started\":{},\"seconds\":{},\"intervalMs\":{},\"samples\":{},\"expectedSamples\":{},\"ratePerSecond\":{},\"scene\":{},\"reason\":{},\"sessionRegistered\":{},\"running\":{},\"wallMs\":{},\"cpuMs\":{},\"cpuPercent\":{},\"peakWorkingSetMb\":{},\"workingSetMb\":{}}}",
+        started.started(),
+        seconds,
+        interval_ms,
+        samples,
+        expected,
+        if seconds == 0 { 0 } else { samples / seconds },
+        json_string(snapshot.as_ref().map(|snap| snap.verdict.scene.as_str())),
+        json_string(snapshot.as_ref().map(|snap| reason_name(snap.verdict.reason))),
+        health.map(|h| h.registered).unwrap_or(false),
+        service.is_running(),
+        wall_ms,
+        // Two decimals is the resolution GetProcessTimes gives at this scale.
+        (cpu_ms * 100.0).round() / 100.0,
+        if wall_ms == 0 {
+            0.0
+        } else {
+            ((cpu_ms / wall_ms as f64) * 1000.0).round() / 10.0
+        },
+        (after.peak_working_set as f64 / 1_048_576.0 * 10.0).round() / 10.0,
+        (after.working_set as f64 / 1_048_576.0 * 10.0).round() / 10.0
+    );
+}
+
+/// Drives the real [`SceneClassifier`] over a scripted timeline.
+///
+/// The scenes here are the boundaries the Day 2 acceptance calls out, replayed on
+/// a mock clock so they finish in milliseconds instead of in real minutes.
+fn scene_timeline(scenario: &str) -> bool {
+    let mut script = Script::new();
+    match scenario {
+        // One sample per second from a study application. Idle at 8 s, Study at
+        // 10 s: the debounce boundary the acceptance calls out.
+        "debounce" => script.stable_study(10),
+        // Stable study, a whitelist switch (no new debounce, and the switching
+        // sample credits nothing), a non-whitelist app (immediate loss of
+        // qualification), then a return that has to earn its ten seconds again.
+        "switch" => {
+            script.stable_study(10);
+            script.study(11, StudyApp::Clion);
+            script.study(12, StudyApp::Clion);
+            script.other(13);
+            for second in 14..=25u64 {
+                script.study(second, StudyApp::Clion);
+            }
+        }
+        // Stable study, then our own window for 32 s: the tolerance holds the
+        // context for exactly 30 s, then expires and the streak is dropped.
+        "self-window" => {
+            script.stable_study(10);
+            for second in 11..=42u64 {
+                script.self_window(second);
+            }
+            for second in 43..=53u64 {
+                script.study(second, StudyApp::VsCode);
+            }
+        }
+        // The 299 s / 300 s boundary on either side, then the return.
+        "idle" => {
+            script.stable_study(10);
+            script.idle(11, StudyApp::VsCode, 299_000);
+            script.idle(12, StudyApp::VsCode, 300_000);
+            script.idle(13, StudyApp::VsCode, 301_000);
+            for second in 14..=24u64 {
+                script.idle(second, StudyApp::VsCode, 0);
+            }
+        }
+        // Fullscreen entry, then the quiet samples needed to clear the DND.
+        "fullscreen" => {
+            script.stable_study(10);
+            script.fullscreen(11, StudyApp::VsCode);
+            for second in 12..=23u64 {
+                script.study(second, StudyApp::VsCode);
+            }
+        }
+        // Unknown foreground, an unreadable idle counter, then a ten minute
+        // hole in the sampling, then the cadence resumes.
+        "anomaly" => {
+            script.stable_study(10);
+            script.unknown(11);
+            script.at(12, |clock| {
+                ContextSample::studying(clock, StudyApp::VsCode).with_idle_unknown(0)
+            });
+            for second in 612..=623u64 {
+                script.study(second, StudyApp::VsCode);
+            }
+        }
+        // Priority: a lock while fullscreen, with the user away for minutes.
+        // Lock and idle both outrank everything; the unlock then still needs a
+        // fresh sample before any scene may be reported again.
+        "priority" => {
+            script.stable_study(10);
+            script.event(SessionEvent::Lock);
+            let crowded = |clock: &MockClock| {
+                ContextSample::studying(clock, StudyApp::VsCode)
+                    .with_fullscreen(true)
+                    .with_idle_ms(400_000)
+            };
+            script.at(11, crowded);
+            script.at(12, crowded);
+            // Unlocked at the instant of the next sample.
+            script.event(SessionEvent::Unlock);
+            script.at(12, crowded);
+            script.study(13, StudyApp::VsCode);
+        }
+        _ => return false,
+    }
+    script.replay()
+}
+
+fn print_verdict(verdict: &SceneVerdict) {
+    let (self_state, held) = match verdict.self_window {
+        SelfWindowState::NotSelf => ("not_self", None),
+        SelfWindowState::WithinGrace { held_ms } => ("within_grace", Some(held_ms)),
+        SelfWindowState::BeyondGrace { held_ms } => ("beyond_grace", Some(held_ms)),
+    };
+    println!(
+        "{{\"atMs\":{},\"scene\":\"{}\",\"reason\":\"{}\",\"stable\":{},\"studyAllowed\":{},\"accruableMs\":{},\"studyApp\":{},\"selfWindow\":\"{}\",\"heldMs\":{}}}",
+        verdict.at_ms,
+        verdict.scene.as_str(),
+        reason_name(verdict.reason),
+        verdict.stable,
+        verdict.study_allowed,
+        verdict.accruable_ms(),
+        json_string(verdict.study_app.map(|app| app.id())),
+        self_state,
+        match held {
+            Some(ms) => ms.to_string(),
+            None => "null".to_string(),
+        }
+    );
+}
+
+fn reason_name(reason: SceneReason) -> &'static str {
+    match reason {
+        SceneReason::NoQualifyingWindow => "no_qualifying_window",
+        SceneReason::StableStudyApp => "stable_study_app",
+        SceneReason::StudyAppSwitched => "study_app_switched",
+        SceneReason::SelfWindowRetained => "self_window_retained",
+        SceneReason::SelfWindowExpired => "self_window_expired",
+        SceneReason::IdleThreshold => "idle_threshold",
+        SceneReason::Fullscreen => "fullscreen",
+        SceneReason::FullscreenSettling => "fullscreen_settling",
+        SceneReason::SessionInactive => "session_inactive",
+        SceneReason::SensorUnavailable => "sensor_unavailable",
+        SceneReason::StaleSample => "stale_sample",
+    }
+}
+
+#[allow(dead_code)]
+fn scene_name(scene: Scene) -> &'static str {
+    scene.as_str()
+}
+
+fn event_name(event: SessionEvent) -> &'static str {
+    match event {
+        SessionEvent::Lock => "lock",
+        SessionEvent::Unlock => "unlock",
+        SessionEvent::Suspend => "suspend",
+        SessionEvent::Resume => "resume",
+        SessionEvent::Disconnect => "disconnect",
+        SessionEvent::Connect => "connect",
     }
 }

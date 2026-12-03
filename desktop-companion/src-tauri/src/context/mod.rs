@@ -18,8 +18,12 @@
 //! next one.
 
 pub mod clock;
+#[cfg(windows)]
+mod lifecycle;
 mod mock;
+mod scene;
 mod self_window;
+mod service;
 mod study;
 #[cfg(windows)]
 mod win32;
@@ -27,8 +31,14 @@ mod win32;
 mod windows_source;
 
 pub use clock::{Clock, MockClock, SystemClock};
+#[cfg(windows)]
+pub use lifecycle::{LifecycleHealth, LifecycleMonitor, TimedSessionEvent};
 pub use mock::MockContextSource;
+pub use scene::{
+    Scene, SceneClassifier, SceneConfig, SceneReason, SceneVerdict, SessionEvent,
+};
 pub use self_window::{ContextConfig, GreetingGate, SelfWindowGrace, SelfWindowState};
+pub use service::{ContextService, ServiceSnapshot, ServiceStats, StartOutcome};
 pub use study::StudyApp;
 #[cfg(windows)]
 pub use win32::Rect;
@@ -99,9 +109,20 @@ pub struct ContextSample {
     pub exe: Option<String>,
     /// Milliseconds since the last keyboard or mouse input.
     pub idle_ms: u64,
+    /// False when the idle counter could not be read.
+    ///
+    /// An unreadable counter must not be read as "active": that would credit
+    /// study time nobody was present for. The classifier treats an unknown
+    /// idle value as a reason to stop accruing, not as evidence of activity.
+    #[serde(default = "idle_known_default")]
+    pub idle_known: bool,
     /// True when the foreground window covers its monitor with no remainder.
     pub fullscreen: bool,
     pub session: SessionState,
+}
+
+fn idle_known_default() -> bool {
+    true
 }
 
 impl ContextSample {
@@ -114,6 +135,7 @@ impl ContextSample {
             foreground: Foreground::Unknown,
             exe: None,
             idle_ms: 0,
+            idle_known: false,
             fullscreen: false,
             session: SessionState::Unknown,
         }
@@ -127,6 +149,7 @@ impl ContextSample {
             foreground: Foreground::Study(app),
             exe: app.exe_names().first().map(|name| (*name).to_string()),
             idle_ms: 0,
+            idle_known: true,
             fullscreen: false,
             session: SessionState::Active,
         }
@@ -140,6 +163,7 @@ impl ContextSample {
             foreground,
             exe: None,
             idle_ms: 0,
+            idle_known: true,
             fullscreen: false,
             session: SessionState::Active,
         }
@@ -147,6 +171,19 @@ impl ContextSample {
 
     pub fn with_idle_ms(mut self, idle_ms: u64) -> Self {
         self.idle_ms = idle_ms;
+        self
+    }
+
+    /// Mark the idle reading as unreadable, which stops accrual rather than
+    /// looking like a user who has been typing.
+    pub fn with_idle_unknown(mut self, idle_ms: u64) -> Self {
+        self.idle_ms = idle_ms;
+        self.idle_known = false;
+        self
+    }
+
+    pub fn with_session(mut self, session: SessionState) -> Self {
+        self.session = session;
         self
     }
 
