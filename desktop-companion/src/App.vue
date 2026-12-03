@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { onMounted } from "vue";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import AvatarStage from "./components/AvatarStage.vue";
+import StudyPanel from "./components/StudyPanel.vue";
+import StudySettings from "./components/StudySettings.vue";
+import BreakReminder from "./components/BreakReminder.vue";
+import { useStudyPanel } from "./awareness/useStudyPanel";
 import type { UsagiAvatarInfo, UsagiMode } from "./avatar/UsagiScene";
 
 type StageApi = {
@@ -11,6 +15,10 @@ type StageApi = {
   setMode: (mode: UsagiMode) => void;
   runInteractionAction: (action: DebugAction) => boolean;
   setHitRegionsVisible: (visible: boolean) => void;
+  /** Existing public celebration entry point; no new clip is introduced. */
+  playHappy: () => void;
+  /** Existing public ear reaction, reused as the reminder nudge. */
+  touchEar: (side: "L" | "R", strength?: number) => void;
 };
 
 type DebugAction =
@@ -82,6 +90,89 @@ const TAP_LINES = [
   "再摸一下也可以。",
   "ヤハ！今天也要加油！"
 ];
+
+// --- learning companion -----------------------------------------------------
+
+const study = useStudyPanel();
+// The study panel is a drawer, closed by default: the desktop window is 200 px
+// wide and the character is the product. Opening it is a deliberate act.
+const studyOpen = ref(false);
+const settingsOpen = ref(false);
+
+function toggleStudyPanel() {
+  studyOpen.value = !studyOpen.value;
+  if (!studyOpen.value) settingsOpen.value = false;
+}
+
+function openSettings() {
+  settingsOpen.value = !settingsOpen.value;
+}
+
+/**
+ * Mirror the timer state onto the character using only the existing modes and
+ * all-public actions.
+ *
+ * The mapping is deliberately narrow: `setMode` chooses an existing clip
+ * (`Idle` or `Sleep`) and the ear reaction is `touchEar`, which the interaction
+ * layer already owns. Nothing writes a bone from here, so the "single writer"
+ * rule from V0.3 still holds.
+ */
+const lastAnnounced = ref<string | null>(null);
+
+watch(
+  () => {
+    const timer = study.timer.value;
+    const scene = study.scene.value;
+    return timer && scene ? `${timer.state}:${scene.scene}` : null;
+  },
+  (key) => {
+    if (key === null || key === lastAnnounced.value) return;
+    lastAnnounced.value = key;
+    const [state, scene] = key.split(":");
+    // Study is quiet on purpose: the character stays in its idle breathing loop
+    // and the ears keep their low-frequency motion from the engine.
+    if (state === "running" || state === "break_due") {
+      stageRef.value?.setMode("idle");
+      if (state === "break_due") {
+        // A small ear flick, not a jump: the reminder must not startle someone
+        // who is concentrating.
+        stageRef.value?.touchEar("L", 0.5);
+      }
+      return;
+    }
+    if (state === "on_break" || scene === "rest") {
+      stageRef.value?.setMode("sleepy");
+      return;
+    }
+    stageRef.value?.setMode("idle");
+  }
+);
+
+// A completed round celebrates exactly once. The cue id is the guard: the same
+// id can arrive pushed and drained, and must play once.
+const celebrated = new Set<string>();
+watch(
+  () => study.lastRound.value,
+  (round) => {
+    if (!round || round.endedBy !== "break_completed") return;
+    if (celebrated.has(round.roundId)) return;
+    celebrated.add(round.roundId);
+    stageRef.value?.playHappy();
+  }
+);
+
+watch(
+  () => study.cues.value,
+  (cues) => {
+    const latest = cues[0];
+    if (!latest) return;
+    // A reminder and a finish both speak through the existing bubble: one
+    // message area, no new panel.
+    if (latest.kind === "break_finished") {
+      showBubble(latest.message);
+    }
+  }
+);
 
 onMounted(() => {
   isDesktop.value = isTauri();
@@ -191,6 +282,16 @@ onBeforeUnmount(() => {
 
       <div class="toolbar-actions">
         <button
+          class="tool-button study-toggle"
+          :class="{ active: studyOpen }"
+          title="学习陪伴"
+          data-role="study-toggle"
+          :aria-pressed="studyOpen"
+          @click.stop="toggleStudyPanel"
+        >
+          <span aria-hidden="true">◎</span>
+        </button>
+        <button
           v-if="debugAvailable"
           class="tool-button debug-toggle"
           :class="{ active: debugOpen }"
@@ -239,6 +340,23 @@ onBeforeUnmount(() => {
         </button>
       </div>
     </section>
+
+    <Transition name="drawer">
+      <div v-if="studyOpen" class="study-drawer">
+        <StudyPanel :study="study" />
+        <button
+          class="settings-tab"
+          data-action="open-settings"
+          :class="{ active: settingsOpen }"
+          @click.stop="openSettings"
+        >
+          {{ settingsOpen ? "收起设置" : "设置" }}
+        </button>
+        <StudySettings v-if="settingsOpen" :study="study" @close="settingsOpen = false" />
+      </div>
+    </Transition>
+
+    <BreakReminder :study="study" />
 
     <input
       ref="fileInput"

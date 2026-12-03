@@ -96,6 +96,12 @@ async function setBackdrop(css) {
 const MORPH_PROBE = `(async () => {
   const s = window.__usagiDebug;
   s.debugHoldExpressions(true);
+  // Start from zero: the probe sets one expression at a time, so anything still
+  // decaying from a previous reaction (the load-time happy bounce, or the
+  // expression the previous probe step left behind) would be added to it and
+  // make this sample depend on timing rather than on the asset.
+  for (const name of ['blink', 'happy', 'surprised', 'sleepy']) s.debugSetExpression(name, 0);
+  await new Promise(r => setTimeout(r, 600));
   const out = {};
   for (const name of ['blink', 'happy', 'surprised', 'sleepy']) {
     out[name] = {};

@@ -79,6 +79,12 @@ try {
   );
   await browser.waitFor("window.__usagiDebug.getInteractionState().ready === true", "命中区域就绪");
 
+  // Let the load-time happy reaction finish. A gesture that lands while it is
+  // still playing competes with it for the eye morphs, which makes the later
+  // "double tap shows surprise" assertion read a weight that is climbing from a
+  // different starting point — a timing dependency, not a behaviour difference.
+  await wait(1800);
+
   const regions = (await state()).regions;
   const active = regions.filter((item) => item.active);
 
@@ -143,9 +149,21 @@ try {
   const historyAfterDouble = await since(mark);
   const doubleTap = historyAfterDouble.find((item) => item.type === "doubleTap");
   record("双击识别为 doubleTap", Boolean(doubleTap), historyAfterDouble.slice(0, 4));
-  record("双击同时触发惊讶表情", (await browser.evaluate(
-    "window.__usagiDebug.getDebugState().morphWeights['Eye_L.surprised'] ?? 0"
-  )) > 0.9, {});
+  // The surprise window is 0.9 s and the morph is spring-damped, so read the
+  // peak rather than one instant: sampling once after a fixed 60 ms delay made
+  // this assertion depend on how fast the renderer happened to be that run.
+  const surprisedPeak = Number(
+    await browser.evaluate(`(async () => {
+      let peak = 0;
+      for (let i = 0; i < 12; i += 1) {
+        const w = window.__usagiDebug.getDebugState().morphWeights["Eye_L.surprised"] ?? 0;
+        if (w > peak) peak = w;
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      }
+      return peak.toFixed(3);
+    })()`)
+  );
+  record("双击同时触发惊讶表情", surprisedPeak > 0.9, { peak: surprisedPeak });
 
   // 5. hold → holdStart on the timer, holdEnd on release
   await browser.evaluate("window.__usagiDebug.resetInteraction()");

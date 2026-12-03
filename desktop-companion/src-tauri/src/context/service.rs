@@ -89,6 +89,14 @@ pub struct ServiceSnapshot {
     pub samples: u64,
     /// The study timer as of this sample. `None` before the first sample.
     pub timer: Option<TrackerSnapshot>,
+    /// Cues raised on this very tick.
+    ///
+    /// The service also queues them for a polling consumer ([`ContextService::take_cues`]),
+    /// but a pushed consumer — the panel — needs them attached to the snapshot
+    /// they arrived with. Without this the panel would have to poll a second
+    /// channel and could show a reminder one tick out of step with the timer it
+    /// belongs to.
+    pub pending_cues: Vec<TimedCue>,
 }
 
 /// A cue emitted by the tracker, with the moment it fired.
@@ -162,6 +170,14 @@ impl Shared {
 pub struct ContextService {
     shared: Arc<Shared>,
     sampler: Option<std::thread::JoinHandle<()>>,
+    /// Called after every publish, on the sampler thread.
+    ///
+    /// A callback rather than another queue because the consumer (the panel's
+    /// state) wants *every* tick in order and wants it now; a queue would need
+    /// the same drain loop on a second thread to achieve the same thing. The
+    /// callback must be cheap — it is called 0.2 times a second, and it is
+    /// allowed to lock, but not to do IO.
+    observer: Option<Box<dyn Fn(&ServiceSnapshot) + Send>>,
     #[cfg(windows)]
     lifecycle: Option<super::LifecycleMonitor>,
 }
@@ -195,9 +211,18 @@ impl ContextService {
                 interval,
             }),
             sampler: None,
+            observer: None,
             #[cfg(windows)]
             lifecycle: None,
         }
+    }
+
+    /// Install a callback for every published snapshot.
+    ///
+    /// Must be called before `start`; a running sampler has already captured the
+    /// callback it uses, and replacing it mid-run would silently drop ticks.
+    pub fn set_observer(&mut self, observer: Box<dyn Fn(&ServiceSnapshot) + Send>) {
+        self.observer = Some(observer);
     }
 
     /// Send a command to the study tracker.
@@ -289,6 +314,7 @@ impl ContextService {
         let mut classifier = SceneClassifier::new(shared.config);
         let mut tracker = StudyTracker::new(shared.tracker_config);
         let mut source = source;
+        let observer = self.observer.take();
 
         let handle = std::thread::Builder::new()
             .name("context-sampler".to_string())
@@ -319,6 +345,10 @@ impl ContextService {
                         shared.events_applied.fetch_add(1, Ordering::SeqCst);
                     }
 
+                    // Cues raised during this tick, collected once so both the
+                    // polling queue and the pushed snapshot see the same list.
+                    let mut tick_cues: Vec<TimedCue> = Vec::new();
+
                     // Commands from the UI. Each carries its own timestamp so
                     // the tracker can order it against the samples.
                     let commands: Vec<(TrackerCommand, u64)> = shared
@@ -328,7 +358,8 @@ impl ContextService {
                         .unwrap_or_default();
                     for (command, at_ms) in commands {
                         if let Some(cue) = tracker.command(command, at_ms) {
-                            shared.push_cue(cue, at_ms);
+                            shared.push_cue(cue.clone(), at_ms);
+                            tick_cues.push(TimedCue { cue, at_ms });
                         }
                     }
 
@@ -340,18 +371,28 @@ impl ContextService {
                     // re-query the foreground window or the idle time even by
                     // accident.
                     if let Some(cue) = tracker.observe(super::tracker::TrackerInput::from_verdict(&verdict)) {
-                        shared.push_cue(cue, verdict.at_ms);
+                        shared.push_cue(cue.clone(), verdict.at_ms);
+                        tick_cues.push(TimedCue { cue, at_ms: verdict.at_ms });
                     }
                     let timer = tracker.snapshot();
 
                     TOTAL_SAMPLES.fetch_add(1, Ordering::SeqCst);
                     let samples = shared.samples.fetch_add(1, Ordering::SeqCst) + 1;
-                    shared.publish(ServiceSnapshot {
+                    let published = ServiceSnapshot {
                         verdict,
                         events_applied: shared.events_applied.load(Ordering::SeqCst),
                         samples,
                         timer: Some(timer),
-                    });
+                        pending_cues: tick_cues,
+                    };
+                    // The observer runs before `publish` so that a consumer woken
+                    // by the shared snapshot cannot observe a newer one than the
+                    // callback was told about. Publishing after the callback keeps
+                    // the two orders identical.
+                    if let Some(observer) = observer.as_ref() {
+                        observer(&published);
+                    }
+                    shared.publish(published);
 
                     // Sleep in slices so a stop does not wait a whole interval.
                     let deadline = std::time::Instant::now() + shared.interval;
@@ -437,18 +478,26 @@ impl Drop for ContextService {
     }
 }
 
+/// The single-sampler guard is process-wide by design, so any test that starts a
+/// sampler — here or in a sibling module — cannot run concurrently with another
+/// without fighting over the one slot. This lock serialises them. It is a test
+/// harness concern, not a product one, so it lives outside `tests` and is only
+/// compiled for tests.
+#[cfg(test)]
+static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(test)]
+pub(crate) fn test_lock() -> std::sync::MutexGuard<'static, ()> {
+    SERIAL.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::context::{MockClock, StudyApp};
 
-    /// The single-sampler guard is process-wide by design, so tests that start a
-    /// sampler cannot run concurrently without fighting over the one slot. This
-    /// lock serialises them; it is a test harness concern, not a product one.
-    static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
-
     fn serialised() -> std::sync::MutexGuard<'static, ()> {
-        SERIAL.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+        test_lock()
     }
 
     /// A source that always reports a study application.

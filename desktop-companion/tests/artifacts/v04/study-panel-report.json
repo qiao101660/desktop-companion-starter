@@ -1,0 +1,503 @@
+{
+  "runAt": "2026-12-03T07:35:07.643Z",
+  "viewport": {
+    "width": 240,
+    "height": 380,
+    "narrow": {
+      "width": 200,
+      "height": 324
+    }
+  },
+  "transport": "mock (browser preview)",
+  "passed": 49,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "1 学习面板可见，且包含今日累计、目标、百分比、轮次、场景四类信息",
+      "ok": true,
+      "detail": "学习陪伴\n未开始\n00:00\n/ 45:00\n今日\n0 秒\n目标\n45 分钟\n完成\n0%\n轮次 —\n待机\nVS Code 确认中\n学习软件确认中\n开始\n完成 0 轮\n记录 0\n预览"
+    },
+    {
+      "name": "2 初始今日累计为零，轮次为空",
+      "ok": true,
+      "detail": {
+        "initialToday": "0 秒",
+        "round": "轮次 —"
+      }
+    },
+    {
+      "name": "3 场景稳定后自动开启轮次，状态显示为计时中",
+      "ok": true,
+      "detail": {
+        "state": "计时中",
+        "round": "轮次 round-1"
+      }
+    },
+    {
+      "name": "4 面板显示的累计时间与后端快照完全一致",
+      "ok": true,
+      "detail": {
+        "shownElapsed": "02:02",
+        "expectedElapsed": "02:02",
+        "backendMs": 122000
+      }
+    },
+    {
+      "name": "5 进度百分比由后端计算，面板原样显示",
+      "ok": true,
+      "detail": {
+        "shownPercent": "4%",
+        "backend": 4
+      }
+    },
+    {
+      "name": "6 距离提醒的剩余时间随学习递减",
+      "ok": true,
+      "detail": {
+        "until": "42:58",
+        "backend": 2578000
+      }
+    },
+    {
+      "name": "7 手动暂停后状态为已暂停，且学习时间不再增长",
+      "ok": true,
+      "detail": {
+        "state": "paused",
+        "reason": "manual_pause"
+      }
+    },
+    {
+      "name": "8 暂停期间学习时间冻结",
+      "ok": true,
+      "detail": {
+        "before": 122000,
+        "after": 122000
+      }
+    },
+    {
+      "name": "9 恢复后继续累计，状态回到计时中",
+      "ok": true,
+      "detail": {
+        "state": "running",
+        "ms": 126000,
+        "pausedMs": 122000
+      }
+    },
+    {
+      "name": "10 手动结束后状态为未开始，闩锁关闭",
+      "ok": true,
+      "detail": {
+        "state": "stopped",
+        "gate": "awaiting_departure"
+      }
+    },
+    {
+      "name": "11 手动结束后完成轮次 +1，今日累计保留",
+      "ok": true,
+      "detail": {
+        "sessions": 1,
+        "today": {
+          "focusDurationMs": 126000,
+          "rounds": 1,
+          "breaks": 0
+        }
+      }
+    },
+    {
+      "name": "12 同一学习应用持续前台 30 秒仍不开新轮",
+      "ok": true,
+      "detail": {
+        "state": "stopped",
+        "round": null
+      }
+    },
+    {
+      "name": "13 闩锁关闭时面板提示需要离开或手动开始",
+      "ok": true,
+      "detail": {
+        "note": "需要离开一下再回来，或点开始"
+      }
+    },
+    {
+      "name": "14 稳定离开再返回后可自动开新轮，轮次 ID 递增",
+      "ok": true,
+      "detail": {
+        "departed": "stopped",
+        "returned": "running",
+        "round": "round-2"
+      }
+    },
+    {
+      "name": "15 44:59 时仍未提醒",
+      "ok": true,
+      "detail": {
+        "state": "running",
+        "pending": null,
+        "ms": 2699000
+      }
+    },
+    {
+      "name": "16 达到 45 分钟时出现提醒面板并给出三个操作",
+      "ok": true,
+      "detail": {
+        "state": "break_due",
+        "pending": "round-2#reminder-1"
+      }
+    },
+    {
+      "name": "17 提醒未被回应时不会重复触发",
+      "ok": true,
+      "detail": {
+        "before": 1,
+        "after": 1
+      }
+    },
+    {
+      "name": "18 稍后提醒后回到计时中，阈值为再学习 5 分钟",
+      "ok": true,
+      "detail": {
+        "state": "running",
+        "until": 299000
+      }
+    },
+    {
+      "name": "19 稍后提醒按有效学习时间计算，在其他应用停留不消耗",
+      "ok": true,
+      "detail": {
+        "away": "paused",
+        "until": 298000
+      }
+    },
+    {
+      "name": "20 接受休息后进入休息中，剩余时间等于配置的 5 分钟",
+      "ok": true,
+      "detail": {
+        "state": "on_break",
+        "remaining": 300000,
+        "total": 300000
+      }
+    },
+    {
+      "name": "21 休息期间显示倒计时，学习时间冻结",
+      "ok": true,
+      "detail": {
+        "clock": "05:00"
+      }
+    },
+    {
+      "name": "22 休息倒计时递减，学习时间不变",
+      "ok": true,
+      "detail": {
+        "before": 300000,
+        "after": 269000
+      }
+    },
+    {
+      "name": "23 休息结束时完成轮次与完成休息各 +1",
+      "ok": true,
+      "detail": {
+        "state": "stopped",
+        "breaks": 1,
+        "sessions": 2,
+        "expectedSessions": 2,
+        "lastRound": {
+          "roundId": "round-2",
+          "focusElapsedMs": 3014000,
+          "endedBy": "break_completed",
+          "message": "休息完成，辛苦了"
+        }
+      }
+    },
+    {
+      "name": "24 休息完成提示可见",
+      "ok": true,
+      "detail": {
+        "message": "休息完成，辛苦了"
+      }
+    },
+    {
+      "name": "25 休息完成后不重复计数",
+      "ok": true,
+      "detail": {
+        "breaks": 1,
+        "sessions": 2
+      }
+    },
+    {
+      "name": "26 SelfWindow 显示为乌萨奇的窗口，不显示为学习应用",
+      "ok": true,
+      "detail": {
+        "foreground": "乌萨奇的窗口",
+        "tone": "self"
+      }
+    },
+    {
+      "name": "27 SelfWindow 超出容忍期仍显示为乌萨奇的窗口",
+      "ok": true,
+      "detail": {
+        "foreground": "乌萨奇的窗口"
+      }
+    },
+    {
+      "name": "28 Unknown 显示为前台未知，不显示为学习应用",
+      "ok": true,
+      "detail": {
+        "foreground": "前台未知"
+      }
+    },
+    {
+      "name": "29.study 场景 study 的展示正确",
+      "ok": true,
+      "detail": {
+        "expected": "VS Code",
+        "shown": "VS Code",
+        "expectedTone": "study",
+        "actualTone": "study"
+      }
+    },
+    {
+      "name": "29.idle 场景 idle 的展示正确",
+      "ok": true,
+      "detail": {
+        "expected": "其他应用",
+        "shown": "其他应用",
+        "expectedTone": "other",
+        "actualTone": "other"
+      }
+    },
+    {
+      "name": "29.rest 场景 rest 的展示正确",
+      "ok": true,
+      "detail": {
+        "expected": "其他应用",
+        "shown": "其他应用",
+        "expectedTone": "other",
+        "actualTone": "other"
+      }
+    },
+    {
+      "name": "29.dnd 场景 dnd 的展示正确",
+      "ok": true,
+      "detail": {
+        "expected": "其他应用 确认中",
+        "shown": "其他应用 确认中",
+        "expectedTone": "pending",
+        "actualTone": "pending"
+      }
+    },
+    {
+      "name": "29.paused 场景 paused 的展示正确",
+      "ok": true,
+      "detail": {
+        "expected": "待机",
+        "shown": "待机",
+        "expectedTone": "unknown",
+        "actualTone": "unknown"
+      }
+    },
+    {
+      "name": "30 设置保存后后端配置随之改变",
+      "ok": true,
+      "detail": {
+        "schemaVersion": 1,
+        "enabled": true,
+        "focusMinutes": 30,
+        "breakMinutes": 10,
+        "idleMinutes": 8,
+        "fullscreenDnd": true,
+        "returnGreeting": true,
+        "celebrateCompletion": true,
+        "studyApps": [
+          "vscode",
+          "visual_studio",
+          "pycharm",
+          "clion",
+          "windows_terminal"
+        ]
+      }
+    },
+    {
+      "name": "31 新配置的目标时长反映到快照中",
+      "ok": true,
+      "detail": {
+        "target": 1800000
+      }
+    },
+    {
+      "name": "32 超出范围的学习目标被后端拒绝，配置保持原值",
+      "ok": true,
+      "detail": {
+        "config": 30,
+        "error": "学习目标需在 15–90 分钟之间"
+      }
+    },
+    {
+      "name": "33 白名单取消勾选后写入后端",
+      "ok": true,
+      "detail": {
+        "apps": [
+          "vscode",
+          "visual_studio",
+          "clion",
+          "windows_terminal"
+        ]
+      }
+    },
+    {
+      "name": "34 清除学习记录清空了今日累计，且未清除时先要求确认",
+      "ok": true,
+      "detail": {
+        "today": {
+          "focusDurationMs": 0,
+          "rounds": 0,
+          "breaks": 0
+        }
+      }
+    },
+    {
+      "name": "35 重载后页面只持有一个客户端实例",
+      "ok": true,
+      "detail": "{\"clients\":\"object\",\"observers\":1}"
+    },
+    {
+      "name": "36 重载后只有一个状态订阅（不产生第二个计时器）",
+      "ok": true,
+      "detail": {
+        "subscriptions": 1
+      }
+    },
+    {
+      "name": "37 重载后学习时间按真实秒速推进（没有两个计时器一起计数）",
+      "ok": true,
+      "detail": {
+        "clockRunning": true,
+        "observers": 1,
+        "steps": [
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "total": 4000
+      }
+    },
+    {
+      "name": "38 重新加载后能立即读到完整快照（今日、轮次、健康状态齐全）",
+      "ok": true,
+      "detail": {
+        "schemaVersion": 1,
+        "health": "ok"
+      }
+    },
+    {
+      "name": "39 重新加载后的计数自洽（休息数不超过完成轮次，闩锁复位）",
+      "ok": true,
+      "detail": {
+        "breaks": 0,
+        "sessions": 0,
+        "gate": "open"
+      }
+    },
+    {
+      "name": "40 重复结束同一轮只计一次",
+      "ok": true,
+      "detail": {
+        "before": 0,
+        "first": 1,
+        "thrice": 1
+      }
+    },
+    {
+      "name": "41 空闲等待不会虚增今日累计",
+      "ok": true,
+      "detail": {
+        "before": {
+          "focusDurationMs": 10000,
+          "rounds": 1,
+          "breaks": 0
+        },
+        "after": {
+          "focusDurationMs": 10000,
+          "rounds": 1,
+          "breaks": 0
+        }
+      }
+    },
+    {
+      "name": "42 带有过期轮次 ID 的结束请求被拒绝",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "error": {
+          "code": "stale_round",
+          "message": "这一轮已经结束了",
+          "field": null
+        }
+      }
+    },
+    {
+      "name": "43 过期请求被拒绝后当前轮次未受影响",
+      "ok": true,
+      "detail": {
+        "before": {
+          "state": "stopped",
+          "round": null
+        },
+        "after": {
+          "state": "stopped",
+          "round": null
+        }
+      }
+    },
+    {
+      "name": "44 200×324 窗口下学习面板不超出边界",
+      "ok": true,
+      "detail": {
+        "viewport": [
+          200,
+          324
+        ],
+        "panelWidth": 184,
+        "drawerRight": 196,
+        "overflow": 0
+      }
+    },
+    {
+      "name": "45 全程没有未捕获的错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "sceneRows": [
+    {
+      "scene": "study",
+      "expected": "VS Code",
+      "shown": "VS Code",
+      "tone": "study"
+    },
+    {
+      "scene": "idle",
+      "expected": "其他应用",
+      "shown": "其他应用",
+      "tone": "other"
+    },
+    {
+      "scene": "rest",
+      "expected": "其他应用",
+      "shown": "其他应用",
+      "tone": "other"
+    },
+    {
+      "scene": "dnd",
+      "expected": "其他应用 确认中",
+      "shown": "其他应用 确认中",
+      "tone": "pending"
+    },
+    {
+      "scene": "paused",
+      "expected": "待机",
+      "shown": "待机",
+      "tone": "unknown"
+    }
+  ]
+}

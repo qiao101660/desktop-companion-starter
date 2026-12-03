@@ -94,6 +94,19 @@ function runInteractionAction(action: InteractionAction) {
   return engine.value?.debugRunAction(action) ?? false;
 }
 
+// Two of the scene's existing reactions, surfaced for the study panel's
+// character linkage (§8). Neither is new animation work: the ear flick is what
+// a click on the ear already plays, and the happy bounce is what a pat already
+// plays. They are forwarded rather than reimplemented so the study layer cannot
+// drift from the interaction layer's timing.
+function playHappy() {
+  engine.value?.playHappy();
+}
+
+function touchEar(side: "L" | "R", strength = 1) {
+  engine.value?.touchEar(side, strength);
+}
+
 function setHitRegionsVisible(visible: boolean) {
   engine.value?.setHitRegionsVisible(visible);
 }
@@ -111,7 +124,9 @@ defineExpose({
   setOutlineWidth,
   runInteractionAction,
   setHitRegionsVisible,
-  getInteractionState
+  getInteractionState,
+  playHappy,
+  touchEar
 });
 </script>
 

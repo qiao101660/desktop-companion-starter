@@ -396,3 +396,591 @@ button {
   background: rgba(246, 212, 106, 0.9);
   font-weight: 700;
 }
+
+/* --- V0.4 learning companion ----------------------------------------------- */
+/* The shipping window is 200×324 with a 160×260 minimum, so every measurement
+   here is chosen for a narrow column. The drawer overlays the character rather
+   than reflowing the stage, so opening it cannot resize the 3D canvas and reveal
+   edges at the window border. */
+
+.study-toggle {
+  width: 27px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.study-toggle.active {
+  color: #3d2f19;
+  background: rgba(246, 212, 106, 0.9);
+}
+
+.study-drawer {
+  position: absolute;
+  z-index: 7;
+  top: 58px;
+  right: 8px;
+  left: 8px;
+  /* Content-height, not a full column: the panel is five short rows, and a
+     drawer stretched to the bottom would cover the character for no reason. The
+     max-height keeps the settings section scrollable inside a 260 px window. */
+  max-height: calc(100% - 150px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(22, 17, 33, 0.92);
+  box-shadow: 0 16px 36px rgba(12, 6, 24, 0.42);
+  backdrop-filter: blur(18px);
+  scrollbar-width: thin;
+}
+
+.drawer-enter-active,
+.drawer-leave-active {
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.drawer-enter-from,
+.drawer-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.study-panel {
+  --study-accent: rgba(246, 212, 106, 0.95);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.study-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(244, 236, 255, 0.78);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.study-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.study-badge[data-state="running"] {
+  color: #2f2313;
+  background: rgba(246, 212, 106, 0.92);
+  font-weight: 700;
+}
+
+.study-badge[data-state="break_due"] {
+  color: #2f2313;
+  background: rgba(255, 186, 130, 0.95);
+  font-weight: 700;
+}
+
+.study-badge[data-state="on_break"] {
+  color: #1f2b45;
+  background: rgba(160, 200, 255, 0.9);
+  font-weight: 700;
+}
+
+.study-badge[data-state="paused"] {
+  color: rgba(244, 236, 255, 0.8);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.study-ring-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.study-ring {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.study-ring-inner {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(20, 15, 30, 0.95);
+  line-height: 1.1;
+  text-align: center;
+}
+
+.study-ring-value {
+  display: block;
+  color: #fdf6e3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.study-ring-target {
+  display: block;
+  color: rgba(244, 236, 255, 0.5);
+  font-size: 7px;
+}
+
+.study-facts {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 6px;
+  margin: 0;
+}
+
+.fact {
+  min-width: 0;
+}
+
+.fact dt {
+  color: rgba(244, 236, 255, 0.48);
+  font-size: 7px;
+  letter-spacing: 0.06em;
+}
+
+.fact dd {
+  margin: 0;
+  overflow: hidden;
+  color: rgba(250, 246, 255, 0.94);
+  font-size: 9px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.study-note {
+  margin: 0;
+  padding: 3px 7px;
+  border-left: 2px solid rgba(246, 212, 106, 0.7);
+  border-radius: 0 6px 6px 0;
+  color: rgba(248, 226, 170, 0.92);
+  background: rgba(246, 212, 106, 0.1);
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+.study-meta {
+  display: flex;
+  gap: 5px;
+}
+
+.meta-chip {
+  overflow: hidden;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: rgba(244, 236, 255, 0.7);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scene-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 8px;
+}
+
+.scene-dot {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.scene-row[data-tone="study"] .scene-dot {
+  background: #83e0b2;
+  box-shadow: 0 0 7px rgba(131, 224, 178, 0.8);
+}
+
+.scene-row[data-tone="other"] .scene-dot {
+  background: #9db4d8;
+}
+
+.scene-row[data-tone="pending"] .scene-dot {
+  background: #e8c98f;
+}
+
+.scene-row[data-tone="self"] .scene-dot {
+  background: #d7a8ff;
+  box-shadow: 0 0 7px rgba(215, 168, 255, 0.7);
+}
+
+.scene-row[data-tone="unknown"] .scene-dot {
+  background: #b0a8bd;
+}
+
+.scene-foreground {
+  overflow: hidden;
+  flex: 1;
+  color: rgba(250, 246, 255, 0.92);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scene-stability {
+  flex: 0 0 auto;
+  color: rgba(244, 236, 255, 0.52);
+  font-size: 7px;
+}
+
+.study-controls {
+  display: grid;
+  /* Auto-fit, so one button fills the row and two split it. A fixed two-column
+     grid left a conspicuous empty cell whenever a single action was available. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+
+.ctl {
+  min-height: 26px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: rgba(248, 244, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.ctl:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ctl:active {
+  transform: scale(0.97);
+}
+
+.ctl.primary {
+  color: #2f2313;
+  background: rgba(246, 212, 106, 0.92);
+  font-weight: 700;
+}
+
+.ctl:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.study-error {
+  margin: 0;
+  color: #ffb4c4;
+  font-size: 8px;
+}
+
+.study-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  color: rgba(244, 236, 255, 0.4);
+  font-size: 7px;
+}
+
+.settings-tab {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: rgba(248, 244, 255, 0.82);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.settings-tab.active {
+  color: #2f2313;
+  background: rgba(246, 212, 106, 0.9);
+}
+
+/* --- settings -------------------------------------------------------------- */
+
+.study-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(244, 236, 255, 0.72);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.settings-close {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: rgba(244, 236, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.field-label {
+  color: rgba(244, 236, 255, 0.66);
+  font-size: 8px;
+}
+
+.field-input {
+  width: 52px;
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  color: #fdf6e3;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  text-align: right;
+}
+
+.field-input:focus {
+  border-color: rgba(246, 212, 106, 0.7);
+  outline: none;
+}
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 5px 7px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+}
+
+.app-list legend {
+  padding: 0 3px;
+}
+
+.app-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+}
+
+.app-name {
+  flex: 1;
+  color: rgba(250, 246, 255, 0.88);
+}
+
+.app-exe {
+  color: rgba(244, 236, 255, 0.36);
+  font-size: 7px;
+}
+
+.app-empty {
+  margin: 0;
+  color: rgba(255, 180, 196, 0.8);
+  font-size: 8px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(250, 246, 255, 0.86);
+  font-size: 8px;
+}
+
+.settings-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.settings-save,
+.settings-clear {
+  min-height: 24px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: rgba(248, 244, 255, 0.9);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.settings-save {
+  color: #2f2313;
+  background: rgba(246, 212, 106, 0.92);
+  font-weight: 700;
+}
+
+.settings-clear.confirming {
+  color: #2b1116;
+  background: rgba(255, 160, 176, 0.92);
+  font-weight: 700;
+}
+
+.settings-error {
+  margin: 0;
+  color: #ffb4c4;
+  font-size: 8px;
+}
+
+.settings-ok {
+  margin: 0;
+  color: #9fe6c2;
+  font-size: 8px;
+}
+
+/* --- break reminder -------------------------------------------------------- */
+
+.break-reminder {
+  position: absolute;
+  z-index: 8;
+  right: 10px;
+  bottom: 96px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px 10px;
+  border: 1px solid rgba(255, 226, 150, 0.5);
+  border-radius: 14px;
+  background: rgba(38, 28, 20, 0.95);
+  box-shadow: 0 14px 34px rgba(28, 14, 6, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.reminder-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.reminder-title {
+  color: #ffe9b8;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.reminder-elapsed {
+  color: rgba(255, 226, 150, 0.68);
+  font-size: 8px;
+}
+
+.reminder-body {
+  margin: 0;
+  color: rgba(255, 244, 224, 0.9);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.reminder-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.reminder-action {
+  min-height: 24px;
+  padding: 3px 4px;
+  border: 1px solid rgba(255, 226, 150, 0.3);
+  border-radius: 8px;
+  color: rgba(255, 244, 224, 0.9);
+  background: rgba(255, 226, 150, 0.1);
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.reminder-action.primary {
+  color: #2f2313;
+  background: rgba(246, 212, 106, 0.95);
+  font-weight: 700;
+}
+
+.reminder-action:disabled {
+  opacity: 0.5;
+}
+
+.reminder-enter-active,
+.reminder-leave-active {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.reminder-enter-from,
+.reminder-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.break-running {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 96px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border: 1px solid rgba(160, 200, 255, 0.32);
+  border-radius: 10px;
+  color: rgba(226, 240, 255, 0.9);
+  background: rgba(24, 32, 48, 0.88);
+  font-size: 8px;
+  backdrop-filter: blur(12px);
+}
+
+.break-running-clock {
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.break-finished {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 96px;
+  left: 12px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid rgba(131, 224, 178, 0.4);
+  border-radius: 10px;
+  color: #d8ffe8;
+  background: rgba(20, 40, 32, 0.9);
+  font-size: 8px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}

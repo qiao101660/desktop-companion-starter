@@ -48,6 +48,14 @@ impl MockContextSource {
         Self::new(samples)
     }
 
+    /// A source with nothing scripted.
+    ///
+    /// Used as a placeholder when a real source is moved into a sampler: it keeps
+    /// the type non-optional without inventing a sample.
+    pub fn empty() -> Self {
+        Self::new(Vec::new())
+    }
+
     pub fn queue_len(&self) -> usize {
         self.queued.len()
     }

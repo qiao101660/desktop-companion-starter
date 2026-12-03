@@ -17,13 +17,17 @@
 //! is persisted or uploaded; a sample lives in memory and is replaced by the
 //! next one.
 
+pub mod awareness;
 pub mod clock;
+mod history;
+pub mod ipc;
 #[cfg(windows)]
 mod lifecycle;
 mod mock;
 mod scene;
 mod self_window;
 mod service;
+mod settings;
 mod study;
 mod tracker;
 #[cfg(windows)]
@@ -31,7 +35,11 @@ mod win32;
 #[cfg(windows)]
 mod windows_source;
 
+pub use awareness::{AwarenessCounters, AwarenessState, BackendEvent, Health, UiCommand};
 pub use clock::{Clock, MockClock, SystemClock};
+pub use history::{
+    default_history_path, DayTotals, HistoryError, RoundRecord, StoredRound, StudyHistory,
+};
 #[cfg(windows)]
 pub use lifecycle::{LifecycleHealth, LifecycleMonitor, TimedSessionEvent};
 pub use mock::MockContextSource;
@@ -45,6 +53,7 @@ pub use tracker::{
     TrackerCommand, TrackerConfig, TrackerInput, TrackerSnapshot,
 };
 pub use service::{ContextService, ServiceSnapshot, ServiceStats, StartOutcome, TimedCue};
+pub use settings::{LoadOutcome, SaveError, SettingsStore};
 pub use study::StudyApp;
 #[cfg(windows)]
 pub use win32::Rect;

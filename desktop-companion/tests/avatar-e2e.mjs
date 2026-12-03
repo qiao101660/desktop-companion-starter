@@ -133,6 +133,11 @@ try {
   // 1. Shell + model load
   await waitFor("document.querySelector('.avatar-canvas') !== null", "canvas 挂载");
   await waitFor("document.querySelector('.status-text')?.textContent?.includes('乌萨奇已就绪')", "GLB 加载完成");
+  // The status line is set by the stage before it reports `info` upward, so the
+  // asset chip (rendered from `info`) can be one tick behind. Wait for the chip
+  // rather than reading it in the gap — otherwise this fails intermittently on a
+  // slower renderer even though the model did load.
+  await waitFor("document.querySelector('.asset-chip') !== null", "资产 chip 出现");
 
   const initial = await evaluate(`(() => {
     const canvas = document.querySelector('.avatar-canvas');
