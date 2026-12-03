@@ -3,6 +3,7 @@
 - 日期：2026-12-03
 - 分支：`feature/context-awareness-v04`
 - 基线：`f0a6739` docs: v0.4 day 1.1 acceptance report
+- 本轮提交：`8697ead` feat(context): scene classifier and windows lifecycle（10 文件，+4267 / -24）
 - 前置：`docs/context-awareness-day1.md`、`docs/context-awareness-day1-1.md`
 - 计划书：`docs/Usagi_V0.4_9CE6AF84E7A5B8E5A6B9E9AABCE7BBBBE5808FE8A188E4A6.md`
 - 结论：**场景分类器 52/52 通过（另 1 项明确标 NOT TESTED）、Windows 生命周期 26/26 通过、单元测试 65/65 通过。规则 1–10 与生命周期要求 1–6 全部有对应断言。** Day 1.1 的 24/24 保留为回归且全绿。
