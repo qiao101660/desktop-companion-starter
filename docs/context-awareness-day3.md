@@ -355,7 +355,7 @@ finish_round(Finished)
 
 探针 `summary` 里的 `finished` 字段是第三样东西——它只统计 `BreakFinished` 提醒的出现次数，与上面两个计数无关。在 `break` 场景里三者都是 1，在 `finish` 场景里分别是 1 / 0 / 0。这是探针的输出口径，不是产品缺陷，记在此处以免误读。
 
-### 12.5 `ForegroundStability`：为什么必须由分类器回答
+### 12.4 `ForegroundStability`：为什么必须由分类器回答
 
 这是本轮第二个修正，起因是一个真实的语义缺陷：
 
@@ -431,7 +431,7 @@ match input.foreground_stability {
 
 `departed` 是一个"记住"位而不是计数器：没有它，一段模糊期（自己的窗口、锁屏、stale）之后的第一个 `StableStudy` 会被当成本轮从未发生的"返回"，闩锁就此打开——正是 `gate_10` 要防的事。
 
-### 12.4 未完成的部分
+### 12.5 未完成的部分
 
 - SQLite 学习记录：本轮只在内存里累计，进程退出即丢失。
 - 学习陪伴 UI：`TrackerSnapshot` 与 `TimerCue` 已经可以从 `ContextService` 读到，但没有接到前端。
