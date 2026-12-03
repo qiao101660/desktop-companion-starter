@@ -1,0 +1,369 @@
+//! Windows foreground sensor.
+//!
+//! Reads the window in front, which process owns it, how long the user has been
+//! idle and whether that window is full screen. Nothing else is inspected: the
+//! window title, the document and the window contents are never requested.
+
+use std::mem::size_of;
+
+use super::win32::{
+    self, MonitorInfo, Rect, DWMWA_EXTENDED_FRAME_BOUNDS, MONITOR_DEFAULTTONEAREST,
+    PROCESS_QUERY_LIMITED_INFORMATION,
+};
+use super::{Clock, ContextSample, ContextSource, Foreground, SessionState, StudyApp};
+
+/// Slack allowed when comparing a window rectangle with its monitor.
+///
+/// Four physical pixels absorbs the sub-pixel rounding that composition adds
+/// without letting a merely large window masquerade as full screen. A maximised
+/// window is excluded separately by `IsZoomed`, because once frame shadows are
+/// included it genuinely does cover the monitor.
+const FULLSCREEN_TOLERANCE_PX: i32 = 4;
+
+/// Upper bound for an image path, in UTF-16 code units.
+const MAX_PATH_UNITS: usize = 1024;
+
+/// A single reading of the foreground window, independent of any clock.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ForegroundRead {
+    pub foreground: Foreground,
+    pub exe: Option<String>,
+    pub fullscreen: bool,
+}
+
+pub struct WindowsContextSource {
+    self_pid: u32,
+    clock: Box<dyn Clock>,
+}
+
+impl WindowsContextSource {
+    pub fn new(clock: Box<dyn Clock>) -> Self {
+        ensure_dpi_aware();
+        Self {
+            self_pid: std::process::id(),
+            clock,
+        }
+    }
+
+    pub fn with_system_clock() -> Self {
+        Self::new(Box::new(super::SystemClock))
+    }
+
+    /// Read the foreground window without a clock. Used by the probe binary and
+    /// by tests that only care about recognition.
+    pub fn read_foreground(self_pid: u32) -> ForegroundRead {
+        let hwnd = unsafe { win32::GetForegroundWindow() };
+        if hwnd == 0 {
+            return ForegroundRead {
+                foreground: Foreground::Unknown,
+                exe: None,
+                fullscreen: false,
+            };
+        }
+
+        let Some(pid) = window_process_id(hwnd) else {
+            return ForegroundRead {
+                foreground: Foreground::Unknown,
+                exe: None,
+                fullscreen: is_fullscreen(hwnd),
+            };
+        };
+
+        if pid == self_pid {
+            return ForegroundRead {
+                foreground: Foreground::SelfWindow,
+                exe: None,
+                fullscreen: is_fullscreen(hwnd),
+            };
+        }
+
+        match process_basename(pid) {
+            Some(exe) => {
+                let foreground = match StudyApp::from_exe(&exe) {
+                    Some(app) => Foreground::Study(app),
+                    None => Foreground::Other,
+                };
+                ForegroundRead {
+                    foreground,
+                    exe: Some(exe),
+                    fullscreen: is_fullscreen(hwnd),
+                }
+            }
+            // The window exists and belongs to another process, but the image
+            // name was refused (protected process, or it exited mid-read).
+            None => ForegroundRead {
+                foreground: Foreground::Other,
+                exe: None,
+                fullscreen: is_fullscreen(hwnd),
+            },
+        }
+    }
+}
+
+impl ContextSource for WindowsContextSource {
+    fn sample(&mut self) -> ContextSample {
+        let read = Self::read_foreground(self.self_pid);
+        ContextSample {
+            at_ms: self.clock.monotonic_ms(),
+            local_day: self.clock.local_day(),
+            foreground: read.foreground,
+            exe: read.exe,
+            idle_ms: idle_ms(),
+            fullscreen: read.fullscreen,
+            // Lock and suspend detection is not part of Day 1; an unlocked
+            // interactive desktop is the only state this sensor can assert.
+            session: SessionState::Active,
+        }
+    }
+}
+
+/// The process that owns `hwnd`, or `None` when the window has no process.
+fn window_process_id(hwnd: win32::HWND) -> Option<u32> {
+    let mut pid = 0u32;
+    let thread_id = unsafe { win32::GetWindowThreadProcessId(hwnd, &mut pid) };
+    if thread_id == 0 || pid == 0 {
+        return None;
+    }
+    Some(pid)
+}
+
+/// File name of a process image, with the directory intentionally discarded.
+///
+/// The full path is never returned or stored: an install directory such as
+/// `C:\Users\<name>\AppData\Local\Programs\...` embeds the account name, and a
+/// basename is all the whitelist needs.
+pub fn process_basename(pid: u32) -> Option<String> {
+    if pid == 0 {
+        return None;
+    }
+
+    let handle = unsafe { win32::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
+    if handle == 0 {
+        return None;
+    }
+    // Closed on every return path, including the early ones below.
+    let _guard = HandleGuard(handle);
+
+    let mut buffer = [0u16; MAX_PATH_UNITS];
+    let mut size = MAX_PATH_UNITS as u32;
+    let ok = unsafe { win32::QueryFullProcessImageNameW(handle, 0, buffer.as_mut_ptr(), &mut size) };
+    if ok == 0 || size == 0 {
+        return None;
+    }
+
+    let full = String::from_utf16_lossy(&buffer[..size as usize]);
+    // Keep the last component only. Both separators are handled because forward
+    // slashes appear in paths produced by non-Win32 tooling.
+    let basename = full.rsplit(['\\', '/']).next().unwrap_or(&full).trim();
+    if basename.is_empty() {
+        None
+    } else {
+        Some(basename.to_string())
+    }
+}
+
+/// Milliseconds since the last keyboard or mouse input.
+///
+/// Returns 0 when the value cannot be read, which reads as "active" rather than
+/// inventing idleness: an unreadable counter must never look like a break.
+fn idle_ms() -> u64 {
+    let mut info = win32::LastInputInfo {
+        cb_size: size_of::<win32::LastInputInfo>() as u32,
+        dw_time: 0,
+    };
+    let ok = unsafe { win32::GetLastInputInfo(&mut info) };
+    if ok == 0 {
+        return 0;
+    }
+    // Both sides are 32-bit tick counts that wrap every 49.7 days; wrapping
+    // subtraction yields the correct elapsed interval across the wrap.
+    let now = unsafe { win32::GetTickCount() };
+    u64::from(now.wrapping_sub(info.dw_time))
+}
+
+/// True when `hwnd` covers its monitor completely and is not merely maximised.
+fn is_fullscreen(hwnd: win32::HWND) -> bool {
+    if hwnd == 0 {
+        return false;
+    }
+    // A maximised window covers the monitor too once shadows are counted in, so
+    // the ordinary "maximise" case has to be rejected explicitly.
+    if unsafe { win32::IsZoomed(hwnd) } != 0 {
+        return false;
+    }
+
+    let Some(window_rect) = window_frame_rect(hwnd) else {
+        return false;
+    };
+    let monitor = unsafe { win32::MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST) };
+    if monitor == 0 {
+        return false;
+    }
+    let mut info = MonitorInfo {
+        cb_size: size_of::<MonitorInfo>() as u32,
+        ..Default::default()
+    };
+    if unsafe { win32::GetMonitorInfoW(monitor, &mut info) } == 0 {
+        return false;
+    }
+
+    covers_within(window_rect, info.rc_monitor, FULLSCREEN_TOLERANCE_PX)
+}
+
+/// Window rectangle including the composed frame, falling back to the raw rect.
+fn window_frame_rect(hwnd: win32::HWND) -> Option<Rect> {
+    let mut rect = Rect::default();
+    let status = unsafe {
+        win32::DwmGetWindowAttribute(
+            hwnd,
+            DWMWA_EXTENDED_FRAME_BOUNDS,
+            (&mut rect as *mut Rect).cast(),
+            size_of::<Rect>() as u32,
+        )
+    };
+    // S_OK is 0. DWM refuses on some window kinds and while composition is off.
+    if status == 0 {
+        return Some(rect);
+    }
+
+    let mut raw = Rect::default();
+    let ok = unsafe { win32::GetWindowRect(hwnd, &mut raw) };
+    if ok == 0 {
+        return None;
+    }
+    Some(raw)
+}
+
+fn covers_within(rect: Rect, screen: Rect, tolerance: i32) -> bool {
+    (rect.left - screen.left).abs() <= tolerance
+        && (rect.top - screen.top).abs() <= tolerance
+        && (rect.right - screen.right).abs() <= tolerance
+        && (rect.bottom - screen.bottom).abs() <= tolerance
+}
+
+/// Declare per-monitor DPI awareness before any window geometry is compared.
+///
+/// This is not optional. On a scaled display the OS virtualises window
+/// rectangles for a non-aware process, so `GetWindowRect` and `GetMonitorInfoW`
+/// are answered in different coordinate spaces and a genuinely full-screen
+/// window fails the comparison. It is harmless when the host already set a mode
+/// (Tauri does), because the second call simply fails and is ignored.
+fn ensure_dpi_aware() {
+    // DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 is -4.
+    let ok = unsafe { win32::SetProcessDpiAwarenessContext(-4) };
+    if ok != 0 {
+        return;
+    }
+    // Windows 10 1607 fallback; PROCESS_PER_MONITOR_DPI_AWARE == 2.
+    unsafe { win32::SetProcessDpiAwareness(2) };
+}
+
+/// Closes a kernel handle on drop.
+struct HandleGuard(win32::HANDLE);
+
+impl Drop for HandleGuard {
+    fn drop(&mut self) {
+        if self.0 != 0 {
+            unsafe { win32::CloseHandle(self.0) };
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn covers_within_respects_the_tolerance_boundary() {
+        let screen = Rect {
+            left: 0,
+            top: 0,
+            right: 2560,
+            bottom: 1440,
+        };
+        assert!(covers_within(screen, screen, 0));
+        assert!(covers_within(
+            Rect {
+                left: -3,
+                top: 2,
+                right: 2563,
+                bottom: 1442
+            },
+            screen,
+            4
+        ));
+        assert!(!covers_within(
+            Rect {
+                left: -5,
+                top: 0,
+                right: 2560,
+                bottom: 1440
+            },
+            screen,
+            4
+        ));
+        // A window inset by a taskbar is not full screen.
+        assert!(!covers_within(
+            Rect {
+                left: 0,
+                top: 0,
+                right: 2560,
+                bottom: 1392
+            },
+            screen,
+            4
+        ));
+        // A maximised window spilling past the edges is caught by the caller's
+        // IsZoomed check, but the geometry test alone must not accept a huge gap.
+        assert!(!covers_within(
+            Rect {
+                left: -40,
+                top: -40,
+                right: 2600,
+                bottom: 1480
+            },
+            screen,
+            4
+        ));
+    }
+
+    #[test]
+    fn basename_is_extracted_from_both_separators() {
+        // Mirrors the trimming done on the QueryFullProcessImageNameW result.
+        let cases = [
+            (r"C:\Program Files\Microsoft VS Code\Code.exe", "Code.exe"),
+            (r"C:\Windows\System32\notepad.exe", "notepad.exe"),
+            ("/usr/local/bin/tool", "tool"),
+            ("Code.exe", "Code.exe"),
+        ];
+        for (full, expected) in cases {
+            let basename = full.rsplit(['\\', '/']).next().unwrap().trim();
+            assert_eq!(basename, expected);
+        }
+    }
+
+    #[test]
+    fn a_basename_never_contains_the_user_directory() {
+        let full = r"C:\Users\somebody\AppData\Local\Programs\Microsoft VS Code\Code.exe";
+        let basename = full.rsplit(['\\', '/']).next().unwrap();
+        assert!(!basename.contains("somebody"));
+        assert_eq!(StudyApp::from_exe(basename), Some(StudyApp::VsCode));
+    }
+
+    #[test]
+    fn the_current_process_can_read_its_own_image_name() {
+        // End-to-end check of OpenProcess + QueryFullProcessImageNameW + the
+        // handle guard, using a process that is guaranteed to exist.
+        let name = process_basename(std::process::id());
+        let name = name.expect("own image name should be readable");
+        assert!(name.to_ascii_lowercase().ends_with(".exe"), "{name}");
+        assert!(!name.contains('\\'), "basename only, got {name}");
+    }
+
+    #[test]
+    fn protected_or_dead_process_ids_yield_none() {
+        assert_eq!(process_basename(0), None);
+        // 0xFFFF_FFFF is not a live process id.
+        assert_eq!(process_basename(u32::MAX), None);
+    }
+}
