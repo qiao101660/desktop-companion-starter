@@ -22,14 +22,17 @@
 //!
 //! ## What it does not do
 //!
-//! No timing accumulators, no persistence, no reminders. The sampler reads a
-//! sample, applies lifecycle events, classifies, and publishes the verdict.
+//! No persistence and no presentation. The sampler reads a sample, applies
+//! lifecycle events, classifies, feeds the verdict to the study tracker and
+//! publishes both. It never re-derives timing from the clock: the tracker is the
+//! only accumulator, and it is driven exclusively by [`SceneVerdict`].
 
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use super::scene::{SceneClassifier, SceneConfig, SceneVerdict, SessionEvent};
+use super::tracker::{StudyTracker, TimerCue, TrackerCommand, TrackerConfig, TrackerSnapshot};
 use super::{ContextSample, ContextSource};
 
 /// Samplers currently alive in this process.
@@ -84,6 +87,15 @@ pub struct ServiceSnapshot {
     pub events_applied: u64,
     /// Samples taken so far.
     pub samples: u64,
+    /// The study timer as of this sample. `None` before the first sample.
+    pub timer: Option<TrackerSnapshot>,
+}
+
+/// A cue emitted by the tracker, with the moment it fired.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TimedCue {
+    pub cue: TimerCue,
+    pub at_ms: u64,
 }
 
 struct Shared {
@@ -96,7 +108,14 @@ struct Shared {
     /// classification. Kept here rather than in the classifier so that a stop
     /// and restart cannot lose an event that arrived in between.
     pending_events: Mutex<Vec<(SessionEvent, u64)>>,
+    /// Commands from the UI to the tracker. The tracker itself lives on the
+    /// sampler thread, so it is never under contention.
+    pending_commands: Mutex<Vec<(TrackerCommand, u64)>>,
+    /// Cues the tracker has raised, waiting to be shown. Bounded; the consumer
+    /// drains this each frame.
+    cues: Mutex<Vec<TimedCue>>,
     config: SceneConfig,
+    tracker_config: TrackerConfig,
     interval: Duration,
 }
 
@@ -117,6 +136,26 @@ impl Shared {
             guard.push((event, at_ms));
         }
     }
+
+    fn push_command(&self, command: TrackerCommand, at_ms: u64) {
+        if let Ok(mut guard) = self.pending_commands.lock() {
+            if guard.len() >= 32 {
+                guard.remove(0);
+            }
+            guard.push((command, at_ms));
+        }
+    }
+
+    fn push_cue(&self, cue: TimerCue, at_ms: u64) {
+        if let Ok(mut guard) = self.cues.lock() {
+            // A UI that never drains must not turn this into a leak. Two
+            // reminders per round is the realistic ceiling; sixteen is slack.
+            if guard.len() >= 16 {
+                guard.remove(0);
+            }
+            guard.push(TimedCue { cue, at_ms });
+        }
+    }
 }
 
 /// Owns the one sampling task.
@@ -129,6 +168,18 @@ pub struct ContextService {
 
 impl ContextService {
     pub fn new(config: SceneConfig, interval: Duration) -> Self {
+        Self::with_tracker(config, TrackerConfig::default(), interval)
+    }
+
+    /// Construct with an explicit timer configuration.
+    ///
+    /// The probe uses this to shrink the 45-minute target to a few seconds, so
+    /// the whole round can be replayed without waiting.
+    pub fn with_tracker(
+        config: SceneConfig,
+        tracker_config: TrackerConfig,
+        interval: Duration,
+    ) -> Self {
         Self {
             shared: Arc::new(Shared {
                 running: AtomicBool::new(false),
@@ -137,13 +188,37 @@ impl ContextService {
                 events_applied: AtomicU64::new(0),
                 snapshot: Mutex::new(None),
                 pending_events: Mutex::new(Vec::new()),
+                pending_commands: Mutex::new(Vec::new()),
+                cues: Mutex::new(Vec::new()),
                 config,
+                tracker_config,
                 interval,
             }),
             sampler: None,
             #[cfg(windows)]
             lifecycle: None,
         }
+    }
+
+    /// Send a command to the study tracker.
+    ///
+    /// The timestamp is the caller's: the tracker treats it exactly like a
+    /// sample timestamp, so a command that arrives out of order is rejected by
+    /// the same guards that reject an out-of-order sample.
+    pub fn send(&self, command: TrackerCommand, at_ms: u64) {
+        self.shared.push_command(command, at_ms);
+    }
+
+    /// Take the cues raised since the last call.
+    ///
+    /// Draining rather than peeking is what makes each reminder show exactly
+    /// once even if the UI repaints at a different rate than the sampler runs.
+    pub fn take_cues(&self) -> Vec<TimedCue> {
+        self.shared
+            .cues
+            .lock()
+            .map(|mut guard| std::mem::take(&mut *guard))
+            .unwrap_or_default()
     }
 
     pub fn snapshot(&self) -> Option<ServiceSnapshot> {
@@ -212,6 +287,7 @@ impl ContextService {
 
         let shared = self.shared.clone();
         let mut classifier = SceneClassifier::new(shared.config);
+        let mut tracker = StudyTracker::new(shared.tracker_config);
         let mut source = source;
 
         let handle = std::thread::Builder::new()
@@ -243,14 +319,38 @@ impl ContextService {
                         shared.events_applied.fetch_add(1, Ordering::SeqCst);
                     }
 
+                    // Commands from the UI. Each carries its own timestamp so
+                    // the tracker can order it against the samples.
+                    let commands: Vec<(TrackerCommand, u64)> = shared
+                        .pending_commands
+                        .lock()
+                        .map(|mut guard| std::mem::take(&mut *guard))
+                        .unwrap_or_default();
+                    for (command, at_ms) in commands {
+                        if let Some(cue) = tracker.command(command, at_ms) {
+                            shared.push_cue(cue, at_ms);
+                        }
+                    }
+
                     let sample: ContextSample = source.sample();
                     let verdict = classifier.observe(&sample);
+
+                    // The tracker consumes the verdict through `accruable_ms`
+                    // and nothing else. It never sees the sample, so it cannot
+                    // re-query the foreground window or the idle time even by
+                    // accident.
+                    if let Some(cue) = tracker.observe(super::tracker::TrackerInput::from_verdict(&verdict)) {
+                        shared.push_cue(cue, verdict.at_ms);
+                    }
+                    let timer = tracker.snapshot();
+
                     TOTAL_SAMPLES.fetch_add(1, Ordering::SeqCst);
                     let samples = shared.samples.fetch_add(1, Ordering::SeqCst) + 1;
                     shared.publish(ServiceSnapshot {
                         verdict,
                         events_applied: shared.events_applied.load(Ordering::SeqCst),
                         samples,
+                        timer: Some(timer),
                     });
 
                     // Sleep in slices so a stop does not wait a whole interval.
@@ -478,5 +578,133 @@ mod tests {
         service.stop();
         assert!(applied > 0, "the queued event was never applied");
         assert!(paused, "a lock must pause the scene once a fresh sample arrives");
+    }
+
+    /// A source whose clock advances a full second on every sample.
+    struct TickingStudy {
+        clock: MockClock,
+        app: StudyApp,
+        at_ms: u64,
+    }
+
+    impl ContextSource for TickingStudy {
+        fn sample(&mut self) -> ContextSample {
+            self.clock.advance(1_000);
+            self.at_ms += 1_000;
+            ContextSample::studying(&self.clock, self.app)
+        }
+    }
+
+    #[test]
+    fn the_service_publishes_the_timer_alongside_the_verdict() {
+        let _guard = serialised();
+        let mut service = ContextService::with_tracker(
+            SceneConfig::default(),
+            // A target long enough that `running` is observable as a state
+            // rather than a single sample. The timer's own arithmetic is
+            // covered in `tracker.rs`; this test only proves the plumbing.
+            TrackerConfig {
+                focus_seconds: 30,
+                ..TrackerConfig::default()
+            },
+            Duration::from_millis(5),
+        );
+        service.start_with(Box::new(TickingStudy {
+            clock: MockClock::at_midnight("2026-12-06"),
+            app: StudyApp::VsCode,
+            at_ms: 1_000_000,
+        }));
+
+        // The debounce is ten samples, then thirty seconds of credit take
+        // about forty more.
+        let deadline = std::time::Instant::now() + Duration::from_secs(5);
+        let mut saw_running = false;
+        while std::time::Instant::now() < deadline {
+            if let Some(snapshot) = service.snapshot() {
+                if let Some(timer) = snapshot.timer {
+                    if timer.state == crate::context::TimerState::Running {
+                        saw_running = true;
+                    }
+                    if timer.state == crate::context::TimerState::BreakDue {
+                        break;
+                    }
+                }
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        let cues = service.take_cues();
+        service.stop();
+
+        assert!(saw_running, "the timer must reach `running`");        assert!(
+            matches!(
+                cues.first().map(|timed| &timed.cue),
+                Some(TimerCue::BreakDue { .. })
+            ),
+            "reaching the target must raise exactly one reminder, got {cues:?}"
+        );
+        assert!(
+            service.take_cues().is_empty(),
+            "draining must leave the queue empty"
+        );
+    }
+
+    #[test]
+    fn a_command_reaches_the_tracker_through_the_queue() {
+        let _guard = serialised();
+        let mut service = ContextService::with_tracker(
+            SceneConfig::default(),
+            TrackerConfig::default(),
+            Duration::from_millis(5),
+        );
+        service.start_with(Box::new(TickingStudy {
+            clock: MockClock::at_midnight("2026-12-06"),
+            app: StudyApp::VsCode,
+            at_ms: 1_000_000,
+        }));
+
+        // Let the round open, then tell it to stop.
+        let deadline = std::time::Instant::now() + Duration::from_secs(3);
+        let mut opened = false;
+        let mut last_seen = String::new();
+        while std::time::Instant::now() < deadline {
+            if let Some(snapshot) = service.snapshot() {
+                last_seen = format!(
+                    "samples={} scene={:?} timer={:?}",
+                    snapshot.samples, snapshot.verdict.scene, snapshot.timer
+                );
+                if snapshot.timer.is_some_and(|timer| timer.round_id.is_some()) {
+                    opened = true;
+                    break;
+                }
+            } else {
+                last_seen = format!("no snapshot, count={}", service.sample_count());
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        assert!(opened, "a round should have opened; last seen: {last_seen}");
+
+        // A timestamp far ahead: the tracker orders commands against samples.
+        service.send(TrackerCommand::FinishRound, u64::MAX / 2);
+        let deadline = std::time::Instant::now() + Duration::from_secs(3);
+        let mut finished = 0;
+        let mut round = None;
+        while std::time::Instant::now() < deadline {
+            if let Some(snapshot) = service.snapshot() {
+                if let Some(timer) = snapshot.timer {
+                    finished = timer.finished_rounds;
+                    round = timer.round_id;
+                    // `Stopped` is not observable while the IDE stays in front:
+                    // the very next sample opens `round-2`. A finished-round
+                    // count is what tells the two apart.
+                    if finished > 0 && round.as_deref() == Some("round-2") {
+                        break;
+                    }
+                }
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        service.stop();
+        assert!(finished > 0, "FinishRound must reach the tracker");
+        assert_eq!(round.as_deref(), Some("round-2"), "and the next round is new");
     }
 }

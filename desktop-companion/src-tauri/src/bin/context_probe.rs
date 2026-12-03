@@ -15,6 +15,10 @@
 //!   real scene classifier and print one verdict per sample. Scenarios:
 //!   `debounce`, `switch`, `self-window`, `idle`, `fullscreen`, `anomaly`,
 //!   `priority`.
+//! * `--track-timeline --scenario NAME` — replay a scripted timeline through the
+//!   real classifier *and* the real study timer, printing only state changes and
+//!   reminders. Scenarios: `boundary`, `snooze`, `break`, `pause`, `switch`,
+//!   `gap`, `finish`. A 45-minute round replays in milliseconds.
 //! * `--lifecycle` — start the real session-notification window, post the six
 //!   lifecycle messages to it, and report what the window procedure delivered.
 //! * `--service-cycles N` — start and stop the production sampling service N
@@ -27,9 +31,10 @@
 
 use desktop_companion_lib::context::{
     ensure_dpi_aware, process_basename, Clock, ContextSample, ContextService, ContextSource,
-    Foreground, GreetingGate, LifecycleMonitor, MockClock, Scene, SceneClassifier, SceneConfig,
-    SceneReason, SceneVerdict, SelfWindowGrace, SelfWindowState, ServiceStats, SessionEvent,
-    SessionState, StudyApp, TimedSessionEvent, WindowsContextSource,
+    Foreground, GreetingGate, LifecycleMonitor, MockClock, PauseReason, Scene, SceneClassifier,
+    SceneConfig, SceneReason, SceneVerdict, SelfWindowGrace, SelfWindowState, ServiceStats,
+    SessionEvent, SessionState, StudyApp, StudyTracker, TimedSessionEvent, TimerCue, TimerState,
+    TrackerCommand, TrackerConfig, TrackerInput, WindowsContextSource,
 };
 
 fn main() {
@@ -103,6 +108,15 @@ fn main() {
     if has("--scene-timeline") {
         let scenario = value("--scenario").unwrap_or_else(|| "debounce".to_string());
         if !scene_timeline(&scenario) {
+            eprintln!("unknown scenario: {scenario}");
+            std::process::exit(2);
+        }
+        return;
+    }
+
+    if has("--track-timeline") {
+        let scenario = value("--scenario").unwrap_or_else(|| "boundary".to_string());
+        if !track_timeline(&scenario) {
             eprintln!("unknown scenario: {scenario}");
             std::process::exit(2);
         }
@@ -828,6 +842,343 @@ fn service_run(seconds: u64, interval_ms: u64) {
         (after.peak_working_set as f64 / 1_048_576.0 * 10.0).round() / 10.0,
         (after.working_set as f64 / 1_048_576.0 * 10.0).round() / 10.0
     );
+}
+
+/// Drives the real [`StudyTracker`] over a scripted timeline.
+///
+/// Same arrangement as [`scene_timeline`]: the real classifier produces the
+/// verdicts and the real tracker consumes them, on a mock clock. Only state
+/// changes and reminders are printed, so a forty-five-minute round fits on one
+/// screen.
+///
+/// The scenarios are the boundaries the Day 3 acceptance calls out:
+///
+/// * `boundary` — 44:58, 45:00, then two more minutes.
+/// * `snooze` — the reminder, a snooze, five minutes of study.
+/// * `break` — accept a break, spend it, watch the round end.
+/// * `pause` — a manual pause survives perfect context.
+/// * `switch` — away and back: the debounce is earned twice.
+/// * `gap` — an unobserved ten minutes is not credited.
+fn track_timeline(scenario: &str) -> bool {
+    let mut timeline = TrackTimeline::new();
+
+    match scenario {
+        // The headline boundary. 44:58 of credit, then one second, then one
+        // more: the reminder must appear on the second that crosses 45:00 and
+        // on no other.
+        "boundary" => {
+            timeline.study_until_minutes(44, 58);
+            timeline.milestone("44:58");
+            timeline.study_for_seconds(1);
+            timeline.milestone("44:59");
+            timeline.study_for_seconds(1);
+            timeline.milestone("45:00");
+            timeline.study_for_minutes(2);
+            timeline.milestone("47:00 after the reminder");
+        }
+        // Snoozing re-arms the reminder five minutes of *study* later, not five
+        // minutes of wall clock.
+        "snooze" => {
+            timeline.study_until_minutes(45, 0);
+            timeline.milestone("45:00");
+            timeline.command("snooze", TrackerCommand::SnoozeBreak);
+            timeline.study_for_minutes(2);
+            timeline.milestone("2 min of study");
+            timeline.away_for_minutes(10);
+            timeline.milestone("10 min away");
+            // Straight to 50:00 of credit — five minutes past the snooze. The
+            // reminder is due on the very sample that reaches it.
+            timeline.study_until_minutes(50, 0);
+            timeline.milestone("50:00 of credit (5 min past the snooze)");
+        }
+        // A break counts wall time, needs no input, and ends the round.
+        "break" => {
+            timeline.study_until_minutes(45, 0);
+            timeline.command("accept", TrackerCommand::AcceptBreak);
+            timeline.away_for_seconds(2 * 60);
+            timeline.milestone("2:00 of break");
+            timeline.away_for_seconds(3 * 60);
+            timeline.milestone("5:00 of break");
+        }
+        // No context change of any kind: only the explicit resume lifts it.
+        "pause" => {
+            timeline.study_for_minutes(2);
+            timeline.command("pause", TrackerCommand::Pause);
+            timeline.study_for_minutes(2);
+            timeline.milestone("2 min later, context perfect");
+            timeline.command("resume", TrackerCommand::Resume);
+            timeline.study_for_seconds(1);
+            timeline.milestone("after resume");
+        }
+        // Away and back. The away time is not study, and the return has to
+        // earn its ten seconds again.
+        "switch" => {
+            timeline.study_for_minutes(2);
+            timeline.away_for_seconds(30);
+            timeline.milestone("30 s away");
+            timeline.study_for_seconds(10);
+            timeline.milestone("10 s back (debounce)");
+            timeline.study_for_seconds(1);
+            timeline.milestone("11 s back (credited)");
+        }
+        // Ten minutes with no samples at all: the next sample is untrusted, so
+        // nothing is back-filled.
+        "gap" => {
+            timeline.study_for_minutes(2);
+            timeline.jump_seconds(600);
+            timeline.milestone("ten minutes later");
+            // Ten samples are the debounce; the eleventh is the first stable
+            // one, exactly as after any other loss of context.
+            timeline.study_for_seconds(11);
+            timeline.milestone("after the fresh debounce");
+        }
+        // Our own window: held for the first thirty seconds (nothing credited),
+        // then dropped past the tolerance.
+        "self-window" => {
+            timeline.study_for_minutes(2);
+            timeline.milestone("2 min of study");
+            timeline.self_window_for_seconds(20);
+            timeline.milestone("20 s in our own window");
+            timeline.self_window_for_seconds(20);
+            timeline.milestone("40 s in our own window");
+            timeline.study_for_seconds(11);
+            timeline.milestone("11 s back in the IDE");
+        }
+        // The 299 s / 300 s idle boundary: study below it, a paused round at it.
+        "idle" => {
+            timeline.study_for_minutes(2);
+            timeline.milestone("2 min of study");
+            timeline.idle_for_seconds(1, 299_000);
+            timeline.milestone("idle 299 s (still study)");
+            timeline.idle_for_seconds(1, 300_000);
+            timeline.milestone("idle 300 s (rest)");
+        }
+        // A round that ends deliberately, then study continues.
+        "finish" => {
+            timeline.study_for_minutes(3);
+            timeline.command("finish", TrackerCommand::FinishRound);
+            timeline.milestone("just after finishing");
+            timeline.study_for_minutes(5);
+            timeline.milestone("5 min later");
+        }
+        _ => return false,
+    }
+
+    timeline.summary();
+    true
+}
+
+/// A timeline for the study timer.
+struct TrackTimeline {
+    at_ms: u64,
+    clock: MockClock,
+    classifier: SceneClassifier,
+    tracker: StudyTracker,
+    reminders: u32,
+    finishes: u32,
+    printed_state: Option<(TimerState, Option<String>, Option<PauseReason>)>,
+}
+
+impl TrackTimeline {
+    fn new() -> Self {
+        Self {
+            // One second before the origin: the first sample has no
+            // predecessor and credits nothing, so starting at zero would make
+            // every script one second short.
+            at_ms: 1_000_000u64.saturating_sub(1_000),
+            clock: MockClock::at_midnight("2026-12-06"),
+            classifier: SceneClassifier::new(SceneConfig::default()),
+            tracker: StudyTracker::new(TrackerConfig::default()),
+            reminders: 0,
+            finishes: 0,
+            printed_state: None,
+        }
+    }
+
+    fn tick(&mut self, sample: ContextSample) {
+        self.at_ms += 1_000;
+        let sample = ContextSample {
+            at_ms: self.at_ms,
+            ..sample
+        };
+        let verdict = self.classifier.observe(&sample);
+        if let Some(cue) = self.tracker.observe(TrackerInput::from_verdict(&verdict)) {
+            self.report_cue(cue);
+        }
+        self.report_state_change();
+    }
+
+    fn study_for_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::studying(&self.clock, StudyApp::VsCode));
+        }
+    }
+
+    fn study_for_minutes(&mut self, minutes: u64) {
+        self.study_for_seconds(minutes * 60);
+    }
+
+    /// Study until the round shows exactly `minutes:seconds` of credit.
+    fn study_until_minutes(&mut self, minutes: u64, seconds: u64) {
+        let target = (minutes * 60 + seconds) * 1_000;
+        while self.tracker.focus_elapsed_ms() < target {
+            self.tick(ContextSample::studying(&self.clock, StudyApp::VsCode));
+        }
+    }
+
+    fn away_for_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::on(&self.clock, Foreground::Other));
+        }
+    }
+
+    fn away_for_minutes(&mut self, minutes: u64) {
+        self.away_for_seconds(minutes * 60);
+    }
+
+    fn self_window_for_seconds(&mut self, seconds: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::on(&self.clock, Foreground::SelfWindow));
+        }
+    }
+
+    /// One sample in a study application whose last input was `idle_ms` ago.
+    fn idle_for_seconds(&mut self, seconds: u64, idle_ms: u64) {
+        for _ in 0..seconds {
+            self.tick(ContextSample::studying(&self.clock, StudyApp::VsCode).with_idle_ms(idle_ms));
+        }
+    }
+
+    /// Skip `seconds` of wall clock without a sample, then deliver one.
+    fn jump_seconds(&mut self, seconds: u64) {
+        self.at_ms = self.at_ms.saturating_add(seconds * 1_000);
+        let sample = ContextSample {
+            at_ms: self.at_ms,
+            ..ContextSample::studying(&self.clock, StudyApp::VsCode)
+        };
+        let verdict = self.classifier.observe(&sample);
+        if let Some(cue) = self.tracker.observe(TrackerInput::from_verdict(&verdict)) {
+            self.report_cue(cue);
+        }
+        self.report_state_change();
+    }
+
+    fn command(&mut self, name: &str, command: TrackerCommand) {
+        if let Some(cue) = self.tracker.command(command, self.at_ms) {
+            self.report_cue(cue);
+        }
+        self.report_state_change();
+        println!(
+            "{{\"event\":\"command\",\"atMs\":{},\"command\":\"{}\",\"state\":\"{}\"}}",
+            self.at_ms,
+            name,
+            self.tracker.state().as_str()
+        );
+    }
+
+    /// Print the state unconditionally, even if it did not change.
+    fn milestone(&mut self, label: &str) {
+        let snapshot = self.tracker.snapshot();
+        println!(
+            "{{\"event\":\"milestone\",\"label\":\"{}\",\"atMs\":{},\"state\":\"{}\",\"round\":{},\"focusMs\":{},\"focusTargetMs\":{},\"nextReminderAtMs\":{},\"breakRemainingMs\":{},\"pauseReason\":{},\"reminders\":{},\"finished\":{}}}",
+            label,
+            self.at_ms,
+            snapshot.state.as_str(),
+            json_option_string(snapshot.round_id.as_deref()),
+            snapshot.focus_elapsed_ms,
+            snapshot.focus_target_ms,
+            json_option_u64(snapshot.next_reminder_at_focus_ms),
+            json_option_u64(snapshot.break_remaining_ms),
+            json_option_string(snapshot.pause_reason.map(PauseReason::as_str)),
+            self.reminders,
+            self.finishes
+        );
+        self.printed_state = Some((
+            snapshot.state,
+            snapshot.round_id.clone(),
+            snapshot.pause_reason,
+        ));
+    }
+
+    fn report_cue(&mut self, cue: TimerCue) {
+        match &cue {
+            TimerCue::BreakDue {
+                round_id,
+                reminder_id,
+                focus_elapsed_ms,
+                ..
+            } => {
+                self.reminders += 1;
+                println!(
+                    "{{\"event\":\"reminder\",\"atMs\":{},\"round\":\"{}\",\"id\":\"{}\",\"focusMs\":{},\"index\":{}}}",
+                    self.at_ms, round_id, reminder_id, focus_elapsed_ms, self.reminders
+                );
+            }
+            TimerCue::BreakFinished {
+                round_id,
+                reminder_id,
+                break_elapsed_ms,
+            } => {
+                self.finishes += 1;
+                println!(
+                    "{{\"event\":\"break_finished\",\"atMs\":{},\"round\":\"{}\",\"id\":\"{}\",\"breakMs\":{}}}",
+                    self.at_ms, round_id, reminder_id, break_elapsed_ms
+                );
+            }
+        }
+    }
+
+    /// Print only when the state, the round or the pause reason changed.
+    fn report_state_change(&mut self) {
+        let snapshot = self.tracker.snapshot();
+        let key = (
+            snapshot.state,
+            snapshot.round_id.clone(),
+            snapshot.pause_reason,
+        );
+        if self.printed_state.as_ref() == Some(&key) {
+            return;
+        }
+        self.printed_state = Some(key);
+        println!(
+            "{{\"event\":\"state\",\"atMs\":{},\"state\":\"{}\",\"round\":{},\"pauseReason\":{},\"focusMs\":{}}}",
+            self.at_ms,
+            snapshot.state.as_str(),
+            json_option_string(snapshot.round_id.as_deref()),
+            json_option_string(snapshot.pause_reason.map(PauseReason::as_str)),
+            snapshot.focus_elapsed_ms
+        );
+    }
+
+    /// The final line of every run, so a caller can assert on the totals
+    /// without replaying the whole timeline.
+    fn summary(&self) {
+        let snapshot = self.tracker.snapshot();
+        println!(
+            "{{\"event\":\"summary\",\"atMs\":{},\"state\":\"{}\",\"round\":{},\"focusMs\":{},\"reminders\":{},\"finished\":{},\"wallSeconds\":{}}}",
+            self.at_ms,
+            snapshot.state.as_str(),
+            json_option_string(snapshot.round_id.as_deref()),
+            snapshot.focus_elapsed_ms,
+            self.reminders,
+            self.finishes,
+            self.at_ms / 1_000
+        );
+    }
+}
+
+fn json_option_string(value: Option<&str>) -> String {
+    match value {
+        Some(text) => format!("\"{text}\""),
+        None => "null".to_string(),
+    }
+}
+
+fn json_option_u64(value: Option<u64>) -> String {
+    match value {
+        Some(number) => number.to_string(),
+        None => "null".to_string(),
+    }
 }
 
 /// Drives the real [`SceneClassifier`] over a scripted timeline.

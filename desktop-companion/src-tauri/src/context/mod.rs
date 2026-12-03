@@ -25,6 +25,7 @@ mod scene;
 mod self_window;
 mod service;
 mod study;
+mod tracker;
 #[cfg(windows)]
 mod win32;
 #[cfg(windows)]
@@ -38,7 +39,11 @@ pub use scene::{
     Scene, SceneClassifier, SceneConfig, SceneReason, SceneVerdict, SessionEvent,
 };
 pub use self_window::{ContextConfig, GreetingGate, SelfWindowGrace, SelfWindowState};
-pub use service::{ContextService, ServiceSnapshot, ServiceStats, StartOutcome};
+pub use tracker::{
+    FinishedRound, PauseReason, RoundEnd, StudyTracker, TimerCue, TimerState, TrackerCommand,
+    TrackerConfig, TrackerInput, TrackerSnapshot,
+};
+pub use service::{ContextService, ServiceSnapshot, ServiceStats, StartOutcome, TimedCue};
 pub use study::StudyApp;
 #[cfg(windows)]
 pub use win32::Rect;
