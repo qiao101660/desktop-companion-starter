@@ -260,7 +260,7 @@ async function main() {
       { atMs: s50?.atMs, greeted: s50?.greeted }
     );
     check(
-      "5 五分钟内只问候一次",
+      "5 整条 120 秒时间线只问候一次",
       rows.filter((row) => row.greeted === true).length === 1,
       rows.filter((row) => row.greeted === true).length
     );
