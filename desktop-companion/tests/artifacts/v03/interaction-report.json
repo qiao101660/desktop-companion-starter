@@ -1,0 +1,444 @@
+{
+  "generatedAt": "2026-12-03T01:17:48.010Z",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "10 个命中区域全部构建",
+      "ok": true,
+      "detail": {
+        "active": 10,
+        "inactive": []
+      }
+    },
+    {
+      "name": "耳朵按骨骼链构建（3 段 + 延长段）",
+      "ok": true,
+      "detail": {
+        "region": "LeftEar",
+        "label": "左耳",
+        "active": true,
+        "center": [
+          0.0769,
+          1.6364,
+          0.0076
+        ],
+        "screen": [
+          230,
+          145
+        ],
+        "shape": "chain",
+        "proxies": 4
+      }
+    },
+    {
+      "name": "点击各区域中心识别正确",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "透明区域点击不触发任何动作",
+      "ok": true,
+      "detail": {
+        "before": 10,
+        "after": 10,
+        "samples": [
+          [
+            10,
+            300
+          ],
+          [
+            410,
+            300
+          ],
+          [
+            10,
+            620
+          ],
+          [
+            210,
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "name": "双击识别为 doubleTap",
+      "ok": true,
+      "detail": [
+        {
+          "type": "doubleTap",
+          "region": "Head",
+          "durationMs": 1,
+          "strokes": 0,
+          "source": "pointer"
+        },
+        {
+          "type": "tap",
+          "region": "Head",
+          "durationMs": 1,
+          "strokes": 0,
+          "source": "pointer"
+        }
+      ]
+    },
+    {
+      "name": "双击同时触发惊讶表情",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "按住 720ms 触发 holdStart",
+      "ok": true,
+      "detail": {
+        "holding": true,
+        "history": [
+          {
+            "type": "holdEnd",
+            "region": "Head",
+            "durationMs": 732,
+            "strokes": 0,
+            "source": "pointer"
+          },
+          {
+            "type": "holdStart",
+            "region": "Head",
+            "durationMs": 574,
+            "strokes": 0,
+            "source": "pointer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "松手触发 holdEnd",
+      "ok": true,
+      "detail": [
+        {
+          "type": "holdEnd",
+          "region": "Head",
+          "durationMs": 732,
+          "strokes": 0,
+          "source": "pointer"
+        },
+        {
+          "type": "holdStart",
+          "region": "Head",
+          "durationMs": 574,
+          "strokes": 0,
+          "source": "pointer"
+        }
+      ]
+    },
+    {
+      "name": "抚摸（左右来回）识别为 pet",
+      "ok": true,
+      "detail": {
+        "history": [
+          {
+            "type": "pet",
+            "region": "Head",
+            "durationMs": 243,
+            "strokes": 0,
+            "source": "pointer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "抚摸过程不会误判为拖拽",
+      "ok": true,
+      "detail": {
+        "types": [
+          "pet"
+        ]
+      }
+    },
+    {
+      "name": "直线拖拽识别为 dragStart",
+      "ok": true,
+      "detail": {
+        "dragging": true,
+        "history": [
+          {
+            "type": "dragEnd",
+            "region": "Head",
+            "durationMs": 258,
+            "strokes": 0,
+            "source": "pointer"
+          },
+          {
+            "type": "dragStart",
+            "region": "Head",
+            "durationMs": 73,
+            "strokes": 0,
+            "source": "pointer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "拖拽松手触发 dragEnd",
+      "ok": true,
+      "detail": {
+        "history": [
+          {
+            "type": "dragEnd",
+            "region": "Head",
+            "durationMs": 258,
+            "strokes": 0,
+            "source": "pointer"
+          },
+          {
+            "type": "dragStart",
+            "region": "Head",
+            "durationMs": 73,
+            "strokes": 0,
+            "source": "pointer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "拖拽过程不会误判为抚摸",
+      "ok": true,
+      "detail": {
+        "types": [
+          "dragEnd",
+          "dragStart"
+        ]
+      }
+    },
+    {
+      "name": "左右耳独立受控",
+      "ok": true,
+      "detail": {
+        "left": {
+          "L": 0.3975,
+          "R": 0
+        },
+        "right": {
+          "L": 0,
+          "R": 0.3995
+        }
+      }
+    },
+    {
+      "name": "连续触发后无姿态残留",
+      "ok": true,
+      "detail": {
+        "earImpulse": {
+          "L": 0,
+          "R": 0
+        },
+        "rootScale": [
+          1,
+          1,
+          1
+        ],
+        "annoyed": false,
+        "clip": "Idle",
+        "paused": false,
+        "actions": [
+          "Idle:body"
+        ]
+      }
+    },
+    {
+      "name": "调试面板默认隐藏",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "调试面板提供 9 个控制项",
+      "ok": true,
+      "detail": {
+        "count": 9,
+        "actions": [
+          "close",
+          "toggleHitRegions",
+          "petHead",
+          "touchLeftEar",
+          "touchRightEar",
+          "pokeLeftCheek",
+          "pokeRightCheek",
+          "touchBelly",
+          "annoyed",
+          "resetInteraction"
+        ]
+      }
+    },
+    {
+      "name": "命中区域可视化可开关",
+      "ok": true,
+      "detail": {
+        "on": true,
+        "off": false
+      }
+    }
+  ],
+  "regions": [
+    {
+      "region": "Head",
+      "label": "头部",
+      "active": true,
+      "center": [
+        0,
+        1.0087,
+        0.0126
+      ],
+      "screen": [
+        210,
+        305
+      ],
+      "shape": "ellipsoid",
+      "proxies": 1
+    },
+    {
+      "region": "LeftEar",
+      "label": "左耳",
+      "active": true,
+      "center": [
+        0.0769,
+        1.6364,
+        0.0076
+      ],
+      "screen": [
+        230,
+        145
+      ],
+      "shape": "chain",
+      "proxies": 4
+    },
+    {
+      "region": "RightEar",
+      "label": "右耳",
+      "active": true,
+      "center": [
+        -0.0769,
+        1.6364,
+        0.0076
+      ],
+      "screen": [
+        190,
+        145
+      ],
+      "shape": "chain",
+      "proxies": 4
+    },
+    {
+      "region": "LeftCheek",
+      "label": "左脸颊",
+      "active": true,
+      "center": [
+        0.39,
+        0.8537,
+        0.2426
+      ],
+      "screen": [
+        314,
+        346
+      ],
+      "shape": "ellipsoid",
+      "proxies": 1
+    },
+    {
+      "region": "RightCheek",
+      "label": "右脸颊",
+      "active": true,
+      "center": [
+        -0.39,
+        0.8537,
+        0.2426
+      ],
+      "screen": [
+        106,
+        346
+      ],
+      "shape": "ellipsoid",
+      "proxies": 1
+    },
+    {
+      "region": "Belly",
+      "label": "肚子",
+      "active": true,
+      "center": [
+        0,
+        0.386,
+        0.0076
+      ],
+      "screen": [
+        210,
+        463
+      ],
+      "shape": "ellipsoid",
+      "proxies": 1
+    },
+    {
+      "region": "LeftArm",
+      "label": "左手",
+      "active": true,
+      "center": [
+        0.5116,
+        0.4761,
+        0.0136
+      ],
+      "screen": [
+        340,
+        440
+      ],
+      "shape": "chain",
+      "proxies": 2
+    },
+    {
+      "region": "RightArm",
+      "label": "右手",
+      "active": true,
+      "center": [
+        -0.5116,
+        0.4761,
+        0.0136
+      ],
+      "screen": [
+        80,
+        440
+      ],
+      "shape": "chain",
+      "proxies": 2
+    },
+    {
+      "region": "LeftFoot",
+      "label": "左脚",
+      "active": true,
+      "center": [
+        0.1827,
+        0.0624,
+        0.0319
+      ],
+      "screen": [
+        256,
+        545
+      ],
+      "shape": "ellipsoid",
+      "proxies": 1
+    },
+    {
+      "region": "RightFoot",
+      "label": "右脚",
+      "active": true,
+      "center": [
+        -0.1827,
+        0.0624,
+        0.0319
+      ],
+      "screen": [
+        164,
+        545
+      ],
+      "shape": "ellipsoid",
+      "proxies": 1
+    }
+  ],
+  "consoleErrors": []
+}

@@ -2,13 +2,26 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { UsagiScene } from "../avatar/UsagiScene";
 import type { UsagiAvatarInfo, UsagiMode } from "../avatar/UsagiScene";
+import type { UsagiGestureEvent } from "../avatar/UsagiInteraction";
 
 const emit = defineEmits<{
   status: [message: string];
   ready: [info: UsagiAvatarInfo];
   error: [message: string];
   tap: [];
+  interaction: [event: UsagiGestureEvent];
 }>();
+
+type InteractionAction =
+  | "petHead"
+  | "touchLeftEar"
+  | "touchRightEar"
+  | "pokeLeftCheek"
+  | "pokeRightCheek"
+  | "touchBelly"
+  | "annoyed"
+  | "dragRelease"
+  | "resetInteraction";
 
 const canvas = ref<HTMLCanvasElement | null>(null);
 const engine = shallowRef<UsagiScene | null>(null);
@@ -21,7 +34,8 @@ onMounted(() => {
       onStatus: (message) => emit("status", message),
       onReady: (info) => emit("ready", info),
       onError: (message) => emit("error", message),
-      onTap: () => emit("tap")
+      onTap: () => emit("tap"),
+      onInteraction: (event) => emit("interaction", event)
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -76,7 +90,29 @@ function setOutlineWidth(width: number) {
   engine.value?.setOutlineWidth(width);
 }
 
-defineExpose({ loadModel, setMode, getInfo, setSpeaking, setOutline, setOutlineWidth });
+function runInteractionAction(action: InteractionAction) {
+  return engine.value?.debugRunAction(action) ?? false;
+}
+
+function setHitRegionsVisible(visible: boolean) {
+  engine.value?.setHitRegionsVisible(visible);
+}
+
+function getInteractionState() {
+  return engine.value?.getInteractionState() ?? null;
+}
+
+defineExpose({
+  loadModel,
+  setMode,
+  getInfo,
+  setSpeaking,
+  setOutline,
+  setOutlineWidth,
+  runInteractionAction,
+  setHitRegionsVisible,
+  getInteractionState
+});
 </script>
 
 <template>

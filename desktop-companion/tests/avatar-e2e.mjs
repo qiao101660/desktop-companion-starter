@@ -163,14 +163,29 @@ try {
   // the baseline screenshots show the resting face.
   // Animation deltas are clamped for spring stability; software rendering may
   // run slower than wall time. Wait for the actual state, not a fixed delay.
+  //
+  // The reaction is kicked off *after* the ready status appears, so waiting for
+  // "all weights are zero" can silently pass in the gap before it begins and the
+  // screenshot then lands mid-reaction, with the happy eye morph at ~0.9 (curved,
+  // closed eyes) instead of the round resting eyes. Observe the reaction first.
+  try {
+    await waitFor("(window.__usagiDebug.getDebugState().morphWeights['Eye_L.happy'] ?? 0) > 0.3", "加载开心反应出现", 4000);
+  } catch {
+    // Older builds may not fire it at all; the settle wait below still applies.
+  }
   await waitFor("Object.values(window.__usagiDebug.getDebugState().morphWeights).every(value => value < 0.05)", "初始开心反应结束", 30000);
   const resting = await evaluate(`window.__usagiDebug.getDebugState().morphWeights`);
   results.status.restingWeights = resting;
   record("待机时表情权重归零", Object.values(resting ?? {}).every((value) => value < 0.05), resting);
 
+  // Blinking runs off elapsed time plus a random interval, so a capture can slip
+  // into the 150ms blink window and photograph half-closed eyes. Suppress it for
+  // the baseline shots so the eye assertions measure the model, not the phase.
+  await evaluate(`window.__usagiDebug.debugSetAutoBlink(false)`);
   results.shots.idleA = await screenshot("idle-a.png");
   await wait(420);
   results.shots.idleB = await screenshot("idle-b.png");
+  await evaluate(`window.__usagiDebug.debugSetAutoBlink(true)`);
   // 2. Interaction: single click -> happy bubble
   await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: 210, y: 360, button: "left", clickCount: 1 });
   await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: 210, y: 360, button: "left", clickCount: 1 });

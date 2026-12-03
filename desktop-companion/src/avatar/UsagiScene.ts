@@ -7,6 +7,10 @@ import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { createFallbackAvatar } from "./fallbackAvatar";
 import type { FallbackParts } from "./fallbackAvatar";
+import { UsagiHitRegionSet } from "./UsagiHitRegion";
+import type { UsagiHitRegionId } from "./UsagiHitRegion";
+import { UsagiGestureRecognizer } from "./UsagiInteraction";
+import type { UsagiGestureEvent } from "./UsagiInteraction";
 
 export type UsagiMode = "idle" | "listening" | "sleepy";
 
@@ -24,6 +28,11 @@ export type UsagiSceneCallbacks = {
   onTap: () => void;
   onReady: (info: UsagiAvatarInfo) => void;
   onError: (message: string) => void;
+  /**
+   * Every recognised gesture, with the region it happened on. Optional so the
+   * scene still works for callers that only care about the legacy tap hook.
+   */
+  onInteraction?: (event: UsagiGestureEvent) => void;
 };
 
 const EYE_MESHES = ["Eye_L", "Eye_R"] as const;
@@ -35,7 +44,8 @@ const MORPH_EXPRESSIONS: Record<string, ReadonlyArray<readonly [string, string]>
   blink: [["Eye_L", "blink"], ["Eye_R", "blink"]],
   happy: [["Eye_L", "happy"], ["Eye_R", "happy"], ["Mouth", "happy"]],
   surprised: [["Eye_L", "surprised"], ["Eye_R", "surprised"], ["Mouth", "surprised"]],
-  sleepy: [["Eye_L", "sleepy"], ["Eye_R", "sleepy"], ["Mouth", "sleepy"]]
+  sleepy: [["Eye_L", "sleepy"], ["Eye_R", "sleepy"], ["Mouth", "sleepy"]],
+  angry: [["Eye_L", "angry"], ["Eye_R", "angry"], ["Mouth", "angry"]]
 };
 
 type EarState = { angle: number; velocity: number };
@@ -59,8 +69,6 @@ export class UsagiScene {
   private readonly cameraTarget = new THREE.Vector3(0, 0.87, 0);
   private readonly root: THREE.Group;
   private readonly clock = new THREE.Clock();
-  private readonly raycaster = new THREE.Raycaster();
-  private readonly pointer = new THREE.Vector2();
   private readonly resizeObserver: ResizeObserver;
   private readonly fallback: FallbackParts;
   private readonly shadow: THREE.Mesh;
@@ -103,13 +111,38 @@ export class UsagiScene {
   private blinkWeight = 0;
   private blinkStartedAt = -1;
   private nextBlinkAt = 2.4;
+  /**
+   * Blinking is scheduled from `elapsed` and `Math.random()`, so it is the one
+   * part of the pose a screenshot cannot reason about: any capture lands inside
+   * the 150ms blink window with no warning, and the eyes come out as a slit.
+   * Deterministic captures must suppress it rather than sample-and-hope.
+   */
+  private blinkSuppressed = false;
   private happyUntil = 0;
   private surprisedUntil = 0;
-  private pointerStart: { x: number; y: number } | null = null;
+  private annoyedUntil = 0;
   private disposed = false;
   private expressionHold = false;
   private outlineMeshes: THREE.Mesh[] = [];
   private outlineShaders = new Set<{ uniforms: Record<string, { value: number }> }>();
+
+  // ---- V0.3 interaction layer -------------------------------------------------
+  private readonly hitRegions: UsagiHitRegionSet;
+  private gestures: UsagiGestureRecognizer | null = null;
+  private lastGesture: UsagiGestureEvent | null = null;
+  private gestureCount = 0;
+  /** Per-side additive ear rotation on top of whatever the mixer wrote. */
+  private earImpulse: Record<"L" | "R", number> = { L: 0, R: 0 };
+  private earImpulseVelocity: Record<"L" | "R", number> = { L: 0, R: 0 };
+  /** True when the loaded clips animate the ear bones, so mixer output wins. */
+  private earAnimTracked = false;
+  private lastRegion: UsagiHitRegionId | null = null;
+  private headShakeUntil = 0;
+  private squashStartedAt = -1;
+  private squashUntil = 0;
+  private lastDoubleTapAt = 0;
+  /** Newest-first ring of recognised gestures (debug panel + acceptance). */
+  private gestureLog: UsagiGestureEvent[] = [];
   // V2-B baseline (frozen): no silhouette outline. Character readability comes
   // from PBR lighting and ambient occlusion. Face line art (eyes/brows/mouth/
   // blush) is real geometry and stays dark regardless of this setting.
@@ -184,10 +217,19 @@ export class UsagiScene {
     this.resize();
 
     this.canvas.style.cursor = "grab";
-    this.canvas.addEventListener("pointerdown", this.handlePointerDown);
-    window.addEventListener("pointermove", this.handlePointerMove);
-    window.addEventListener("pointerup", this.handlePointerUp);
-    window.addEventListener("pointercancel", this.handlePointerCancel);
+
+    this.hitRegions = new UsagiHitRegionSet(this.camera, canvas);
+    this.scene.add(this.hitRegions.object3d);
+
+    this.gestures = new UsagiGestureRecognizer(this.canvas, {
+      pickRegion: (clientX, clientY) => this.hitRegions.pick(clientX, clientY),
+      beginWindowDrag: () => this.beginWindowDrag(),
+      onGesture: this.handleGesture
+    });
+    this.gestures.attach();
+    // Historical hook: acceptance scripts and the old UI both dispatch a plain
+    // dblclick. The recogniser owns double-tap detection; this listener only
+    // covers synthetically dispatched events, guarded against double firing.
     this.canvas.addEventListener("dblclick", this.handleDoubleClick);
 
     this.renderer.setAnimationLoop(() => this.renderFrame());
@@ -247,6 +289,7 @@ export class UsagiScene {
 
     this.modelBounds = new THREE.Box3().setFromObject(sceneObject);
     this.indexRig(sceneObject);
+    this.hitRegions.attach(sceneObject, (name) => this.resolveHitAnchor(name));
     this.addOutline(sceneObject);
     this.setupAnimations(gltf.animations);
     this.fallback.group.visible = false;
@@ -390,6 +433,15 @@ export class UsagiScene {
       if (clip) this.clips.set(name, clip);
     }
     if (!this.clips.has("Idle")) return; // User GLBs without our contract keep their old controller.
+    // Does any imported clip drive the ear bones? If so the mixer rewrites their
+    // rotation every frame, which makes an additive touch impulse safe. If not,
+    // the procedural ear spring owns those bones and the impulse must go
+    // through it instead, or the two would fight every frame.
+    this.earAnimTracked = [...this.clips.values()].some((clip) =>
+      clip.tracks.some(
+        (track) => /^Ear_[LR]_/.test(track.name) && track.name.endsWith(".quaternion")
+      )
+    );
     this.mixer = new THREE.AnimationMixer(this.model);
     this.animationGeneration++;
     for (const [name, source] of this.clips) {
@@ -459,8 +511,15 @@ export class UsagiScene {
     }
     const previous = this.currentClip ? this.baseActions.get(this.currentClip) : null;
     next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).play();
-    if (previous && previous !== next && fade > 0) {
-      next.crossFadeFrom(previous, fade, false);
+    if (previous && previous !== next) {
+      if (fade > 0) {
+        next.crossFadeFrom(previous, fade, false);
+      } else {
+        // An instant switch has no fade to retire the outgoing action. Leaving it
+        // running would keep it at weight 1 and blend two poses together, which
+        // is exactly the residue that "instant" transitions are meant to avoid.
+        previous.stop();
+      }
     }
     this.currentClip = name;
     this.stopFaceActions();
@@ -473,7 +532,7 @@ export class UsagiScene {
 
   private updateAnimation(delta: number) {
     if (!this.mixer || this.animationPaused) return;
-    if (this.mode !== "sleepy" && this.elapsed >= this.nextBlinkAt) {
+    if (!this.blinkSuppressed && this.mode !== "sleepy" && this.elapsed >= this.nextBlinkAt) {
       this.playClip("Blink");
       this.nextBlinkAt = this.elapsed + 2.6 + Math.random() * 3.4;
     }
@@ -481,19 +540,22 @@ export class UsagiScene {
       this.playClip("EarWiggle");
       this.nextEarWiggleAt = this.elapsed + 8 + Math.random() * 7;
     }
-    // Stop face bindings for surprise instead of mutating a constant mixer
-    // output: PropertyMixer caches unchanged arrays and would not restore them.
-    const surprised = this.elapsed < this.surprisedUntil;
-    if (!this.expressionHold && surprised !== this.surpriseFaceOverride) {
+    // Stop face bindings for a forced expression instead of mutating a constant
+    // mixer output: PropertyMixer caches unchanged arrays and would not restore
+    // them. "Surprised" and "annoyed" share this path — they are the same
+    // mechanism with a different morph set, so they cannot both hold the face.
+    const overrideName = this.faceOverrideExpression();
+    const overrideActive = overrideName !== null;
+    if (!this.expressionHold && overrideActive !== this.surpriseFaceOverride) {
       this.stopFaceActions();
       for (const expression of Object.keys(MORPH_EXPRESSIONS)) this.applyExpression(expression, 0);
-      this.surpriseFaceOverride = surprised;
-      if (!surprised && this.currentClip) this.resumeFaceAction();
+      this.surpriseFaceOverride = overrideActive;
+      if (!overrideActive && this.currentClip) this.resumeFaceAction();
     }
     this.mixer.update(delta);
     if (this.expressionHold) return;
-    if (surprised) {
-      this.applyExpression("surprised", 1);
+    if (overrideName) {
+      this.applyExpression(overrideName, 1);
     } else if (this.currentClip === "Happy") {
       // Existing expression semantics use a 0.9 happy maximum.
       for (const [meshName, targetName] of MORPH_EXPRESSIONS.happy ?? []) {
@@ -684,6 +746,7 @@ export class UsagiScene {
       modelGrounded: Math.abs(this.modelBounds.min.y) < 0.02,
       modelCenteredX: Math.abs(this.modelBounds.getCenter(new THREE.Vector3()).x) < 0.05,
       hasModel: this.model !== null,
+      interaction: this.getInteractionState(),
       vrm: this.vrm
         ? {
             metaVersion: meta?.metaVersion ?? null,
@@ -757,6 +820,19 @@ export class UsagiScene {
     }
   }
 
+  /** Freeze automatic blinking so a capture always shows open eyes. */
+  debugSetAutoBlink(enabled: boolean) {
+    this.blinkSuppressed = !enabled;
+    if (!enabled) {
+      this.blinkWeight = 0;
+      this.applyExpression("blink", 0);
+      this.nextBlinkAt = Number.POSITIVE_INFINITY;
+    } else {
+      this.nextBlinkAt = this.elapsed + 2.4;
+    }
+    return !this.blinkSuppressed;
+  }
+
   /** Weight of a named morph target on a named mesh, or 0 when unavailable. */
   private setMorph(meshName: string, targetName: string, weight: number) {
     const mesh = this.morphMeshes.get(meshName);
@@ -771,7 +847,8 @@ export class UsagiScene {
   }
 
   private updateBlink(delta: number) {
-    if (this.mode === "sleepy") {
+    if (this.blinkSuppressed || this.mode === "sleepy") {
+      // Open the eyes immediately instead of easing shut on the next frame.
       this.blinkWeight = 0;
       return;
     }
@@ -869,12 +946,21 @@ export class UsagiScene {
 
     const happy = this.elapsed < this.happyUntil ? 1 : 0;
     const surprised = this.elapsed < this.surprisedUntil ? 1 : 0;
+    const angry = this.elapsed < this.annoyedUntil ? 1 : 0;
     const sleepy = this.mode === "sleepy" ? 1 : 0;
 
-    this.applyExpression("happy", happy * 0.9 * (1 - surprised));
+    this.applyExpression("happy", happy * 0.9 * (1 - surprised) * (1 - angry));
     this.applyExpression("surprised", surprised);
+    this.applyExpression("angry", angry);
     this.applyExpression("sleepy", sleepy);
     this.applyExpression("blink", this.mode === "sleepy" ? 0 : this.blinkWeight);
+  }
+
+  /** Forced face expression currently taking over, if any. */
+  private faceOverrideExpression(): string | null {
+    if (this.elapsed < this.surprisedUntil) return "surprised";
+    if (this.elapsed < this.annoyedUntil) return "angry";
+    return null;
   }
 
   private renderFrame() {
@@ -910,12 +996,21 @@ export class UsagiScene {
 
     if (!this.animationPaused) this.updateCameraFraming(delta);
     this.shadow.scale.set(1 + Math.sin(this.elapsed * 1.35) * 0.02, 0.5, 1);
+
+    // Pose is final from here on: run the touch impulses, then re-seat the hit
+    // proxies so a click this frame tests against the pose the user can see.
+    this.updateEarImpulse(delta);
+    this.updateSquash();
+    this.hitRegions.update();
+
     this.renderer.render(this.scene, this.camera);
   }
 
   playHappy() {
     this.happyUntil = this.elapsed + 1.4;
-    if (this.mixer) this.playClip("Happy");
+    // Repeated petting events arrive every few strokes; restarting the clip each
+    // time would visibly stutter. Extend the window and let the clip run out.
+    if (this.mixer && this.currentClip !== "Happy") this.playClip("Happy");
   }
 
   playSurprised() {
@@ -925,59 +1020,368 @@ export class UsagiScene {
     }
   }
 
-  private isAvatarHit(clientX: number, clientY: number): boolean {
-    const rect = this.canvas.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return false;
+  // ---------------------------------------------------------------------------
+  // V0.3 interaction surface
+  // ---------------------------------------------------------------------------
 
-    this.pointer.set(
-      ((clientX - rect.left) / rect.width) * 2 - 1,
-      -((clientY - rect.top) / rect.height) * 2 + 1
-    );
-    this.raycaster.setFromCamera(this.pointer, this.camera);
+  /**
+   * Contract bone name → object in the loaded rig. The shipped GLB uses the
+   * plain names; a user VRM resolves through its humanoid map. Ears have no
+   * humanoid equivalent, so those regions simply go inactive on a foreign VRM
+   * instead of throwing.
+   */
+  private resolveHitAnchor(name: string): THREE.Object3D | null {
+    const direct = this.bones.get(name);
+    if (direct) return direct;
 
-    const target = this.model ?? this.fallback.group;
-    const hits = this.raycaster.intersectObject(target, true);
-    if (hits.length > 0) return true;
-
-    // Fall back to the silhouette bounds so a near-miss on a thin edge still
-    // counts as a tap on the character.
-    const point = this.raycaster.ray.at(5.0, new THREE.Vector3());
-    return this.modelBounds.containsPoint(point);
+    const humanoid = this.vrm?.humanoid;
+    if (!humanoid) return null;
+    const viaHumanoid: Record<string, string> = {
+      Head: "head",
+      BodyRoot: "hips",
+      Chest: "chest",
+      Arm_L: "leftUpperArm",
+      Hand_L: "leftHand",
+      Arm_R: "rightUpperArm",
+      Hand_R: "rightHand",
+      Foot_L: "leftFoot",
+      Foot_R: "rightFoot"
+    };
+    const human = viaHumanoid[name];
+    return human ? ((humanoid.getNormalizedBoneNode(human as never) as THREE.Object3D | null) ?? null) : null;
   }
 
-  private handlePointerDown = (event: PointerEvent) => {
-    if (event.button !== 0 || !this.isAvatarHit(event.clientX, event.clientY)) return;
-    this.pointerStart = { x: event.screenX, y: event.screenY };
-  };
-
-  private handlePointerMove = (event: PointerEvent) => {
-    if (!this.pointerStart) return;
-
-    const dx = event.screenX - this.pointerStart.x;
-    const dy = event.screenY - this.pointerStart.y;
-    if (Math.hypot(dx, dy) <= 6) return;
-
-    this.pointerStart = null;
-    if (isTauri()) {
-      void getCurrentWindow().startDragging().catch((error) => {
+  /** Native window drag, only meaningful inside Tauri. */
+  private beginWindowDrag(): Promise<void> | null {
+    if (!isTauri()) return null;
+    this.callbacks.onStatus("搬运中 · 松手放到新位置");
+    return getCurrentWindow()
+      .startDragging()
+      .catch((error) => {
         console.warn("Window drag failed:", error);
       });
+  }
+
+  private handleGesture = (event: UsagiGestureEvent) => {
+    this.lastGesture = event;
+    this.gestureCount += 1;
+    this.gestureLog.unshift(event);
+    if (this.gestureLog.length > 40) this.gestureLog.length = 40;
+    if (event.region) this.lastRegion = event.region;
+
+    switch (event.type) {
+      case "tap":
+        this.reactToRegion(event.region, "tap");
+        // Legacy hook: the shell still owns the random tap bubble.
+        this.callbacks.onTap();
+        break;
+      case "doubleTap":
+        this.lastDoubleTapAt = Date.now();
+        this.playSurprised();
+        this.callbacks.onStatus("乌萨奇被吓到了 · 耳朵竖起");
+        break;
+      case "holdStart":
+        this.reactToRegion(event.region, "hold");
+        break;
+      case "pet":
+        this.reactToRegion(event.region, "pet");
+        break;
+      case "dragStart":
+        this.callbacks.onStatus("搬运中 · 松手放到新位置");
+        break;
+      case "dragEnd":
+        this.playDragRelease();
+        break;
+      case "cancel":
+        this.releaseInteraction();
+        break;
+      default:
+        break;
     }
+
+    this.callbacks.onInteraction?.(event);
   };
 
-  private handlePointerUp = () => {
-    if (!this.pointerStart) return;
-    this.pointerStart = null;
+  private reactToRegion(region: UsagiHitRegionId | null, kind: "tap" | "hold" | "pet") {
+    switch (region) {
+      case "Head":
+        this.petHead(kind);
+        return;
+      case "LeftEar":
+        this.touchEar("L", kind === "tap" ? 1 : 0.7);
+        return;
+      case "RightEar":
+        this.touchEar("R", kind === "tap" ? 1 : 0.7);
+        return;
+      case "LeftCheek":
+        this.pokeCheek("L");
+        return;
+      case "RightCheek":
+        this.pokeCheek("R");
+        return;
+      case "Belly":
+        this.touchBelly();
+        return;
+      case "LeftArm":
+        this.nudgeLimb("左手臂");
+        return;
+      case "RightArm":
+        this.nudgeLimb("右手臂");
+        return;
+      case "LeftFoot":
+        this.nudgeLimb("左脚");
+        return;
+      case "RightFoot":
+        this.nudgeLimb("右脚");
+        return;
+      default:
+        return;
+    }
+  }
+
+  /** 摸头。重复抚摸只续期，不重启 Happy，避免连击时姿态抖动。 */
+  petHead(kind: "tap" | "hold" | "pet" = "tap") {
     this.playHappy();
-    this.callbacks.onTap();
-  };
+    this.annoyedUntil = 0;
+    const label =
+      kind === "pet" ? "被摸得很舒服 · 一直摸下去" : kind === "hold" ? "被按住头 · 一动不动" : "摸头成功 · 好开心";
+    this.callbacks.onStatus(label);
+  }
 
-  private handlePointerCancel = () => {
-    this.pointerStart = null;
-  };
+  /**
+   * Per-side ear reaction. The two ears are driven independently: a touch only
+   * writes that side's impulse, so the other ear keeps its idle sway.
+   */
+  touchEar(side: "L" | "R", strength = 1) {
+    this.nudgeEar(side, strength);
+    this.callbacks.onStatus(
+      side === "L" ? "摸了左耳 · 左边耳朵抖了一下" : "摸了右耳 · 右边耳朵抖了一下"
+    );
+  }
+
+  private nudgeEar(side: "L" | "R", strength: number) {
+    if (this.earAnimTracked) {
+      // Clips own the ear bones this frame, so an additive offset is safe and
+      // self-clearing: the mixer rewrites the base rotation every frame.
+      this.earImpulse[side] += 0.4 * strength;
+      this.earImpulseVelocity[side] += 1.2 * strength;
+    } else {
+      // Procedural spring owns the bones; injecting velocity is its native input.
+      this.earState[side].velocity += 3 * strength;
+    }
+  }
+
+  /** 戳脸颊：短暂惊讶 + 同侧耳朵抖一下。 */
+  pokeCheek(side: "L" | "R") {
+    this.surprisedUntil = Math.max(this.surprisedUntil, this.elapsed + 0.5);
+    this.nudgeEar(side, 0.8);
+    this.callbacks.onStatus(
+      side === "L" ? "戳了左脸颊 · 有点惊讶" : "戳了右脸颊 · 有点惊讶"
+    );
+  }
+
+  /** 摸肚子：Happy + 一次软弹的纵向挤压。 */
+  touchBelly() {
+    this.playHappy();
+    this.squashStartedAt = this.elapsed;
+    this.squashUntil = this.elapsed + 0.42;
+    this.callbacks.onStatus("摸了摸肚子 · 软软的");
+  }
+
+  /** Arms and feet share the happy bounce; the region is what differs. */
+  private nudgeLimb(label: string) {
+    this.playHappy();
+    this.callbacks.onStatus(`戳了${label} · 跟着晃了晃`);
+  }
+
+  /** 生气：angry 表情接管 1.8 秒，配一个短促的摇头。 */
+  playAnnoyed() {
+    this.surprisedUntil = 0;
+    this.annoyedUntil = this.elapsed + 1.8;
+    this.headShakeUntil = this.elapsed + 1.1;
+    this.callbacks.onStatus("被逗烦了 · 眉毛皱起来");
+  }
+
+  /** 拖拽松手。 */
+  playDragRelease() {
+    this.playHappy();
+    this.callbacks.onStatus("放下啦 · 我就待在这里");
+  }
+
+  /** Drop every transient interaction offset without replying a clip. */
+  private releaseInteraction() {
+    this.earImpulse.L = 0;
+    this.earImpulse.R = 0;
+    this.earImpulseVelocity.L = 0;
+    this.earImpulseVelocity.R = 0;
+    for (const side of ["L", "R"] as const) {
+      this.earState[side].angle = 0;
+      this.earState[side].velocity = 0;
+    }
+    this.annoyedUntil = 0;
+    this.headShakeUntil = 0;
+    this.squashUntil = 0;
+    this.root.scale.setScalar(1);
+  }
+
+  /** 调试面板 / 验收用的完全复位。 */
+  resetInteraction() {
+    this.releaseInteraction();
+    this.surprisedUntil = 0;
+    this.happyUntil = 0;
+    this.squashStartedAt = -1;
+    this.lastGesture = null;
+    this.gestures?.reset("api");
+    if (this.mixer) {
+      this.animationPaused = false;
+      this.playClip(this.mode === "sleepy" ? "Sleep" : "Idle", 0);
+    }
+    this.callbacks.onStatus("互动状态已重置");
+  }
+
+  /** Additive ear/head impulses, applied after the mixer has written the pose. */
+  private updateEarImpulse(delta: number) {
+    // Head shake rides the same additive pass: cheap, and it cannot leave a
+    // residue because the mixer overwrites the head every frame.
+    if (this.headShakeUntil > this.elapsed && this.earAnimTracked) {
+      const head = this.poseRig.head ?? this.bones.get("Head");
+      if (head) head.rotation.z += Math.sin(this.elapsed * 26) * 0.055;
+    }
+
+    const energy =
+      Math.abs(this.earImpulse.L) +
+      Math.abs(this.earImpulse.R) +
+      Math.abs(this.earImpulseVelocity.L) +
+      Math.abs(this.earImpulseVelocity.R);
+    if (energy < 1e-4) {
+      this.earImpulse.L = 0;
+      this.earImpulse.R = 0;
+      this.earImpulseVelocity.L = 0;
+      this.earImpulseVelocity.R = 0;
+      return;
+    }
+    if (!this.earAnimTracked || !this.hasEarBones()) return;
+
+    for (const side of ["L", "R"] as const) {
+      const stiffness = 46;
+      const damping = 9;
+      this.earImpulseVelocity[side] += (0 - this.earImpulse[side]) * stiffness * delta;
+      this.earImpulseVelocity[side] *= Math.max(0, 1 - damping * delta);
+      this.earImpulse[side] += this.earImpulseVelocity[side] * delta;
+
+      const direction = side === "L" ? 1 : -1;
+      for (const [index, segment] of EAR_SEGMENTS.entries()) {
+        const bone = this.bones.get(`Ear_${side}_${segment}`);
+        if (!bone) continue;
+        const falloff = 0.42 + index * 0.38;
+        bone.rotation.x += this.earImpulse[side] * falloff;
+        bone.rotation.z += direction * this.earImpulse[side] * falloff * 0.35;
+      }
+    }
+  }
+
+  /** Brief vertical squash used by the belly response. */
+  private updateSquash() {
+    if (this.squashStartedAt < 0 || this.elapsed >= this.squashUntil) {
+      if (this.squashStartedAt >= 0) {
+        this.root.scale.setScalar(1);
+        this.squashStartedAt = -1;
+      }
+      return;
+    }
+    const span = Math.max(0.001, this.squashUntil - this.squashStartedAt);
+    const progress = THREE.MathUtils.clamp(
+      (this.elapsed - this.squashStartedAt) / span,
+      0,
+      1
+    );
+    const amount = Math.sin(Math.PI * progress) * 0.06;
+    this.root.scale.set(1 + amount * 0.6, 1 - amount, 1 + amount * 0.6);
+  }
+
+  setHitRegionsVisible(visible: boolean) {
+    this.hitRegions.setDebugVisible(visible);
+    this.callbacks.onStatus(visible ? "命中区域可视化 · 已显示" : "命中区域可视化 · 已隐藏");
+  }
+
+  areHitRegionsVisible(): boolean {
+    return this.hitRegions.isDebugVisible();
+  }
+
+  /** Region + gesture snapshot for the debug panel and acceptance scripts. */
+  getInteractionState() {
+    return {
+      regions: this.hitRegions.describe(),
+      ready: this.hitRegions.isReady,
+      debugVisible: this.hitRegions.isDebugVisible(),
+      gesture: this.lastGesture,
+      gestureCount: this.gestureCount,
+      history: this.gestureLog.slice(0, 16),
+      lastRegion: this.lastRegion,
+      live: this.gestures?.getState() ?? null,
+      earImpulse: { L: Number(this.earImpulse.L.toFixed(4)), R: Number(this.earImpulse.R.toFixed(4)) },
+      rootScale: [this.root.scale.x, this.root.scale.y, this.root.scale.z].map((v) =>
+        Number(v.toFixed(4))
+      ),
+      annoyed: this.elapsed < this.annoyedUntil,
+      headShake: this.elapsed < this.headShakeUntil,
+      earAnimTracked: this.earAnimTracked
+    };
+  }
+
+  /** Run a named interaction action; used by the debug panel and tests. */
+  debugRunAction(
+    action:
+      | "petHead"
+      | "touchLeftEar"
+      | "touchRightEar"
+      | "pokeLeftCheek"
+      | "pokeRightCheek"
+      | "touchBelly"
+      | "annoyed"
+      | "dragRelease"
+      | "resetInteraction"
+  ): boolean {
+    switch (action) {
+      case "petHead":
+        this.petHead("tap");
+        return true;
+      case "touchLeftEar":
+        this.touchEar("L");
+        return true;
+      case "touchRightEar":
+        this.touchEar("R");
+        return true;
+      case "pokeLeftCheek":
+        this.pokeCheek("L");
+        return true;
+      case "pokeRightCheek":
+        this.pokeCheek("R");
+        return true;
+      case "touchBelly":
+        this.touchBelly();
+        return true;
+      case "annoyed":
+        this.playAnnoyed();
+        return true;
+      case "dragRelease":
+        this.playDragRelease();
+        return true;
+      case "resetInteraction":
+        this.resetInteraction();
+        return true;
+      default:
+        return false;
+    }
+  }
 
   private handleDoubleClick = (event: MouseEvent) => {
-    if (!this.isAvatarHit(event.clientX, event.clientY)) return;
+    // A real double-click already produced a doubleTap through the recogniser.
+    // This handler exists for synthetically dispatched dblclick events, so it
+    // must not replay the reaction the recogniser just fired.
+    if (Date.now() - this.lastDoubleTapAt < 400) return;
+    const region = this.hitRegions.pick(event.clientX, event.clientY);
+    if (!region) return;
     this.playSurprised();
     this.callbacks.onStatus("乌萨奇被吓到了 · 耳朵竖起");
   };
@@ -992,6 +1396,8 @@ export class UsagiScene {
 
   private detachModel() {
     if (!this.model) return;
+    this.hitRegions.detach();
+    this.releaseInteraction();
     this.mixer?.stopAllAction();
     this.mixer?.uncacheRoot(this.model);
     this.mixer = null;
@@ -1020,13 +1426,12 @@ export class UsagiScene {
     this.renderer.setAnimationLoop(null);
     this.resizeObserver.disconnect();
 
-    this.canvas.removeEventListener("pointerdown", this.handlePointerDown);
+    this.gestures?.detach();
+    this.gestures = null;
     this.canvas.removeEventListener("dblclick", this.handleDoubleClick);
-    window.removeEventListener("pointermove", this.handlePointerMove);
-    window.removeEventListener("pointerup", this.handlePointerUp);
-    window.removeEventListener("pointercancel", this.handlePointerCancel);
 
     this.detachModel();
+    this.hitRegions.dispose();
     disposeObject3D(this.fallback.group);
     this.renderer.dispose();
   }

@@ -308,3 +308,91 @@ button {
     max-width: 85%;
   }
 }
+
+/* --- V0.3 interaction debug panel ------------------------------------------ */
+
+.debug-toggle {
+  width: 27px;
+  padding: 0;
+  font-size: 12px;
+}
+
+.debug-toggle.active {
+  color: #3d2f19;
+  background: rgba(246, 212, 106, 0.9);
+}
+
+.debug-panel {
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 92px;
+  left: 12px;
+  padding: 8px 9px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  background: rgba(22, 17, 33, 0.9);
+  box-shadow: 0 12px 30px rgba(14, 8, 26, 0.4);
+  backdrop-filter: blur(16px);
+}
+
+.debug-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: rgba(244, 236, 255, 0.72);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.debug-title {
+  text-transform: uppercase;
+}
+
+.debug-close {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: rgba(244, 236, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.debug-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.debug-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.debug-button {
+  min-height: 24px;
+  padding: 4px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: rgba(248, 244, 255, 0.9);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 9px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.debug-button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.debug-button.active {
+  border-color: rgba(255, 226, 150, 0.7);
+  color: #3d2f19;
+  background: rgba(246, 212, 106, 0.9);
+  font-weight: 700;
+}

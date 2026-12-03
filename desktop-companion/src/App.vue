@@ -9,7 +9,20 @@ import type { UsagiAvatarInfo, UsagiMode } from "./avatar/UsagiScene";
 type StageApi = {
   loadModel: (file: File) => Promise<unknown>;
   setMode: (mode: UsagiMode) => void;
+  runInteractionAction: (action: DebugAction) => boolean;
+  setHitRegionsVisible: (visible: boolean) => void;
 };
+
+type DebugAction =
+  | "petHead"
+  | "touchLeftEar"
+  | "touchRightEar"
+  | "pokeLeftCheek"
+  | "pokeRightCheek"
+  | "touchBelly"
+  | "annoyed"
+  | "dragRelease"
+  | "resetInteraction";
 
 const stageRef = ref<StageApi | null>(null);
 const fileInput = ref<HTMLInputElement | null>(null);
@@ -19,6 +32,25 @@ const bubble = ref("今天也一起学习吧！");
 const mode = ref<UsagiMode>("idle");
 const info = ref<UsagiAvatarInfo | null>(null);
 const isDesktop = ref(false);
+
+// The interaction panel never ships visible: it is reachable in dev builds and
+// behind ?debug=1 in a production bundle, so a packaged window can still be
+// inspected without handing end users a row of test buttons.
+const debugAvailable =
+  import.meta.env.DEV || new URLSearchParams(window.location.search).has("debug");
+const debugOpen = ref(false);
+const hitRegionsVisible = ref(false);
+
+const DEBUG_ACTIONS: ReadonlyArray<{ action: DebugAction; label: string }> = [
+  { action: "petHead", label: "摸头" },
+  { action: "touchLeftEar", label: "摸左耳" },
+  { action: "touchRightEar", label: "摸右耳" },
+  { action: "pokeLeftCheek", label: "戳左脸颊" },
+  { action: "pokeRightCheek", label: "戳右脸颊" },
+  { action: "touchBelly", label: "摸肚子" },
+  { action: "annoyed", label: "生气" },
+  { action: "resetInteraction", label: "重置互动" }
+];
 // Scale the full 420×680 design together, not just the model, so the feet,
 // speech bubble and controls retain their spacing in a compact desktop window.
 const viewport = ref({ width: window.innerWidth, height: window.innerHeight });
@@ -100,6 +132,19 @@ function selectMode(next: UsagiMode) {
   if (entry) showBubble(entry.bubble);
 }
 
+function toggleDebugPanel() {
+  debugOpen.value = !debugOpen.value;
+}
+
+function toggleHitRegions() {
+  hitRegionsVisible.value = !hitRegionsVisible.value;
+  stageRef.value?.setHitRegionsVisible(hitRegionsVisible.value);
+}
+
+function runDebugAction(action: DebugAction) {
+  stageRef.value?.runInteractionAction(action);
+}
+
 function showBubble(message: string) {
   bubble.value = message;
   if (bubbleTimer) clearTimeout(bubbleTimer);
@@ -145,6 +190,16 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="toolbar-actions">
+        <button
+          v-if="debugAvailable"
+          class="tool-button debug-toggle"
+          :class="{ active: debugOpen }"
+          title="交互调试面板"
+          data-role="debug-toggle"
+          @click.stop="toggleDebugPanel"
+        >
+          <span aria-hidden="true">✦</span>
+        </button>
         <button class="tool-button import-button" title="导入 VRM / GLB 模型" @click.stop="openModelPicker">
           <span aria-hidden="true">＋</span>
           <span>导入角色</span>
@@ -153,6 +208,37 @@ onBeforeUnmount(() => {
         <button class="tool-button window-button close-button" title="关闭" @click.stop="closeWindow">×</button>
       </div>
     </header>
+
+    <section
+      v-if="debugAvailable && debugOpen"
+      class="debug-panel"
+      aria-label="角色互动调试面板"
+    >
+      <header class="debug-header">
+        <span class="debug-title">交互调试</span>
+        <button class="debug-close" title="收起面板" @click.stop="toggleDebugPanel">×</button>
+      </header>
+      <div class="debug-grid">
+        <button
+          class="debug-button"
+          :class="{ active: hitRegionsVisible }"
+          data-action="toggleHitRegions"
+          :aria-pressed="hitRegionsVisible"
+          @click.stop="toggleHitRegions"
+        >
+          {{ hitRegionsVisible ? "隐藏命中区域" : "显示命中区域" }}
+        </button>
+        <button
+          v-for="item in DEBUG_ACTIONS"
+          :key="item.action"
+          class="debug-button"
+          :data-action="item.action"
+          @click.stop="runDebugAction(item.action)"
+        >
+          {{ item.label }}
+        </button>
+      </div>
+    </section>
 
     <input
       ref="fileInput"

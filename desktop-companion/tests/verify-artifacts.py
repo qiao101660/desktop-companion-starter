@@ -65,6 +65,18 @@ def character_mask(image):
     return mask
 
 
+def pink_mask(image):
+    """Inner-ear and cheek pink only. Used as the per-ear structural marker."""
+    pixels = image.load()
+    width, height = image.size
+    mask = set()
+    for y in range(UI_TOP, UI_BOTTOM):
+        for x in range(width):
+            if is_pink(pixels[x, y]):
+                mask.add((x, y))
+    return mask
+
+
 def bbox_of(mask):
     if not mask:
         return None
@@ -172,12 +184,25 @@ if box:
     check("宽圆融合身形（宽高比 0.62–0.78）", 0.62 < box_width / box_height < 0.78, round(box_width / box_height, 3))
 
     # Long, closely paired ears, not widely separated rabbit ears.
-    # At 6% height these deliberately adjacent ears already touch in
-    # projection. Probe the rounded tips at 3%, where the gap is visible.
-    ear_row = box[1] + max(4, int(box_height * 0.03))
-    ear_runs = runs_in_row(mask, ear_row)
-    report["ears"] = {"row": ear_row, "runs": ear_runs}
-    check("顶部有两只独立耳朵", len(ear_runs) == 2, ear_runs)
+    #
+    # Independence is a *structural* property, so measure it on the inner-ear
+    # pink rather than on the outer cream silhouette. The cream belongs to the
+    # fused body shell and the two ears lean into each other by design, so where
+    # they visually meet is a function of the Idle phase: sampling rows 2%-18%
+    # across three poses showed the cream fusing anywhere from 2% to 5% height.
+    # Pinning the row at 3% therefore measured the animation phase, not the
+    # geometry, and failed at random. The inner-ear meshes are per-ear and never
+    # merge: at every sampled pose and every row in that band they resolve into
+    # exactly two runs.
+    pink = pink_mask(idle_a)
+    ear_row = box[1] + max(4, int(box_height * 0.05))
+    ear_runs = runs_in_row(pink, ear_row)
+    report["ears"] = {
+        "row": ear_row,
+        "pinkRuns": ear_runs,
+        "silhouetteRuns": runs_in_row(mask, ear_row),
+    }
+    check("顶部有两只独立内耳", len(ear_runs) == 2, ear_runs)
     if len(ear_runs) == 2:
         check("细耳并拢（总跨度 < 32% 头宽）", ear_runs[1][1] - ear_runs[0][0] < box_width * 0.32, ear_runs)
 

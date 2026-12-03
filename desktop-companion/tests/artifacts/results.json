@@ -42,7 +42,7 @@
       "Mouth.sleepy": 0,
       "Mouth.aa": 0
     },
-    "tapped": "嘿！被你发现啦。",
+    "tapped": "摸头成功！",
     "sleepy": {
       "status": "困倦中 · 慢慢呼吸",
       "active": "困倦",
@@ -91,16 +91,16 @@
             1
           ],
           "Chest": [
-            -0.00378,
+            -0.00381,
             0,
             0,
             0.99999
           ],
           "Arm_L": [
-            -0.92398,
-            -0.225,
-            -0.30046,
-            0.07317
+            -0.91898,
+            -0.24462,
+            -0.29884,
+            0.07955
           ],
           "Forearm_L": [
             -0.0334,
@@ -115,10 +115,10 @@
             0.97807
           ],
           "Arm_R": [
-            -0.92561,
-            0.21821,
-            0.30099,
-            0.07096
+            -0.92225,
+            0.23198,
+            0.2999,
+            0.07544
           ],
           "Forearm_R": [
             -0.0334,
@@ -139,21 +139,21 @@
             1
           ],
           "Head": [
-            -0.02975,
-            0.00188,
-            0.00685,
+            -0.02972,
+            0.00155,
+            0.00683,
             0.99953
           ],
           "Ear_L_Base": [
-            -0.0001,
+            -0.00004,
             -0.00781,
-            -0.0072,
+            -0.00723,
             0.99994
           ],
           "Ear_L_Mid": [
-            0.00049,
+            0.00065,
             0,
-            0.00151,
+            0.00097,
             1
           ],
           "Ear_L_Tip": [
@@ -163,16 +163,16 @@
             1
           ],
           "Ear_R_Base": [
-            0.00154,
+            0.00144,
             0.00782,
-            0.00844,
+            0.0085,
             0.99993
           ],
           "Ear_R_Mid": [
-            -0.00081,
+            -0.00068,
             0,
-            0.00183,
-            1
+            0.00312,
+            0.99999
           ],
           "Ear_R_Tip": [
             0,
@@ -225,8 +225,8 @@
         "Mouth"
       ],
       "earRotations": [
-        0.001,
-        -0.0016
+        0.0013,
+        -0.0014
       ],
       "morphWeights": {
         "Eye_L.blink": 0,
@@ -246,6 +246,212 @@
       "modelGrounded": true,
       "modelCenteredX": true,
       "hasModel": true,
+      "interaction": {
+        "regions": [
+          {
+            "region": "Head",
+            "label": "头部",
+            "active": true,
+            "center": [
+              0,
+              1.0188,
+              0.011
+            ],
+            "screen": [
+              210,
+              302
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "LeftEar",
+            "label": "左耳",
+            "active": true,
+            "center": [
+              0.0662,
+              1.6477,
+              -0.0449
+            ],
+            "screen": [
+              227,
+              143
+            ],
+            "shape": "chain",
+            "proxies": 4
+          },
+          {
+            "region": "RightEar",
+            "label": "右耳",
+            "active": true,
+            "center": [
+              -0.0884,
+              1.6456,
+              -0.0438
+            ],
+            "screen": [
+              188,
+              144
+            ],
+            "shape": "chain",
+            "proxies": 4
+          },
+          {
+            "region": "LeftCheek",
+            "label": "左脸颊",
+            "active": true,
+            "center": [
+              0.39,
+              0.8638,
+              0.241
+            ],
+            "screen": [
+              314,
+              344
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "RightCheek",
+            "label": "右脸颊",
+            "active": true,
+            "center": [
+              -0.39,
+              0.8638,
+              0.241
+            ],
+            "screen": [
+              106,
+              344
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "Belly",
+            "label": "肚子",
+            "active": true,
+            "center": [
+              0,
+              0.3945,
+              0.0076
+            ],
+            "screen": [
+              210,
+              460
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "LeftArm",
+            "label": "左手",
+            "active": true,
+            "center": [
+              0.5059,
+              0.4805,
+              0.015
+            ],
+            "screen": [
+              338,
+              439
+            ],
+            "shape": "chain",
+            "proxies": 2
+          },
+          {
+            "region": "RightArm",
+            "label": "右手",
+            "active": true,
+            "center": [
+              -0.5041,
+              0.4793,
+              0.015
+            ],
+            "screen": [
+              82,
+              439
+            ],
+            "shape": "chain",
+            "proxies": 2
+          },
+          {
+            "region": "LeftFoot",
+            "label": "左脚",
+            "active": true,
+            "center": [
+              0.1832,
+              0.0707,
+              0.032
+            ],
+            "screen": [
+              257,
+              543
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "RightFoot",
+            "label": "右脚",
+            "active": true,
+            "center": [
+              -0.1832,
+              0.0707,
+              0.032
+            ],
+            "screen": [
+              163,
+              543
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          }
+        ],
+        "ready": true,
+        "debugVisible": false,
+        "gesture": {
+          "type": "tap",
+          "region": "Head",
+          "durationMs": 2,
+          "strokes": 0,
+          "source": "pointer"
+        },
+        "gestureCount": 1,
+        "history": [
+          {
+            "type": "tap",
+            "region": "Head",
+            "durationMs": 2,
+            "strokes": 0,
+            "source": "pointer"
+          }
+        ],
+        "lastRegion": "Head",
+        "live": {
+          "pressed": false,
+          "region": null,
+          "dragging": false,
+          "petting": false,
+          "holding": false,
+          "strokes": 0,
+          "travel": 0,
+          "durationMs": 0
+        },
+        "earImpulse": {
+          "L": 0,
+          "R": 0
+        },
+        "rootScale": [
+          1,
+          1,
+          1
+        ],
+        "annoyed": false,
+        "headShake": false,
+        "earAnimTracked": true
+      },
       "vrm": {
         "metaVersion": "1",
         "name": "Usagi Desktop Companion (fan art)",
@@ -310,12 +516,12 @@
     },
     "earSamples": [
       [
-        -0.001,
-        0.0029
+        -0.0004,
+        0.0031
       ],
       [
-        -0.0059,
-        -0.0032
+        -0.0054,
+        -0.0027
       ]
     ],
     "sleepyAfterVrm": {
@@ -356,16 +562,16 @@
             1
           ],
           "Chest": [
-            0.00575,
+            0.00576,
             0,
             0,
             0.99998
           ],
           "Arm_L": [
-            -0.93259,
-            -0.18615,
-            -0.30326,
-            0.06053
+            -0.93272,
+            -0.18549,
+            -0.3033,
+            0.06032
           ],
           "Forearm_L": [
             -0.0334,
@@ -380,10 +586,10 @@
             0.97807
           ],
           "Arm_R": [
-            -0.9316,
-            0.19101,
-            0.30294,
-            0.06211
+            -0.9317,
+            0.19055,
+            0.30297,
+            0.06196
           ],
           "Forearm_R": [
             -0.0334,
@@ -404,21 +610,21 @@
             1
           ],
           "Head": [
-            -0.01752,
-            -0.0358,
-            0.00354,
-            0.9992
+            -0.01819,
+            -0.03512,
+            0.00364,
+            0.99921
           ],
           "Ear_L_Base": [
-            -0.00395,
+            -0.004,
             -0.00778,
-            -0.00686,
+            -0.00687,
             0.99994
           ],
           "Ear_L_Mid": [
-            -0.00328,
+            -0.00423,
             0,
-            0.00112,
+            0.00121,
             0.99999
           ],
           "Ear_L_Tip": [
@@ -428,16 +634,16 @@
             1
           ],
           "Ear_R_Base": [
-            -0.00281,
+            -0.00286,
             0.00779,
-            0.00882,
+            0.00881,
             0.99993
           ],
           "Ear_R_Mid": [
-            -0.00205,
+            -0.00299,
             0,
-            0.00118,
-            1
+            0.0012,
+            0.99999
           ],
           "Ear_R_Tip": [
             0,
@@ -490,8 +696,8 @@
         "Mouth"
       ],
       "earRotations": [
-        -0.0066,
-        -0.0041
+        -0.0085,
+        -0.006
       ],
       "morphWeights": {
         "Eye_L.blink": 0,
@@ -511,6 +717,212 @@
       "modelGrounded": true,
       "modelCenteredX": true,
       "hasModel": true,
+      "interaction": {
+        "regions": [
+          {
+            "region": "Head",
+            "label": "头部",
+            "active": true,
+            "center": [
+              0,
+              0.9953,
+              0.015
+            ],
+            "screen": [
+              210,
+              308
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "LeftEar",
+            "label": "左耳",
+            "active": true,
+            "center": [
+              0.0719,
+              1.625,
+              -0.0064
+            ],
+            "screen": [
+              228,
+              148
+            ],
+            "shape": "chain",
+            "proxies": 4
+          },
+          {
+            "region": "RightEar",
+            "label": "右耳",
+            "active": true,
+            "center": [
+              -0.082,
+              1.6239,
+              -0.0164
+            ],
+            "screen": [
+              189,
+              148
+            ],
+            "shape": "chain",
+            "proxies": 4
+          },
+          {
+            "region": "LeftCheek",
+            "label": "左脸颊",
+            "active": true,
+            "center": [
+              0.39,
+              0.8403,
+              0.245
+            ],
+            "screen": [
+              314,
+              350
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "RightCheek",
+            "label": "右脸颊",
+            "active": true,
+            "center": [
+              -0.39,
+              0.8403,
+              0.245
+            ],
+            "screen": [
+              106,
+              350
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "Belly",
+            "label": "肚子",
+            "active": true,
+            "center": [
+              0,
+              0.3709,
+              0.0076
+            ],
+            "screen": [
+              210,
+              466
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "LeftArm",
+            "label": "左手",
+            "active": true,
+            "center": [
+              0.4972,
+              0.452,
+              0.0116
+            ],
+            "screen": [
+              336,
+              446
+            ],
+            "shape": "chain",
+            "proxies": 2
+          },
+          {
+            "region": "RightArm",
+            "label": "右手",
+            "active": true,
+            "center": [
+              -0.4979,
+              0.4523,
+              0.0116
+            ],
+            "screen": [
+              84,
+              446
+            ],
+            "shape": "chain",
+            "proxies": 2
+          },
+          {
+            "region": "LeftFoot",
+            "label": "左脚",
+            "active": true,
+            "center": [
+              0.1832,
+              0.0471,
+              0.032
+            ],
+            "screen": [
+              257,
+              549
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "RightFoot",
+            "label": "右脚",
+            "active": true,
+            "center": [
+              -0.1832,
+              0.0471,
+              0.032
+            ],
+            "screen": [
+              163,
+              549
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          }
+        ],
+        "ready": true,
+        "debugVisible": false,
+        "gesture": {
+          "type": "tap",
+          "region": "Head",
+          "durationMs": 2,
+          "strokes": 0,
+          "source": "pointer"
+        },
+        "gestureCount": 1,
+        "history": [
+          {
+            "type": "tap",
+            "region": "Head",
+            "durationMs": 2,
+            "strokes": 0,
+            "source": "pointer"
+          }
+        ],
+        "lastRegion": "Head",
+        "live": {
+          "pressed": false,
+          "region": null,
+          "dragging": false,
+          "petting": false,
+          "holding": false,
+          "strokes": 0,
+          "travel": 0,
+          "durationMs": 0
+        },
+        "earImpulse": {
+          "L": 0,
+          "R": 0
+        },
+        "rootScale": [
+          1,
+          1,
+          1
+        ],
+        "annoyed": false,
+        "headShake": false,
+        "earAnimTracked": true
+      },
       "vrm": {
         "metaVersion": "1",
         "name": "Usagi Desktop Companion (fan art)",
@@ -868,19 +1280,19 @@
           "activeActions": [
             {
               "name": "Happy:body",
-              "time": 0.10419999999925494,
-              "weight": 0.47363635897636414,
+              "time": 0.09120000000018627,
+              "weight": 0.4145454466342926,
               "running": true
             },
             {
               "name": "Sleep:body",
-              "time": 0.10419999999925494,
-              "weight": 0.5263636112213135,
+              "time": 0.09120000000018627,
+              "weight": 0.585454523563385,
               "running": true
             },
             {
               "name": "Happy:face",
-              "time": 0.10419999999925494,
+              "time": 0.09120000000018627,
               "weight": 1,
               "running": true
             }
@@ -893,20 +1305,20 @@
             "position": [
               0,
               1.02,
-              5.735172969563404
+              5.6732676700836056
             ],
             "target": [
               0,
-              0.8756551766889492,
+              0.8751789820775662,
               0
             ]
           },
           "boneQuaternions": {
             "UsagiRoot": [
-              0.28096,
+              0.31149,
               0,
               0,
-              0.95972
+              0.95025
             ],
             "BodyRoot": [
               0,
@@ -921,10 +1333,10 @@
               1
             ],
             "Arm_L": [
-              -0.91859,
-              -0.2461,
-              -0.28865,
-              0.11097
+              -0.92003,
+              -0.24067,
+              -0.28799,
+              0.11268
             ],
             "Forearm_L": [
               -0.0334,
@@ -939,10 +1351,10 @@
               0.97807
             ],
             "Arm_R": [
-              -0.91859,
-              0.2461,
-              0.28865,
-              0.11097
+              -0.92003,
+              0.24067,
+              0.28799,
+              0.11268
             ],
             "Forearm_R": [
               -0.0334,
@@ -963,46 +1375,46 @@
               1
             ],
             "Head": [
-              -0.0349,
-              0.00374,
+              -0.03938,
+              0.0031,
               0.00007,
-              0.99938
+              0.99922
             ],
             "Ear_L_Base": [
-              -0.03145,
-              -0.01066,
-              0.04642,
-              0.99837
+              -0.03503,
+              -0.01098,
+              0.05185,
+              0.99798
             ],
             "Ear_L_Mid": [
-              -0.06173,
-              -0.01187,
-              0.10249,
-              0.99275
+              -0.0687,
+              -0.01321,
+              0.11285,
+              0.99115
             ],
             "Ear_L_Tip": [
-              -0.09122,
-              -0.02623,
-              0.1495,
-              0.9842
+              -0.10142,
+              -0.02916,
+              0.16456,
+              0.9807
             ],
             "Ear_R_Base": [
-              -0.03146,
-              0.01065,
-              -0.04862,
-              0.99826
+              -0.03505,
+              0.01098,
+              -0.05391,
+              0.99787
             ],
             "Ear_R_Mid": [
-              -0.06171,
-              0.01187,
-              -0.10615,
-              0.99236
+              -0.06867,
+              0.01321,
+              -0.11627,
+              0.99075
             ],
             "Ear_R_Tip": [
-              -0.09116,
-              0.02621,
-              -0.1546,
-              0.98341
+              -0.10136,
+              0.02915,
+              -0.16933,
+              0.9799
             ],
             "Leg_L": [
               -0.99938,
@@ -1049,8 +1461,8 @@
           "Mouth"
         ],
         "earRotations": [
-          -0.1205,
-          -0.1203
+          -0.1337,
+          -0.1335
         ],
         "morphWeights": {
           "Eye_L.blink": 0,
@@ -1070,6 +1482,212 @@
         "modelGrounded": true,
         "modelCenteredX": true,
         "hasModel": true,
+        "interaction": {
+          "regions": [
+            {
+              "region": "Head",
+              "label": "头部",
+              "active": true,
+              "center": [
+                0,
+                0.8545,
+                0.4637
+              ],
+              "screen": [
+                210,
+                348
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "LeftEar",
+              "label": "左耳",
+              "active": true,
+              "center": [
+                0.0276,
+                1.3249,
+                0.7836
+              ],
+              "screen": [
+                217,
+                228
+              ],
+              "shape": "chain",
+              "proxies": 4
+            },
+            {
+              "region": "RightEar",
+              "label": "右耳",
+              "active": true,
+              "center": [
+                -0.0269,
+                1.3244,
+                0.7837
+              ],
+              "screen": [
+                203,
+                228
+              ],
+              "shape": "chain",
+              "proxies": 4
+            },
+            {
+              "region": "LeftCheek",
+              "label": "左脸颊",
+              "active": true,
+              "center": [
+                0.39,
+                0.6995,
+                0.6937
+              ],
+              "screen": [
+                309,
+                389
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "RightCheek",
+              "label": "右脸颊",
+              "active": true,
+              "center": [
+                -0.39,
+                0.6995,
+                0.6937
+              ],
+              "screen": [
+                111,
+                389
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "Belly",
+              "label": "肚子",
+              "active": true,
+              "center": [
+                0,
+                0.4078,
+                0.1049
+              ],
+              "screen": [
+                210,
+                447
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "LeftArm",
+              "label": "左手",
+              "active": true,
+              "center": [
+                0.5215,
+                0.4192,
+                0.2538
+              ],
+              "screen": [
+                332,
+                448
+              ],
+              "shape": "chain",
+              "proxies": 2
+            },
+            {
+              "region": "RightArm",
+              "label": "右手",
+              "active": true,
+              "center": [
+                -0.5215,
+                0.4192,
+                0.2538
+              ],
+              "screen": [
+                88,
+                448
+              ],
+              "shape": "chain",
+              "proxies": 2
+            },
+            {
+              "region": "LeftFoot",
+              "label": "左脚",
+              "active": true,
+              "center": [
+                0.1827,
+                0.0899,
+                0.0632
+              ],
+              "screen": [
+                251,
+                517
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "RightFoot",
+              "label": "右脚",
+              "active": true,
+              "center": [
+                -0.1827,
+                0.0899,
+                0.0632
+              ],
+              "screen": [
+                169,
+                517
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            }
+          ],
+          "ready": true,
+          "debugVisible": false,
+          "gesture": {
+            "type": "tap",
+            "region": "Head",
+            "durationMs": 2,
+            "strokes": 0,
+            "source": "pointer"
+          },
+          "gestureCount": 1,
+          "history": [
+            {
+              "type": "tap",
+              "region": "Head",
+              "durationMs": 2,
+              "strokes": 0,
+              "source": "pointer"
+            }
+          ],
+          "lastRegion": "Head",
+          "live": {
+            "pressed": false,
+            "region": null,
+            "dragging": false,
+            "petting": false,
+            "holding": false,
+            "strokes": 0,
+            "travel": 0,
+            "durationMs": 0
+          },
+          "earImpulse": {
+            "L": 0,
+            "R": 0
+          },
+          "rootScale": [
+            1,
+            1,
+            1
+          ],
+          "annoyed": false,
+          "headShake": false,
+          "earAnimTracked": true
+        },
         "vrm": null
       }
     },
@@ -1401,19 +2019,19 @@
           "activeActions": [
             {
               "name": "Happy:body",
-              "time": 0.10419999999925494,
-              "weight": 0.47363635897636414,
+              "time": 0.09120000000018627,
+              "weight": 0.4145454466342926,
               "running": true
             },
             {
               "name": "Sleep:body",
-              "time": 0.10419999999925494,
-              "weight": 0.5263636112213135,
+              "time": 0.09120000000018627,
+              "weight": 0.585454523563385,
               "running": true
             },
             {
               "name": "Happy:face",
-              "time": 0.10419999999925494,
+              "time": 0.09120000000018627,
               "weight": 1,
               "running": true
             }
@@ -1426,20 +2044,20 @@
             "position": [
               0,
               1.02,
-              5.735172969563404
+              5.6732676700836056
             ],
             "target": [
               0,
-              0.8756551766889492,
+              0.8751789820775662,
               0
             ]
           },
           "boneQuaternions": {
             "UsagiRoot": [
-              0.28096,
+              0.31149,
               0,
               0,
-              0.95972
+              0.95025
             ],
             "BodyRoot": [
               0,
@@ -1454,10 +2072,10 @@
               1
             ],
             "Arm_L": [
-              -0.91859,
-              -0.2461,
-              -0.28865,
-              0.11097
+              -0.92003,
+              -0.24067,
+              -0.28799,
+              0.11268
             ],
             "Forearm_L": [
               -0.0334,
@@ -1472,10 +2090,10 @@
               0.97807
             ],
             "Arm_R": [
-              -0.91859,
-              0.2461,
-              0.28865,
-              0.11097
+              -0.92003,
+              0.24067,
+              0.28799,
+              0.11268
             ],
             "Forearm_R": [
               -0.0334,
@@ -1496,46 +2114,46 @@
               1
             ],
             "Head": [
-              -0.0349,
-              0.00374,
+              -0.03938,
+              0.0031,
               0.00007,
-              0.99938
+              0.99922
             ],
             "Ear_L_Base": [
-              -0.03145,
-              -0.01066,
-              0.04642,
-              0.99837
+              -0.03503,
+              -0.01098,
+              0.05185,
+              0.99798
             ],
             "Ear_L_Mid": [
-              -0.06173,
-              -0.01187,
-              0.10249,
-              0.99275
+              -0.0687,
+              -0.01321,
+              0.11285,
+              0.99115
             ],
             "Ear_L_Tip": [
-              -0.09122,
-              -0.02623,
-              0.1495,
-              0.9842
+              -0.10142,
+              -0.02916,
+              0.16456,
+              0.9807
             ],
             "Ear_R_Base": [
-              -0.03146,
-              0.01065,
-              -0.04862,
-              0.99826
+              -0.03505,
+              0.01098,
+              -0.05391,
+              0.99787
             ],
             "Ear_R_Mid": [
-              -0.06171,
-              0.01187,
-              -0.10615,
-              0.99236
+              -0.06867,
+              0.01321,
+              -0.11627,
+              0.99075
             ],
             "Ear_R_Tip": [
-              -0.09116,
-              0.02621,
-              -0.1546,
-              0.98341
+              -0.10136,
+              0.02915,
+              -0.16933,
+              0.9799
             ],
             "Leg_L": [
               -0.99938,
@@ -1582,8 +2200,8 @@
           "Mouth"
         ],
         "earRotations": [
-          -0.1205,
-          -0.1203
+          -0.1337,
+          -0.1335
         ],
         "morphWeights": {
           "Eye_L.blink": 0,
@@ -1603,6 +2221,212 @@
         "modelGrounded": true,
         "modelCenteredX": true,
         "hasModel": true,
+        "interaction": {
+          "regions": [
+            {
+              "region": "Head",
+              "label": "头部",
+              "active": true,
+              "center": [
+                0,
+                0.8545,
+                0.4637
+              ],
+              "screen": [
+                210,
+                348
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "LeftEar",
+              "label": "左耳",
+              "active": true,
+              "center": [
+                0.0276,
+                1.3249,
+                0.7836
+              ],
+              "screen": [
+                217,
+                228
+              ],
+              "shape": "chain",
+              "proxies": 4
+            },
+            {
+              "region": "RightEar",
+              "label": "右耳",
+              "active": true,
+              "center": [
+                -0.0269,
+                1.3244,
+                0.7837
+              ],
+              "screen": [
+                203,
+                228
+              ],
+              "shape": "chain",
+              "proxies": 4
+            },
+            {
+              "region": "LeftCheek",
+              "label": "左脸颊",
+              "active": true,
+              "center": [
+                0.39,
+                0.6995,
+                0.6937
+              ],
+              "screen": [
+                309,
+                389
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "RightCheek",
+              "label": "右脸颊",
+              "active": true,
+              "center": [
+                -0.39,
+                0.6995,
+                0.6937
+              ],
+              "screen": [
+                111,
+                389
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "Belly",
+              "label": "肚子",
+              "active": true,
+              "center": [
+                0,
+                0.4078,
+                0.1049
+              ],
+              "screen": [
+                210,
+                447
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "LeftArm",
+              "label": "左手",
+              "active": true,
+              "center": [
+                0.5215,
+                0.4192,
+                0.2538
+              ],
+              "screen": [
+                332,
+                448
+              ],
+              "shape": "chain",
+              "proxies": 2
+            },
+            {
+              "region": "RightArm",
+              "label": "右手",
+              "active": true,
+              "center": [
+                -0.5215,
+                0.4192,
+                0.2538
+              ],
+              "screen": [
+                88,
+                448
+              ],
+              "shape": "chain",
+              "proxies": 2
+            },
+            {
+              "region": "LeftFoot",
+              "label": "左脚",
+              "active": true,
+              "center": [
+                0.1827,
+                0.0899,
+                0.0632
+              ],
+              "screen": [
+                251,
+                517
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "RightFoot",
+              "label": "右脚",
+              "active": true,
+              "center": [
+                -0.1827,
+                0.0899,
+                0.0632
+              ],
+              "screen": [
+                169,
+                517
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            }
+          ],
+          "ready": true,
+          "debugVisible": false,
+          "gesture": {
+            "type": "tap",
+            "region": "Head",
+            "durationMs": 2,
+            "strokes": 0,
+            "source": "pointer"
+          },
+          "gestureCount": 1,
+          "history": [
+            {
+              "type": "tap",
+              "region": "Head",
+              "durationMs": 2,
+              "strokes": 0,
+              "source": "pointer"
+            }
+          ],
+          "lastRegion": "Head",
+          "live": {
+            "pressed": false,
+            "region": null,
+            "dragging": false,
+            "petting": false,
+            "holding": false,
+            "strokes": 0,
+            "travel": 0,
+            "durationMs": 0
+          },
+          "earImpulse": {
+            "L": 0,
+            "R": 0
+          },
+          "rootScale": [
+            1,
+            1,
+            1
+          ],
+          "annoyed": false,
+          "headShake": false,
+          "earAnimTracked": true
+        },
         "vrm": null
       }
     }
@@ -1673,7 +2497,7 @@
     {
       "name": "单击触发互动文案",
       "ok": true,
-      "detail": "嘿！被你发现啦。"
+      "detail": "摸头成功！"
     },
     {
       "name": "困倦模式已激活",
@@ -1736,16 +2560,16 @@
               1
             ],
             "Chest": [
-              -0.00378,
+              -0.00381,
               0,
               0,
               0.99999
             ],
             "Arm_L": [
-              -0.92398,
-              -0.225,
-              -0.30046,
-              0.07317
+              -0.91898,
+              -0.24462,
+              -0.29884,
+              0.07955
             ],
             "Forearm_L": [
               -0.0334,
@@ -1760,10 +2584,10 @@
               0.97807
             ],
             "Arm_R": [
-              -0.92561,
-              0.21821,
-              0.30099,
-              0.07096
+              -0.92225,
+              0.23198,
+              0.2999,
+              0.07544
             ],
             "Forearm_R": [
               -0.0334,
@@ -1784,21 +2608,21 @@
               1
             ],
             "Head": [
-              -0.02975,
-              0.00188,
-              0.00685,
+              -0.02972,
+              0.00155,
+              0.00683,
               0.99953
             ],
             "Ear_L_Base": [
-              -0.0001,
+              -0.00004,
               -0.00781,
-              -0.0072,
+              -0.00723,
               0.99994
             ],
             "Ear_L_Mid": [
-              0.00049,
+              0.00065,
               0,
-              0.00151,
+              0.00097,
               1
             ],
             "Ear_L_Tip": [
@@ -1808,16 +2632,16 @@
               1
             ],
             "Ear_R_Base": [
-              0.00154,
+              0.00144,
               0.00782,
-              0.00844,
+              0.0085,
               0.99993
             ],
             "Ear_R_Mid": [
-              -0.00081,
+              -0.00068,
               0,
-              0.00183,
-              1
+              0.00312,
+              0.99999
             ],
             "Ear_R_Tip": [
               0,
@@ -1870,8 +2694,8 @@
           "Mouth"
         ],
         "earRotations": [
-          0.001,
-          -0.0016
+          0.0013,
+          -0.0014
         ],
         "morphWeights": {
           "Eye_L.blink": 0,
@@ -1891,6 +2715,212 @@
         "modelGrounded": true,
         "modelCenteredX": true,
         "hasModel": true,
+        "interaction": {
+          "regions": [
+            {
+              "region": "Head",
+              "label": "头部",
+              "active": true,
+              "center": [
+                0,
+                1.0188,
+                0.011
+              ],
+              "screen": [
+                210,
+                302
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "LeftEar",
+              "label": "左耳",
+              "active": true,
+              "center": [
+                0.0662,
+                1.6477,
+                -0.0449
+              ],
+              "screen": [
+                227,
+                143
+              ],
+              "shape": "chain",
+              "proxies": 4
+            },
+            {
+              "region": "RightEar",
+              "label": "右耳",
+              "active": true,
+              "center": [
+                -0.0884,
+                1.6456,
+                -0.0438
+              ],
+              "screen": [
+                188,
+                144
+              ],
+              "shape": "chain",
+              "proxies": 4
+            },
+            {
+              "region": "LeftCheek",
+              "label": "左脸颊",
+              "active": true,
+              "center": [
+                0.39,
+                0.8638,
+                0.241
+              ],
+              "screen": [
+                314,
+                344
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "RightCheek",
+              "label": "右脸颊",
+              "active": true,
+              "center": [
+                -0.39,
+                0.8638,
+                0.241
+              ],
+              "screen": [
+                106,
+                344
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "Belly",
+              "label": "肚子",
+              "active": true,
+              "center": [
+                0,
+                0.3945,
+                0.0076
+              ],
+              "screen": [
+                210,
+                460
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "LeftArm",
+              "label": "左手",
+              "active": true,
+              "center": [
+                0.5059,
+                0.4805,
+                0.015
+              ],
+              "screen": [
+                338,
+                439
+              ],
+              "shape": "chain",
+              "proxies": 2
+            },
+            {
+              "region": "RightArm",
+              "label": "右手",
+              "active": true,
+              "center": [
+                -0.5041,
+                0.4793,
+                0.015
+              ],
+              "screen": [
+                82,
+                439
+              ],
+              "shape": "chain",
+              "proxies": 2
+            },
+            {
+              "region": "LeftFoot",
+              "label": "左脚",
+              "active": true,
+              "center": [
+                0.1832,
+                0.0707,
+                0.032
+              ],
+              "screen": [
+                257,
+                543
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            },
+            {
+              "region": "RightFoot",
+              "label": "右脚",
+              "active": true,
+              "center": [
+                -0.1832,
+                0.0707,
+                0.032
+              ],
+              "screen": [
+                163,
+                543
+              ],
+              "shape": "ellipsoid",
+              "proxies": 1
+            }
+          ],
+          "ready": true,
+          "debugVisible": false,
+          "gesture": {
+            "type": "tap",
+            "region": "Head",
+            "durationMs": 2,
+            "strokes": 0,
+            "source": "pointer"
+          },
+          "gestureCount": 1,
+          "history": [
+            {
+              "type": "tap",
+              "region": "Head",
+              "durationMs": 2,
+              "strokes": 0,
+              "source": "pointer"
+            }
+          ],
+          "lastRegion": "Head",
+          "live": {
+            "pressed": false,
+            "region": null,
+            "dragging": false,
+            "petting": false,
+            "holding": false,
+            "strokes": 0,
+            "travel": 0,
+            "durationMs": 0
+          },
+          "earImpulse": {
+            "L": 0,
+            "R": 0
+          },
+          "rootScale": [
+            1,
+            1,
+            1
+          ],
+          "annoyed": false,
+          "headShake": false,
+          "earAnimTracked": true
+        },
         "vrm": {
           "metaVersion": "1",
           "name": "Usagi Desktop Companion (fan art)",
@@ -2026,12 +3056,12 @@
       "ok": true,
       "detail": {
         "earSampleA": [
-          -0.001,
-          0.0029
+          -0.0004,
+          0.0031
         ],
         "earSampleB": [
-          -0.0059,
-          -0.0032
+          -0.0054,
+          -0.0027
         ]
       }
     },

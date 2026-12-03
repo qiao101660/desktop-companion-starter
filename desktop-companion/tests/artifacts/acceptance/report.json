@@ -1,0 +1,769 @@
+{
+  "errors": [],
+  "clips": [
+    {
+      "name": "Idle",
+      "duration": 4,
+      "tracks": 69,
+      "distinctPoses": 3,
+      "groundedThroughout": true,
+      "noBindErrors": true,
+      "samples": [
+        {
+          "t": 0,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Idle:body",
+              "time": 0,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0.0323
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0,0,0,1|0,-0.01,-0.01,1|0,0,0,1|0,0,0,1|0.01,0.01,0,1|0.02,0,-0.01,1|0.02,0,-0.02,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 1.4,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Idle:body",
+              "time": 1.4,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0.0348,
+            0.004
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.91,-0.28,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.91,0.28,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0.01,0.01,0,1|0.01,-0.01,0,1|0.02,0,0.01,1|0.02,0,0.02,1|0,0.01,0.01,1|0,0,0,1|0,0,0,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 3,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Idle:body",
+              "time": 3,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            -0.043,
+            -0.0284
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.31,-0.3,0.09|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.31,0.3,0.09|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|-0.01,-0.01,0,1|-0.01,-0.01,-0.02,1|-0.02,0,-0.01,1|-0.03,0,-0.02,1|-0.01,0.01,0.01,1|-0.01,0,0.01,1|-0.02,0,0.01,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        }
+      ]
+    },
+    {
+      "name": "Blink",
+      "duration": 0.2,
+      "tracks": 2,
+      "distinctPoses": 1,
+      "groundedThroughout": true,
+      "noBindErrors": true,
+      "samples": [
+        {
+          "t": 0,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Blink:face",
+              "time": 0,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0,0,0,1|0,-0.01,-0.01,1|0,0,0,1|0,0,0,1|0,0.01,0.01,1|0,0,0,1|0,0,0,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 0.07,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Blink:face",
+              "time": 0.07,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0
+          ],
+          "morph": {
+            "Eye_L.blink": 0.775,
+            "Eye_R.blink": 0.775
+          },
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0,0,0,1|0,-0.01,-0.01,1|0,0,0,1|0,0,0,1|0,0.01,0.01,1|0,0,0,1|0,0,0,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 0.15,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Blink:face",
+              "time": 0.15,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0
+          ],
+          "morph": {
+            "Eye_L.blink": 0.5,
+            "Eye_R.blink": 0.5
+          },
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0,0,0,1|0,-0.01,-0.01,1|0,0,0,1|0,0,0,1|0,0.01,0.01,1|0,0,0,1|0,0,0,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        }
+      ]
+    },
+    {
+      "name": "EarWiggle",
+      "duration": 1.2,
+      "tracks": 69,
+      "distinctPoses": 3,
+      "groundedThroughout": true,
+      "noBindErrors": true,
+      "samples": [
+        {
+          "t": 0,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "EarWiggle:body",
+              "time": 0,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0.0323
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0,0,0,1|0,-0.01,-0.01,1|0,0,0,1|0,0,0,1|0.01,0.01,0,1|0.02,0,-0.01,1|0.02,0,-0.02,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 0.42,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "EarWiggle:body",
+              "time": 0.42,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            -0.0628,
+            0.0566
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.91,-0.28,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.91,0.28,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0.01,0.01,0,1|0.01,-0.01,-0.05,1|-0.03,0,-0.07,1|-0.1,0.01,-0.09,0.99|0.01,0.01,-0.01,1|0.03,0,-0.03,1|0.05,0,-0.04,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 0.9,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "EarWiggle:body",
+              "time": 0.9,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            -0.0374,
+            -0.0559
+          ],
+          "morph": {},
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.31,-0.3,0.09|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.31,0.3,0.09|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|-0.01,-0.01,0,1|-0.01,-0.01,-0.02,1|-0.02,0,-0.02,1|-0.03,0,-0.02,1|-0.04,0.01,-0.02,1|-0.03,0,-0.04,1|0.01,0,-0.05,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        }
+      ]
+    },
+    {
+      "name": "Happy",
+      "duration": 1.4,
+      "tracks": 72,
+      "distinctPoses": 3,
+      "groundedThroughout": true,
+      "noBindErrors": true,
+      "samples": [
+        {
+          "t": 0,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Happy:body",
+              "time": 0,
+              "running": false
+            },
+            {
+              "name": "Happy:face",
+              "time": 0,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0
+          ],
+          "morph": {
+            "Eye_L.happy": 0.9,
+            "Eye_R.happy": 0.9,
+            "Mouth.happy": 0.9
+          },
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0,0,0,1|0,-0.01,-0.01,1|0,0,0,1|0,0,0,1|0,0.01,0,1|0,0,-0.01,1|0,0,-0.02,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 0.49,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Happy:body",
+              "time": 0.49,
+              "running": false
+            },
+            {
+              "name": "Happy:face",
+              "time": 0.49,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0.0055,
+            0.0055
+          ],
+          "morph": {
+            "Eye_L.happy": 0.9,
+            "Eye_R.happy": 0.9,
+            "Mouth.happy": 0.9
+          },
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.85,-0.42,-0.3,0.05|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.85,0.42,0.3,0.05|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|0.01,0.01,0,1|0.03,-0.01,0,1|0,0,0.01,1|-0.06,0,0.02,1|0.03,0.01,0.01,1|0,0,0,1|-0.06,0,0,1|1,0.02,0.03,0.04|-0.14,0.06,-0.07,0.99|-0.45,-0.12,0.02,0.88|1,-0.02,-0.03,0.04|-0.14,-0.06,0.07,0.99|-0.45,0.12,-0.02,0.88"
+        },
+        {
+          "t": 1.05,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Happy:body",
+              "time": 1.05,
+              "running": false
+            },
+            {
+              "name": "Happy:face",
+              "time": 1.05,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            0,
+            0
+          ],
+          "morph": {
+            "Eye_L.happy": 0.9,
+            "Eye_R.happy": 0.9,
+            "Mouth.happy": 0.9
+          },
+          "poseHash": "0,0,0,1|0,0,0,1|0,0,0,1|-0.9,-0.29,-0.29,0.1|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.9,0.29,0.29,0.1|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|-0.01,-0.01,0,1|0,-0.01,-0.02,1|0,0,-0.01,1|0,0,-0.02,1|0,0.01,0.01,1|0,0,0.01,1|0,0,0.01,1|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        }
+      ]
+    },
+    {
+      "name": "Sleep",
+      "duration": 4,
+      "tracks": 72,
+      "distinctPoses": 3,
+      "groundedThroughout": true,
+      "noBindErrors": true,
+      "samples": [
+        {
+          "t": 0,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Sleep:body",
+              "time": 0,
+              "running": false
+            },
+            {
+              "name": "Sleep:face",
+              "time": 0,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            -0.2235,
+            -0.2235
+          ],
+          "morph": {
+            "Eye_L.sleepy": 1,
+            "Eye_R.sleepy": 1,
+            "Mouth.sleepy": 1
+          },
+          "poseHash": "0.52,0,0,0.86|0,0,0,1|0,0,0,1|-0.93,-0.2,-0.28,0.12|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.93,0.2,0.28,0.12|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|-0.07,0,0,1|-0.06,-0.01,0.09,0.99|-0.12,-0.02,0.19,0.97|-0.17,-0.05,0.27,0.95|-0.06,0.01,-0.09,0.99|-0.12,0.02,-0.19,0.97|-0.17,0.05,-0.27,0.95|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 1.4,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Sleep:body",
+              "time": 1.4,
+              "running": false
+            },
+            {
+              "name": "Sleep:face",
+              "time": 1.4,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            -0.2144,
+            -0.2144
+          ],
+          "morph": {
+            "Eye_L.sleepy": 1,
+            "Eye_R.sleepy": 1,
+            "Mouth.sleepy": 1
+          },
+          "poseHash": "0.52,0,0,0.86|0,0,0,1|0,0,0,1|-0.93,-0.2,-0.28,0.12|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.93,0.2,0.28,0.12|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|-0.07,0.01,0,1|-0.06,-0.01,0.09,0.99|-0.11,-0.02,0.19,0.98|-0.17,-0.05,0.27,0.95|-0.06,0.01,-0.09,0.99|-0.11,0.02,-0.19,0.98|-0.17,0.05,-0.27,0.95|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        },
+        {
+          "t": 3,
+          "bindingErrors": [],
+          "actions": [
+            {
+              "name": "Sleep:body",
+              "time": 3,
+              "running": false
+            },
+            {
+              "name": "Sleep:face",
+              "time": 3,
+              "running": false
+            }
+          ],
+          "grounded": true,
+          "height": 1.95,
+          "earRotations": [
+            -0.2347,
+            -0.2347
+          ],
+          "morph": {
+            "Eye_L.sleepy": 1,
+            "Eye_R.sleepy": 1,
+            "Mouth.sleepy": 1
+          },
+          "poseHash": "0.52,0,0,0.86|0,0,0,1|0,0,0,1|-0.93,-0.2,-0.28,0.12|-0.03,0.05,-0.09,0.99|-0.01,-0.14,0.15,0.98|-0.93,0.2,0.28,0.12|-0.03,-0.05,0.09,0.99|-0.01,0.14,-0.15,0.98|0,0,0,1|-0.07,-0.01,0,1|-0.07,-0.01,0.09,0.99|-0.12,-0.02,0.19,0.97|-0.18,-0.05,0.27,0.94|-0.07,0.01,-0.09,0.99|-0.12,0.02,-0.19,0.97|-0.18,0.05,-0.27,0.94|-1,-0.02,-0.02,0|-0.14,0.06,-0.07,0.99|-0.52,-0.12,0.01,0.85|-1,0.02,0.02,0|-0.14,-0.06,0.07,0.99|-0.52,0.12,-0.01,0.85"
+        }
+      ]
+    }
+  ],
+  "interactions": {
+    "tap": {
+      "status": "摸头成功 · 好开心",
+      "currentClip": "Happy",
+      "actions": [
+        "Happy:body",
+        "Happy:face"
+      ],
+      "happy": 0.9,
+      "grounded": true
+    },
+    "doubleClick": {
+      "status": "乌萨奇被吓到了 · 耳朵竖起",
+      "earRotations": [
+        -0.1084,
+        -0.1084
+      ],
+      "method": "cdp"
+    }
+  },
+  "morph": {
+    "blink": {
+      "Eye_L.blink": 1,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 1,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 1,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 1,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 1,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "happy": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 1,
+      "Eye_L.surprised": 1,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 1,
+      "Eye_R.surprised": 1,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 1,
+      "Mouth.surprised": 1,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "surprised": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 1,
+      "Eye_L.sleepy": 0,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 1,
+      "Eye_R.sleepy": 0,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 1,
+      "Mouth.sleepy": 0,
+      "Mouth.aa": 0
+    },
+    "sleepy": {
+      "Eye_L.blink": 0,
+      "Eye_L.happy": 0,
+      "Eye_L.surprised": 0,
+      "Eye_L.sleepy": 1,
+      "Eye_R.blink": 0,
+      "Eye_R.happy": 0,
+      "Eye_R.surprised": 0,
+      "Eye_R.sleepy": 1,
+      "Mouth.happy": 0,
+      "Mouth.surprised": 0,
+      "Mouth.sleepy": 1,
+      "Mouth.aa": 0
+    }
+  },
+  "stats": {
+    "memory": {
+      "geometries": 35,
+      "textures": 6
+    },
+    "render": {
+      "calls": 22,
+      "triangles": 69540,
+      "points": 0,
+      "lines": 0
+    },
+    "programs": 6,
+    "canvas": {
+      "width": 460,
+      "height": 760
+    }
+  },
+  "checks": [
+    {
+      "name": "glb loaded via default path",
+      "ok": true,
+      "detail": {
+        "format": "glb"
+      }
+    },
+    {
+      "name": "23 bones",
+      "ok": true,
+      "detail": 23
+    },
+    {
+      "name": "morph meshes",
+      "ok": true,
+      "detail": [
+        "Eye_L",
+        "Eye_R",
+        "Mouth"
+      ]
+    },
+    {
+      "name": "5 clips present",
+      "ok": true,
+      "detail": [
+        "Blink",
+        "EarWiggle",
+        "Happy",
+        "Idle",
+        "Sleep"
+      ]
+    },
+    {
+      "name": "no binding errors at rest",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "grounded at rest",
+      "ok": true,
+      "detail": {
+        "grounded": true,
+        "height": 1.95
+      }
+    },
+    {
+      "name": "Idle bones animate",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "Idle grounded",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Idle no binding errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "Blink morph animate",
+      "ok": true,
+      "detail": {
+        "morphMoved": true,
+        "distinctPoses": 1
+      }
+    },
+    {
+      "name": "Blink grounded",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Blink no binding errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EarWiggle bones animate",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "EarWiggle grounded",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "EarWiggle no binding errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "Happy bones animate",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "Happy grounded",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Happy no binding errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "Sleep bones animate",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "Sleep grounded",
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Sleep no binding errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "tap triggers Happy reaction",
+      "ok": true,
+      "detail": {
+        "status": "摸头成功 · 好开心",
+        "currentClip": "Happy",
+        "actions": [
+          "Happy:body",
+          "Happy:face"
+        ],
+        "happy": 0.9,
+        "grounded": true
+      }
+    },
+    {
+      "name": "tap keeps grounding",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "double-click triggers ear reaction",
+      "ok": true,
+      "detail": {
+        "status": "乌萨奇被吓到了 · 耳朵竖起",
+        "earRotations": [
+          -0.1084,
+          -0.1084
+        ],
+        "method": "cdp"
+      }
+    },
+    {
+      "name": "morph targets bind at full weight",
+      "ok": true,
+      "detail": {
+        "blink": 1,
+        "happy": 1,
+        "surprised": 1,
+        "sleepy": 1
+      }
+    },
+    {
+      "name": "draw calls stable",
+      "ok": true,
+      "detail": {
+        "before": 22,
+        "after": 22
+      }
+    },
+    {
+      "name": "no runtime exceptions",
+      "ok": true,
+      "detail": 0
+    }
+  ],
+  "baseline": {
+    "format": "glb",
+    "bones": 23,
+    "morphMeshes": [
+      "Eye_L",
+      "Eye_R",
+      "Mouth"
+    ],
+    "driver": "mixer",
+    "grounded": true,
+    "height": 1.95,
+    "clips": [
+      {
+        "name": "Idle",
+        "duration": 4,
+        "tracks": 69
+      },
+      {
+        "name": "Blink",
+        "duration": 0.2,
+        "tracks": 2
+      },
+      {
+        "name": "EarWiggle",
+        "duration": 1.2,
+        "tracks": 69
+      },
+      {
+        "name": "Happy",
+        "duration": 1.4,
+        "tracks": 72
+      },
+      {
+        "name": "Sleep",
+        "duration": 4,
+        "tracks": 72
+      }
+    ],
+    "bindingErrors": [],
+    "stats": {
+      "memory": {
+        "geometries": 35,
+        "textures": 6
+      },
+      "render": {
+        "calls": 22,
+        "triangles": 69540,
+        "points": 0,
+        "lines": 0
+      },
+      "programs": 6,
+      "canvas": {
+        "width": 460,
+        "height": 760
+      }
+    }
+  },
+  "statsFinal": {
+    "memory": {
+      "geometries": 35,
+      "textures": 6
+    },
+    "render": {
+      "calls": 22,
+      "triangles": 69540,
+      "points": 0,
+      "lines": 0
+    },
+    "programs": 6,
+    "canvas": {
+      "width": 460,
+      "height": 760
+    }
+  },
+  "allPass": true
+}
