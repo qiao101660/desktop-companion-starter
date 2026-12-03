@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T11:58:06.473Z",
+  "generatedAt": "2026-12-03T14:05:36.250Z",
   "total": 18,
   "passed": 18,
   "failed": 0,
@@ -20,13 +20,13 @@
         "label": "左耳",
         "active": true,
         "center": [
-          0.083,
-          1.6347,
-          0.0007
+          0.077,
+          1.6351,
+          0.0074
         ],
         "screen": [
-          227,
-          188
+          226,
+          187
         ],
         "shape": "chain",
         "proxies": 4
@@ -70,7 +70,7 @@
         {
           "type": "doubleTap",
           "region": "Head",
-          "durationMs": 1,
+          "durationMs": 2,
           "strokes": 0,
           "source": "pointer"
         },
@@ -99,14 +99,14 @@
           {
             "type": "holdEnd",
             "region": "Head",
-            "durationMs": 738,
+            "durationMs": 736,
             "strokes": 0,
             "source": "pointer"
           },
           {
             "type": "holdStart",
             "region": "Head",
-            "durationMs": 567,
+            "durationMs": 562,
             "strokes": 0,
             "source": "pointer"
           }
@@ -120,14 +120,14 @@
         {
           "type": "holdEnd",
           "region": "Head",
-          "durationMs": 738,
+          "durationMs": 736,
           "strokes": 0,
           "source": "pointer"
         },
         {
           "type": "holdStart",
           "region": "Head",
-          "durationMs": 567,
+          "durationMs": 562,
           "strokes": 0,
           "source": "pointer"
         }
@@ -141,7 +141,7 @@
           {
             "type": "pet",
             "region": "Head",
-            "durationMs": 193,
+            "durationMs": 225,
             "strokes": 0,
             "source": "pointer"
           }
@@ -166,14 +166,14 @@
           {
             "type": "dragEnd",
             "region": "Head",
-            "durationMs": 498,
+            "durationMs": 330,
             "strokes": 0,
             "source": "pointer"
           },
           {
             "type": "dragStart",
             "region": "Head",
-            "durationMs": 223,
+            "durationMs": 160,
             "strokes": 0,
             "source": "pointer"
           }
@@ -188,14 +188,14 @@
           {
             "type": "dragEnd",
             "region": "Head",
-            "durationMs": 498,
+            "durationMs": 330,
             "strokes": 0,
             "source": "pointer"
           },
           {
             "type": "dragStart",
             "region": "Head",
-            "durationMs": 223,
+            "durationMs": 160,
             "strokes": 0,
             "source": "pointer"
           }
@@ -217,12 +217,12 @@
       "ok": true,
       "detail": {
         "left": {
-          "L": 0.4077,
+          "L": 0.409,
           "R": 0
         },
         "right": {
           "L": 0,
-          "R": 0.4141
+          "R": 0.3932
         }
       }
     },
@@ -287,7 +287,7 @@
       "active": true,
       "center": [
         0,
-        1.0073,
+        1.0074,
         0.0126
       ],
       "screen": [
@@ -302,13 +302,13 @@
       "label": "左耳",
       "active": true,
       "center": [
-        0.083,
-        1.6347,
-        0.0007
+        0.077,
+        1.6351,
+        0.0074
       ],
       "screen": [
-        227,
-        188
+        226,
+        187
       ],
       "shape": "chain",
       "proxies": 4
@@ -318,13 +318,13 @@
       "label": "右耳",
       "active": true,
       "center": [
-        -0.0775,
-        1.6349,
-        -0.0027
+        -0.0715,
+        1.6351,
+        0.0072
       ],
       "screen": [
-        194,
-        188
+        196,
+        187
       ],
       "shape": "chain",
       "proxies": 4
@@ -335,7 +335,7 @@
       "active": true,
       "center": [
         0.39,
-        0.8523,
+        0.8524,
         0.2426
       ],
       "screen": [
@@ -351,7 +351,7 @@
       "active": true,
       "center": [
         -0.39,
-        0.8523,
+        0.8524,
         0.2426
       ],
       "screen": [
@@ -367,7 +367,7 @@
       "active": true,
       "center": [
         0,
-        0.3845,
+        0.3846,
         0.0076
       ],
       "screen": [
@@ -383,7 +383,7 @@
       "active": true,
       "center": [
         0.5116,
-        0.4747,
+        0.4748,
         0.0136
       ],
       "screen": [
@@ -399,7 +399,7 @@
       "active": true,
       "center": [
         -0.5116,
-        0.4747,
+        0.4748,
         0.0136
       ],
       "screen": [
@@ -415,7 +415,7 @@
       "active": true,
       "center": [
         0.1827,
-        0.061,
+        0.0611,
         0.0319
       ],
       "screen": [
@@ -431,7 +431,7 @@
       "active": true,
       "center": [
         -0.1827,
-        0.061,
+        0.0611,
         0.0319
       ],
       "screen": [

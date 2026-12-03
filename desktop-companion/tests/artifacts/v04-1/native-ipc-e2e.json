@@ -1,9 +1,37 @@
 {
-  "generatedAt": "2026-12-03T12:09:09.898Z",
+  "generatedAt": "2026-12-03T13:55:34.669Z",
   "transport": "tauri-webview2",
   "debugPort": 9333,
   "dataDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day41",
   "historyFile": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day41\\study-history.sqlite3",
+  "environments": {
+    "diagnostic": {
+      "flags": "--debug-port=<port> + --no-sandbox (auto)",
+      "description": "Every check in this file runs here.",
+      "results": {
+        "pass": 35,
+        "fail": 0,
+        "notTested": 0
+      }
+    },
+    "stockSandbox": {
+      "loaded": false,
+      "navigated": false,
+      "rendererPresent": false,
+      "title": "",
+      "url": "about:blank",
+      "elapsedMs": 31416,
+      "childProcesses": {
+        "total": 0,
+        "renderer": 0,
+        "gpu": 0,
+        "stillAliveAtExit": 0
+      },
+      "devtoolsEndpoint": true,
+      "verdict": "no-page",
+      "note": "The stock sandbox did not display the app: no navigation and no renderer child. The DevTools endpoint may or may not bind — both have been observed — but neither case yields a page. See docs/webview2-diagnostics.md."
+    }
+  },
   "totals": {
     "pass": 35,
     "fail": 0,
@@ -21,9 +49,10 @@
     "cueListenersUnsubscribed": 0,
     "stateEvents": 7,
     "cueEvents": 0,
-    "snapshotRequests": 46,
+    "snapshotRequests": 47,
     "snapshotRevisions": [
       1,
+      2,
       2,
       2,
       2,
@@ -72,10 +101,10 @@
     ],
     "lastStateRevision": 7,
     "streamIds": [
-      "5fdc-d75f1b4",
+      "120c-9d7bb414",
       ""
     ],
-    "firstStateEventAtMs": 1489.8000000044703
+    "firstStateEventAtMs": 1549
   },
   "results": [
     {
@@ -100,7 +129,7 @@
       "id": "1.2",
       "name": "已收到 awareness:state 推送",
       "status": "PASS",
-      "detail": "stateEvents=1 firstAt=1483ms"
+      "detail": "stateEvents=1 firstAt=1557ms"
     },
     {
       "id": "1.3",
@@ -118,7 +147,7 @@
       "id": "1.5",
       "name": "推送带有唯一 streamId",
       "status": "PASS",
-      "detail": "80f8-5412b198"
+      "detail": "2524-d41fe800"
     },
     {
       "id": "2.1",
@@ -166,7 +195,7 @@
       "id": "4.2",
       "name": "awareness_resume 生效且继续累计",
       "status": "PASS",
-      "detail": "6015ms → 8015ms"
+      "detail": "6000ms → 8000ms"
     },
     {
       "id": "4.3",
@@ -202,7 +231,7 @@
       "id": "5.5",
       "name": "休息期间学习时间冻结、休息倒计时递减",
       "status": "PASS",
-      "detail": "学习冻结 2702000ms，倒计时 298s → 296s"
+      "detail": "学习冻结 2702016ms，倒计时 298s → 296s"
     },
     {
       "id": "5.6",
@@ -220,7 +249,7 @@
       "id": "6.2",
       "name": "今日累计已由数据库反映到快照",
       "status": "PASS",
-      "detail": "2710015ms，完成 2 轮"
+      "detail": "2710016ms，完成 2 轮"
     },
     {
       "id": "6.3",
@@ -244,7 +273,7 @@
       "id": "7.3",
       "name": "重载后今日累计与完成轮次保持",
       "status": "PASS",
-      "detail": "today=2710015ms rounds=2"
+      "detail": "today=2710016ms rounds=2"
     },
     {
       "id": "7.4",
@@ -262,7 +291,7 @@
       "id": "8.2",
       "name": "重启后今日学习记录恢复",
       "status": "PASS",
-      "detail": "today=2710015ms"
+      "detail": "today=2710016ms"
     },
     {
       "id": "8.3",
@@ -274,7 +303,7 @@
       "id": "8.4",
       "name": "重启后 streamId 更新且只有一个监听器",
       "status": "PASS",
-      "detail": "streamId=5fdc-d75f1b4 live=1"
+      "detail": "streamId=120c-9d7bb414 live=1"
     },
     {
       "id": "8.5",

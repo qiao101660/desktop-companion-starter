@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-12-03T13:57:21.187Z",
+  "suite": "persistence_regression",
+  "command": "cargo test --test persistence_regression",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "note": "Runs against a real SQLite file in a temporary directory; no mocked store."
+  },
+  "exitCode": 0,
+  "summary": {
+    "result": "ok",
+    "passed": 14,
+    "failed": 0,
+    "ignored": 0
+  },
+  "checklist": {
+    "requiredPassed": 10,
+    "requiredTotal": 10,
+    "supportingPassed": 3,
+    "supportingTotal": 3,
+    "items": [
+      {
+        "requirement": "1. FinishRound 正常落库",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "finish_round_reaches_the_database",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "2. SkipBreak 正常落库",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "skip_break_reaches_the_database",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "3. 休息自然结束正常落库",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_break_that_runs_out_reaches_the_database",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "4. 同一 tick 内结束旧轮并开启新轮，旧记录不丢失",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_round_ended_in_the_same_tick_as_the_next_one_starts_is_not_lost",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "5. 重复完成事件只写入一次",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_duplicate_completion_event_is_written_once",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "6. SQLite 写入失败后能够重试",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_failed_write_keeps_the_round_for_a_retry",
+            "status": "ok"
+          },
+          {
+            "test": "a_store_that_fails_leaves_the_event_queued_and_a_later_success_drains_it",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "7. 关闭并重启后，完成轮次和累计时长正确恢复",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_restart_restores_rounds_and_total_study_time",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "8. 重启后创建新轮次，不与历史 session_id 冲突",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_round_after_a_restart_never_reuses_a_stored_session_id",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "9. 多个待持久化事件不会互相覆盖",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "two_pending_events_do_not_overwrite_each_other",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "10. 已确认成功的完成记录在程序重启后仍存在",
+        "kind": "required",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_confirmed_record_survives_a_restart",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "A. 旧库没有序号计数器时按已存最大序号播种（支撑第 8 项）",
+        "kind": "supporting",
+        "ok": true,
+        "results": [
+          {
+            "test": "a_database_with_rows_but_no_serial_adopts_its_high_water_mark",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "B. 展示摘要与待持久化队列相互独立（支撑 P0-1 解耦）",
+        "kind": "supporting",
+        "ok": true,
+        "results": [
+          {
+            "test": "the_display_summary_and_the_pending_queue_are_independent",
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "requirement": "C. 丢弃待持久化队列不影响展示摘要（支撑 P0-1 解耦）",
+        "kind": "supporting",
+        "ok": true,
+        "results": [
+          {
+            "test": "discarding_pending_rounds_empties_the_queue_but_not_the_display",
+            "status": "ok"
+          }
+        ]
+      }
+    ]
+  },
+  "unaccountedTests": [],
+  "rawOutput": "{ \"type\": \"suite\", \"event\": \"started\", \"test_count\": 14 }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_break_that_runs_out_reaches_the_database\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_confirmed_record_survives_a_restart\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_database_with_rows_but_no_serial_adopts_its_high_water_mark\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_duplicate_completion_event_is_written_once\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_failed_write_keeps_the_round_for_a_retry\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_restart_restores_rounds_and_total_study_time\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_round_after_a_restart_never_reuses_a_stored_session_id\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_round_ended_in_the_same_tick_as_the_next_one_starts_is_not_lost\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"a_store_that_fails_leaves_the_event_queued_and_a_later_success_drains_it\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"discarding_pending_rounds_empties_the_queue_but_not_the_display\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"finish_round_reaches_the_database\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"skip_break_reaches_the_database\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"the_display_summary_and_the_pending_queue_are_independent\" }\n{ \"type\": \"test\", \"event\": \"started\", \"name\": \"two_pending_events_do_not_overwrite_each_other\" }\n{ \"type\": \"test\", \"name\": \"a_break_that_runs_out_reaches_the_database\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_store_that_fails_leaves_the_event_queued_and_a_later_success_drains_it\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_round_ended_in_the_same_tick_as_the_next_one_starts_is_not_lost\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"finish_round_reaches_the_database\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_duplicate_completion_event_is_written_once\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"two_pending_events_do_not_overwrite_each_other\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"the_display_summary_and_the_pending_queue_are_independent\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"discarding_pending_rounds_empties_the_queue_but_not_the_display\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_failed_write_keeps_the_round_for_a_retry\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"skip_break_reaches_the_database\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_confirmed_record_survives_a_restart\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_restart_restores_rounds_and_total_study_time\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_round_after_a_restart_never_reuses_a_stored_session_id\", \"event\": \"ok\" }\n{ \"type\": \"test\", \"name\": \"a_database_with_rows_but_no_serial_adopts_its_high_water_mark\", \"event\": \"ok\" }\n{ \"type\": \"suite\", \"event\": \"ok\", \"passed\": 14, \"failed\": 0, \"ignored\": 0, \"measured\": 0, \"filtered_out\": 0, \"exec_time\": 0.0875037 }"
+}

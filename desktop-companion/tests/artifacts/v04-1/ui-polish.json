@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:09:37.350Z",
+  "generatedAt": "2026-12-03T14:03:51.687Z",
   "window": {
     "w": 200,
     "h": 324
@@ -122,7 +122,7 @@
       "expect": "idle",
       "actual": "idle",
       "mode": "idle",
-      "clip": "EarWiggle",
+      "clip": "Happy",
       "note": "唤醒反馈后回待机",
       "ok": true
     },

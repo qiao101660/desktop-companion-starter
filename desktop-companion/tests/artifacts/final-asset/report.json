@@ -187,8 +187,8 @@
       "bindingErrors": 0,
       "runningActions": 1,
       "earMotion": [
-        0.039,
-        0.0393
+        -0.0416,
+        -0.0355
       ]
     },
     {
@@ -197,8 +197,8 @@
       "bindingErrors": 0,
       "runningActions": 1,
       "earMotion": [
-        0.0363,
-        0.0413
+        0.0264,
+        0.0429
       ]
     },
     {
@@ -207,8 +207,8 @@
       "bindingErrors": 0,
       "runningActions": 1,
       "earMotion": [
-        0.0382,
-        0.04
+        0.0279,
+        0.043
       ]
     },
     {
@@ -217,18 +217,18 @@
       "bindingErrors": 0,
       "runningActions": 1,
       "earMotion": [
-        0.0365,
-        0.0411
+        0.0262,
+        0.0429
       ]
     },
     {
       "mode": "angry",
       "clips": 5,
       "bindingErrors": 0,
-      "runningActions": 2,
+      "runningActions": 1,
       "earMotion": [
-        0.0375,
-        0.0405
+        0.0279,
+        0.043
       ]
     }
   ],

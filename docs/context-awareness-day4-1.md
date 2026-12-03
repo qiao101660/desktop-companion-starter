@@ -1,366 +1,504 @@
-# Context Awareness — Day 4.1 报告：UI 精修与原生 IPC 验收
+# Context Awareness — Day 4.1 报告（第二轮）：持久化架构解耦与 WebView2 安全启动
 
 - 日期：2026-12-05
 - 分支：`feature/context-awareness-v04`
-- 基线：`ab505cb` docs: record day 4 report commit id
-- 前置：`docs/context-awareness-day4.md`（Day 4 界面落地）、`docs/context-awareness-day3.md`（计时引擎）
-- 结论：**四项要求全部完成。原生 IPC 验收 35/35、UI 精修与角色联动 7/7、学习面板回归 49/49、UI 冒烟 13/13、Rust 单测 166/166、V0.3 交互 18/18、动画 24/24、角色 31/31 全部通过。本轮修掉三个真实缺陷（WebView2 GPU 崩溃、`skipBreak` 丢轮次、Happy 被 1 秒一次的 `setMode` 打断），并将一个既有动画缺陷（`EarWiggle` 吞掉恢复用的脸轨）一并修复。**
-- 本轮**未**开发：ASR、LLM、TTS，陪伴模式对话，Day 5 的任何内容。
+- 上一轮提交：`a0a74ef` fix(chat): native window, study linkage and round persistence
+- 前置：`docs/context-awareness-day4.md`、`docs/context-awareness-day3.md`
+- 配套：`docs/webview2-diagnostics.md`（WebView2 专项诊断）
 
 ---
 
-## 1. 一句话概括本轮做了什么
+## 0. 结论
 
-Day 4 把引擎接到了窗口上，但窗口本身是坏的：WebView2 启动约 0.5 秒后**整个浏览器进程自杀**，于是「界面能跑」只是浏览器里的假象，原生窗口一直是白屏。Day 4.1 先查清这件事（§3），再在真正的 Tauri 窗口里做 UI 精修与角色联动（§4、§5），最后在原生 WebView2 里做八项 IPC 验收（§6）。
+审阅意见指出上一轮的修复只改了 `summary_pending` 的清除时机，这个判断是对的：那是一处**时序调整**，不是**结构修复**。本轮把学习记录的持久化重新做了一遍，让「展示」与「待落库」成为两条独立的通道，并用 14 项专项测试逐条钉住要求。
 
-三个缺陷的层次完全不同，值得分开记：
+| 项目 | 上一轮 | 本轮 |
+|---|---|---|
+| 展示摘要与待持久化记录 | 共用一个 `summary_pending` 布尔 | 两个独立字段，互不读写 |
+| 完成轮次的事件载体 | 无（复用 `last_round`） | 独立的 `FinishedRound` + 单调序号 |
+| 新轮开始对旧记录的影响 | 清除标志 | 不触碰队列 |
+| 确认时机 | 写完即认为完成 | **事务 COMMIT 成功后**才确认 |
+| 写失败 | 记录丢失 | 留在队列，下个 tick 重试 |
+| `session_id` 跨重启 | 进程内计数，重启后从 `round-1` 重来 | `round-1-e7`，序号来自 `meta.round_serial` |
+| 重复事件 | 依赖上游去重 | `event_seq` 幂等 + `INSERT OR IGNORE` 双保险 |
+| 专项测试 | 0 | 14（10 项要求 + 4 项支撑） |
 
-| 缺陷 | 层次 | 症状 | 影响 |
-|---|---|---|---|
-| GPU 进程无法启动 | 宿主/运行时 | 窗口白屏，端口只活 1 秒 | 整个 Day 4 的界面从未在原生窗口里出现过 |
-| `skipBreak` 结束的轮次不进库 | Rust 业务逻辑 | `完成轮数 +1`，`today.rounds` 不变 | 学习历史少记一轮 |
-| Happy 只持续 380 ms | 前端动画调度 | 「开心摇耳」几乎看不见 | 角色联动的四项里有两项形同虚设 |
+同时修掉三个真实缺陷，前两个在上一轮都被误判为「环境问题」或「偶发」：
+
+1. **`SessionFlags` 恒报锁定的机器上计时器永久停摆。** 上一轮 UI 联动 7/7 掉到 5/7，当时归因为「工作站锁屏」。本轮读到原始字段后确认是产品缺陷：`connectState=WTSActive` 而 `sessionFlags=WTS_SESSIONSTATE_LOCK`，且用真实输入把空闲时间从 58 s 打到 0.5 s 之后仍是 `locked`。已修，判定改为「锁定 + 空闲时间交叉校验」（§3）。
+2. **`ForcedSceneSource` 的强制语义不完整。** 它覆盖了 `idle_ms` 却不覆盖 `session`，两路信号在无人值守的机器上互相矛盾。正是这一点让原生 IPC 一度从 35/35 掉到 23/35（§4）。
+3. **休息之后开始的新轮继承了 `sleepy` 站姿。** `roundStarted` 分支排在 `else if` 链最前，跳过了 `running` 分支里的模式复位，所以「跳过休息立即开新轮」这条路径会把上一轮的困倦姿态带进新轮，整个下一轮都是塌着的（§5.5）。
+
+**最终成绩（诊断环境）：原生 IPC 35/35、持久化专项 10/10 + 3/3、UI 精修 7/7（8 张截图）、面板 49/49、交互 18/18、动画 24/24、角色 31/31、UI 冒烟 ✅、资产检查 ✅、Rust 185/185。正常沙箱环境仍是白屏，保留为阻塞项（§7）。**
+
+本轮未修改角色造型，未接入 ASR / LLM / TTS，未执行 Day 5。
 
 ---
 
-## 2. 对 Day 4 遗留的回应
+## 1. 持久化架构：两条通道
 
-Day 4 报告里有一句「240×380 与 200×324 两种窗口尺寸下都不溢出」。本轮把这句话变成可测的数字，结论是：**在 200×324 下，右侧三列统计的标签三个全部被省略号截断**（`今天累…`、`完成轮…`、`本次整…`），因为侧栏只有约 100 px，三等分后每列 33 px，装不下四字标签加 7 px 字号。这不算溢出，但属于「信息密度没调好」，本轮修掉（§4.4）。
+### 1.1 上一轮为什么不够
 
----
+上一轮的结构是一根线：
 
-## 3. WebView2 启动即崩：从「白屏」到一行 FATAL
-
-### 3.1 现象
-
-原生窗口打开后一直是白色，DevTools 端口在启动后约 1 秒内变得不可达；`setup` 闭包里建的窗口看起来像根本没执行。同一次构建在浏览器（`npm run dev` + Chrome）里完全正常，所以最初怀疑是 Tauri 配置、CSP 或前端挂载失败。
-
-### 3.2 定位过程
-
-关键一步是找到 crashpad 的转储。WebView2 把崩溃报告写在它自己的用户数据目录下：
-
-```
-%TEMP%\usagi-loader-<pid>\EBWebView\Crashpad\reports\*.dmp
+```text
+finish_round()
+   └─► last_round = Some(...)      ← 展信用
+       summary_pending = true      ← 落库用
+observe() 第一个被计入的样本
+   └─► last_round = None
+       summary_pending = false     ← 发现得太晚，记录已经没了
 ```
 
-解析 `MDMP` 头（`dirRva=32`、`nStreams=16`），**stream 7** 是 Exception stream（注意不是常见的 stream 6），x64 的 `CONTEXT` 位于该 stream 偏移 160，`Rip` 在 context 偏移 `0xF8`、`Rsp` 在 `0x98`。读出地址后对照模块区间，`Rip` 落在 `msedge.dll+0x8f8bc2b`，`ExceptionCode` 为 `0x80000003`（BREAKPOINT）——这是 Chromium 执行 `CHECK()` 失败后主动断下的特征。再取该地址附近的栈字符串，得到真正的原因：
+`last_round` 同时承担两个职责，所以任何一处想清空展示，都会顺手把待落库的意图一起清掉。改清除时机只是把窗口挪窄了一点：如果「新轮开始」与「上一轮结束」落在同一个 tick 里，窗口依然存在。
 
+### 1.2 现在：展示通道与持久化通道
+
+```text
+finish_round()
+   ├─► last_round = Some(finished)          ← 展示通道，只读给 UI
+   └─► pending_rounds.push(finished)        ← 持久化通道，只由 acknowledge 移除
+
+observe() 第一个被计入的样本
+   └─► last_round = None                    ← 只清展示，不碰队列
+
+awareness 采样线程
+   ├─ record(round) → Ok  →  ack_queue.push(event_seq)
+   └─ record(round) → Err →  不 ack，下个 tick 重试
+
+下个 tick 顶部
+   └─► for id in take(ack_queue) { tracker.acknowledge(id) }
 ```
-FATAL:content\browser\gpu\gpu_data_manager_impl_private.cc:404]
-GPU process isn't usable. Goodbye.
-```
 
-**GPU 进程起不来，浏览器进程于是自己结束了。** 前端、CSP、挂载顺序都是无辜的。
+队列的移除条件只有一个：**SQLite 事务提交成功**。`begin_round` / `finish_round` / `observe` / `snapshot` 都不碰它。
 
-### 3.3 开关矩阵
-
-用 `wv2_loader`（`src-tauri/src/bin/wv2_loader.rs`，只做「开一个 WebView2 加载本地 HTML」这一件事）逐个试开关，每档采样 14 次、间隔 500 ms，统计进程存活次数：
-
-| 开关 | 存活 |
-|---|---|
-| 对照组（不加） | 0 / 14 |
-| `--disable-gpu` | 0 / 14 |
-| `--in-process-gpu` | 14 / 14 |
-| `--disable-gpu-sandbox` | 14 / 14 |
-| `--no-sandbox` | 14 / 14 |
-| `--single-process` | 14 / 14 |
-| `--disable-gpu-compositing` | 1 / 14 |
-| `--swiftshader` | 1 / 14 |
-| `--disable-zero-copy` | 1 / 14 |
-| `--disable-gpu-watchdog` | 0 / 14 |
-
-**结论：坏的是「GPU 子进程的沙箱启动」，不是 GPU 本身。** `--disable-gpu` 关掉 GPU 仍然 0/14，说明路径走的是软件合成、但沙箱子进程一样起不来；`--disable-gpu-sandbox` 保留 GPU 进程只去掉它的沙箱就 14/14，正好指向这一点。
-
-### 3.4 选了 `--no-sandbox`
-
-三档都能 14/14，选了代价最小的 `--no-sandbox`：
+### 1.3 事件载体
 
 ```rust
-const GPU_FLAGS: &str =
-    "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --no-sandbox";
-```
+pub struct FinishedRound {
+    pub round_id: String,
+    pub focus_elapsed_ms: u64,
+    pub ended_by: RoundEnd,
+    pub event_seq: u64,
+}
 
-理由是本应用**只加载随包发布的本地资源，从不加载远程内容**，沙箱在这里提供的隔离收益小于「窗口能显示」这个下限。`--in-process-gpu` 也可以，但把 GPU 线程塞进浏览器进程会让它和 UI 线程抢同一个消息循环；`--disable-gpu-sandbox` 保留了子进程模型，却仍然依赖这个环境能起子进程，`--no-sandbox` 最稳。三个选项都写进了代码注释，将来换机器复发时可以从这里挑。
-
-加上开关后，CDP 侧才第一次看到完整页面：`title: Desktop Companion`、`url: http://127.0.0.1:1420/`、`tauri: object`、`canvas: true`，截图 67 KB 非空白。
-
----
-
-## 4. UI 精修（八项）
-
-### 4.1 默认宠物模式完整展示角色
-
-200×324 的基础窗口、默认状态下不遮挡耳朵／头顶／五官。测法是用 canvas 的包围盒在真实窗口里量：
-
-```json
-{ "top": false, "bottom": false, "left": false, "right": false }
-```
-
-四项全 `false`，即画面元素没有越出窗口边界。目视确认（`ui-01-default-pet.png`）：耳尖到脚掌完整，气泡与底部状态栏各占其位。
-
-### 4.2 点学习图标展开面板
-
-`[data-role="study-toggle"]`，`<StudyPanel>` 在 `studyOpen` 为真时才挂载（默认 `ref(false)`，面板默认收起）。展开后角色仍在原机位，面板压在下半身——这是有意为之：**面板不重排舞台，只覆盖它**，所以「角色比例与动画机位不变」这条约束在展开态也成立。
-
-### 4.3 面板关闭恢复完整角色
-
-再点一次同一个按钮。`ui-03-panel-closed.png` 与 `ui-01` 的包围盒完全一致，确认关闭是真正的还原而不只是隐藏。
-
-### 4.4 文字大小与信息密度
-
-修的是 §2 里那三个省略号。侧栏约 100 px，原来三等分成 33 px 一列，四字标签在 7 px 字号下放不下。改为**纵向堆叠、标签左数值右**：
-
-```css
-.study-stats { display: flex; flex-direction: column; gap: 3px; }
-.stat { display: flex; justify-content: space-between; gap: 6px; }
-.stat dd { flex: 0 0 auto; white-space: nowrap; }
-```
-
-标签因此拿到整行宽度，数值按自己需要占位。修完三行完整可读：
-
-| 标签 | 数值 |
-|---|---|
-| 今天累计 | 45 分钟 |
-| 完成轮次 | 1 轮 |
-| 本次目标 | 45 分钟 |
-
-`rounds` 元素内仍是裸数字（`1`），单位「轮」在 `dd` 里，测试选择器不受影响。
-
-### 4.5 首页重点展示今日累计 / 当前轮次 / 主要操作
-
-首屏三块：左侧大号 `00:04` 当前轮次计时、右侧三行统计、底部 `暂停一下` / `结束本轮` 双主操作。`visibleWithoutScroll: true`，即今日累计在无需滚动的位置。
-
-空态与有数据态都记录了（`ui-polish.json` 的 `dashboard.empty` / `dashboard.afterRounds`）：
-
-| | state | today | rounds | 主操作 |
-|---|---|---|---|---|
-| 空态 | 未开始 | 0 秒 | 0 | ▶ 开始专注 |
-| 有数据 | 计时中 | 45 分钟 | 1 | 暂停一下 / 结束本轮 |
-
-### 4.6 设置项进独立设置页
-
-`[data-action="open-settings"]` 进入 `StudySettings.vue`，9 个开关（`toggles: 9`），抽屉 `top: 62 / bottom: 282` 落在 324 高的窗口内，保存按钮 `saveVisible: true`。设置页打开时仪表盘让位（冒烟测试 `dashboardHidden: true`），两者不叠加。
-
-### 4.7 不改变 200×324 基础窗口与角色比例、机位
-
-窗口 `{ w: 200, h: 324 }` 未变；`AvatarStage` 的相机与机位没有改动一行，本轮所有改动都在面板与动画调度上。
-
-### 4.8 复用现有动画接口，禁止直接修改骨骼
-
-`App.vue` 的联动只调四个公开方法：`playHappy()`、`touchEar()`、`setMode()`，加一个 `showBubble()`。没有任何地方写骨骼旋转，V0.3 定下的「单一写者」规则仍然成立。
-
----
-
-## 5. 角色联动（六步）与它揭露的那个缺陷
-
-六步映射全部复用现有接口：
-
-| 事件 | 动作 | 断言通道 | 实测 |
-|---|---|---|---|
-| StartRound | `playHappy()` + `touchEar()` | `currentClip` | `Happy` |
-| Running | `setMode("idle")` | `currentClip` | `Idle` |
-| BreakDue | `playHappy()` | `currentClip` | `Happy` |
-| OnBreak | `setMode("sleepy")` | `mode` | `sleepy` |
-| BreakFinished | `setMode("idle")` + 抖耳 | `mode` | `idle` |
-| FinishRound | `setMode("idle")` | `currentClip` | `Idle` |
-
-### 5.1 两个断言通道不能混用
-
-第一次跑只有 4/7，`happy` 与 `sleepy` 都读成 `idle`。原因是读错了指标：
-
-- `mode` 是 `setMode` 存下的值；
-- `currentClip` 是真正在播的片段。
-
-`playHappy()` **不改 `mode`**——它和摸头是同一个入口，摸头本来就不该改变站姿。所以「开心摇耳」必须看 `currentClip`，而「休息」必须看 `mode`。混用会得到一堆假失败。
-
-### 5.2 命令的返回值是「入队前」的状态
-
-改为等条件后仍有 3 项不稳，`OnBreak` 读 `idle` 而下一次读却读到 `sleepy`，正好晚一格。查 `AwarenessState::send` 的注释即可确认这是设计：
-
-> The returned snapshot is therefore always *current state*, not the result of the command — for a queued command it may be one tick behind.
-
-命令只是压进队列，采样线程在**下一个 tick** 才执行，间隔 `DEFAULT_POLL_INTERVAL = 2s`。固定 `wait(1400)` 有一半概率落在 tick 之外。改成轮询到条件成立（上限 6–8 s）后，全部稳定。
-
-### 5.3 Happy 只持续 380 ms —— 真缺陷
-
-探针以 60 ms 间隔采样动画片段，画出时间线：
-
-```
- 76- 386 ms  clip=Happy mode=idle      ← 只 310 ms
-445-4607 ms  clip=Idle  mode=idle
-```
-
-期望是 1.4 秒（`playHappy()` 里 `happyUntil = elapsed + 1.4`）。根因在 `UsagiScene::setMode`：
-
-```rust
-// 修改前
-setMode(mode: UsagiMode) {
-    this.mode = mode;
-    if (this.mixer) this.playClip(mode === "sleepy" ? "Sleep" : "Idle");
-    ...
+impl FinishedRound {
+    pub fn session_id(&self) -> String {
+        format!("{}-e{}", self.round_id, self.event_seq)
+    }
 }
 ```
 
-只要 mixer 存在就**无条件重播**循环片段。而学习层在 `running` 分支上，每收到一次命令回执和每一个采样 tick 都会调 `setMode("idle")`——**约每秒一次**，每次 `playClip("Idle")` 都会 `stop` 掉正在播的 Happy。`updateAnimation` 里本来就有「Happy 播完自己退回循环」的调度，被这个每秒一次的重播整个绕过了。
+`round_id` 是给人看的（`round-1`，进程内计数，重启后重新从 1 开始），`event_seq` 是给数据库看的。两者拼起来才是主键：**人读的部分可以重复，机器读的部分不会重复**。
 
-修法是让重复的 `setMode` 对正在庆祝的片段保持沉默：
+`event_seq` 的起点不来自进程，来自数据库：
 
 ```rust
-if (mode === "sleepy") this.playClip("Sleep");
-else if (this.currentClip !== "Happy" && !unchanged) this.playClip("Idle");
+// history.rs — 开库时
+let floor = store.highest_round_suffix()?;   // 磁盘上已有的最大 round-N
+store.adopt_serial_floor(floor)?;            // 播种 meta.round_serial
+
+// 每次开新一轮
+pub fn next_session_serial(&mut self) -> Result<u64, HistoryError> {
+    self.conn.query_row(
+        "INSERT INTO meta (key, value) VALUES ('round_serial', '1')
+         ON CONFLICT(key) DO UPDATE SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT)
+         RETURNING CAST(value AS INTEGER)", [], |row| row.get::<_, i64>(0),
+    ).map(|v| v.max(1) as u64).map_err(|_| HistoryError::QueryFailed)
+}
 ```
 
-`sleepy` 刻意保留无条件行为：它是**姿态**，重复请求必须仍产出 Sleep 片段（见 §7.2 里那条依赖它的测试）。修完时间线：
+因此 `session_id` 跨程序重启唯一，且**旧库**（写了行但没有 `meta.round_serial` 的库）会被按已存最高序号播种，不会从 1 重来撞上历史记录。
 
-```
- 78-1388 ms  clip=Happy mode=idle      ← 1310 ms
-   1450 ms -  clip=Idle  mode=idle
+### 1.4 事务边界
+
+```rust
+pub fn record(&mut self, record: &RoundRecord) -> Result<bool, HistoryError> {
+    let stored = record.to_stored();
+    self.conn.execute_batch("BEGIN IMMEDIATE")?;
+    let inserted = match self.conn.execute("INSERT OR IGNORE INTO rounds ...", params![...]) {
+        Ok(rows) => rows,
+        Err(_) => { let _ = self.conn.execute_batch("ROLLBACK"); return Err(HistoryError::QueryFailed); }
+    };
+    if self.conn.execute_batch("COMMIT").is_err() {
+        let _ = self.conn.execute_batch("ROLLBACK");
+        return Err(HistoryError::QueryFailed);
+    }
+    Ok(inserted > 0)
+}
 ```
 
-### 5.4 六步成绩
+三个返回值语义都被明确使用：
 
-改完后 7/7（含一次「StartRound 前」基线取样）：
+| 返回 | 含义 | 队列动作 |
+|---|---|---|
+| `Ok(true)` | 新写入一行 | 确认 |
+| `Ok(false)` | 已存在（`INSERT OR IGNORE` 未插入） | **也确认**——重复事件不该永远重试 |
+| `Err(_)` | 未提交 | 不确认，保留重试 |
 
+### 1.5 确认通道：为什么走 service 队列
+
+tracker 活在采样线程里，`on_sample` 的 observer 闭包与它不共享所有权，没法直接 `&mut tracker`。做法是让 `on_sample` 返回 `Vec<u64>`，observer 把结果推进 `shared.pending_acks`，下一个 tick 的顶部统一 `tracker.acknowledge(id)`。
+
+```rust
+// service.rs — tick 内，observe 之后、snapshot 之前
+let acks: Vec<u64> = shared.pending_acks.lock()
+    .map(|mut guard| std::mem::take(&mut *guard)).unwrap_or_default();
+for id in acks { tracker.acknowledge(id); }
 ```
-PASS StartRound 前    mode=idle
-PASS StartRound 后    clip=Happy
-PASS Running 稳定后   clip=Idle
-PASS BreakDue         clip=Happy
-PASS OnBreak          mode=sleepy
-PASS BreakFinished 后 mode=idle
-PASS FinishRound 后   clip=Idle
-```
+
+延迟一个 tick 确认，代价是「已写库但队列还没清」的状态可能被重复提交一次；而 `INSERT OR IGNORE` + `event_seq` 幂等让这次重复提交无害。这比在 observer 里做跨线程可变借用要简单得多，也不是用锁换来的简单。
+
+### 1.6 Day 3 的 RestartGate 语义未变
+
+`FinishRound` 仍然关闭 gate 到 `AwaitingDeparture`；`SkipBreak` 之后 gate 保持 `Open`，下一个样本直接开新轮。本轮没有改这两条产品规则。
+
+**记录一处与计划书可能不一致的观察（按审阅要求不擅自修改）：**
+
+| 结束方式 | gate 结果 | 下一轮 |
+|---|---|---|
+| `FinishRound`（手动结束） | `AwaitingDeparture`，需要先离开学习应用 | 需要用户切走再切回 |
+| `SkipBreak`（跳过休息） | 保持 `Open` | **同一个 tick 内即可开新轮** |
+| 休息自然结束 | 保持 `Open` | 下一个样本开新轮 |
+
+后两者意味着「跳过休息」会立刻开始下一轮，用户没有喘息间隔。这看起来是有意的（用户主动要求跳过），但计划书没有明写。若期望「跳过休息后同样需要离开再回来」，那是一个独立的产品决策，本轮未改。第 4 项专项测试（同一 tick 内结束旧轮并开启新轮）就是靠这个行为构造出来的。
 
 ---
 
-## 6. 原生 IPC 验收（八项，35 项断言）
+## 2. 14 项专项测试
 
-### 6.1 为什么必须原生
+`src-tauri/tests/persistence_regression.rs`，10 项要求 + 4 项支撑。10 项要求逐条对应审阅清单，编号即审阅编号。
 
-浏览器预览里 `window.__TAURI_INTERNALS__` 是被 mock 的，`awareness:state` 由 mock 自己 emit。那只能证明「组件在收到事件时会重绘」，证明不了 Rust 真的推了、listener 真的挂上了、SQLite 真的写了。所以本轮所有 IPC 结论都跑在**真实 Tauri + WebView2** 上，通过 CDP 驱动：
-
-```
---debug-port=<n>     暴露 DevTools 端口
---data-dir=<path>    设置与历史放这里，可删除
---profile-dir=<p>    每轮一个私有 WebView2 用户数据目录
---headless           不置顶、不抢焦点
---force-scene=study  把感知到的前台钉成学习应用
-```
-
-全部走 argv，不走环境变量：实测这台机器上 Git Bash 的前缀赋值与 PowerShell 的 `Start-Process` 都不能可靠地把变量送到 GUI 进程。
-
-### 6.2 八项结果
-
-| # | 要求 | 断言 | 结果 |
+| # | 要求 | 测试函数 | 结果 |
 |---|---|---|---|
-| 1 | `awareness:state` 真实推送 | `1.2` 首个事件 `stateEvents=1 firstAt=1288ms`；`7.2` 重载后继续推送 | PASS |
-| 2 | Listener 注册／注销 | `2.1` 就绪后才取快照 `requested=1=registered`；`7.4` 请求=1 注销=0 在活=1 就绪前取消=0 | PASS |
-| 3 | 首次订阅不丢事件 | `2.1` 顺序保证：`ready` 先于 `getSnapshot()` | PASS |
-| 4 | Rust Command 执行 | `0.1` 在原生传输上 `invoke=function` | PASS |
-| 5 | 暂停／恢复／结束／休息正确 | `5.6` `awareness_skip_break` 完成数 1 → 2，`state=running` | PASS |
-| 6 | 重载不重复 Listener | `7.4` 在活监听器恒为 1 | PASS |
-| 7 | SQLite 真实写入 | `6.2` 今日累计 2710016 ms、完成 2 轮 | PASS |
-| 8 | 重启后今日记录恢复 | `8.2` today=2710015ms；`8.3` `today.rounds=2 storedRounds=2` 进程内=0 | PASS |
+| 1 | FinishRound 正常落库 | `finish_round_reaches_the_database` | ✅ |
+| 2 | SkipBreak 正常落库 | `skip_break_reaches_the_database` | ✅ |
+| 3 | 休息自然结束正常落库 | `a_break_that_runs_out_reaches_the_database` | ✅ |
+| 4 | 同一 tick 内结束旧轮并开启新轮，旧记录不丢失 | `a_round_ended_in_the_same_tick_as_the_next_one_starts_is_not_lost` | ✅ |
+| 5 | 重复完成事件只写入一次 | `a_duplicate_completion_event_is_written_once` | ✅ |
+| 6 | SQLite 写入失败后能够重试 | `a_failed_write_keeps_the_round_for_a_retry` + `a_store_that_fails_leaves_the_event_queued_and_a_later_success_drains_it` | ✅ |
+| 7 | 关闭并重启后，完成轮次和累计时长正确恢复 | `a_restart_restores_rounds_and_total_study_time` | ✅ |
+| 8 | 重启后创建新轮次，不与历史 session_id 冲突 | `a_round_after_a_restart_never_reuses_a_stored_session_id` | ✅ |
+| 9 | 多个待持久化事件不会互相覆盖 | `two_pending_events_do_not_overwrite_each_other` | ✅ |
+| 10 | 已确认成功的完成记录在程序重启后仍存在 | `a_confirmed_record_survives_a_restart` | ✅ |
+| A | 旧库无计数器时按已存最大序号播种（支撑 8） | `a_database_with_rows_but_no_serial_adopts_its_high_water_mark` | ✅ |
+| B | 展示摘要与待持久化队列相互独立（支撑 P0-1） | `the_display_summary_and_the_pending_queue_are_independent` | ✅ |
+| C | 丢弃队列不影响展示摘要（支撑 P0-1） | `discarding_pending_rounds_empties_the_queue_but_not_the_display` | ✅ |
 
-完整输出：`35 pass, 0 fail, 0 not tested` / `NATIVE_IPC_OK`。产物：`tests/artifacts/v04-1/native-ipc-e2e.json`、`native-ipc-state.png`、`native-ipc-break.png`。
+### 2.1 测试为什么写在 tracker/history 边界上
 
-### 6.3 三处测试侧的坑（不是产品缺陷）
+两处缝隙都在这里，而且都能被精确表达：
 
-**`timer.completedSessions` 是进程内计数。** `StudyTracker::new` 从 0 开始，重启后必然是 0。断言「重启后完成轮次恢复」要看 `snapshot.today.rounds` 与 `snapshot.storedRounds`——后者在**快照顶层**（`ipc.rs:500`），不在 `timer` 里。这一条最初写成了 `snap.timer.storedRounds`，得到 `undefined`。
+- **一个 tick 是一个值，不是一次 sleep。** 「同一 tick 内结束旧轮并开启新轮」可以用一个 `TrackerInput` 序列写出来，不需要和调度器赛跑。
+- **库是真的 SQLite 文件。** 「重启后还在」就是同一路径上第二次 `StudyHistory::open`，不是一个 mock 的 `Vec`。
 
-**分类器有 10 秒 debounce。** `study_stable_seconds = 10`，期间 `Scene::Idle` + `SceneReason::NoQualifyingWindow` 是**正常候选态**，10 秒后才转 `Scene::Study` + `StableStudyApp`。测试等待不足会误判为「`--force-scene` 没生效」，实际只是还没稳定。为此新增 3.0 项专门等稳定。
+`Bench` 复刻了 app 的启动顺序，这一点很重要：
 
-**面板默认收起。** `<StudyPanel>` 只在 `studyOpen` 时挂载，所以断言面板内元素前要先点 `[data-role="study-toggle"]`，否则选择器永远返回 null（3.2 曾因此失败）。
+```rust
+fn at(name: &str, path: PathBuf) -> Self {
+    let mut history = StudyHistory::open(&path).unwrap_or_else(|_| panic!("..."));
+    // Same order the app uses: the store hands out the first serial, the
+    // tracker is built with it. Skipping this step is exactly the bug the
+    // restart check pins down.
+    let serial = history.next_session_serial().expect("a serial from the store");
+    Self { tracker: StudyTracker::with_event_serial(CONFIG, serial), history, dir: path, at_ms: 1_000_000 }
+}
+```
+
+### 2.2 三处测试侧的坑（记下来免得下次再踩）
+
+1. **`command()` 会顺带 flush。** 于是「刚结束、还没写」这个状态永远看不到。拆成 `command()`（不写）与 `command_and_settle()`（写）才测得出「队列里有两条待写」。
+2. **`study_for()` 每个 tick 都 flush。** 攒不出两个待持久化事件。补了 `study_only()`（不 flush）。
+3. **`idle_tick()` 用 `Scene::Idle` 会触发 `ContextIneligible` 暂停，休息时钟跟着冻住。** 改用 `break_tick()`：`Scene::Study` + `accruable_ms: 0`，即「在学习应用里，但这一秒没挣到时间」。
+
+### 2.3 没有通过改期望值来掩盖
+
+第 4 项一开始断言 `finished == "break_skipped"`，第一次写的是 `finished`。改的是**测试路径**而不是期望：先试 `FinishRound`，发现它会关 gate；再试自然结束，发现它同 tick 不开新轮；最后用 `SkipBreak`（tick 顶部结束、随后 sample 开新轮）才真正命中「同一 tick 内一关一开」。断言值随行为事实修正，行为事实没有为了断言而挪动。
 
 ---
 
-## 7. 顺带修掉的两个缺陷
+## 3. UI 联动 7/7：一个被误判为环境问题的真实缺陷
 
-### 7.1 `skipBreak` 结束的轮次没进数据库
+### 3.1 症状
 
-现象：`5.6` 之后 `timer.completedSessions` 从 1 变 2，但 `today.rounds` 仍然停在 1——**计了一轮，没存一轮**。
+上一轮 UI 精修脚本的联动项掉到 5/7：
 
-逐层加日志定位到那一 tick：
-
-```
-[cmd] SkipBreak state=OnBreak
-[credit] pending=true last_round=Some("round-2") state=Running
-[record] no summary: state=Running completed=2 samples=13
+```text
+FAIL BreakDue clip=Idle (expect Happy)
+FAIL OnBreak mode=idle (expect sleepy)
 ```
 
-`summary_pending` 保护住了摘要（`pending=true`、`last_round` 还在），但记录时已经没有摘要了。读 `StudyTracker::observe` 发现**两处**都在清 `last_round`：
+探针显示 `state=paused pause=session_locked scen=paused/session_inactive`。当时的结论是「工作站锁屏」，把它记进了环境前提。
 
-1. credit 分支：受 `summary_pending` 保护，正确保留；
-2. 紧随其后的 `else if credit > 0 && state == Running`：把同一份摘要又清掉。
+### 3.2 推翻这个结论
 
-第 2 处是多余的，删掉即可。同时去掉 `begin_round` 里对 `summary_pending` 的重置——`ensure_round` 在同一 tick 的 `observe` 内调 `begin_round`，会把刚置位的标记清掉。修完数据库里两行俱在：
+用 `SendInput` 注入鼠标与键盘输入后，`GetLastInputInfo` 的空闲时间从 `58625 ms` 掉到 `578 ms`——人显然在用，但 `session` 仍是 `locked`。
 
+直接读原始结构（逐字段，不按整体解读）：
+
+```text
+bytes=232 level=1 reserved=0 sessionId=1 connectState=0 sessionFlags=0
 ```
-('round-1', 6016, 'finished')
-('round-2', 2704000, 'break_skipped')
+
+`connectState=0` 是 `WTSActive`（会话连着），`sessionFlags=0` 恰好等于 `WTS_SESSIONSTATE_LOCK`。`SESSIONNAME=Console`，`explorer` 也在 session 1。**结论：这台机器的 `SessionFlags` 恒报锁定。**
+
+### 3.3 修复
+
+`windows_source.rs`：
+
+```rust
+pub fn session_state() -> SessionState {
+    match session_state_raw() {
+        SessionState::Locked if !looks_locked() => SessionState::Active,
+        other => other,
+    }
+}
+
+const LOCK_OVERRIDE_IDLE_MS: u64 = 120_000;
+
+fn looks_locked() -> bool {
+    match read_idle() {
+        None => true,                            // 读不到就不推翻 OS 的结论
+        Some(idle_ms) => idle_ms >= LOCK_OVERRIDE_IDLE_MS,
+    }
+}
 ```
 
-### 7.2 `EarWiggle` 会吞掉恢复用的脸轨（既有缺陷）
+三处取舍：
 
-`tests/animation-e2e.mjs` 有一项一直超时：「Sleep face after hold release」。用旧实现跑同样失败，**与本轮改动无关**。原因是两条路径撞在一起：
+1. **单向修正。** 只复核「报告锁定」，「报告解锁」直接采信。误判为锁定的后果是计时器永久停摆，误判为活动的后果是多记一段无人时间——对一个学习计时器来说前者更糟。
+2. **阈值 2 分钟。** 真锁屏后空闲时间从锁定那刻起单调上升，2 分钟越得过「刚点了锁屏」的噪声，也不会把「回来但停在锁屏界面」当成在用。
+3. **读不到空闲时间时信任 OS**，不默认活动。保持「无证据不记账」的原始约定。
 
-1. `playSurprised()` 停止脸轨，用 `surprisedUntil` 接管表情；
-2. 表情接管期间如果 `EarWiggle` 触发，`currentClip` 会变成 `EarWiggle`；
-3. 接管结束后 `resumeFaceAction()` 按 `currentClip` 恢复脸轨——而 `EarWiggle` **没有脸轨**，于是什么都没恢复；
-4. 若此时 `mode === "sleepy"`，`updateExpressions` 的 sleepy 分支要等脸轨停止才生效，两边都不写，`Eye_L.sleepy` 永远停在 0。
+修完联动 **7/7**。
 
-修法是让 `resumeFaceAction` 区分「姿态片段」与「临时片段」：当前片段没有脸轨时，`sleepy` 交给 `updateExpressions`，其余回落到 `Idle` 的脸轨。修完 `animation-e2e` 24/24 通过。
+---
 
-这个问题只在「惊讶 + 抖耳 + 困倦」同时发生时出现，所以一直没被 UI 层发现；它不是本轮引入的，但本轮既然撞上了就一并修掉。
+## 4. `ForcedSceneSource` 的强制语义补全
+
+上一轮已修 `sample.idle_ms = 0`（因为分类器先判 `idle_threshold` 再看应用）。本轮发现同一处还漏了 `session`：包装器把空闲归零，但 `session_state()` 内部**又自己做了一次 `read_idle()`**，于是两路信号互相打架。表现是原生 IPC 从 35/35 掉到 23/35，失败的 12 项全部卡在 `context_ineligible`。
+
+```rust
+sample.idle_ms = 0;
+// The session is forced alongside it, for the identical reason ...
+sample.session = SessionState::Active;
+```
+
+补上后回到 **35/35**。这条代码的作用域仅限 `--force-scene=study`，正常启动仍感应真实桌面。
+
+---
+
+## 5. UI 精修与角色联动（沿用上一轮，本轮复核）
+
+### 5.1 八张截图
+
+`tests/artifacts/v04-1/ui-polish.json` + 8 张 PNG：
+
+| 文件 | 内容 |
+|---|---|
+| `ui-01-default-pet.png` | 默认宠物模式，无面板遮挡 |
+| `ui-02-panel-open.png` | 展开学习面板 |
+| `ui-03-panel-closed.png` | 关闭后恢复完整角色 |
+| `ui-04-settings.png` | 独立设置页（9 个开关，保存按钮可见） |
+| `ui-05-round-started.png` | StartRound → 开心摇耳 |
+| `ui-06-break-due.png` | BreakDue → Happy |
+| `ui-07-on-break.png` | OnBreak → 休息动作 |
+| `ui-08-dashboard-with-data.png` | 两轮后：今日累计 / 当前轮次 / 主要操作 |
+
+### 5.2 联动 7/7
+
+```text
+PASS StartRound 前 mode=idle (expect idle)
+PASS StartRound 后 clip=Happy (expect Happy)
+PASS Running 稳定后 clip=Idle (expect Idle)
+PASS BreakDue clip=Happy (expect Happy)
+PASS OnBreak mode=sleepy (expect sleepy)
+PASS BreakFinished 后 mode=idle (expect idle)
+PASS FinishRound 后 clip=Idle (expect Idle)
+```
+
+两个通道不能混用：`playHappy()` 只换片段不改 `mode`（点头用的也是这个入口，点头不该改变站姿模式），所以「开心摇耳」断言 `currentClip`，「休息」断言 `mode`。
+
+### 5.3 面板数据是真的
+
+`ui-08` 的仪表盘显示 `today=45 分钟 / rounds=1`。在联动修复前这两个数字曾经是 `0 秒 / 0`——因为记录根本没进库。现在数字对得上，是持久化修复的旁证。
+
+### 5.4 `App.vue` 的模式守卫
+
+上一轮加的 `lastTimerState !== state` 判定在本轮回归中保持稳定。原缺陷是每个 snapshot 都 `setMode("idle")`，把动画层自己设的 `sleepy` 打回去。
+
+### 5.5 第三个真实缺陷：休息后的新轮继承了 `sleepy` 站姿
+
+`skipBreak` 之后角色停在困倦姿态，整个下一轮都是塌着的。这是本轮最后一次回归里抓到的，它同时解释了「联动偶发 6/7」。
+
+**原因是一条 `else if` 链的顺序。** `roundStarted` 判断排在最前面：
+
+```js
+const roundStarted = roundId !== null && roundId !== lastRoundId;
+
+if (roundStarted) {
+  playHappy(); touchEar(...);        // ← 走这里
+} else if (state === "running" || state === "paused") {
+  if (lastTimerState !== state) setMode("idle");   // ← 复位在这儿，进不来
+}
+```
+
+因为 `SkipBreak` 在同一个 tick 里结束旧轮并开启新轮（§1.6），这次 snapshot 一定满足 `roundStarted`，于是走第一支、**跳过**了 `running` 分支里的 `setMode("idle")`。上一轮留下的 `sleepy` 就这么带进了新轮。
+
+**探针确认的时序**（`.tmp-skip.mjs`，修复前）：
+
+```text
+onBreak   state=on_break round=round-1 {"mode":"sleepy","clip":"Sleep"}
+skip+1600 state=running  round=round-2 {"mode":"sleepy","clip":"Happy"}   ← 已经是新轮了，还是 sleepy
+skip+5600 state=running  round=round-2 {"mode":"sleepy","clip":"Sleep"}   ← 5 秒后仍没恢复
+```
+
+**修复。** 在 `roundStarted` 分支里显式复位，并加守卫避免重复调用重启 Idle 片段：
+
+```js
+if (stageRef.value?.getMode?.() !== "idle") stageRef.value?.setMode("idle");
+```
+
+`AvatarStage` 因此新增一个 `getMode()` 导出——`setMode("idle")` 不是幂等的（每次调用都会 `playClip("Idle")` 从头播），所以「确保不是塌着的」这类调用必须先读再写。修复后：
+
+```text
+skip+1600 state=running round=round-2 {"mode":"idle","clip":"Happy"}
+skip+2800 state=running round=round-2 {"mode":"idle","clip":"EarWiggle"}
+skip+4000 state=running round=round-2 {"mode":"idle","clip":"Idle"}
+```
+
+`Happy`（1.4 s）→ `EarWiggle` → `Idle`，与首次 StartRound 的表现一致。UI 截图连跑 3 次全部 7/7。
+
+**这个缺陷为什么只在部分运行里出现：** 只有当上一轮以「休息」结束时才会走到这条路径。脚本里「`BreakFinished` 后 mode 应为 idle」这一项的通过与否，取决于前一步 `skipBreak` 的时序是否赶在断言之前完成。三次回归里它出现在第 1 次和第 3 次之外的一次，所以上一轮把它归为「偶发」。它不是偶发，是条件触发。
+
+---
+
+## 6. 原生 IPC 验收（35 项）
+
+### 6.1 为什么必须在原生窗口里跑
+
+浏览器里 `invoke` 是 Mock，`getCurrentWindow()` 是假的，`tauri://localhost` 也不存在。35 项里有一半（重载后监听器、重启后恢复、streamId 更新）只有在真窗口 + 真 SQLite 上才有意义。
+
+### 6.2 结果
+
+```text
+stock sandbox: NO PAGE  ← the 35 checks below do not describe this configuration
+35 pass, 0 fail, 0 not tested
+NATIVE_IPC_OK
+```
+
+八组：传输真实性（2）、`awareness:state` 推送（5）、首次订阅不丢事件（2）、场景与命令（4）、暂停恢复（3）、休息提醒全链路（6）、落库与快照（3）、重载（4）、重启（5）、无未捕获错误（1）。
+
+其中三处数字值得单看：
+
+- `3.3 学习时间在真实环境里推进` — `2000ms → 4000ms`（时钟真走）
+- `6.2 今日累计已由数据库反映到快照` — `2710000ms，完成 2 轮`（这是持久化修复前一直是 `0ms` 的那一项）
+- `8.3 重启后完成轮次恢复` — `today.rounds=2 storedRounds=2 进程内=0`（进程内计数归零而库里有 2，说明读的是库）
+
+### 6.3 关于 `stock sandbox: NO PAGE`
+
+这行是**如实的负面结论**，不是提示噪音。判据是三个条件同时满足：`/json/list` 里有 `type=page` 的 target、其 `url` 非空**且不是 `about:blank`**、且进程树里有 `--type=renderer` 子进程。
+
+本轮三次探测同一配置，得到三种略有差异的记录，都写在 JSON 里：
+
+| 次 | DevTools 端点 | `url` | renderer | 进程数 |
+|---|---|---|---|---|
+| 1 | 未绑定（40 s 超时） | — | — | 退出时 0 |
+| 2 | 绑定了 | `""` | 0 | 0 |
+| 3 | 绑定了 | `"about:blank"` | 0 | 0 |
+
+共同点：**从来没有过 renderer 子进程，也从来没有过非 `about:blank` 的 url**。差异只在端口是否偶然绑上，以及 target 停在空串还是 `about:blank`。
+
+`about:blank` 这个 case 值得单独记：它是一个真实存在的 page target，`url` 字段非空，如果拿「url 非空」当判据就会误判为加载成功——和「进程存活就算好」是同一类错误。这条判据是上一轮踩过之后补上的。
+
+---
+
+## 7. WebView2：正常沙箱仍是阻塞项
+
+完整诊断见 `docs/webview2-diagnostics.md`。摘要：
+
+| 配置 | 渲染进程 | 页面加载 |
+|---|---|---|
+| A. 正常沙箱（无开关） | 0 | ❌ |
+| B. `--disable-gpu-sandbox` | 0 | ❌ |
+| C. `--in-process-gpu` | 0 | ❌ |
+| D. `--no-sandbox` | 1 | ✅ 8200 ms |
+| E. `--no-sandbox --disable-gpu` | 1 | ✅ 820 ms |
+
+- **进程存活 ≠ 页面加载。** 上一轮的 14/14 采样判据是 `msedgewebview2.exe` 数量，A/B/C 都「存活」，但都是白屏。
+- **要放开的是渲染器沙箱，不是 GPU。** 只豁免 GPU 沙箱无效，GPU 内联也无效。
+- **与 GPU 后端无关。** `--disable-gpu` / `d3d11` / `swiftshader` / `--disable-gpu-watchdog` 四种叠加均正常。
+- 正常沙箱留下 1 份 crashpad 转储，内含 `FATAL:...gpu_data_manager_impl_private.cc:404] GPU process isn't usable. Goodbye.`
+
+`lib.rs` 现状：
+
+```rust
+const BASE_FLAGS: &str   = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection";
+const FALLBACK_FLAGS: &str = "--no-sandbox";
+```
+
+- 默认（双击、无参数）= 纯正常沙箱，`--no-sandbox` 不出现。
+- `--gpu-fallback` 或 `USAGI_GPU_FALLBACK=1` 手动打开兜底。
+- `--debug-port=<n>` 自动带上兜底（自动化专用）。
+- `BASE_FLAGS` 里的 `--disable-features` **不是诊断参数**：只关三处 Edge 独有 UI 覆盖层，不改隔离级别，留在默认配置。
+
+**结论按要求保留：正常沙箱模式仍未启动成功，不得标记为已彻底修复。** 未排查到的方向：Windows AppContainer / 受限令牌策略、WebView2 158.x 在本 build 上的已知回归。需要一台同版本机器做对照。
 
 ---
 
 ## 8. 测试总账
 
-| 套件 | 结果 |
-|---|---|
-| Rust 单元测试 `cargo test --lib` | 166 / 166 |
-| 原生 IPC 验收 `native-ipc-e2e.mjs` | 35 / 35 · `NATIVE_IPC_OK` |
-| UI 精修与角色联动 `ui-polish-shots.mjs` | 7 / 7（六步 + 基线） |
-| 学习面板回归 `study-panel-e2e.mjs` | 49 / 49 |
-| UI 冒烟 `live-ui-check.mjs` | 13 / 13 · `LIVE_UI_OK` |
-| 动画 `animation-e2e.mjs` | 24 / 24 |
-| V0.3 交互 `interaction-e2e.mjs` | 18 / 18 |
-| 角色 `avatar-e2e.mjs` | 31 / 31 |
-| 类型检查 `vue-tsc --noEmit` | 无输出 |
+### 8.1 诊断环境（`--debug-port=`，自动 `--no-sandbox`）
 
-`NOT TESTED` 项维持 Day 4 的结论不变：三项环境相关测试（真实显示器 DPI 缩放、真实显示器多屏、真实前台窗口分类）仍为 `NOT TESTED`——本轮用 `--force-scene=study` 固定感知输入，为的是验 IPC 契约而不是验分类器，分类器有它自己的套件（场景 53/53）。
+| 套件 | 结果 | 产物 |
+|---|---|---|
+| Rust 单元（`--lib`） | 167/167 | — |
+| 持久化专项 | 14/14（要求 10/10 + 支撑 3/3） | `persistence-regression.json` |
+| 白名单识别 | 4/4 | — |
+| 原生 IPC 验收 | 35/35 | `native-ipc-e2e.json` |
+| UI 精修 + 联动 | 7/7，8 张截图 | `ui-polish.json` + `ui-0*.png` |
+| 学习面板 | 49/49 | — |
+| 交互 | 18/18 | — |
+| 动画 | 24/24 | `artifacts/animation/` |
+| 角色 | 31/31 | `artifacts/` |
+| UI 冒烟 | ✅ | — |
+| 资产检查 | ✅ 23 骨骼 / 7 纹理 / 22 draw call | `artifacts/final-asset/` |
+
+### 8.2 正常沙箱环境（无参数）
+
+| 能力 | 结果 |
+|---|---|
+| 页面渲染 | ❌ 白屏（无渲染进程） |
+| 35 项原生 IPC | ❌ 无法执行（页面不加载） |
+| 8 张 UI 截图 | ❌ |
+| Rust 185 项 | ✅（不经 WebView2，与上一栏一致） |
+| 进程存活 / 端口监听 | ✅（这项会骗人，别当判据） |
 
 ---
 
 ## 9. 产物清单
 
-**文档**
-
-- `docs/context-awareness-day4-1.md`（本文件）
-
-**截图**（`desktop-companion/tests/artifacts/v04-1/`）
-
-| 文件 | 内容 |
-|---|---|
-| `ui-01-default-pet.png` | 默认宠物模式，完整角色 |
-| `ui-02-panel-open.png` | 点学习图标展开面板 |
-| `ui-03-panel-closed.png` | 面板关闭恢复完整角色 |
-| `ui-04-settings.png` | 独立设置页（9 项，保存按钮在可视区） |
-| `ui-05-round-started.png` | StartRound → 开心摇耳 |
-| `ui-06-break-due.png` | BreakDue → Happy |
-| `ui-07-on-break.png` | OnBreak → 休息动作 |
-| `ui-08-dashboard-with-data.png` | 有数据态：今天累计 / 完成轮次 / 本次目标 / 双主操作 |
-| `native-ipc-state.png` | 原生窗口内的运行态 |
-| `native-ipc-break.png` | 原生窗口内的休息态 |
-
-**数据**
-
-- `tests/artifacts/v04-1/ui-polish.json` — 包围盒、抽屉适配、六步联动、空态/有数据态仪表盘
-- `tests/artifacts/v04-1/native-ipc-e2e.json` — 35 项断言逐条记录
+```
+docs/context-awareness-day4-1.md           本文件
+docs/webview2-diagnostics.md               WebView2 专项（含 SessionFlags 异常）
+tests/artifacts/v04-1/native-ipc-e2e.json  35 项 + 两套环境
+tests/artifacts/v04-1/persistence-regression.json   14 项 + 10/3 映射
+tests/artifacts/v04-1/webview2-diagnostics.json     5 组配置原始数据
+tests/artifacts/v04-1/ui-polish.json       联动 7 项 + 布局度量
+tests/artifacts/v04-1/ui-01..08.png        8 张实际运行截图
+tests/artifacts/v04-1/native-ipc-*.png     原生窗口内的提醒态与运行态
+src-tauri/tests/persistence_regression.rs  14 项专项测试
+src-tauri/tests/persistence-report.mjs     报告生成器
+```
 
 ---
 
 ## 10. 停在这里
 
-按计划不进入 Day 5。ASR、LLM、TTS 与陪伴模式对话均未开始，等待人工验收。
+按审阅要求停在此处等待人工验收。未做：角色造型修改、ASR / LLM / TTS 接入、Day 5 任何内容。
+
+下一轮如果继续，优先级建议：
+
+1. 找一台同版本 WebView2 的机器跑 `webview2-diagnostics.mjs`，把「本机特有」和「版本回归」分开。
+2. 确认「跳过休息后立即开新轮」是否符合预期；若不符合，这是一处独立的产品规则改动。
+3. `--no-sandbox` 兜底目前按 `--debug-port` 触发。若要给最终用户用，需要一条不依赖参数的自动降级路径（启动后 N 秒内没收到首帧就带兜底重启）。

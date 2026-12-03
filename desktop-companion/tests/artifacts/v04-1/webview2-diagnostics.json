@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 2,
+  "purpose": "Decide whether the shipping WebView2 configuration (stock sandbox, no diagnostic switches) displays the app on this machine, and which switch — if any — restores it.",
+  "criterion": "Page load: the DevTools endpoint reports a page target with a non-empty url, and the renderer child exists. Process liveness is recorded but is NOT the criterion — it reported success for configurations that never navigate.",
+  "environment": {
+    "capturedAt": "2026-12-03T13:45:10.335Z",
+    "platform": "win32",
+    "os": "Microsoft Windows 11 ��ͥ���İ�",
+    "osVersion": "10.0.22631",
+    "osBuild": "22631",
+    "runtimeRegistry": [
+      {
+        "source": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        "version": "158.0.4370.45"
+      }
+    ],
+    "runtimeInstallDirs": [
+      {
+        "root": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application",
+        "version": "158.0.4370.45"
+      }
+    ],
+    "gpuAdapters": [
+      {
+        "Name": "GameViewer Virtual Display Adapter",
+        "DriverVersion": "15.6.5.199",
+        "DriverDate": "/Date(1772236800000)/",
+        "Status": "OK"
+      },
+      {
+        "Name": "OrayIddDriver Device",
+        "DriverVersion": "17.50.19.949",
+        "DriverDate": "/Date(1749600000000)/",
+        "Status": "OK"
+      },
+      {
+        "Name": "Intel(R) Iris(R) Xe Graphics",
+        "DriverVersion": "32.0.101.7085",
+        "DriverDate": "/Date(1772496000000)/",
+        "Status": "OK"
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+        "DriverVersion": "32.0.16.2114",
+        "DriverDate": "/Date(1793059200000)/",
+        "Status": "OK"
+      }
+    ],
+    "identity": {
+      "user": "JIUCHENG\\???",
+      "elevated": false,
+      "sessionId": 1
+    },
+    "exe": "D:\\code\\desktop-companion-starter\\desktop-companion\\src-tauri\\target\\debug\\desktop-companion.exe",
+    "shell": "C:\\WINDOWS\\system32\\cmd.exe",
+    "launcher": "node (agent session)",
+    "vite": "http://127.0.0.1:1420/"
+  },
+  "configurations": [
+    {
+      "label": "A. stock sandbox (no switches)",
+      "flags": "(stock: no extra switches)",
+      "processLiveness": {
+        "browserProcessAlive": true,
+        "note": "This is the misleading one: it is true for configurations that never load the page."
+      },
+      "pageLoad": {
+        "loaded": false,
+        "loadMs": null,
+        "title": null,
+        "url": null,
+        "stableSamples": 0,
+        "stableOf": 0
+      },
+      "childProcesses": {
+        "browser": 0,
+        "renderer": 0,
+        "gpu": 0,
+        "utility": 0,
+        "sandboxDropped": false
+      },
+      "crashpad": {
+        "count": 1,
+        "dir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-diag-9480-p\\EBWebView\\Crashpad\\reports",
+        "newest": [
+          {
+            "name": "7ac712aa-7b86-4e31-a458-6622de8d8cca.dmp",
+            "bytes": 10562705,
+            "at": "2026-12-03T13:45:19.383Z"
+          }
+        ],
+        "gpuFatal": "G 0 G n [33816:44992:1203/214516.182:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:404] GPU process isn't usable. Goodbye. A G"
+      },
+      "verdict": "no-page"
+    },
+    {
+      "label": "B. --disable-gpu-sandbox",
+      "flags": "--disable-gpu-sandbox",
+      "processLiveness": {
+        "browserProcessAlive": true,
+        "note": "This is the misleading one: it is true for configurations that never load the page."
+      },
+      "pageLoad": {
+        "loaded": false,
+        "loadMs": null,
+        "title": "",
+        "url": "",
+        "stableSamples": 0,
+        "stableOf": 0
+      },
+      "childProcesses": {
+        "browser": 1,
+        "renderer": 0,
+        "gpu": 0,
+        "utility": 0,
+        "sandboxDropped": false
+      },
+      "crashpad": {
+        "count": 0,
+        "dir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-diag-9481-p\\EBWebView\\Crashpad\\reports",
+        "newest": [],
+        "gpuFatal": null
+      },
+      "verdict": "no-page"
+    },
+    {
+      "label": "C. --in-process-gpu",
+      "flags": "--in-process-gpu",
+      "processLiveness": {
+        "browserProcessAlive": true,
+        "note": "This is the misleading one: it is true for configurations that never load the page."
+      },
+      "pageLoad": {
+        "loaded": false,
+        "loadMs": null,
+        "title": "",
+        "url": "",
+        "stableSamples": 0,
+        "stableOf": 0
+      },
+      "childProcesses": {
+        "browser": 1,
+        "renderer": 0,
+        "gpu": 0,
+        "utility": 0,
+        "sandboxDropped": false
+      },
+      "crashpad": {
+        "count": 0,
+        "dir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-diag-9482-p\\EBWebView\\Crashpad\\reports",
+        "newest": [],
+        "gpuFatal": null
+      },
+      "verdict": "no-page"
+    },
+    {
+      "label": "D. --no-sandbox (shipped workaround)",
+      "flags": "--no-sandbox",
+      "processLiveness": {
+        "browserProcessAlive": true,
+        "note": "This is the misleading one: it is true for configurations that never load the page."
+      },
+      "pageLoad": {
+        "loaded": true,
+        "loadMs": 8200,
+        "title": "Desktop Companion",
+        "url": "http://127.0.0.1:1420/",
+        "stableSamples": 10,
+        "stableOf": 10
+      },
+      "childProcesses": {
+        "browser": 1,
+        "renderer": 1,
+        "gpu": 0,
+        "utility": 0,
+        "sandboxDropped": true
+      },
+      "crashpad": {
+        "count": 0,
+        "dir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-diag-9483-p\\EBWebView\\Crashpad\\reports",
+        "newest": [],
+        "gpuFatal": null
+      },
+      "verdict": "loaded-stable"
+    },
+    {
+      "label": "E. --no-sandbox --disable-gpu",
+      "flags": "--no-sandbox --disable-gpu",
+      "processLiveness": {
+        "browserProcessAlive": true,
+        "note": "This is the misleading one: it is true for configurations that never load the page."
+      },
+      "pageLoad": {
+        "loaded": true,
+        "loadMs": 820,
+        "title": "Desktop Companion",
+        "url": "http://127.0.0.1:1420/",
+        "stableSamples": 10,
+        "stableOf": 10
+      },
+      "childProcesses": {
+        "browser": 1,
+        "renderer": 1,
+        "gpu": 0,
+        "utility": 0,
+        "sandboxDropped": true
+      },
+      "crashpad": {
+        "count": 0,
+        "dir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-diag-9484-p\\EBWebView\\Crashpad\\reports",
+        "newest": [],
+        "gpuFatal": null
+      },
+      "verdict": "loaded-stable"
+    }
+  ],
+  "summary": {
+    "stockSandboxLoads": false,
+    "stockSandboxVerdict": "no-page",
+    "workaroundFlags": "--no-sandbox",
+    "workaroundLoads": true,
+    "workaroundVerdict": "loaded-stable",
+    "gpuBackendIrrelevant": true,
+    "conclusion": "The stock sandboxed configuration does not display the app on this machine: the browser process lives but never navigates and spawns no renderer. This remains an open blocker, not a fixed defect; the app therefore ships a --no-sandbox fallback that is applied only when a launch asks for it or opens a DevTools port."
+  }
+}
