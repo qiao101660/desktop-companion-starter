@@ -3,6 +3,7 @@
 - 日期：2026-12-04
 - 分支：`feature/context-awareness-v04`
 - 基线：`f58f4be` docs: reorder day 3 section numbering
+- 本轮提交：`670822c` feat(context): study companion UI with dashboard, reminder, settings and SQLite history
 - 前置：`docs/context-awareness-day1.md`、`docs/context-awareness-day1-1.md`、`docs/context-awareness-day2.md`、`docs/context-awareness-day3.md`
 - 计划书：`docs/Usagi_V0.4_9CE6AF84E7A5B8E5A6B9E9AABCE7BBBBE5808FE8A188E4A6.md`
 - 结论：**学习仪表盘、休息提醒、场景展示、设置界面、学习历史存储全部落地；Rust 单元测试 166/166、学习面板验收 49/49、计时 79/79、场景 53/53、全屏 24/24、SelfWindow 27/27、生命周期 26/26、V0.3 交互 18/18、动画 24/24、资产回归 `FINAL_ASSET_RUNTIME_OK`、集成测试 4/4 全部通过。三个环境测试项仍为 `NOT TESTED`，未改为 PASS。**
