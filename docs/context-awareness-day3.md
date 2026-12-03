@@ -5,9 +5,14 @@
 - 基线：`b8bbac2` docs: list all three day 2 commits
 - 本轮提交：
   - `802478b` feat(context): study timer with five states and simulated-clock tests（5 文件，+2480 / -6）
+  - `211ea65` docs: day 3 study timer acceptance report
+  - `f6b57d3` fix(context): report foreground stability so the restart gate can tell leaving from arriving（6 文件，+1681 / -57）
 - 前置：`docs/context-awareness-day1.md`、`docs/context-awareness-day1-1.md`、`docs/context-awareness-day2.md`
 - 计划书：`docs/Usagi_V0.4_9CE6AF84E7A5B8E5A6B9E9AABCE7BBBBE5808FE8A188E4A6.md`
-- 结论：**学习计时引擎 51/51 通过、单元测试 93/93 通过（tracker 新增 26 项、service 新增 2 项）、Day 2 场景回归 52/52、Day 1.1 回归 24/24 与 27/27、V0.3 回归 18/18 · 24/24 · 31/31 · 26/26 全部保持全绿，无 FAIL。三个环境测试项仍为 `NOT TESTED`，未改为 PASS。**
+- 结论：**学习计时引擎 79/79 通过、单元测试 119/119 通过、Day 2 场景回归 52/52、Day 1.1 回归 24/24 与 27/27、V0.3 回归 18/18 · 24/24 · 31/31 与产物 26/26 全部保持全绿，无 FAIL。三个环境测试项仍为 `NOT TESTED`，未改为 PASS。**
+- 两次修正（均已合入 `f6b57d3`）：
+  1. **Manual Finish Restart Gate**——严格按计划书 §5.4 落地：手动结束后同一学习应用持续前台时，无限期保持 `stopped`。
+  2. **`ForegroundStability`**——把"前台有多确定"从 `SceneClassifier` 上报，替代上一版在 tracker 里靠样本计数去猜的做法。
 - 本轮**未**开发：SQLite 学习记录、学习陪伴 UI、AI 对话、ASR / LLM / TTS。三层状态机仍只到第二层（场景 → 计时），陪伴模式的状态未落地为界面。
 
 ---
@@ -43,12 +48,12 @@ Day 2 的产出是"现在这个样本值多少毫秒"（`accruable_ms()`），Da
 
 | 模块 | 文件 | 行数 | 职责 |
 |---|---|---|---|
-| 学习计时器 | `context/tracker.rs` | 1414 | 纯 reducer：输入 `TrackerInput`，输出 `TrackerSnapshot` + 可选 `TimerCue` |
-| 采样服务 | `context/service.rs` | 700（+232） | 把 verdict 喂给 tracker，发布快照，转发命令与提醒 |
-| 探针 | `bin/context_probe.rs` | 1323（+357） | 新增 `--track-timeline`，把九个边界各回放一遍 |
-| 验收脚本 | `tests/context-timer-e2e.mjs` | 476 | 51 项断言，全部读探针的真实输出 |
+| 学习计时器 | `context/tracker.rs` | 1900 | 纯 reducer：输入 `TrackerInput`，输出 `TrackerSnapshot` + 可选 `TimerCue` |
+| 采样服务 | `context/service.rs` | 710 | 把 verdict 喂给 tracker，发布快照，转发命令与提醒 |
+| 探针 | `bin/context_probe.rs` | 1620 | `--track-timeline` 九个边界、`--restart-gate-timeline` 九个闸门场景 |
+| 验收脚本 | `tests/context-timer-e2e.mjs` | 715 | 79 项断言，全部读探针的真实输出 |
 
-**接口约束是这一层的核心**：`StudyTracker::observe` 只接受 `TrackerInput`，而 `TrackerInput` 由 `SceneVerdict` 转换而来，字段只有五个——`at_ms`、`accruable_ms`、`scene`、`reason`、`gap_trusted`。tracker 拿不到 `ContextSample`，所以**物理上无法**重新查询前台窗口或空闲时间。这不是约定，是类型系统的保证。
+**接口约束是这一层的核心**：`StudyTracker::observe` 只接受 `TrackerInput`，而 `TrackerInput` 由 `SceneVerdict` 转换而来，字段只有六个——`at_ms`、`accruable_ms`、`scene`、`reason`、`gap_trusted`、`foreground_stability`。tracker 拿不到 `ContextSample`，所以**物理上无法**重新查询前台窗口或空闲时间。这不是约定，是类型系统的保证。
 
 ---
 
@@ -76,7 +81,21 @@ Day 2 的产出是"现在这个样本值多少毫秒"（`accruable_ms()`），Da
 | `self-window` | `stopped → running → paused → running` | 20 秒时仍 `running`，31 秒时转 `paused` |
 | `idle` | `stopped → running → paused` | 299 秒仍 `running`，300 秒转 `paused` |
 | `gap` | `stopped → running → paused → running` | 断层后重新去抖 |
-| `finish` | `stopped → running → stopped → running` | 结束后立刻开 `round-2` |
+| `finish` | `stopped → running → stopped`（并保持） | 结束后闩锁关闭，IDE 持续前台不再开轮，见 §12.1 |
+
+同一批场景在两层同时观测（`--restart-gate-timeline` 只打印状态转换，不打印每一拍）：
+
+| 场景 | `gate` | 开轮 | 说明 |
+|---|---|---|---|
+| `manual-finish` | `awaiting_departure` 一次，30 分钟内不再变化 | 否 | IDE 全程前台，闩锁一直关着 |
+| `stable-other` | `awaiting_departure` → `open`（01:11） | 是 | 其他应用满 10 秒才算离开 |
+| `quick-return` | 全程 `awaiting_departure` | 否 | 离开 9 秒，从未出现过 `stable_other` |
+| `stable-return` | `awaiting_departure` → `open`（01:41） | 是 | 离开够久 + 返回后重新去抖 |
+| `self-window` | 全程 `awaiting_departure` | 否 | `self_window_retained` → `self_window_expired` 都不算离开 |
+| `unknown` | 全程 `awaiting_departure` | 否 | 读不到前台不等于离开 |
+| `fullscreen` | 全程 `awaiting_departure` | 否 | 全屏是 `candidate_other`，不算离开 |
+| `manual-start` | `awaiting_departure` → `open` | 是 | 唯一不依赖感知的出路 |
+| `app-switch` | 全程 `awaiting_departure` | 否 | IDE ↔ 编辑器都是学习应用 |
 
 ---
 
@@ -183,13 +202,38 @@ step=11 scene=Study stable=true allowed=true gap=1000 accruable=1000 total=12000
 | 手动暂停优先于环境暂停 | 单元 `a_manual_pause_outranks_an_environmental_one` |
 | 服务层命令与提醒的往返 | 单元 `a_command_reaches_the_tracker_through_the_queue`、`the_service_publishes_the_timer_alongside_the_verdict` |
 
+### 8.1b 重启闩门的十四项，逐项对账
+
+第二轮修正（`f6b57d3`）要求新增 14 项。全部使用 `MockClock`，按真实单调时间推进，不依赖固定样本次数。
+
+| # | 要求 | 断言位置 | 实际值 | 结果 |
+|---|---|---|---|---|
+| 1 | Manual Finish 后同一 IDE 持续 30 分钟仍不开轮 | 单元 `gate_1` | 走满 30 分钟，`state` 始终 `Stopped` | PASS |
+| 2 | Other 稳定 10 秒后返回学习应用可开新轮 | 单元 `gate_3`；探针 `stable-return` | `other_for(11)` → 返回去抖 → 01:41 开 `round-2` | PASS |
+| 3 | Other 停留 9 秒后返回**不**开新轮 | 单元 `gate_9` | 9 秒未达阈值，`Stopped` 保持 | PASS |
+| 4 | 返回过程 `CandidateStudy` 阶段不被误判为离开 | 单元 `gate_10` | 逐拍走进 `CandidateStudy`，闩锁不打开 | PASS |
+| 5 | 两个白名单应用之间切换不解除闩锁 | 单元 `gate_13`；探针 `app-switch` | IDE ↔ 编辑器切换全程 `Stopped` | PASS |
+| 6 | SelfWindow 20 秒（容忍期内）不解除 | 单元 `our_own_window_is_never_a_stable_other`（前半）；探针 `self-window` | `self_window_retained`，不开轮 | PASS |
+| 7 | SelfWindow 超 30 秒不解除 | 同上（后半）；探针 `self-window` | `self_window_expired`，仍不开轮 | PASS |
+| 8 | Unknown 前台不解除 | 单元 `an_unknown_foreground_is_never_a_stable_other`；探针 `unknown` | 全程 `Stopped` | PASS |
+| 9 | stale sample 不解除 | 单元 `a_stale_sample_is_inactive_rather_than_other` | `SessionInactive`，`departed` 不置位 | PASS |
+| 10 | 锁屏与休眠不解除 | 单元 `a_locked_session_is_inactive_rather_than_other` | 锁屏 / 休眠逐拍注入，均为 `SessionInactive` | PASS |
+| 11 | 全屏 DND 不解除 | 单元 `a_fullscreen_window_is_never_a_stable_other`；探针 `fullscreen` | `CandidateOther`，不开轮 | PASS |
+| 12 | 手动 `StartRound` 始终可开新轮 | 单元 `gate_2`；探针 `manual-start` | 关闩锁状态下直接开出 `round-2` | PASS |
+| 13 | 重复 `FinishRound` 是 no-op、`round_id` 唯一、`completed_sessions` 只 +1 | 单元 `stats_9` | 连按两次结束，计数仍为 1 | PASS |
+| 14 | 上一轮摘要不被新轮覆盖 | 单元 `gate_12` | 新轮开启时 `last_round` 仍在，首个计入样本才清空 | PASS |
+
+另有 `gate_8`（stale 之后稳定返回仍可开轮）与 `a_glance_away_keeps_the_study_app_but_drops_its_stability` 覆盖两条相邻路径。
+
+第九个探针场景 `manual-finish` 是 #1 的可视版本：走满 30 分钟时间线，`gate` 只在状态转换时打印，全程仅出现一次 `awaiting_departure`。
+
 ### 8.2 全量结果
 
 | 套件 | 命令 | 结果 |
 |---|---|---|
-| 单元测试 | `cargo test --offline --lib` | **93/93**（tracker 26、service 7、scene 25、self_window 9、windows_source 8、study 6、mock 3、clock 3、lifecycle 2、根模块 4） |
+| 单元测试 | `cargo test --offline --lib` | **119/119**（tracker 44、service 7、scene 36、self_window 9、windows_source 8、study 6、mock 3、clock 3、lifecycle 2、根模块 4） |
 | 白名单识别 | `cargo test --offline`（`tests/whitelist_recognition.rs`） | **4/4** |
-| **Day 3 计时验收** | `node tests/context-timer-e2e.mjs` | **51/51**，1 NOT TESTED |
+| **Day 3 计时验收** | `node tests/context-timer-e2e.mjs` | **79/79**，1 NOT TESTED |
 | Day 2 场景验收 | `node tests/context-scene-e2e.mjs` | **52/52**，2 NOT TESTED |
 | Day 1.1 全屏 | `node tests/context-fullscreen-e2e.mjs` | **24/24** |
 | Day 1.1 自身窗口 | `node tests/context-self-window-e2e.mjs` | **27/27** |
@@ -233,11 +277,13 @@ step=11 scene=Study stable=true allowed=true gap=1000 accruable=1000 total=12000
 
 唯一新增的锁是 `ServiceSnapshot.timer` 带来的快照体积增大（多一个结构体），与既有的 `Mutex<Option<ServiceSnapshot>>` 共用同一把锁，不增加锁数量。
 
-实测 93 项单元测试总耗时 0.63 s；计时验收脚本（含 cargo build）约 40 s，其中 45 分钟时间线的回放本身是毫秒级。
+实测 119 项单元测试总耗时 0.62 s；计时验收脚本（含 cargo build）约 55 s，其中 45 分钟时间线与 30 分钟闩锁时间线的回放本身是毫秒级。
 
 ---
 
 ## 11. 修改文件清单
+
+### 11.1 第一版实现（`802478b`）
 
 | 文件 | 变更 | 行数 |
 |---|---|---|
@@ -249,17 +295,42 @@ step=11 scene=Study stable=true allowed=true gap=1000 accruable=1000 total=12000
 
 合计 5 文件，+2480 / -6。
 
+### 11.2 重启闩门与 `ForegroundStability`（`f6b57d3`）
+
+| 文件 | 变更 |
+|---|---|
+| `src-tauri/src/context/scene.rs` | `ForegroundStability` 八变体、`SceneVerdict.foreground_stability`、`stability_of` 统一推导、非学习应用 10 秒去抖、`SceneReason::as_str()` |
+| `src-tauri/src/context/tracker.rs` | `TrackerInput` 用 `foreground_stability` 替换 `self_window`、`advance_gate` 重写为两事实机器、删除 `departure_samples` / `return_samples` / `DEPARTURE_SAMPLES`、`RestartGate::as_str()` |
+| `src-tauri/src/context/mod.rs` | 导出 `ForegroundStability` |
+| `src-tauri/src/bin/context_probe.rs` | `--restart-gate-timeline` 九个闸门场景、`gate` 事件只在四元组变化时输出 |
+| `tests/context-timer-e2e.mjs` | +30 项闸门断言 |
+
+合计 6 文件（含报告），+1681 / -57。`tests/artifacts/` 的产物抖动未纳入提交。
+
 ---
 
 ## 12. 已知取舍与遗留
 
-### 12.1 手动结束后的重启语义
+### 12.1 手动结束后的重启语义（已按 §5.4 修正）
 
-计划书 §5.4 的原文是"同一学习应用持续前台不自动开启新轮，直到手动开始或有效离开后重新进入学习场景"。本轮的实现选择了另一条：**`finish_round` 把状态置 `Stopped`，但下一拍若仍有学习信用，就开一个新轮次**（`round-2`，从 0 起算）。
+计划书 §5.4 的原文是"同一学习应用持续前台不自动开启新轮，直到手动开始或有效离开后重新进入学习场景"。第一版实现偏离了这条，`finish` 之后下一拍只要还有信用就开 `round-2`；**本轮已修正**，`finish_round` 之后的行为是：
 
-理由是"继续学习"这件事本身就是用户意图的连续表达，而"手动结束"通常表示"这一轮记完了"，不是"接下来十分钟不要记"。代价是：用户点结束后不离开 IDE，会在 1 秒内看到新一轮开始。
+```
+finish_round(Finished)
+        │
+        ▼
+  gate = AwaitingDeparture      ← 闩锁关闭，状态 stopped
+        │
+        ├── 用户点 start_session ─────────────────────────▶ gate = Open，开新轮
+        │
+        └── 分类器先报 stable_other（有效离开）
+                    │
+                    └── 再报 stable_study（稳定回到学习场景）─▶ gate = Open，开新轮
+```
 
-这与计划书原文有偏差，**如需严格按原文，改法是**在 `ensure_round` 前加一个"必须先失去上下文"的闩锁。本轮未改，留作评审项。验收里 `finish` 场景的三项断言记录的是当前实现。
+只关闩锁的是 `RoundEnd::Finished` 一种。休息跑完（`BreakCompleted`）或跳过（`BreakSkipped`）是自然结束，下一轮可以直接开。
+
+因此"用户在 IDE 里点结束、然后继续写代码"现在看到的是：轮次停住，不再自动重开，直到他真的离开（≥10 秒的已知其他应用）再回来，或者手动点开始。`gate_1` 覆盖 30 分钟不间断 IDE 仍 `stopped`，`gate_2` 覆盖手动开始，`gate_3` 覆盖离开再返回。
 
 ### 12.2 自我窗口容忍期内不算暂停
 
@@ -267,9 +338,97 @@ step=11 scene=Study stable=true allowed=true gap=1000 accruable=1000 total=12000
 
 超过 30 秒才转为 `paused` + `context_ineligible`。两条路径都有断言（`our_own_window_credits_nothing_but_keeps_the_round` 与 `staying_in_our_own_window_past_the_grace_pauses_the_round`）。
 
-### 12.3 `finished_rounds` 与 `TimerCue::BreakFinished` 不是一回事
+### 12.3 统计口径：`completed_sessions` 与 `completed_breaks` 是两个问题
 
-`finished_rounds` 统计**所有**结束的轮次（手动结束、休息完成、跳过休息）；探针 `summary` 里的 `finished` 只统计 `BreakFinished` 这一种。两者在 `break` 场景里都是 1，在 `finish` 场景里分别是 1 与 0。这是探针的输出口径，不是产品缺陷，记在此处以免误读。
+`TrackerSnapshot` 里有两个计数，含义不同，不能互换：
+
+| 字段 | 何时 +1 | 说明 |
+|---|---|---|
+| `completed_sessions` | **每一次**轮次结束 | 手动结束 `Finished`、休息完成 `BreakCompleted`、跳过休息 `BreakSkipped` 都算 |
+| `completed_breaks` | **仅** `BreakCompleted` | 跳过休息计一个 session，但不计一个 break |
+
+两条关键约束：
+
+- 只有 `round_id` 存在时才计数，所以重复按"结束"是 no-op，不会重复累加（`stats_9`）。
+- 一次休息跑完，两个计数各 +1；一次休息被跳过，只有 `completed_sessions` +1（`stats_10`）。
+
+探针 `summary` 里的 `finished` 字段是第三样东西——它只统计 `BreakFinished` 提醒的出现次数，与上面两个计数无关。在 `break` 场景里三者都是 1，在 `finish` 场景里分别是 1 / 0 / 0。这是探针的输出口径，不是产品缺陷，记在此处以免误读。
+
+### 12.5 `ForegroundStability`：为什么必须由分类器回答
+
+这是本轮第二个修正，起因是一个真实的语义缺陷：
+
+```
+Scene::Idle + SceneReason::NoQualifyingWindow
+    ├── 「用户切到了浏览器」              ← 稳定离开
+    └── 「IDE 正在回来，还没过去抖期」    ← 不是离开
+```
+
+这两种情况在 `scene`、`reason`、`stable` 三个字段上**完全一样**。原因在于 `stable` 描述的是**学习应用**是否稳定，它对"非学习前台"没有任何话说。
+
+第一版的补法是让 tracker 数样本（`departure_samples` 累计到 10 才认），这只是让 bug 晚 10 拍出现：返回学习应用时，分类器本来就要走 10 拍 `Idle/NoQualifyingWindow` 去抖，闩锁把这段当成"重新离开"，于是第 11 拍一稳定就开轮。逐拍诊断的输出是证据：
+
+```
+back step=1  scene=Idle  reason=NoQualifyingWindow  gate=AwaitingDeparture  state=Stopped
+...（1..9 全是 Idle/NoQualifyingWindow）
+```
+
+所以本轮把判定上移到**唯一跑去抖的那一层**。`SceneVerdict` 新增：
+
+```rust
+pub enum ForegroundStability {
+    CandidateStudy(StudyApp),   // 学习应用正在去抖
+    CandidateOther,             // 已知非学习应用正在去抖
+    StableStudy(StudyApp),      // 学习应用已通过稳定性验证
+    StableOther,                // 已知非学习应用已通过稳定性验证
+    SelfWindowRetained,         // 自己的窗口，容忍期内
+    SelfWindowExpired,          // 自己的窗口，超出容忍期
+    Unknown,                    // 前台读不到
+    SessionInactive,            // 锁屏 / 休眠 / 断开 / stale sample
+}
+```
+
+`observe()` 返回前统一推导一次（`stability_of`），不在 20 多个 `mk()` 调用点各传一遍：
+
+| 最终状态 | `ForegroundStability` | 判据 |
+|---|---|---|
+| `Study` | `StableStudy(app)` | `observe_study_app` 只在去抖满足后才报 `Study` |
+| `Idle` + 存在学习候选 | `CandidateStudy(app)` | `candidate` 非空 |
+| `Idle` + 非学习候选未满 10 s | `CandidateOther` | `now - other_candidate_since_ms < 10 s` |
+| `Idle` + 非学习候选满 10 s | `StableOther` | 同上，`>= 10 s` |
+| `Rest` (`idle_threshold`) | `StableOther` | 需要真实时间累积才能到达 |
+| `Dnd` (全屏) | `CandidateOther` | 已确认的前台，但"算不算离开"由计时层自己决定 |
+| `Paused` | `SessionInactive` | 锁屏 / 休眠 / 断开 |
+| `Unavailable` + `stale_sample` | `SessionInactive` | 断层不说明用户去了哪儿 |
+| `Unavailable` + 其他 | `Unknown` | 读不到不等于离开 |
+| 任一状态 + 自己的窗口 | `SelfWindowRetained` / `SelfWindowExpired` | **优先于场景**，容忍期内分类器报 `Study`（保留上下文），越界后报裸 `Idle`，两种都不是离开 |
+
+三条不变式，各有测试：
+
+1. **SelfWindow 永远不是 `StableOther`**——`our_own_window_is_never_a_stable_other`。
+2. **`Unknown` / stale / 锁屏 / 休眠永远不是 `StableOther`**——`an_unknown_foreground_is_never_a_stable_other`、`a_locked_session_is_inactive_rather_than_other`、`a_stale_sample_is_inactive_rather_than_other`。
+3. **全屏永远不是 `StableOther`**——`a_fullscreen_window_is_never_a_stable_other`。
+
+对非学习应用的去抖是**补上的**，不是新机制：复用分类器已有的 `candidate` 思路与单调时钟，阈值直接取 `study_stable_ms()`（10 秒），两侧的往返成本一致。
+
+一个实现细节值得记下，因为它踩过一次：`other_candidate_since_ms` 测量的是"前台不是学习应用"这一段**连续**时长，所以
+
+- 它**不能**在 `reset_tracking()` 里被清掉——否则每一个 other 样本都会把它重置为"现在"，阈值永远达不到；
+- 它的清零点必须显式放在**结束这段连续时长的分支**上：进入学习应用、自己的窗口、全屏、rest、锁屏/休眠、unknown、stale。
+
+`any_other_foreground_ends_the_non_study_stretch` 锁住后一条。
+
+闸门的最终规则因此退化成两个事实，tracker 里不再有任何样本计数：
+
+```rust
+match input.foreground_stability {
+    StableOther   => self.departed = true,          // 有效离开
+    StableStudy(_) if self.departed => self.open_gate(),  // 稳定返回
+    _ => {}                                          // 其余都是"还没说清"
+}
+```
+
+`departed` 是一个"记住"位而不是计数器：没有它，一段模糊期（自己的窗口、锁屏、stale）之后的第一个 `StableStudy` 会被当成本轮从未发生的"返回"，闩锁就此打开——正是 `gate_10` 要防的事。
 
 ### 12.4 未完成的部分
 
@@ -289,12 +448,18 @@ for s in boundary snooze break pause switch self-window idle gap finish; do
   ./target/debug/context_probe.exe --track-timeline --scenario $s
 done
 
-# 单元测试（含 tracker 26 项、service 7 项）
+# 重启闩门的九个场景，只输出状态转换
+for s in manual-finish stable-other quick-return stable-return self-window \
+         unknown fullscreen manual-start app-switch; do
+  ./target/debug/context_probe.exe --restart-gate-timeline --scenario $s
+done
+
+# 单元测试（含 tracker 44 项、scene 36 项、service 7 项）
 cargo test --offline --lib
 
 cd ..
 
-# Day 3 验收（51 项）
+# Day 3 验收（79 项）
 node tests/context-timer-e2e.mjs
 
 # 回归
