@@ -7,6 +7,7 @@
   - `802478b` feat(context): study timer with five states and simulated-clock tests（5 文件，+2480 / -6）
   - `211ea65` docs: day 3 study timer acceptance report
   - `f6b57d3` fix(context): report foreground stability so the restart gate can tell leaving from arriving（6 文件，+1681 / -57）
+  - `b43a407` docs: day 3 restart gate architecture fix（本报告，+183 / -18）
 - 前置：`docs/context-awareness-day1.md`、`docs/context-awareness-day1-1.md`、`docs/context-awareness-day2.md`
 - 计划书：`docs/Usagi_V0.4_9CE6AF84E7A5B8E5A6B9E9AABCE7BBBBE5808FE8A188E4A6.md`
 - 结论：**学习计时引擎 79/79 通过、单元测试 119/119 通过、Day 2 场景回归 52/52、Day 1.1 回归 24/24 与 27/27、V0.3 回归 18/18 · 24/24 · 31/31 与产物 26/26 全部保持全绿，无 FAIL。三个环境测试项仍为 `NOT TESTED`，未改为 PASS。**
