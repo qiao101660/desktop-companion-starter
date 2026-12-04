@@ -1,10 +1,12 @@
 {
   "contextLifecycle": "26/26",
   "contextScene": "52/52 + environment skips",
-  "behavior": "19/19",
+  "behavior": "20/20",
   "behaviorLive": "4/4",
   "studyPanel": "49/49",
   "contextTimer": "79/79 + environment skips",
+  "nativeIpc": "35/35",
+  "uiPolish": "7/7",
   "build": "PASS",
   "contextFullscreen": "24/24",
   "asciiPreview": "not rerun (legacy visual smoke)",
