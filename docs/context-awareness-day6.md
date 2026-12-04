@@ -220,6 +220,7 @@ Crashpad 有 `GPU process isn't usable. Goodbye.`；只有 `--no-sandbox` 能加
 - `tests/artifacts/v04-day6/behavior-timeline-day6.json`
 - `tests/artifacts/v04-day6/stock-sandbox-page.json`
 - `tests/artifacts/v04-day6/day6-pet-mode.png`
+- `tests/artifacts/v04-day6/day6-study-mode.png`
 - `tests/artifacts/v04-day6/day6-restart.png`
 - `tests/artifacts/v04-day6/stock-debug-page.png`
 - `tests/artifacts/v04-day6/stock-release-page.png`
