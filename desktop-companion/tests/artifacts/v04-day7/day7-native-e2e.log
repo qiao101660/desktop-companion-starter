@@ -1,0 +1,17 @@
+PASS app_boots_pet_mode_and_loads_a_real_page {"url":"http://127.0.0.1:1420/","title":"Desktop Companion","browser":"Edg/158.0.4370.45","status":{"mode":"pet","alwaysOnTop":true,"clickThrough":false,"pixelClickThrough":false,"hitMaskReady":false,"visible":true,"paused":false,"x":835,"y":307}}
+PASS pet_window_is_200x324_logical_at_125pct {"x":835,"y":307,"width":250,"height":405,"scaleFactor":1.25}
+PASS study_mode_and_back_use_real_physical_sizes {"study":{"x":698,"y":0,"width":525,"height":850,"scaleFactor":1.25},"pet":{"x":835,"y":445,"width":250,"height":405,"scaleFactor":1.25}}
+PASS always_on_top_toggles {"off":false,"on":true}
+PASS cross_monitor_move_switches_dpi_and_keeps_logical_size {"secondaryPet":{"x":2100,"y":120,"width":200,"height":324,"scaleFactor":1},"secondaryStudy":{"x":1990,"y":0,"width":420,"height":680,"scaleFactor":1},"primary":{"x":240,"y":140,"width":250,"height":405,"scaleFactor":1.25}}
+MASK_DEBUG {"at":1796379279805,"width":105,"height":170,"rects":[{"x0":0.023809525966644287,"y0":0.014697238251014991,"x1":0.9761905074119568,"y1":0.0764256333127434},{"x0":0.3338095474243164,"y0":0.8300999770929784,"x1":0.6661904907226562,"y1":0.8853615831445765},{"x0":0.02857142925262451,"y0":0.883891823851032,"x1":0.9714286375045776,"y1":0.9206349143275508},{"x0":0.02857142925262451,"y0":0.9368018633053626,"x1":0.9714286375045776,"y1":0.9823633270499147}]}
+PASS per_pixel_hit_test_routes_transparent_pixels_to_the_desktop {"corner":-1,"leftMiddle":-1,"topbar":1,"belly":1,"cornerOff":1,"maskDebug":{"at":1796379279805,"width":105,"height":170,"rects":[{"x0":0.023809525966644287,"y0":0.014697238251014991,"x1":0.9761905074119568,"y1":0.0764256333127434},{"x0":0.3338095474243164,"y0":0.8300999770929784,"x1":0.6661904907226562,"y1":0.8853615831445765},{"x0":0.02857142925262451,"y0":0.883891823851032,"x1":0.9714286375045776,"y1":0.9206349143275508},{"x0":0.02857142925262451,"y0":0.9368018633053626,"x1":0.9714286375045776,"y1":0.9823633270499147}]},"maskReady":false}
+DRAG_POSITIONS {"before":{"x":300,"y":180,"width":250,"height":405,"scaleFactor":1.25},"beforeDrag":{"x":300,"y":180,"width":250,"height":405,"scaleFactor":1.25}}
+DRAG_RESULT {"activation":{"activated":true,"at":"425,403"},"dragResult":{"from":"425,403","to":"495,448","steps":12,"cursor":"495,448"}}
+PASS a_real_mouse_drag_moves_the_window_without_a_pet_tap {"before":{"x":300,"y":180,"width":250,"height":405,"scaleFactor":1.25},"beforeDrag":{"x":300,"y":180,"width":250,"height":405,"scaleFactor":1.25},"after":{"x":341,"y":206,"width":250,"height":405,"scaleFactor":1.25},"dx":41,"dy":26,"tapsBefore":1,"tapsAfter":1}
+PASS single_instance_second_launch_exits_and_leaves_one_process {"before":1,"after":1,"code":0}
+PASS quit_exits_cleanly_and_checkpoints_sqlite {"code":0,"walBytes":0,"remaining":0}
+PASS window_position_is_restored_after_restart {"x":400,"y":200,"width":250,"height":405,"scaleFactor":1.25}
+PASS an_offscreen_position_is_clamped_on_the_next_launch {"x":0,"y":0,"width":250,"height":405,"scaleFactor":1.25}
+PASS no_desktop_companion_process_survives_teardown {"left":0}
+
+12/12 checks passed

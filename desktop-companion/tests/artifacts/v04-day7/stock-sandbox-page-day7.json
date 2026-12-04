@@ -1,0 +1,100 @@
+{
+  "capturedAt": "2026-12-04T09:03:51.528Z",
+  "sandbox": "stock (USAGI_GPU_FALLBACK=0, no --gpu-fallback, no --no-sandbox)",
+  "debug": {
+    "kind": "debug",
+    "exePath": "D:\\code\\usagi-day7\\desktop-companion\\src-tauri\\target\\debug\\desktop-companion.exe",
+    "ready": true,
+    "url": "http://127.0.0.1:1420/",
+    "browserVersion": "Edg/158.0.4370.45",
+    "pageText": "乌萨奇已就绪 · 点击互动",
+    "canvas": {
+      "width": 525,
+      "height": 850
+    },
+    "renderer": 1,
+    "gpu": 1,
+    "noSandbox": false,
+    "screenshot": "D:\\code\\usagi-day7\\desktop-companion\\tests\\artifacts\\v04-day7\\stock-sandbox-debug-day7.png",
+    "processes": [
+      {
+        "pid": 31568,
+        "type": "browser",
+        "noSandbox": false
+      },
+      {
+        "pid": 29108,
+        "type": "browser",
+        "noSandbox": false
+      },
+      {
+        "pid": 17996,
+        "type": "gpu",
+        "noSandbox": false
+      },
+      {
+        "pid": 2532,
+        "type": "utility",
+        "noSandbox": false
+      },
+      {
+        "pid": 52892,
+        "type": "utility",
+        "noSandbox": false
+      },
+      {
+        "pid": 14044,
+        "type": "renderer",
+        "noSandbox": false
+      }
+    ]
+  },
+  "release": {
+    "kind": "release",
+    "exePath": "D:\\code\\usagi-day7\\desktop-companion\\src-tauri\\target\\release\\desktop-companion.exe",
+    "ready": true,
+    "url": "http://tauri.localhost/",
+    "browserVersion": "Edg/158.0.4370.45",
+    "pageText": "乌萨奇已就绪 · 点击互动",
+    "canvas": {
+      "width": 525,
+      "height": 850
+    },
+    "renderer": 1,
+    "gpu": 1,
+    "noSandbox": false,
+    "screenshot": "D:\\code\\usagi-day7\\desktop-companion\\tests\\artifacts\\v04-day7\\stock-sandbox-release-day7.png",
+    "processes": [
+      {
+        "pid": 34164,
+        "type": "browser",
+        "noSandbox": false
+      },
+      {
+        "pid": 44588,
+        "type": "browser",
+        "noSandbox": false
+      },
+      {
+        "pid": 40588,
+        "type": "gpu",
+        "noSandbox": false
+      },
+      {
+        "pid": 13772,
+        "type": "utility",
+        "noSandbox": false
+      },
+      {
+        "pid": 27508,
+        "type": "utility",
+        "noSandbox": false
+      },
+      {
+        "pid": 52080,
+        "type": "renderer",
+        "noSandbox": false
+      }
+    ]
+  }
+}

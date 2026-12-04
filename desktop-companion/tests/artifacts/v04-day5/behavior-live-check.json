@@ -12,15 +12,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 6008.9000000003725
+            "nextAtMs": 6100.79999999702
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31811.900000000373
+            "nextAtMs": 31903.79999999702
           },
           {
             "action": "Curious",
-            "nextAtMs": 83965.90000000037
+            "nextAtMs": 84057.79999999702
           }
         ],
         "liveInstances": 1
@@ -36,15 +36,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 6008.9000000003725
+            "nextAtMs": 6100.79999999702
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31811.900000000373
+            "nextAtMs": 31903.79999999702
           },
           {
             "action": "Curious",
-            "nextAtMs": 83965.90000000037
+            "nextAtMs": 84057.79999999702
           }
         ],
         "liveInstances": 1
@@ -60,15 +60,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 6008.9000000003725
+            "nextAtMs": 6100.79999999702
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31811.900000000373
+            "nextAtMs": 31903.79999999702
           },
           {
             "action": "Curious",
-            "nextAtMs": 83965.90000000037
+            "nextAtMs": 84057.79999999702
           }
         ],
         "liveInstances": 1
@@ -84,15 +84,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 5587.5999999996275
+            "nextAtMs": 5596.19999999553
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31390.599999999627
+            "nextAtMs": 31399.19999999553
           },
           {
             "action": "Curious",
-            "nextAtMs": 83544.59999999963
+            "nextAtMs": 83553.19999999553
           }
         ],
         "liveInstances": 1

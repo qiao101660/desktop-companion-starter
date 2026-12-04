@@ -1,0 +1,11 @@
+PASS app_boots_with_pet_window {"mode":"pet","alwaysOnTop":true,"clickThrough":false,"pixelClickThrough":false,"hitMaskReady":false,"visible":true,"paused":false,"x":835,"y":307}
+PASS window_mode_switches_between_design_sizes {"study":{"w":420,"h":680},"pet":{"w":200,"h":324}}
+PASS window_hides_and_shows {"hidden":false,"shown":true}
+PASS tray_menu_drives_hide_show_study_and_pause {"hidden":false,"shown":true,"studyMode":"study","schedulerPaused":true}
+PASS click_through_toggles_and_is_reversible {"on":true,"off":false}
+PASS drag_does_not_fire_a_tap_interaction {"before":"我回来啦！","after":"我回来啦！","syntheticDrag":true}
+PASS single_instance_second_launch_exits_and_leaves_one_process {"before":1,"after":1,"code":0}
+PASS quit_flushes_sqlite_and_a_restart_restores_the_round {"code":0,"walBytes":0,"storedBeforeQuit":1,"storedAfterRestart":1}
+PASS no_desktop_companion_process_survives_teardown {"left":0}
+
+9/9 checks passed

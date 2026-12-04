@@ -13,6 +13,31 @@ default-run = "desktop-companion"
 name = "desktop_companion_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# Diagnostic and acceptance harnesses. Never enabled for a release bundle: the
+# installer must contain the product, not the probes that test it.
+acceptance-harness = []
+
+[[bin]]
+name = "context_probe"
+path = "src/bin/context_probe.rs"
+required-features = ["acceptance-harness"]
+
+[[bin]]
+name = "fixture_window"
+path = "src/bin/fixture_window.rs"
+required-features = ["acceptance-harness"]
+
+[[bin]]
+name = "focus_window"
+path = "src/bin/focus_window.rs"
+required-features = ["acceptance-harness"]
+
+[[bin]]
+name = "wv2_loader"
+path = "src/bin/wv2_loader.rs"
+required-features = ["acceptance-harness"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 

@@ -53,7 +53,7 @@ function notTested(name, reason) {
 }
 
 async function build() {
-  await execFileAsync("cargo", ["build", "--offline", "--bins"], {
+  await execFileAsync("cargo", ["build", "--offline", "--bins", "--features", "acceptance-harness"], {
     cwd: TAURI_DIR,
     timeout: 600_000,
   });

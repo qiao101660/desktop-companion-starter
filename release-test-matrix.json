@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-04T18:15:00+08:00",
+  "baseline": {
+    "branch": "codex/v04-day7-release",
+    "baseCommit": "62d60d608c7d0779e16424752f0bd0b5d15711a7",
+    "originalWorkspace": {
+      "path": "D:\\code\\desktop-companion-starter",
+      "branch": "feature/context-awareness-v04",
+      "head": "62d60d608c7d0779e16424752f0bd0b5d15711a7",
+      "dirtyEntries": 74,
+      "dirtyEntriesExpanded": 97
+    }
+  },
+  "environment": {
+    "os": "Windows 11 Home 10.0.22631",
+    "model": "Dell G15 5520",
+    "monitors": [
+      { "device": "DISPLAY1", "size": "1920x1080", "dpi": 120, "primary": true },
+      { "device": "DISPLAY5", "size": "2560x1440", "dpi": 96, "primary": false }
+    ],
+    "webview2": "Edg/158.0.4370.45",
+    "sandbox": "stock (no --no-sandbox unless an explicit diagnostic flag is passed)"
+  },
+  "summary": {
+    "pass": 28,
+    "fail": 0,
+    "notTested": 5,
+    "blocked": 0,
+    "notImplemented": 2,
+    "automatedChecks": { "passed": 683, "failed": 0, "environmentNotTested": 3 }
+  },
+  "tests": [
+    {
+      "id": "d7.1-modes",
+      "area": "desktop",
+      "name": "Pet / Study 模式与尺寸",
+      "method": "day7-native-e2e.mjs",
+      "result": "PASS",
+      "evidence": "tests/artifacts/v04-day7/day7-native-e2e.json"
+    },
+    {
+      "id": "d7.1-dpi",
+      "area": "desktop",
+      "name": "跨显示器与 DPI（125% + 96 DPI）",
+      "method": "day7-native-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json; monitors.json"
+    },
+    {
+      "id": "d7.1-position",
+      "area": "desktop",
+      "name": "窗口位置持久化与越界夹紧",
+      "method": "day7-native-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json"
+    },
+    {
+      "id": "d7.1-on-top",
+      "area": "desktop",
+      "name": "窗口置顶开关",
+      "method": "day7-native-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json"
+    },
+    {
+      "id": "d7.1-pixel-hit",
+      "area": "desktop",
+      "name": "透明区域逐像素点击穿透",
+      "method": "WM_NCHITTEST real window + day7-installed-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json; day7-installed-e2e.json"
+    },
+    {
+      "id": "d7.1-drag",
+      "area": "desktop",
+      "name": "拖动与角色交互不冲突",
+      "method": "SendInput drag + day7-native-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json"
+    },
+    {
+      "id": "d7.1-single",
+      "area": "lifecycle",
+      "name": "单实例保护",
+      "method": "second launch + process count",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json; day6-native-e2e.log"
+    },
+    {
+      "id": "d7.1-quit",
+      "area": "lifecycle",
+      "name": "真正退出与进程清理",
+      "method": "app_quit + WAL check + process scan",
+      "result": "PASS",
+      "evidence": "day7-native-e2e.json; day7-installed-e2e.json"
+    },
+    {
+      "id": "d7.1-tray-click",
+      "area": "desktop",
+      "name": "真实鼠标点击通知区域托盘图标",
+      "method": "manual/UI automation",
+      "result": "NOT TESTED",
+      "reason": "通知区域无法由 CDP/SendInput 稳定定位；托盘命令路径已由原生套件覆盖"
+    },
+    {
+      "id": "d7.1-lock-sleep",
+      "area": "desktop",
+      "name": "真实锁屏 / 睡眠 / 会话恢复",
+      "method": "manual",
+      "result": "NOT TESTED",
+      "reason": "会中断无人值守会话；状态机由注入事件单元测试覆盖"
+    },
+    {
+      "id": "d7.1-hotplug",
+      "area": "desktop",
+      "name": "运行中改 DPI / 拔插显示器",
+      "method": "manual",
+      "result": "NOT TESTED",
+      "reason": "已验证两套 DPI 与程序化跨屏移动，未做热插拔"
+    },
+    {
+      "id": "d7.2-45-5",
+      "area": "study",
+      "name": "真实 45 分钟专注 + 5 分钟休息",
+      "method": "day7-full-round.mjs (wall clock, stock sandbox)",
+      "result": "PASS",
+      "evidence": "day7-full-round-timeline.json"
+    },
+    {
+      "id": "d7.2-skip-finish",
+      "area": "study",
+      "name": "BreakDue → OnBreak → SkipBreak → 新轮 → FinishRound",
+      "method": "day7-lifecycle-native.mjs",
+      "result": "PASS",
+      "evidence": "day7-lifecycle-native.json"
+    },
+    {
+      "id": "d7.2-crash-recovery",
+      "area": "study",
+      "name": "异常退出后恢复 interrupted 轮次",
+      "method": "hard kill + restart + SQLite",
+      "result": "PASS",
+      "evidence": "day7-lifecycle-native.json"
+    },
+    {
+      "id": "d7.2-vscode",
+      "area": "study",
+      "name": "真实 VS Code 前台分类并自动开轮",
+      "method": "day7-vscode-foreground.mjs (no --force-scene)",
+      "result": "PASS",
+      "evidence": "day7-vscode-foreground.json"
+    },
+    {
+      "id": "d7.2-idle-rest",
+      "area": "study",
+      "name": "真实空闲 5 分钟进入休息",
+      "method": "wall clock",
+      "result": "NOT TESTED",
+      "reason": "状态机已由 MockClock 套件覆盖；未单独等待真实 5 分钟空闲"
+    },
+    {
+      "id": "d7.2-dnd-messages",
+      "area": "behavior",
+      "name": "DND 禁止主动消息 / 同一事件不重复",
+      "method": "behavior-regression.mjs; day5-final-stability.mjs",
+      "result": "PASS",
+      "evidence": "frontend-regression.log"
+    },
+    {
+      "id": "d7.3-installer",
+      "area": "release",
+      "name": "NSIS 安装包与包内容",
+      "method": "day7-installed-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-installed-e2e.json"
+    },
+    {
+      "id": "d7.3-install-cycle",
+      "area": "release",
+      "name": "首次启动 / 覆盖安装 / 卸载 / 重装",
+      "method": "day7-installed-e2e.mjs",
+      "result": "PASS",
+      "evidence": "day7-installed-e2e.json; install-test-report.md"
+    },
+    {
+      "id": "d7.3-data-retention",
+      "area": "release",
+      "name": "用户数据保留策略",
+      "method": "uninstall + reinstall + SQLite rows",
+      "result": "PASS",
+      "evidence": "day7-installed-e2e.json"
+    },
+    {
+      "id": "d7.3-resources",
+      "area": "release",
+      "name": "空闲 CPU / 内存采样",
+      "method": "10 samples over 69 s",
+      "result": "PASS",
+      "detail": "CPU 0%; working set max 70,574,080 B; private max 41,971,712 B",
+      "evidence": "day7-installed-e2e.json"
+    },
+    {
+      "id": "d7.3-gpu",
+      "area": "release",
+      "name": "GPU 占用百分比",
+      "method": "Get-Counter",
+      "result": "NOT TESTED",
+      "reason": "该机型计数器无 GPU 引擎样本"
+    },
+    {
+      "id": "d7.3-autostart",
+      "area": "release",
+      "name": "开机自启动",
+      "method": "product inspection",
+      "result": "NOT IMPLEMENTED",
+      "reason": "本轮范围未实现，设置中无入口"
+    },
+    {
+      "id": "d7.3-no-sandbox",
+      "area": "security",
+      "name": "Release 默认不使用 --no-sandbox",
+      "method": "process command lines + stock launch",
+      "result": "PASS",
+      "evidence": "stock-sandbox-page-day7.json; day7-installed-e2e.json"
+    },
+    {
+      "id": "webview2-debug",
+      "area": "security",
+      "name": "WebView2 Debug 正常沙箱加载",
+      "method": "webview2-day7-stock.mjs",
+      "result": "PASS",
+      "evidence": "stock-sandbox-page-day7.json"
+    },
+    {
+      "id": "webview2-release",
+      "area": "security",
+      "name": "WebView2 Release 正常沙箱加载",
+      "method": "webview2-day7-stock.mjs",
+      "result": "PASS",
+      "evidence": "stock-sandbox-page-day7.json"
+    },
+    {
+      "id": "webview2-50min",
+      "area": "security",
+      "name": "正常沙箱 50 分钟连续运行",
+      "method": "day7-full-round.mjs (no --gpu-fallback)",
+      "result": "PASS",
+      "evidence": "day7-full-round-timeline.json"
+    },
+    {
+      "id": "regression-build",
+      "area": "regression",
+      "name": "TypeScript + Vite 构建",
+      "method": "npm run build",
+      "result": "PASS",
+      "evidence": "build-day7.log"
+    },
+    {
+      "id": "regression-frontend",
+      "area": "regression",
+      "name": "V0.3 前端：角色 31 / 交互 18 / 动画 24 / 学习面板 49 / 实机 UI 13",
+      "method": "avatar-e2e, interaction-e2e, animation-e2e, study-panel-e2e, live-ui-check",
+      "result": "PASS",
+      "detail": "135/135",
+      "evidence": "frontend-regression.log"
+    },
+    {
+      "id": "regression-behavior",
+      "area": "regression",
+      "name": "Day 5 / Day 6 行为：22 + 20 + 8 + 7",
+      "method": "behavior-regression, day5-final-stability, day6-behavior-stability, behavior-live-check",
+      "result": "PASS",
+      "detail": "57/57",
+      "evidence": "frontend-regression.log; behavior-live-check.log"
+    },
+    {
+      "id": "regression-rust",
+      "area": "regression",
+      "name": "Rust 单元与持久化",
+      "method": "cargo test --offline",
+      "result": "PASS",
+      "detail": "200/200",
+      "evidence": "cargo-test.log"
+    },
+    {
+      "id": "regression-native",
+      "area": "regression",
+      "name": "原生 IPC 35 / 原生 WebView 10 / Day 6 原生 9",
+      "method": "native-ipc-e2e, native-webview-e2e, day6-native-e2e",
+      "result": "PASS",
+      "detail": "54/54",
+      "evidence": "native-ipc-e2e.log; native-webview-e2e.log; day6-native-e2e.log"
+    },
+    {
+      "id": "regression-context",
+      "area": "regression",
+      "name": "上下文：全屏 24 / 生命周期 26 / 场景 53 / 计时 79 / 自身窗口 27",
+      "method": "context-*-e2e.mjs",
+      "result": "PASS",
+      "detail": "209/209 + 3 environment NOT TESTED",
+      "evidence": "context-*.log"
+    },
+    {
+      "id": "regression-day7",
+      "area": "regression",
+      "name": "Day 7 原生与生命周期复跑",
+      "method": "day7-native-e2e, day7-lifecycle-native",
+      "result": "PASS",
+      "detail": "18/18",
+      "evidence": "day7-native-e2e.log; day7-lifecycle-native.log"
+    },
+    {
+      "id": "scope-asr",
+      "area": "scope",
+      "name": "ASR / LLM / TTS",
+      "method": "product scope",
+      "result": "NOT IMPLEMENTED",
+      "reason": "明确不在 Day 7 范围"
+    }
+  ],
+  "artifacts": {
+    "installer": {
+      "path": "desktop-companion/src-tauri/target/release/bundle/nsis/Desktop Companion_0.1.0_x64-setup.exe",
+      "bytes": 6207393,
+      "sha256": "9c4864cae46a83f72f44865b8ce2ebc0aed6fb009e8291860c58d6dda27148f4"
+    },
+    "installedExe": {
+      "bytes": 14637056,
+      "sha256": "c967d96c5d7643d8838fffc3fcb2c0d1069c3c95703b1a06c3007d97517417fd"
+    },
+    "buildExe": {
+      "bytes": 14637056,
+      "sha256": "ba9e603a1724195f711b8a57ecb935fa7773564b3cd953a5dc82ad31bdbc8003",
+      "note": "Tauri 在打包末尾写入 bundle 标记后的构建目录文件；验收以安装后的文件为准"
+    },
+    "models": {
+      "usagi.glb": { "bytes": 3208368 },
+      "usagi.vrm": { "bytes": 2428452 }
+    }
+  }
+}

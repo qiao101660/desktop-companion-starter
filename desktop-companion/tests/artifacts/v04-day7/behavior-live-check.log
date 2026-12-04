@@ -1,0 +1,8 @@
+PASS dev behavior director mounted {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":6100.79999999702},{"action":"EarWiggle","nextAtMs":31903.79999999702},{"action":"Curious","nextAtMs":84057.79999999702}],"liveInstances":1}
+PASS one live scheduler {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":6100.79999999702},{"action":"EarWiggle","nextAtMs":31903.79999999702},{"action":"Curious","nextAtMs":84057.79999999702}],"liveInstances":1}
+PASS scheduler started {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":6100.79999999702},{"action":"EarWiggle","nextAtMs":31903.79999999702},{"action":"Curious","nextAtMs":84057.79999999702}],"liveInstances":1}
+PASS reload recreates exactly one scheduler {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":5596.19999999553},{"action":"EarWiggle","nextAtMs":31399.19999999553},{"action":"Curious","nextAtMs":83553.19999999553}],"liveInstances":1}
+PASS mock awareness clock frozen for morph sampling
+PASS real GLB sleep morph applied [1,1,1,1,1,1,1,1,1,1]
+PASS real GLB morph returns to rest after 10 sleep cycles {"residueLimit":0.03,"residual":[{"cycle":1,"max":0},{"cycle":2,"max":0},{"cycle":3,"max":0},{"cycle":4,"max":0},{"cycle":5,"max":0},{"cycle":6,"max":0},{"cycle":7,"max":0},{"cycle":8,"max":0},{"cycle":9,"max":0},{"cycle":10,"max":0}]}
+BEHAVIOR_LIVE_OK

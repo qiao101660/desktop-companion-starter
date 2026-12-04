@@ -1,0 +1,786 @@
+{
+  "label": "t+8min",
+  "at": "2026-12-04T09:20:28.937Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "running",
+    "roundId": "round-1",
+    "focusElapsedMs": 592875,
+    "breakRemainingMs": null,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": false,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": 605169.0999999978
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": 662571.5
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": 668301.3999999985
+      }
+    ],
+    "liveInstances": 1
+  },
+  "timeline": {
+    "entries": 487,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 1,
+      "Calm": 5,
+      "Blink": 76,
+      "Study": 369,
+      "EarWiggle": 12,
+      "Curious": 6
+    },
+    "last": [
+      {
+        "atMs": 598364.0999999978,
+        "kind": "Blink",
+        "reason": "autonomous:autonomous:Blink",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 598545.5999999978,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 599133.5,
+        "kind": "EarWiggle",
+        "reason": "autonomous:autonomous:EarWiggle",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 600245.8999999985,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": false,
+        "message": null
+      },
+      {
+        "atMs": 600333.5,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}
+{
+  "label": "t+22min",
+  "at": "2026-12-04T09:21:43.745Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "running",
+    "roundId": "round-1",
+    "focusElapsedMs": 666922,
+    "breakRemainingMs": null,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": false,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": 678472.3999999985
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": 722565.3000000007
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": 756372.5999999978
+      }
+    ],
+    "liveInstances": 1
+  },
+  "timeline": {
+    "entries": 546,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 1,
+      "Calm": 5,
+      "Blink": 85,
+      "Study": 417,
+      "EarWiggle": 13,
+      "Curious": 7
+    },
+    "last": [
+      {
+        "atMs": 670299.5999999978,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 671030.3999999985,
+        "kind": "Blink",
+        "reason": "autonomous:autonomous:Blink",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 671212.3000000007,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 672300.8999999985,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 674304.3999999985,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}
+{
+  "label": "t+20min",
+  "at": "2026-12-04T09:23:39.120Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "running",
+    "roundId": "round-1",
+    "focusElapsedMs": 783032,
+    "breakRemainingMs": null,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": false,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": 794284.0999999978
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": 825037.3000000007
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": 854992.6999999993
+      }
+    ],
+    "liveInstances": 1
+  },
+  "avatar": {
+    "mode": "idle",
+    "clip": "Idle",
+    "active": [
+      "Idle:body"
+    ],
+    "sleepy": 0,
+    "blink": 0,
+    "happy": 0,
+    "ears": [
+      -0.0387,
+      -0.0395
+    ]
+  },
+  "timeline": {
+    "entries": 638,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 1,
+      "Calm": 5,
+      "Blink": 99,
+      "Study": 489,
+      "EarWiggle": 15,
+      "Curious": 8
+    },
+    "last": [
+      {
+        "atMs": 783854.1999999993,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 784397.0999999978,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 786398,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 788401.3000000007,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 790402.0999999978,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}
+{
+  "label": "t+30min",
+  "at": "2026-12-04T09:24:33.882Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "running",
+    "roundId": "round-1",
+    "focusElapsedMs": 837063,
+    "breakRemainingMs": null,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": false,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": 850691.3999999985
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": 885262.6999999993
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": 854992.6999999993
+      }
+    ],
+    "liveInstances": 1
+  },
+  "avatar": {
+    "mode": "idle",
+    "clip": "Idle",
+    "active": [
+      "Idle:body"
+    ],
+    "sleepy": 0,
+    "blink": 0,
+    "happy": 0,
+    "ears": [
+      0.005,
+      -0.0288
+    ]
+  },
+  "timeline": {
+    "entries": 683,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 1,
+      "Calm": 5,
+      "Blink": 107,
+      "Study": 524,
+      "EarWiggle": 16,
+      "Curious": 8
+    },
+    "last": [
+      {
+        "atMs": 840444.5,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 842446.6999999993,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 844128.3999999985,
+        "kind": "Blink",
+        "reason": "autonomous:autonomous:Blink",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 844310.1999999993,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 844447.5999999978,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}
+{
+  "label": "t+32min",
+  "at": "2026-12-04T09:40:18.691Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "running",
+    "roundId": "round-1",
+    "focusElapsedMs": 1781813,
+    "breakRemainingMs": null,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": false,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": 1792375.0999999978
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": 1792828.6999999993
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": 1833784.3999999985
+      }
+    ],
+    "liveInstances": 1
+  },
+  "avatar": {
+    "mode": "idle",
+    "clip": "Idle",
+    "active": [
+      "Idle:body"
+    ],
+    "sleepy": 0,
+    "blink": 0,
+    "happy": 0,
+    "ears": [
+      0.0393,
+      0.0128
+    ]
+  },
+  "timeline": {
+    "entries": 1449,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 4,
+      "Calm": 5,
+      "Blink": 226,
+      "Study": 1120,
+      "EarWiggle": 33,
+      "Curious": 17
+    },
+    "last": [
+      {
+        "atMs": 1783297.0999999978,
+        "kind": "Blink",
+        "reason": "autonomous:autonomous:Blink",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 1783479,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 1785191.5999999978,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 1787192.3999999985,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 1789193.5999999978,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}
+{
+  "label": "t+42min",
+  "at": "2026-12-04T09:50:43.008Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "running",
+    "roundId": "round-1",
+    "focusElapsedMs": 2406329,
+    "breakRemainingMs": null,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": false,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": 2417581.8999999985
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": 2459117.5999999978
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": 2467329.1999999993
+      }
+    ],
+    "liveInstances": 1
+  },
+  "avatar": {
+    "mode": "idle",
+    "clip": "Idle",
+    "active": [
+      "Idle:body"
+    ],
+    "sleepy": 0,
+    "blink": 0,
+    "happy": 0,
+    "ears": [
+      -0.0397,
+      -0.0385
+    ]
+  },
+  "timeline": {
+    "entries": 1944,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 4,
+      "Calm": 5,
+      "Blink": 300,
+      "Study": 1503,
+      "EarWiggle": 46,
+      "Curious": 23
+    },
+    "last": [
+      {
+        "atMs": 2409657.8999999985,
+        "kind": "Blink",
+        "reason": "autonomous:autonomous:Blink",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2409709.8000000007,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": false,
+        "message": null
+      },
+      {
+        "atMs": 2409839.5999999978,
+        "kind": "Study",
+        "reason": "restore:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2411712.5,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2413712.8999999985,
+        "kind": "Study",
+        "reason": "baseline:study",
+        "priority": 5,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}
+{
+  "label": "t+46min",
+  "at": "2026-12-04T09:56:05.654Z",
+  "scene": {
+    "scene": "study",
+    "reason": "stable_study_app",
+    "stability": "stable_study",
+    "studyApp": "vscode",
+    "selfWindow": false,
+    "unknown": false,
+    "idleSeconds": null,
+    "fullscreen": false,
+    "sessionState": "active",
+    "sensing": true,
+    "studyAllowed": true
+  },
+  "timer": {
+    "state": "on_break",
+    "roundId": "round-1",
+    "focusElapsedMs": 2704563,
+    "breakRemainingMs": 277218,
+    "pauseReason": null
+  },
+  "scheduler": {
+    "started": true,
+    "paused": true,
+    "studyMode": true,
+    "due": [
+      {
+        "action": "Blink",
+        "nextAtMs": null
+      },
+      {
+        "action": "EarWiggle",
+        "nextAtMs": null
+      },
+      {
+        "action": "Curious",
+        "nextAtMs": null
+      }
+    ],
+    "liveInstances": 1
+  },
+  "avatar": {
+    "mode": "sleepy",
+    "clip": "Sleep",
+    "active": [
+      "Sleep:body",
+      "Sleep:face"
+    ],
+    "sleepy": 1,
+    "blink": 0,
+    "happy": 0,
+    "ears": [
+      -0.23,
+      -0.23
+    ]
+  },
+  "timeline": {
+    "entries": 2200,
+    "acceptedKinds": {
+      "Idle": 2,
+      "Happy": 5,
+      "Calm": 5,
+      "Blink": 338,
+      "Study": 1691,
+      "EarWiggle": 51,
+      "Curious": 26,
+      "Rest": 12
+    },
+    "last": [
+      {
+        "atMs": 2727956.1999999993,
+        "kind": "Rest",
+        "reason": "baseline:on_break",
+        "priority": 3,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2729957.3000000007,
+        "kind": "Rest",
+        "reason": "baseline:on_break",
+        "priority": 3,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2731959.8999999985,
+        "kind": "Rest",
+        "reason": "baseline:on_break",
+        "priority": 3,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2733960.0999999978,
+        "kind": "Rest",
+        "reason": "baseline:on_break",
+        "priority": 3,
+        "accepted": true,
+        "message": null
+      },
+      {
+        "atMs": 2735961.1999999993,
+        "kind": "Rest",
+        "reason": "baseline:on_break",
+        "priority": 3,
+        "accepted": true,
+        "message": null
+      }
+    ]
+  },
+  "renderer": {
+    "width": 525,
+    "height": 850
+  }
+}

@@ -21,6 +21,7 @@ pub const EVENT_PAUSED: &str = "usagi:companion-paused";
 pub const EVENT_OPEN_STUDY: &str = "usagi:open-study";
 pub const EVENT_MODE: &str = "usagi:window-mode";
 pub const EVENT_CLICK_THROUGH: &str = "usagi:click-through";
+pub const EVENT_PIXEL_CLICK_THROUGH: &str = "usagi:pixel-click-through";
 
 /// How often a drag may write the position file. The final position is always
 /// written on exit, so the debounce only bounds writes during a drag.
@@ -99,6 +100,8 @@ pub struct WindowStatus {
     pub mode: WindowMode,
     pub always_on_top: bool,
     pub click_through: bool,
+    pub pixel_click_through: bool,
+    pub hit_mask_ready: bool,
     pub visible: bool,
     pub paused: bool,
     pub x: Option<i32>,
@@ -120,6 +123,8 @@ pub fn status(app: &AppHandle) -> WindowStatus {
             .and_then(|w| w.is_always_on_top().ok())
             .unwrap_or(state.always_on_top),
         click_through: state.click_through,
+        pixel_click_through: state.pixel_click_through,
+        hit_mask_ready: crate::pixel_hit::has_mask(),
         visible: window
             .as_ref()
             .and_then(|w| w.is_visible().ok())
@@ -188,6 +193,9 @@ pub fn apply_mode(app: &AppHandle, mode: WindowMode) -> Result<WindowStatus, Str
 }
 
 pub fn set_click_through(app: &AppHandle, enabled: bool) -> Result<WindowStatus, String> {
+    if enabled && status(app).pixel_click_through {
+        set_pixel_click_through(app, false)?;
+    }
     if let Some(window) = window_of(app) {
         window
             .set_ignore_cursor_events(enabled)
@@ -198,6 +206,35 @@ pub fn set_click_through(app: &AppHandle, enabled: bool) -> Result<WindowStatus,
     runtime.persist();
     let _ = app.emit(
         EVENT_CLICK_THROUGH,
+        serde_json::json!({ "enabled": enabled }),
+    );
+    let _ = crate::tray::sync_menu(app);
+    Ok(status(app))
+}
+
+/// Transparent-area hit testing. Only the pixels the frontend reports as
+/// non-empty (plus its chrome rectangles) accept input; everything else is
+/// `HTTRANSPARENT` and reaches the window below.
+pub fn set_pixel_click_through(app: &AppHandle, enabled: bool) -> Result<WindowStatus, String> {
+    if enabled && status(app).click_through {
+        set_click_through(app, false)?;
+    }
+    if let Some(window) = window_of(app) {
+        if let Ok(hwnd) = window.hwnd() {
+            let handle = hwnd.0 as isize;
+            let _ = window.run_on_main_thread(move || {
+                crate::pixel_hit::set_enabled(handle, enabled);
+            });
+        }
+    }
+    if !enabled {
+        crate::pixel_hit::clear_mask();
+    }
+    let runtime = app.state::<WindowRuntime>();
+    runtime.update(|state| state.pixel_click_through = enabled);
+    runtime.persist();
+    let _ = app.emit(
+        EVENT_PIXEL_CLICK_THROUGH,
         serde_json::json!({ "enabled": enabled }),
     );
     let _ = crate::tray::sync_menu(app);
@@ -272,6 +309,27 @@ pub fn window_set_click_through(app: AppHandle, enabled: bool) -> Result<WindowS
 }
 
 #[tauri::command]
+pub fn window_set_pixel_click_through(
+    app: AppHandle,
+    enabled: bool,
+) -> Result<WindowStatus, String> {
+    set_pixel_click_through(&app, enabled)
+}
+
+#[tauri::command]
+pub fn window_set_hit_mask(
+    app: AppHandle,
+    mask: crate::pixel_hit::HitMaskPayload,
+) -> Result<bool, String> {
+    let runtime = app.state::<WindowRuntime>();
+    if !runtime.snapshot().pixel_click_through {
+        return Ok(false);
+    }
+    crate::pixel_hit::set_mask(mask)?;
+    Ok(true)
+}
+
+#[tauri::command]
 pub fn window_hide_to_tray(app: AppHandle) -> WindowStatus {
     hide_main(&app);
     status(&app)
@@ -323,4 +381,50 @@ pub fn debug_window_note_position(app: AppHandle, x: i32, y: i32) -> WindowStatu
     runtime.note_position(x, y);
     runtime.persist();
     status(&app)
+}
+
+#[derive(Clone, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WindowMetrics {
+    pub x: i32,
+    pub y: i32,
+    pub width: u32,
+    pub height: u32,
+    pub scale_factor: f64,
+}
+
+/// Move the real window. Debug-only: production placement is either a user drag
+/// or the mode anchor.
+#[tauri::command]
+pub fn debug_window_set_position(app: AppHandle, x: i32, y: i32) -> Result<WindowStatus, String> {
+    if !cfg!(debug_assertions) {
+        return Err("debug_only".into());
+    }
+    if let Some(window) = window_of(&app) {
+        window
+            .set_position(PhysicalPosition::new(x, y))
+            .map_err(|error| error.to_string())?;
+    }
+    let runtime = app.state::<WindowRuntime>();
+    runtime.note_position(x, y);
+    runtime.persist();
+    Ok(status(&app))
+}
+
+/// Physical geometry as the OS sees it, for DPI and multi-monitor checks.
+#[tauri::command]
+pub fn debug_window_metrics(app: AppHandle) -> Result<WindowMetrics, String> {
+    if !cfg!(debug_assertions) {
+        return Err("debug_only".into());
+    }
+    let window = window_of(&app).ok_or_else(|| "no main window".to_string())?;
+    let position = window.outer_position().map_err(|error| error.to_string())?;
+    let size = window.inner_size().map_err(|error| error.to_string())?;
+    Ok(WindowMetrics {
+        x: position.x,
+        y: position.y,
+        width: size.width,
+        height: size.height,
+        scale_factor: window.scale_factor().unwrap_or(1.0),
+    })
 }

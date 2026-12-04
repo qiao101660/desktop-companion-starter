@@ -36,7 +36,7 @@ function check(name, ok, detail) {
 async function build() {
   // Always build. Guarding on "file exists" silently tests a stale binary after
   // a source change, which is a false pass waiting to happen.
-  await execFileAsync("cargo", ["build", "--offline", "--bins"], {
+  await execFileAsync("cargo", ["build", "--offline", "--bins", "--features", "acceptance-harness"], {
     cwd: TAURI_DIR,
     timeout: 600_000,
     shell: false,

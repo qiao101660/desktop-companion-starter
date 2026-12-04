@@ -1,0 +1,130 @@
+{
+  "capturedAt": "2026-12-04T10:16:17.882Z",
+  "dataDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day7-lifecycle",
+  "checks": [
+    {
+      "name": "config_applies_real_15_1_settings",
+      "ok": true,
+      "detail": {
+        "error": null,
+        "focusTargetMs": 900000
+      }
+    },
+    {
+      "name": "start_round_break_due_accept_break_and_skip_back_to_running",
+      "ok": true,
+      "detail": {
+        "roundId": "round-1",
+        "skipRoundId": "round-2",
+        "storedRounds": 2,
+        "reasons": [
+          "break_skipped",
+          "finished"
+        ]
+      }
+    },
+    {
+      "name": "proactive_messages_can_be_switched_off",
+      "ok": true,
+      "detail": {
+        "off": false,
+        "restored": true
+      }
+    },
+    {
+      "name": "dnd_configuration_survives_a_reload",
+      "ok": true,
+      "detail": {
+        "fullscreenDnd": true,
+        "storedRounds": 2
+      }
+    },
+    {
+      "name": "a_hard_kill_leaves_an_interrupted_round_that_restart_recovers",
+      "ok": true,
+      "detail": {
+        "checkpointSize": 163,
+        "storedRounds": 3,
+        "interrupted": [
+          [
+            "recovered:round-3:1796379338892",
+            "interrupted",
+            30047
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sqlite_integrity_and_row_shapes_are_valid",
+      "ok": true,
+      "detail": {
+        "integrity": "ok",
+        "rows": 3,
+        "reasons": [
+          "break_skipped",
+          "finished",
+          "interrupted"
+        ]
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-04T10:15:28.914Z",
+      "label": "round_started",
+      "roundId": "round-1"
+    },
+    {
+      "at": "2026-12-04T10:15:31.041Z",
+      "label": "break_due",
+      "roundId": "round-1",
+      "pending": {
+        "id": "round-1#reminder-1",
+        "roundId": "round-1",
+        "reminderIndex": 1,
+        "message": "已经学习 15:00 啦，起来活动一下？"
+      }
+    },
+    {
+      "at": "2026-12-04T10:15:32.903Z",
+      "label": "on_break",
+      "breakRemainingMs": 58156
+    },
+    {
+      "at": "2026-12-04T10:15:35.198Z",
+      "label": "skip_break_round_started",
+      "previous": "round-1",
+      "next": "round-2"
+    },
+    {
+      "at": "2026-12-04T10:15:37.165Z",
+      "label": "round_finished",
+      "storedRounds": 2,
+      "last": {
+        "roundId": "round-2",
+        "sessionId": "round-2-e3",
+        "focusElapsedMs": 2000,
+        "endedBy": "finished",
+        "message": "本轮已结束"
+      }
+    },
+    {
+      "at": "2026-12-04T10:15:37.233Z",
+      "label": "page_reloaded",
+      "storedRounds": 2
+    },
+    {
+      "at": "2026-12-04T10:15:39.107Z",
+      "label": "crash_round_started",
+      "roundId": "round-3"
+    },
+    {
+      "at": "2026-12-04T10:16:15.471Z",
+      "label": "crash_recovered",
+      "storedRounds": 3,
+      "interrupted": 1
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

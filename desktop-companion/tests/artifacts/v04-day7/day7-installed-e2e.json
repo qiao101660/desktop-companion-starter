@@ -1,0 +1,216 @@
+{
+  "capturedAt": "2026-12-04T09:00:30.476Z",
+  "installer": "D:\\code\\usagi-day7\\desktop-companion\\src-tauri\\target\\release\\bundle\\nsis\\Desktop Companion_0.1.0_x64-setup.exe",
+  "installerBytes": 6207393,
+  "installerSha256": "9c4864cae46a83f72f44865b8ce2ebc0aed6fb009e8291860c58d6dda27148f4",
+  "exeBytes": 14637056,
+  "checks": [
+    {
+      "name": "installed_package_exists",
+      "ok": true,
+      "detail": {
+        "installedExe": "C:\\Users\\dell\\AppData\\Local\\Desktop Companion\\desktop-companion.exe",
+        "installer": "D:\\code\\usagi-day7\\desktop-companion\\src-tauri\\target\\release\\bundle\\nsis\\Desktop Companion_0.1.0_x64-setup.exe",
+        "installerBytes": 6207393
+      }
+    },
+    {
+      "name": "installer_contains_only_product_and_uninstaller",
+      "ok": true,
+      "detail": [
+        {
+          "name": "desktop-companion.exe",
+          "size": 14637056
+        },
+        {
+          "name": "uninstall.exe",
+          "size": 79436
+        }
+      ]
+    },
+    {
+      "name": "pre_existing_user_data_is_readable",
+      "ok": true,
+      "detail": {
+        "integrity": "ok",
+        "rows": 1
+      }
+    },
+    {
+      "name": "first_launch_without_arguments_uses_stock_sandbox",
+      "ok": true,
+      "detail": {
+        "info": {
+          "pid": 52200,
+          "found": true,
+          "hwnd": 3346734,
+          "title": "Desktop Companion",
+          "className": "Tauri Window",
+          "x": 1614,
+          "y": 211,
+          "width": 250,
+          "height": 405,
+          "dpi": 120,
+          "dpiAwareness": 2
+        },
+        "children": [
+          {
+            "pid": 28152,
+            "type": "browser"
+          },
+          {
+            "pid": 31464,
+            "type": "gpu"
+          },
+          {
+            "pid": 37600,
+            "type": "browser"
+          },
+          {
+            "pid": 14192,
+            "type": "browser"
+          },
+          {
+            "pid": 25548,
+            "type": "renderer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "release_loads_embedded_page_in_stock_sandbox",
+      "ok": true,
+      "detail": {
+        "url": "http://tauri.localhost/",
+        "title": "Desktop Companion",
+        "browser": "Edg/158.0.4370.45",
+        "children": [
+          {
+            "pid": 31216,
+            "type": "browser"
+          },
+          {
+            "pid": 31384,
+            "type": "gpu"
+          },
+          {
+            "pid": 30824,
+            "type": "browser"
+          },
+          {
+            "pid": 30432,
+            "type": "browser"
+          },
+          {
+            "pid": 44588,
+            "type": "renderer"
+          }
+        ],
+        "info": {
+          "pid": 34088,
+          "found": true,
+          "hwnd": 2954346,
+          "title": "Desktop Companion",
+          "className": "Tauri Window",
+          "x": 1614,
+          "y": 211,
+          "width": 250,
+          "height": 405,
+          "dpi": 120,
+          "dpiAwareness": 2
+        }
+      }
+    },
+    {
+      "name": "release_per_pixel_hit_testing_works",
+      "ok": true,
+      "detail": {
+        "corner": -1,
+        "center": 1,
+        "info": {
+          "pid": 34088,
+          "found": true,
+          "hwnd": 2954346,
+          "title": "Desktop Companion",
+          "className": "Tauri Window",
+          "x": 1614,
+          "y": 211,
+          "width": 250,
+          "height": 405,
+          "dpi": 120,
+          "dpiAwareness": 2
+        }
+      }
+    },
+    {
+      "name": "idle_resource_sample_recorded",
+      "ok": true,
+      "detail": {
+        "seconds": 68.6,
+        "cores": 20,
+        "cpuPercent": 0,
+        "workingSetMax": 70574080,
+        "privateBytesMax": 41971712,
+        "gpuPercentMax": null,
+        "sampleCount": 10
+      }
+    },
+    {
+      "name": "release_quits_cleanly_and_checkpoints_user_data",
+      "ok": true,
+      "detail": {
+        "code": 0,
+        "walBytes": 0,
+        "rows": 1
+      }
+    },
+    {
+      "name": "same_version_reinstall_keeps_user_data",
+      "ok": true,
+      "detail": {
+        "rows": 1,
+        "files": [
+          {
+            "name": "desktop-companion.exe",
+            "size": 14637056
+          },
+          {
+            "name": "uninstall.exe",
+            "size": 79436
+          }
+        ],
+        "sha256": "c967d96c5d7643d8838fffc3fcb2c0d1069c3c95703b1a06c3007d97517417fd"
+      }
+    },
+    {
+      "name": "uninstall_removes_program_but_keeps_user_data",
+      "ok": true,
+      "detail": {
+        "installGone": true,
+        "dataExists": true,
+        "rows": 1,
+        "shortcutGone": true
+      }
+    },
+    {
+      "name": "clean_reinstall_reads_existing_history",
+      "ok": true,
+      "detail": {
+        "files": [
+          {
+            "name": "desktop-companion.exe",
+            "size": 14637056
+          },
+          {
+            "name": "uninstall.exe",
+            "size": 79436
+          }
+        ],
+        "rows": 2,
+        "snapshotRounds": 2
+      }
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}

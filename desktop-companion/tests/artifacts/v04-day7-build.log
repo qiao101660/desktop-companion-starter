@@ -1,0 +1,33 @@
+
+> desktop-companion@0.1.0 tauri
+> tauri build
+
+        Info Looking up installed tauri packages to check mismatched versions...
+     Running beforeBuildCommand `npm run build`
+
+> desktop-companion@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 45 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:   0.30 kB
+dist/assets/index-C6pd7CjE.css   23.77 kB │ gzip:   5.27 kB
+dist/assets/index-x1JzhFDw.js   931.69 kB │ gzip: 251.55 kB │ map: 5,328.70 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.31s
+   Compiling desktop-companion v0.1.0 (D:\code\usagi-day7\desktop-companion\src-tauri)
+    Finished `release` profile [optimized] target(s) in 58.79s
+       Built application at: D:\code\usagi-day7\desktop-companion\src-tauri\target\release\desktop-companion.exe
+        Info Patching D:\code\usagi-day7\desktop-companion\src-tauri\target\release\desktop-companion.exe with bundle type information: nsis
+        Info Target: x64
+     Running makensis to produce D:\code\usagi-day7\desktop-companion\src-tauri\target\release\bundle\nsis\Desktop Companion_0.1.0_x64-setup.exe
+    Finished 1 bundle at:
+        D:\code\usagi-day7\desktop-companion\src-tauri\target\release\bundle\nsis\Desktop Companion_0.1.0_x64-setup.exe (5.92 MiB)
+

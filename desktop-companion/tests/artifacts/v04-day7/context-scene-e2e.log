@@ -1,0 +1,60 @@
+PASS  1 时间线覆盖 0–10 秒共 11 个采样
+PASS  1 第 8 秒仍未达去抖阈值，不进入学习
+PASS  1 第 9 秒仍未进入学习
+PASS  1 第 10 秒进入 study 且判定为稳定
+PASS  1 进入学习的那一拍才首次允许计时
+PASS  1 去抖期内一秒都不补记（0–9 秒计时全部为 0）
+PASS  2 白名单之间切换的当拍仍是 study，稳定性不被重置
+PASS  2 切换当拍不计时间（该区间横跨两个应用）
+PASS  2 切换后上下文即刻指向新应用
+PASS  2 切换后的下一拍恢复计时，无需重新去抖
+PASS  2 非白名单应用当拍立即失去学习资格
+PASS  2 从非白名单回到学习应用必须重新去抖（14–23 秒为 idle）
+PASS  2 重新满 10 秒后恢复学习
+PASS  3 自身窗口在前 30 秒内保留学习上下文（场景仍为 study）
+PASS  3 自身窗口的交互时间一律不计入学习
+PASS  3 恰好 30 秒仍在容忍期内
+PASS  3 31 秒越界，上下文被丢弃
+PASS  3 越界后回到学习应用必须重新积累 10 秒（43–52 为 idle）
+PASS  3 重新满 10 秒后恢复学习
+PASS  4 空闲 299 秒仍属学习（不进入休息）
+PASS  4 空闲 300 秒进入 rest
+PASS  4 空闲 301 秒仍是 rest
+PASS  4 休息期间不计时间
+PASS  4 用户回来后需要重新去抖（14–23 秒为 idle）
+PASS  4 重新满 10 秒后恢复学习
+PASS  5 全屏当拍立即进入 dnd
+PASS  5 全屏当拍不计时间
+PASS  5 退出全屏后第 1 个静默采样仍为 dnd（settling）
+PASS  5 第 2 个静默采样解除自动 dnd
+PASS  5 解除 dnd 后不直接回到 study，需重新去抖
+PASS  5 重新满 10 秒后恢复学习
+SKIP  5 普通最大化不误判 / 多显示器 / 混合 DPI  几何判定由 context-fullscreen-e2e.mjs 的真实窗口回归覆盖
+PASS  6 前台无法识别时场景为 unavailable
+PASS  6 空闲计数读不到时不当作「刚有输入」
+PASS  6 异常期间一秒都不补记
+PASS  6 10 分钟采样空洞被判为不可信，场景 unavailable
+PASS  6 空洞不产生任何补记时间
+PASS  6 空洞之后需要重新去抖（613–622 为 idle）
+PASS  6 空洞之后重新满 10 秒恢复学习
+PASS  7 时间线包含 lock 与 unlock 两个生命周期事件
+PASS  7 锁屏前的采样是 study
+PASS  7 锁屏后即使同时全屏且空闲 400 秒，也只报 paused
+PASS  7 锁屏期间持续 paused
+PASS  7 解锁当拍的样本被判为过期，不用于恢复场景
+PASS  7 解锁后第一个新鲜样本被接受（不再 unavailable/paused）
+PASS  7 恢复后不直接回到 study，需要重新去抖
+PASS  8 实时采样读到前台窗口
+PASS  8 实时空闲计数可读（idleKnown 为真）
+PASS  8 实时采样带有时间戳与会话状态
+PASS  8 实时会话状态由系统查询得出（非 unknown）
+PASS  8 实时传感器读数可被真实分类器直接消费
+PASS  8 锁屏优先于全屏（按记录的实机观测核对）
+SKIP  8 此刻锁屏的实时验证  运行时会话状态为 active，已用实机记录代替
+PASS  8 实时前台稳定为学习应用时，第 10 秒后进入 study
+PASS  8 实时去抖期间不补记时间
+
+53/53 通过，0 失败，2 未测试
+
+  SKIP 5 普通最大化不误判 / 多显示器 / 混合 DPI: 几何判定由 context-fullscreen-e2e.mjs 的真实窗口回归覆盖
+  SKIP 8 此刻锁屏的实时验证: 运行时会话状态为 active，已用实机记录代替

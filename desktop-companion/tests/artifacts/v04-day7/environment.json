@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-12-04T15:26:54.9321090+08:00",
+  "os": "Microsoft Windows 11 家庭中文版",
+  "version": "10.0.22631",
+  "build": "22631",
+  "computer": "JIUCHENG",
+  "manufacturer": "Dell Inc.",
+  "model": "Dell G15 5520",
+  "session": 1,
+  "monitors": 2,
+  "gpu": [
+    {
+      "name": "GameViewer Virtual Display Adapter",
+      "driver": "15.6.5.199",
+      "status": "OK",
+      "adapterRam": null
+    },
+    {
+      "name": "OrayIddDriver Device",
+      "driver": "17.50.19.949",
+      "status": "OK",
+      "adapterRam": null
+    },
+    {
+      "name": "Intel(R) Iris(R) Xe Graphics",
+      "driver": "32.0.101.7085",
+      "status": "OK",
+      "adapterRam": 2147479552
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+      "driver": "32.0.16.2114",
+      "status": "OK",
+      "adapterRam": 4293918720
+    }
+  ]
+}

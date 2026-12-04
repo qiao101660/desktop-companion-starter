@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-04T06:37:57.148Z",
-  "exe": "D:\\code\\desktop-companion-starter\\desktop-companion\\src-tauri\\target\\debug\\desktop-companion.exe",
+  "capturedAt": "2026-12-04T10:13:57.184Z",
+  "exe": "D:\\code\\usagi-day7\\desktop-companion\\src-tauri\\target\\debug\\desktop-companion.exe",
   "build": "debug",
   "dataDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day6-native",
   "checks": [
@@ -11,6 +11,8 @@
         "mode": "pet",
         "alwaysOnTop": true,
         "clickThrough": false,
+        "pixelClickThrough": false,
+        "hitMaskReady": false,
         "visible": true,
         "paused": false,
         "x": 835,

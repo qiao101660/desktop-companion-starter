@@ -1,6 +1,7 @@
 pub mod awareness_commands;
 pub mod context;
 pub mod lifecycle;
+pub mod pixel_hit;
 pub mod single_instance;
 pub mod tray;
 pub mod window_runtime;
@@ -166,6 +167,12 @@ fn create_main_window(
 
     let window = builder.build()?;
 
+    if initial.pixel_click_through {
+        if let Ok(hwnd) = window.hwnd() {
+            pixel_hit::set_enabled(hwnd.0 as isize, true);
+        }
+    }
+
     if !headless {
         if let Some((x, y)) = initial.position() {
             let size = window
@@ -275,6 +282,8 @@ pub fn run() {
         window_runtime::window_set_mode,
         window_runtime::window_set_always_on_top,
         window_runtime::window_set_click_through,
+        window_runtime::window_set_pixel_click_through,
+        window_runtime::window_set_hit_mask,
         window_runtime::window_hide_to_tray,
         window_runtime::window_show,
         window_runtime::companion_set_paused,
@@ -282,6 +291,8 @@ pub fn run() {
         window_runtime::app_quit,
         window_runtime::debug_tray_invoke,
         window_runtime::debug_window_note_position,
+        window_runtime::debug_window_set_position,
+        window_runtime::debug_window_metrics,
     ]);
 
     let app = match builder.build(tauri::generate_context!()) {

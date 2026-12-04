@@ -131,6 +131,10 @@ function setHitRegionsVisible(visible: boolean) {
   engine.value?.setHitRegionsVisible(visible);
 }
 
+function readAlphaMask() {
+  return engine.value?.readAlphaMask() ?? null;
+}
+
 function getInteractionState() {
   return engine.value?.getInteractionState() ?? null;
 }
@@ -145,6 +149,7 @@ defineExpose({
   setOutlineWidth,
   runInteractionAction,
   setHitRegionsVisible,
+  readAlphaMask,
   getInteractionState,
   playHappy,
   touchEar,

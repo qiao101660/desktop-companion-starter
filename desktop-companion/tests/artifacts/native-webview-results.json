@@ -42,6 +42,8 @@
       "name": "原生窗口按钮齐全",
       "ok": true,
       "detail": [
+        "◷",
+        "✦",
         "＋导入角色",
         "－",
         "×",
@@ -91,6 +93,8 @@
     "chip": "GLB · 23 骨",
     "brand": "USAGI",
     "buttons": [
+      "◷",
+      "✦",
       "＋导入角色",
       "－",
       "×",
@@ -433,7 +437,7 @@
         "activeActions": [
           {
             "name": "Idle:body",
-            "time": 1.9085999999977672,
+            "time": 0.8882000000029798,
             "weight": 1,
             "running": true
           }
@@ -446,11 +450,11 @@
           "position": [
             0,
             1.02,
-            5.000000292756541
+            5.001002107878181
           ],
           "target": [
             0,
-            0.8700000022519734,
+            0.8700077085221398,
             0
           ]
         },
@@ -474,10 +478,10 @@
             1
           ],
           "Arm_L": [
-            -0.90531,
-            -0.29117,
-            -0.29378,
-            0.09658
+            -0.91066,
+            -0.27399,
+            -0.2919,
+            0.10212
           ],
           "Forearm_L": [
             -0.0334,
@@ -492,10 +496,10 @@
             0.97807
           ],
           "Arm_R": [
-            -0.90531,
-            0.29117,
-            0.29378,
-            0.09658
+            -0.91066,
+            0.27399,
+            0.2919,
+            0.10212
           ],
           "Forearm_R": [
             -0.0334,
@@ -516,46 +520,46 @@
             1
           ],
           "Head": [
-            0.001,
-            0.00179,
-            0,
-            1
+            0.00689,
+            0.0123,
+            -0.00008,
+            0.9999
           ],
           "Ear_L_Base": [
-            0.00172,
-            -0.00782,
-            -0.00651,
-            0.99995
+            0.01217,
+            -0.0078,
+            0.00114,
+            0.99989
           ],
           "Ear_L_Mid": [
-            0.00308,
-            0.00001,
-            0.00215,
-            0.99999
+            0.02116,
+            0.00031,
+            0.01476,
+            0.99967
           ],
           "Ear_L_Tip": [
-            0.00436,
-            0.00001,
-            0.003,
-            0.99999
+            0.03001,
+            0.00062,
+            0.02066,
+            0.99934
           ],
           "Ear_R_Base": [
-            -0.00813,
-            0.0077,
-            0.01371,
-            0.99984
+            0.00964,
+            0.00782,
+            0.00071,
+            0.99992
           ],
           "Ear_R_Mid": [
-            -0.01395,
-            -0.00014,
-            0.00973,
-            0.99986
+            0.01679,
+            -0.0002,
+            -0.01171,
+            0.99979
           ],
           "Ear_R_Tip": [
-            -0.01979,
-            -0.00027,
-            0.01362,
-            0.99971
+            0.02381,
+            -0.00039,
+            -0.01639,
+            0.99958
           ],
           "Leg_L": [
             -0.99938,
@@ -602,8 +606,8 @@
         "Mouth"
       ],
       "earRotations": [
-        0.0062,
-        -0.0279
+        0.0423,
+        0.0336
       ],
       "morphWeights": {
         "Eye_L.blink": 0,
@@ -623,6 +627,198 @@
       "modelGrounded": true,
       "modelCenteredX": true,
       "hasModel": true,
+      "interaction": {
+        "regions": [
+          {
+            "region": "Head",
+            "label": "头部",
+            "active": true,
+            "center": [
+              0,
+              1.0135,
+              0.0126
+            ],
+            "screen": [
+              100,
+              145
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "LeftEar",
+            "label": "左耳",
+            "active": true,
+            "center": [
+              0.0697,
+              1.6474,
+              0.0262
+            ],
+            "screen": [
+              109,
+              67
+            ],
+            "shape": "chain",
+            "proxies": 4
+          },
+          {
+            "region": "RightEar",
+            "label": "右耳",
+            "active": true,
+            "center": [
+              -0.0703,
+              1.6475,
+              0.0276
+            ],
+            "screen": [
+              91,
+              67
+            ],
+            "shape": "chain",
+            "proxies": 4
+          },
+          {
+            "region": "LeftCheek",
+            "label": "左脸颊",
+            "active": true,
+            "center": [
+              0.39,
+              0.8585,
+              0.2426
+            ],
+            "screen": [
+              149,
+              164
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "RightCheek",
+            "label": "右脸颊",
+            "active": true,
+            "center": [
+              -0.39,
+              0.8585,
+              0.2426
+            ],
+            "screen": [
+              51,
+              164
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "Belly",
+            "label": "肚子",
+            "active": true,
+            "center": [
+              0,
+              0.3849,
+              0.0076
+            ],
+            "screen": [
+              100,
+              221
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "LeftArm",
+            "label": "左手",
+            "active": true,
+            "center": [
+              0.5075,
+              0.4757,
+              0.0116
+            ],
+            "screen": [
+              161,
+              210
+            ],
+            "shape": "chain",
+            "proxies": 2
+          },
+          {
+            "region": "RightArm",
+            "label": "右手",
+            "active": true,
+            "center": [
+              -0.5075,
+              0.4757,
+              0.0116
+            ],
+            "screen": [
+              39,
+              210
+            ],
+            "shape": "chain",
+            "proxies": 2
+          },
+          {
+            "region": "LeftFoot",
+            "label": "左脚",
+            "active": true,
+            "center": [
+              0.1827,
+              0.0613,
+              0.0319
+            ],
+            "screen": [
+              122,
+              260
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          },
+          {
+            "region": "RightFoot",
+            "label": "右脚",
+            "active": true,
+            "center": [
+              -0.1827,
+              0.0613,
+              0.0319
+            ],
+            "screen": [
+              78,
+              260
+            ],
+            "shape": "ellipsoid",
+            "proxies": 1
+          }
+        ],
+        "ready": true,
+        "debugVisible": false,
+        "gesture": null,
+        "gestureCount": 0,
+        "history": [],
+        "lastRegion": null,
+        "live": {
+          "pressed": false,
+          "region": null,
+          "dragging": false,
+          "petting": false,
+          "holding": false,
+          "strokes": 0,
+          "travel": 0,
+          "durationMs": 0
+        },
+        "earImpulse": {
+          "L": 0,
+          "R": 0
+        },
+        "rootScale": [
+          1,
+          1,
+          1
+        ],
+        "annoyed": false,
+        "headShake": false,
+        "earAnimTracked": true
+      },
       "vrm": null
     },
     "window": {
@@ -631,5 +827,5 @@
       "dpr": 1.25
     }
   },
-  "screenshot": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\native-webview.png"
+  "screenshot": "D:\\code\\usagi-day7\\desktop-companion\\tests\\artifacts\\native-webview.png"
 }

@@ -165,6 +165,10 @@ export class UsagiScene {
       canvas,
       alpha: true,
       antialias: true,
+      // `readAlphaMask` reads the default framebuffer outside the draw call.
+      // Without this the buffer may already be cleared and every pixel would
+      // look transparent, which would turn the whole window into a ghost.
+      preserveDrawingBuffer: true,
       powerPreference: "high-performance"
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1340,6 +1344,55 @@ export class UsagiScene {
 
   areHitRegionsVisible(): boolean {
     return this.hitRegions.isDebugVisible();
+  }
+
+  /**
+   * Packed alpha mask for the Win32 `WM_NCHITTEST` handler.
+   *
+   * The native window asks Rust whether a point belongs to the character or the
+   * UI; Rust cannot see the WebGL buffer, so the renderer publishes a small
+   * binary mask. Coordinates are row-major from the top-left to match client
+   * coordinates; `readPixels` itself starts at the bottom-left.
+   */
+  readAlphaMask(maxWidth = 105, maxHeight = 170, threshold = 16): {
+    width: number;
+    height: number;
+    bits: string;
+  } | null {
+    const gl = this.renderer.getContext();
+    const sourceWidth = gl.drawingBufferWidth;
+    const sourceHeight = gl.drawingBufferHeight;
+    if (sourceWidth < 2 || sourceHeight < 2) return null;
+
+    const pixels = new Uint8Array(sourceWidth * sourceHeight * 4);
+    gl.readPixels(
+      0,
+      0,
+      sourceWidth,
+      sourceHeight,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      pixels
+    );
+
+    const width = Math.min(maxWidth, sourceWidth);
+    const height = Math.min(maxHeight, sourceHeight);
+    const packed = new Uint8Array(Math.ceil((width * height) / 8));
+    for (let y = 0; y < height; y += 1) {
+      const sourceY = sourceHeight - 1 - Math.floor(((y + 0.5) * sourceHeight) / height);
+      for (let x = 0; x < width; x += 1) {
+        const sourceX = Math.floor(((x + 0.5) * sourceWidth) / width);
+        const alpha = pixels[(sourceY * sourceWidth + sourceX) * 4 + 3] ?? 0;
+        if (alpha > threshold) {
+          const index = y * width + x;
+          packed[index >> 3] |= 1 << (index & 7);
+        }
+      }
+    }
+
+    let bits = "";
+    for (const byte of packed) bits += byte.toString(16).padStart(2, "0");
+    return { width, height, bits };
   }
 
   /** Region + gesture snapshot for the debug panel and acceptance scripts. */

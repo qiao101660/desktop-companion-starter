@@ -1,0 +1,8 @@
+PASS config_applies_real_15_1_settings {"error":null,"focusTargetMs":900000}
+PASS start_round_break_due_accept_break_and_skip_back_to_running {"roundId":"round-1","skipRoundId":"round-2","storedRounds":2,"reasons":["break_skipped","finished"]}
+PASS proactive_messages_can_be_switched_off {"off":false,"restored":true}
+PASS dnd_configuration_survives_a_reload {"fullscreenDnd":true,"storedRounds":2}
+PASS a_hard_kill_leaves_an_interrupted_round_that_restart_recovers {"checkpointSize":163,"storedRounds":3,"interrupted":[["recovered:round-3:1796379338892","interrupted",30047]]}
+PASS sqlite_integrity_and_row_shapes_are_valid {"integrity":"ok","rows":3,"reasons":["break_skipped","finished","interrupted"]}
+
+6/6 checks passed

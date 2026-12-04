@@ -1,0 +1,284 @@
+   Compiling desktop-companion v0.1.0 (D:\code\usagi-day7\desktop-companion\src-tauri)
+warning: method `set` is never used
+    --> src\context\awareness.rs:1401:12
+     |
+1391 |     impl FastStudy {
+     |     -------------- method in this implementation
+...
+1401 |         fn set(&mut self, foreground: super::super::Foreground) {
+     |            ^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `desktop-companion` (lib test) generated 1 warning
+warning: variable does not need to be mutable
+   --> tests\persistence_regression.rs:503:13
+    |
+503 |         let mut store = StudyHistory::open(&path).expect("a second handle");
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `first_total` is never read
+   --> tests\persistence_regression.rs:564:27
+    |
+564 |     let mut first_total = 0i64;
+    |                           ^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `command_and_settle` and `flush_without_acknowledging` are never used
+   --> tests\persistence_regression.rs:133:8
+    |
+ 64 | impl Bench {
+    | ---------- methods in this implementation
+...
+133 |     fn command_and_settle(&mut self, command: TrackerCommand) {
+    |        ^^^^^^^^^^^^^^^^^^
+...
+221 |     fn flush_without_acknowledging(&mut self) -> Result<(), HistoryError> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `desktop-companion` (test "persistence_regression") generated 3 warnings (run `cargo fix --test "persistence_regression" -p desktop-companion` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.08s
+     Running unittests src\lib.rs (target\debug\deps\desktop_companion_lib-1a35a20b3e1f6e34.exe)
+
+running 178 tests
+test context::awareness::tests::a_command_is_a_value_not_a_state_carrier ... ok
+test context::clock::tests::civil_conversion_handles_leap_years_and_epoch ... ok
+test context::awareness::tests::a_new_stream_id_differs_between_instances ... ok
+test context::awareness::tests::health_reports_disabled_without_a_code ... ok
+test context::awareness::tests::a_settings_note_degrades_health_before_a_missing_sample_does ... ok
+test context::awareness::tests::health_is_degraded_while_warming_up ... ok
+test context::awareness::tests::cues_are_bounded ... ok
+test context::clock::tests::mock_clock_advances_only_when_told_to ... ok
+test context::ipc::tests::a_break_shows_its_remaining_time ... ok
+test context::ipc::tests::a_command_error_carries_the_offending_field ... ok
+test context::ipc::tests::a_default_config_is_valid_and_matches_the_plan ... ok
+test context::ipc::tests::a_snapshot_serialises_with_camel_case_keys ... ok
+test context::ipc::tests::a_wrong_schema_version_is_rejected_before_anything_else ... ok
+test context::ipc::tests::an_empty_whitelist_is_allowed_and_means_no_automatic_rounds ... ok
+test context::ipc::tests::an_unknown_foreground_is_labelled_unknown_rather_than_an_app ... ok
+test context::ipc::tests::an_outstanding_reminder_offers_all_three_answers ... ok
+test context::ipc::tests::duplicate_study_apps_are_rejected ... ok
+test context::ipc::tests::every_config_error_names_its_field ... ok
+test context::ipc::tests::the_button_flags_follow_the_state ... ok
+test context::ipc::tests::the_clock_label_is_fixed_width_under_an_hour ... ok
+test context::ipc::tests::the_limits_are_inclusive_at_both_ends ... ok
+test context::ipc::tests::the_percentage_is_of_the_target_and_clamped ... ok
+test context::ipc::tests::the_scene_view_distinguishes_our_window_from_a_study_app ... ok
+test context::ipc::tests::the_reminder_countdown_never_goes_negative ... ok
+test context::lifecycle::tests::session_and_power_messages_map_to_events ... ok
+test context::history::tests::clearing_removes_every_round ... ok
+test context::history::tests::pruning_drops_only_days_before_the_cutoff ... ok
+test context::history::tests::no_column_could_hold_a_window_title ... ok
+test context::history::tests::the_same_session_id_is_not_counted_twice ... ok
+test context::history::tests::the_stored_reason_survives_a_round_trip ... ok
+test context::mock::tests::an_empty_mock_is_harmless ... ok
+test context::mock::tests::samples_are_returned_in_order_then_the_last_one_repeats ... ok
+test context::history::tests::a_round_without_a_context_stores_a_null_application ... ok
+test context::history::tests::breaks_are_counted_separately_from_rounds ... ok
+test context::history::tests::a_recorded_round_appears_in_its_day ... ok
+test context::history::tests::an_empty_store_reports_zero_rather_than_failing ... ok
+test context::history::tests::rounds_come_back_in_the_order_they_ended ... ok
+test context::scene::tests::a_fullscreen_window_is_never_a_stable_other ... ok
+test context::mock::tests::the_rotation_covers_all_five_apps ... ok
+test context::scene::tests::a_glance_away_keeps_the_study_app_but_drops_its_stability ... ok
+test context::scene::tests::a_locked_session_is_inactive_rather_than_other ... ok
+test context::scene::tests::a_returning_study_app_is_a_candidate_until_it_is_confirmed ... ok
+test context::scene::tests::a_six_second_gap_is_still_trusted ... ok
+test context::scene::tests::a_stale_sample_is_inactive_rather_than_other ... ok
+test context::scene::tests::an_unknown_foreground_is_never_a_stable_other ... ok
+test context::scene::tests::any_other_foreground_ends_the_non_study_stretch ... ok
+test context::scene::tests::clock_going_backwards_credits_zero_rather_than_a_huge_gap ... ok
+test context::scene::tests::default_config_matches_the_product_defaults ... ok
+test context::scene::tests::an_ide_still_debouncing_is_a_candidate_study ... ok
+test context::scene::tests::dnd_outranks_rest_and_study ... ok
+test context::scene::tests::eight_seconds_of_study_is_not_yet_study ... ok
+test context::scene::tests::fullscreen_enters_dnd_immediately ... ok
+test context::scene::tests::idle_299_is_not_rest_and_300_is ... ok
+test context::scene::tests::idle_tick_wrap_is_handled ... ok
+test context::scene::tests::leaving_for_another_application_is_a_candidate_before_it_is_stable ... ok
+test context::scene::tests::leaving_fullscreen_needs_two_quiet_samples ... ok
+test context::scene::tests::lock_outranks_fullscreen ... ok
+test context::scene::tests::lock_pauses_at_once_and_resume_needs_a_fresh_sample ... ok
+test context::scene::tests::long_gap_never_backfills ... ok
+test context::scene::tests::other_application_stops_accrual_immediately ... ok
+test context::scene::tests::our_own_window_is_never_a_stable_other ... ok
+test context::scene::tests::own_fullscreen_window_does_not_trigger_dnd ... ok
+test context::scene::tests::rest_is_a_stable_other_because_it_takes_real_time_to_reach ... ok
+test context::scene::tests::rest_outranks_study ... ok
+test context::scene::tests::returning_from_self_window_inside_grace_resumes_without_debounce ... ok
+test context::scene::tests::returning_to_study_needs_the_full_debounce_again_after_the_context_is_dropped ... ok
+test context::scene::tests::self_window_context_expires_after_thirty_seconds ... ok
+test context::scene::tests::self_window_retains_context_but_credits_nothing ... ok
+test context::scene::tests::study_app_switch_during_debounce_restarts_the_clock ... ok
+test context::scene::tests::switching_between_study_apps_keeps_the_scene ... ok
+test context::scene::tests::unknown_foreground_is_unavailable_and_credits_nothing ... ok
+test context::scene::tests::suspend_and_disconnect_both_pause ... ok
+test context::scene::tests::ten_seconds_of_study_enters_study ... ok
+test context::scene::tests::unknown_idle_is_not_activity ... ok
+test context::self_window::tests::a_clock_going_backwards_does_not_expire_the_tolerance ... ok
+test context::self_window::tests::a_study_sample_greets_once_per_cooldown ... ok
+test context::self_window::tests::defaults_match_the_agreed_policy ... ok
+test context::self_window::tests::expiring_the_tolerance_does_not_reclassify_the_window ... ok
+test context::self_window::tests::focus_is_tolerated_inside_the_grace_and_expires_after_it ... ok
+test context::self_window::tests::nothing_happens_while_another_window_is_in_front ... ok
+test context::self_window::tests::our_own_window_never_earns_a_greeting ... ok
+test context::self_window::tests::switching_away_restarts_the_tolerance ... ok
+test context::self_window::tests::unrelated_windows_never_earn_a_greeting ... ok
+test context::settings::tests::a_missing_file_yields_defaults ... ok
+test context::settings::tests::an_invalid_config_is_never_written ... ok
+test context::clock::tests::system_clock_reports_a_plausible_day_and_advances ... ok
+test context::settings::tests::an_out_of_range_saved_config_is_recovered_rather_than_used ... ok
+test context::settings::tests::a_corrupt_file_falls_back_and_is_set_aside ... ok
+test context::study::tests::a_full_path_is_not_a_basename ... ok
+test context::study::tests::every_app_maps_back_to_itself ... ok
+test context::study::tests::identifiers_and_names_are_unique ... ok
+test context::study::tests::jetbrains_launcher_aliases_are_covered ... ok
+test context::study::tests::matching_is_case_insensitive ... ok
+test context::study::tests::non_study_and_near_miss_names_do_not_match ... ok
+test context::tests::empty_sample_is_unknown_everywhere ... ok
+test context::tests::non_study_foregrounds_report_no_app ... ok
+test context::tests::samples_serialise_without_leaking_a_path ... ok
+test context::tests::study_samples_carry_the_app_and_its_exe ... ok
+test context::tracker::tests::a_backwards_clock_credits_nothing_and_never_goes_negative ... ok
+test context::settings::tests::a_saved_config_comes_back_unchanged ... ok
+test context::tracker::tests::a_gap_longer_than_six_seconds_is_not_credited ... ok
+test context::settings::tests::every_study_app_round_trips_through_json ... ok
+test context::tracker::tests::a_break_can_be_skipped_early ... ok
+test context::tracker::tests::a_manual_pause_is_not_lifted_by_recovering_context ... ok
+test context::tracker::tests::a_manual_pause_outranks_an_environmental_one ... ok
+test context::tracker::tests::a_repeated_timestamp_is_not_credited_twice ... ok
+test context::tracker::tests::a_non_study_application_pauses_without_ending_the_round ... ok
+test context::settings::tests::saving_twice_replaces_rather_than_appends ... ok
+test context::tracker::tests::an_unknown_foreground_credits_nothing ... ok
+test context::tracker::tests::an_environmental_pause_lifts_on_its_own ... ok
+test context::tracker::tests::break_due_still_accepts_study_credit ... ok
+test context::tracker::tests::every_pause_reason_but_the_manual_one_clears_itself ... ok
+test context::tracker::tests::a_locked_session_freezes_the_break_rather_than_spending_it ... ok
+test context::tracker::tests::gate_10_the_candidate_study_phase_of_a_return_is_not_read_as_a_departure ... ok
+test context::tracker::tests::gate_11_a_new_round_gets_a_fresh_id ... ok
+test context::tracker::tests::gate_12_the_last_summary_survives_a_new_round_starting ... ok
+test context::tracker::tests::accepting_a_break_freezes_study_and_counts_wall_time ... ok
+test context::tracker::tests::finishing_a_round_does_not_restart_it_while_the_ide_stays_in_front ... ok
+test context::tracker::tests::gate_13_switching_between_two_study_applications_does_not_lift_the_gate ... ok
+test context::lifecycle::tests::events_round_trip_through_the_real_window_procedure ... ok
+test context::tracker::tests::gate_2_an_explicit_start_opens_a_new_round_while_the_ide_stays_in_front ... ok
+test context::tracker::tests::gate_1_the_ide_staying_in_front_for_thirty_minutes_keeps_the_round_stopped ... ok
+test context::tracker::tests::gate_3_leaving_for_another_application_and_returning_opens_a_new_round ... ok
+test context::history::tests::the_database_file_reopens_with_its_rows ... ok
+test context::tracker::tests::gate_4_our_own_window_does_not_lift_the_gate_however_long_it_stays ... ok
+test context::tracker::tests::gate_5_an_unknown_foreground_does_not_lift_the_gate ... ok
+test context::tracker::tests::gate_7_fullscreen_dnd_does_not_lift_the_gate ... ok
+test context::tracker::tests::gate_8_a_stale_sample_does_not_lift_the_gate ... ok
+test context::tracker::tests::gate_6_a_locked_or_suspended_session_does_not_lift_the_gate ... ok
+test context::tracker::tests::gate_9_nine_seconds_away_then_returning_does_not_open_a_new_round ... ok
+test context::tracker::tests::idle_at_the_rest_threshold_pauses_the_round ... ok
+test context::tracker::tests::dismissing_keeps_the_round_quiet ... ok
+test context::tracker::tests::our_own_window_credits_nothing_but_keeps_the_round ... ok
+test context::tracker::tests::starting_a_new_round_resets_the_round_id ... ok
+test context::tracker::tests::stats_9_finishing_twice_counts_one_session ... ok
+test context::tracker::tests::staying_in_our_own_window_past_the_grace_pauses_the_round ... ok
+test context::tracker::tests::switching_applications_does_not_credit_the_switch_second ... ok
+test context::tracker::tests::the_default_config_matches_the_product_defaults ... ok
+test context::tracker::tests::reminders_are_identified_by_round_and_index ... ok
+test context::tracker::tests::study_keeps_accruing_after_the_reminder_and_does_not_re_remind ... ok
+test context::tracker::tests::snoozing_waits_for_five_minutes_of_study_not_five_minutes_of_clock ... ok
+test context::windows_source::tests::a_basename_never_contains_the_user_directory ... ok
+test context::windows_source::tests::basename_is_extracted_from_both_separators ... ok
+test context::windows_source::tests::covers_within_respects_the_tolerance_boundary ... ok
+test context::windows_source::tests::locked_and_unlocked_are_distinct_flag_values ... ok
+test context::tracker::tests::the_44_58_to_45_00_boundary_raises_exactly_one_reminder ... ok
+test context::windows_source::tests::protected_or_dead_process_ids_yield_none ... ok
+test context::settings::tests::the_saved_file_is_readable_json ... ok
+test context::windows_source::tests::the_current_process_can_read_its_own_image_name ... ok
+test context::windows_source::tests::the_session_info_header_has_the_layout_windows_expects ... ok
+test pixel_hit::tests::a_mask_with_the_wrong_length_is_rejected ... ok
+test context::tracker::tests::the_reminder_fires_on_the_sample_that_crosses_45_minutes ... ok
+test context::windows_source::tests::the_lock_override_threshold_sits_between_the_two_mistakes ... ok
+test context::windows_source::tests::the_session_state_is_readable_and_not_unknown ... ok
+test pixel_hit::tests::normalised_ui_rectangles_are_always_hit ... ok
+test pixel_hit::tests::out_of_bounds_points_miss ... ok
+test pixel_hit::tests::transparent_corners_miss_and_the_character_hits ... ok
+test window_state::tests::a_mode_switch_keeps_the_bottom_centre_anchored ... ok
+test single_instance::tests::the_second_acquire_is_rejected_and_dropping_releases_the_name ... ok
+test window_state::tests::clamp_keeps_a_small_window_inside_the_monitor ... ok
+test window_state::tests::clamp_pins_an_oversized_window_to_the_origin ... ok
+test context::tracker::tests::stats_10_a_completed_break_counts_once_and_a_skipped_one_does_not ... ok
+test window_state::tests::mode_sizes_match_the_design_frames ... ok
+test window_state::tests::a_corrupt_state_file_falls_back_to_defaults ... ok
+test window_state::tests::a_state_file_round_trips ... ok
+test context::awareness::tests::accepting_a_break_counts_it_once_and_records_one_round ... ok
+test context::awareness::tests::a_finished_round_reaches_the_database_once ... ok
+test context::awareness::tests::a_config_change_does_not_disturb_the_running_round ... ok
+test context::awareness::tests::snoozing_moves_the_reminder_by_five_minutes_of_study ... ok
+test context::awareness::tests::a_manual_pause_is_released_only_by_resume ... ok
+test context::awareness::tests::a_round_reaches_break_due_after_the_configured_focus_time ... ok
+test context::service::tests::a_command_reaches_the_tracker_through_the_queue ... ok
+test context::service::tests::a_running_service_publishes_verdicts ... ok
+test context::service::tests::events_pushed_from_a_callback_are_applied_by_the_sampler ... ok
+test context::service::tests::starting_twice_yields_one_sampler ... ok
+test context::service::tests::stop_clears_the_verdict_and_the_thread ... ok
+test context::service::tests::the_service_publishes_the_timer_alongside_the_verdict ... ok
+test context::service::tests::thirty_start_stop_cycles_never_exceed_one_sampler ... ok
+
+test result: ok. 178 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.92s
+
+     Running unittests src\main.rs (target\debug\deps\desktop_companion-d9cdb4f9d9579147.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\lifecycle_regression.rs (target\debug\deps\lifecycle_regression-ec93b0bfa0db0202.exe)
+
+running 4 tests
+test the_window_state_file_is_advisory_for_the_real_data_directory ... ok
+test a_checkpoint_becomes_one_interrupted_round_and_is_consumed ... ok
+test closing_the_history_twice_is_safe_and_leaves_a_readable_database ... ok
+test a_short_or_stale_checkpoint_is_ignored ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\persistence_regression.rs (target\debug\deps\persistence_regression-46fe53442afb814d.exe)
+
+running 14 tests
+test the_display_summary_and_the_pending_queue_are_independent ... ok
+test a_round_ended_in_the_same_tick_as_the_next_one_starts_is_not_lost ... ok
+test a_break_that_runs_out_reaches_the_database ... ok
+test skip_break_reaches_the_database ... ok
+test a_confirmed_record_survives_a_restart ... ok
+test a_store_that_fails_leaves_the_event_queued_and_a_later_success_drains_it ... ok
+test a_duplicate_completion_event_is_written_once ... ok
+test two_pending_events_do_not_overwrite_each_other ... ok
+test discarding_pending_rounds_empties_the_queue_but_not_the_display ... ok
+test finish_round_reaches_the_database ... ok
+test a_restart_restores_rounds_and_total_study_time ... ok
+test a_failed_write_keeps_the_round_for_a_retry ... ok
+test a_round_after_a_restart_never_reuses_a_stored_session_id ... ok
+test a_database_with_rows_but_no_serial_adopts_its_high_water_mark ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\whitelist_recognition.rs (target\debug\deps\whitelist_recognition-cd637e6f435f1567.exe)
+
+running 4 tests
+test the_foreground_sensor_and_the_direct_read_agree ... ok
+test a_non_whitelisted_name_is_not_a_study_application ... ok
+test a_name_with_different_case_still_resolves ... ok
+test every_whitelisted_file_name_resolves_to_its_application ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.90s
+
+   Doc-tests desktop_companion_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

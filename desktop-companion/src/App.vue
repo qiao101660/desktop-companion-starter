@@ -18,6 +18,8 @@ type StageApi = {
   getMode: () => UsagiMode | null;
   runInteractionAction: (action: DebugAction) => boolean;
   setHitRegionsVisible: (visible: boolean) => void;
+  /** Binary alpha mask published to the native hit-test hook. */
+  readAlphaMask: () => { width: number; height: number; bits: string } | null;
   /** Existing public celebration entry point; no new clip is introduced. */
   playHappy: () => void;
   playSurprised: () => void;
@@ -45,6 +47,8 @@ const bubble = ref("今天也一起学习吧！");
 const mode = ref<UsagiMode>("idle");
 const info = ref<UsagiAvatarInfo | null>(null);
 const isDesktop = ref(false);
+const pixelThrough = ref(false);
+let hitMaskTimer: ReturnType<typeof setInterval> | undefined;
 
 // The interaction panel never ships visible: it is reachable in dev builds and
 // behind ?debug=1 in a production bundle, so a packaged window can still be
@@ -177,6 +181,70 @@ function onCompanionPaused(paused: boolean) {
 
 const unlisten: UnlistenFn[] = [];
 
+/**
+ * Chrome rectangles that must stay clickable even though they are not part of
+ * the WebGL canvas. Everything else is decided by the rendered alpha channel.
+ */
+const HIT_CHROME = [
+  ".topbar",
+  ".debug-panel",
+  ".study-drawer",
+  ".break-reminder",
+  ".break-running",
+  ".speech-bubble",
+  ".mood-bar",
+  ".bottom-hud"
+];
+
+function collectHitRects() {
+  const width = Math.max(1, window.innerWidth);
+  const height = Math.max(1, window.innerHeight);
+  const rects: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+  for (const selector of HIT_CHROME) {
+    for (const element of document.querySelectorAll<HTMLElement>(selector)) {
+      const box = element.getBoundingClientRect();
+      if (box.width <= 0 || box.height <= 0) continue;
+      rects.push({
+        x0: box.left / width,
+        y0: box.top / height,
+        x1: box.right / width,
+        y1: box.bottom / height
+      });
+    }
+  }
+  return rects;
+}
+
+function publishHitMask() {
+  if (!isTauri() || !pixelThrough.value) return;
+  const mask = stageRef.value?.readAlphaMask?.();
+  if (!mask) return;
+  const rects = collectHitRects();
+  if (import.meta.env.DEV) {
+    (
+      window as unknown as { __usagiHitMaskDebug?: Record<string, unknown> }
+    ).__usagiHitMaskDebug = {
+      at: Date.now(),
+      width: mask.width,
+      height: mask.height,
+      rects
+    };
+  }
+  void invoke("window_set_hit_mask", { mask: { ...mask, rects } }).catch(() => {});
+}
+
+function setPixelThrough(enabled: boolean) {
+  pixelThrough.value = enabled;
+  if (hitMaskTimer) {
+    clearInterval(hitMaskTimer);
+    hitMaskTimer = undefined;
+  }
+  if (enabled) {
+    publishHitMask();
+    hitMaskTimer = setInterval(publishHitMask, 300);
+  }
+}
+
 onMounted(async () => {
   isDesktop.value = isTauri();
   window.addEventListener("resize", updateViewport);
@@ -202,6 +270,15 @@ onMounted(async () => {
         }
       })
     );
+    unlisten.push(
+      await listen<{ enabled: boolean }>("usagi:pixel-click-through", (event) =>
+        setPixelThrough(event.payload.enabled)
+      )
+    );
+    const windowStatus = await invoke<{ pixelClickThrough: boolean }>("window_get_status").catch(
+      () => null
+    );
+    if (windowStatus?.pixelClickThrough) setPixelThrough(true);
   }
 });
 
@@ -245,6 +322,10 @@ function onError(message: string) {
 }
 
 function onAvatarTap() {
+  if (import.meta.env.DEV) {
+    const scope = window as unknown as { __usagiTapCount?: number };
+    scope.__usagiTapCount = (scope.__usagiTapCount ?? 0) + 1;
+  }
   const line = TAP_LINES[Math.floor(Math.random() * TAP_LINES.length)] ?? "你好呀！";
   showBubble(line);
 }
@@ -309,6 +390,8 @@ function disposeAll() {
   if (behaviorFrame) cancelAnimationFrame(behaviorFrame);
   behaviorFrame = 0;
   behavior.dispose();
+  if (hitMaskTimer) clearInterval(hitMaskTimer);
+  hitMaskTimer = undefined;
   if (bubbleTimer) clearTimeout(bubbleTimer);
   for (const off of unlisten) off();
   unlisten.length = 0;

@@ -1,0 +1,303 @@
+{
+  "startedAt": "2026-12-04T09:10:25.545Z",
+  "capturedAt": "2026-12-04T10:00:54.097Z",
+  "timeline": [
+    {
+      "at": "2026-12-04T09:10:37.691Z",
+      "elapsedMin": 0,
+      "label": "round_started",
+      "roundId": "round-1",
+      "focusTargetMs": 2700000,
+      "breakTotalMs": 300000
+    },
+    {
+      "at": "2026-12-04T09:55:41.276Z",
+      "elapsedMin": 45.21395,
+      "label": "break_due",
+      "focusElapsedMs": 2704563,
+      "focusPercent": 100
+    },
+    {
+      "at": "2026-12-04T09:55:41.281Z",
+      "elapsedMin": 45.21395,
+      "label": "break_accepted",
+      "breakTotalMs": 300000
+    },
+    {
+      "at": "2026-12-04T09:55:51.299Z",
+      "elapsedMin": 45.381,
+      "label": "break_running",
+      "breakElapsedMin": 0.16696666666666668,
+      "breakRemainingMs": 291218
+    },
+    {
+      "at": "2026-12-04T09:56:01.315Z",
+      "elapsedMin": 45.54793333333333,
+      "label": "break_running",
+      "breakElapsedMin": 0.3339,
+      "breakRemainingMs": 281218
+    },
+    {
+      "at": "2026-12-04T09:56:11.327Z",
+      "elapsedMin": 45.7148,
+      "label": "break_running",
+      "breakElapsedMin": 0.5007666666666667,
+      "breakRemainingMs": 271203
+    },
+    {
+      "at": "2026-12-04T09:56:21.343Z",
+      "elapsedMin": 45.88173333333334,
+      "label": "break_running",
+      "breakElapsedMin": 0.6677,
+      "breakRemainingMs": 261203
+    },
+    {
+      "at": "2026-12-04T09:56:31.353Z",
+      "elapsedMin": 46.048566666666666,
+      "label": "break_running",
+      "breakElapsedMin": 0.8345333333333333,
+      "breakRemainingMs": 251203
+    },
+    {
+      "at": "2026-12-04T09:56:41.359Z",
+      "elapsedMin": 46.215333333333334,
+      "label": "break_running",
+      "breakElapsedMin": 1.0013,
+      "breakRemainingMs": 241187
+    },
+    {
+      "at": "2026-12-04T09:56:51.370Z",
+      "elapsedMin": 46.38218333333333,
+      "label": "break_running",
+      "breakElapsedMin": 1.16815,
+      "breakRemainingMs": 231187
+    },
+    {
+      "at": "2026-12-04T09:57:01.385Z",
+      "elapsedMin": 46.5491,
+      "label": "break_running",
+      "breakElapsedMin": 1.3350666666666666,
+      "breakRemainingMs": 221187
+    },
+    {
+      "at": "2026-12-04T09:57:11.392Z",
+      "elapsedMin": 46.71588333333333,
+      "label": "break_running",
+      "breakElapsedMin": 1.50185,
+      "breakRemainingMs": 211172
+    },
+    {
+      "at": "2026-12-04T09:57:21.409Z",
+      "elapsedMin": 46.88283333333333,
+      "label": "break_running",
+      "breakElapsedMin": 1.6688,
+      "breakRemainingMs": 201172
+    },
+    {
+      "at": "2026-12-04T09:57:31.428Z",
+      "elapsedMin": 47.049816666666665,
+      "label": "break_running",
+      "breakElapsedMin": 1.8357833333333333,
+      "breakRemainingMs": 191156
+    },
+    {
+      "at": "2026-12-04T09:57:41.445Z",
+      "elapsedMin": 47.216766666666665,
+      "label": "break_running",
+      "breakElapsedMin": 2.0027333333333335,
+      "breakRemainingMs": 181156
+    },
+    {
+      "at": "2026-12-04T09:57:51.453Z",
+      "elapsedMin": 47.38356666666667,
+      "label": "break_running",
+      "breakElapsedMin": 2.1695333333333333,
+      "breakRemainingMs": 171140
+    },
+    {
+      "at": "2026-12-04T09:58:01.465Z",
+      "elapsedMin": 47.55043333333333,
+      "label": "break_running",
+      "breakElapsedMin": 2.3364,
+      "breakRemainingMs": 161140
+    },
+    {
+      "at": "2026-12-04T09:58:11.472Z",
+      "elapsedMin": 47.717216666666666,
+      "label": "break_running",
+      "breakElapsedMin": 2.5031833333333333,
+      "breakRemainingMs": 151140
+    },
+    {
+      "at": "2026-12-04T09:58:21.487Z",
+      "elapsedMin": 47.88413333333333,
+      "label": "break_running",
+      "breakElapsedMin": 2.6701,
+      "breakRemainingMs": 141125
+    },
+    {
+      "at": "2026-12-04T09:58:31.504Z",
+      "elapsedMin": 48.05108333333333,
+      "label": "break_running",
+      "breakElapsedMin": 2.83705,
+      "breakRemainingMs": 131125
+    },
+    {
+      "at": "2026-12-04T09:58:41.518Z",
+      "elapsedMin": 48.217983333333336,
+      "label": "break_running",
+      "breakElapsedMin": 3.00395,
+      "breakRemainingMs": 121109
+    },
+    {
+      "at": "2026-12-04T09:58:51.539Z",
+      "elapsedMin": 48.385,
+      "label": "break_running",
+      "breakElapsedMin": 3.1709666666666667,
+      "breakRemainingMs": 111109
+    },
+    {
+      "at": "2026-12-04T09:59:01.558Z",
+      "elapsedMin": 48.55198333333333,
+      "label": "break_running",
+      "breakElapsedMin": 3.33795,
+      "breakRemainingMs": 101109
+    },
+    {
+      "at": "2026-12-04T09:59:11.569Z",
+      "elapsedMin": 48.718833333333336,
+      "label": "break_running",
+      "breakElapsedMin": 3.5048,
+      "breakRemainingMs": 91093
+    },
+    {
+      "at": "2026-12-04T09:59:21.584Z",
+      "elapsedMin": 48.88575,
+      "label": "break_running",
+      "breakElapsedMin": 3.6717166666666667,
+      "breakRemainingMs": 81078
+    },
+    {
+      "at": "2026-12-04T09:59:31.600Z",
+      "elapsedMin": 49.052683333333334,
+      "label": "break_running",
+      "breakElapsedMin": 3.83865,
+      "breakRemainingMs": 71078
+    },
+    {
+      "at": "2026-12-04T09:59:41.610Z",
+      "elapsedMin": 49.219516666666664,
+      "label": "break_running",
+      "breakElapsedMin": 4.005483333333333,
+      "breakRemainingMs": 61078
+    },
+    {
+      "at": "2026-12-04T09:59:51.625Z",
+      "elapsedMin": 49.386433333333336,
+      "label": "break_running",
+      "breakElapsedMin": 4.1724,
+      "breakRemainingMs": 51062
+    },
+    {
+      "at": "2026-12-04T10:00:01.638Z",
+      "elapsedMin": 49.55331666666667,
+      "label": "break_running",
+      "breakElapsedMin": 4.339283333333333,
+      "breakRemainingMs": 41062
+    },
+    {
+      "at": "2026-12-04T10:00:11.659Z",
+      "elapsedMin": 49.720333333333336,
+      "label": "break_running",
+      "breakElapsedMin": 4.5063,
+      "breakRemainingMs": 31047
+    },
+    {
+      "at": "2026-12-04T10:00:21.669Z",
+      "elapsedMin": 49.887166666666666,
+      "label": "break_running",
+      "breakElapsedMin": 4.673133333333333,
+      "breakRemainingMs": 21047
+    },
+    {
+      "at": "2026-12-04T10:00:31.674Z",
+      "elapsedMin": 50.053916666666666,
+      "label": "break_running",
+      "breakElapsedMin": 4.839883333333334,
+      "breakRemainingMs": 11047
+    },
+    {
+      "at": "2026-12-04T10:00:41.683Z",
+      "elapsedMin": 50.220733333333335,
+      "label": "break_running",
+      "breakElapsedMin": 5.0067,
+      "breakRemainingMs": 1031
+    },
+    {
+      "at": "2026-12-04T10:00:51.702Z",
+      "elapsedMin": 50.38771666666667,
+      "label": "break_finished",
+      "breakElapsedMin": 5.173683333333333,
+      "state": "running",
+      "lastRound": null,
+      "completedBreaks": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "default_config_is_real_45_plus_5",
+      "ok": true,
+      "detail": {
+        "schemaVersion": 1,
+        "enabled": true,
+        "focusMinutes": 45,
+        "breakMinutes": 5,
+        "idleMinutes": 5,
+        "fullscreenDnd": true,
+        "returnGreeting": true,
+        "celebrateCompletion": true,
+        "proactiveMessages": true,
+        "studyApps": [
+          "vscode",
+          "visual_studio",
+          "pycharm",
+          "clion",
+          "windows_terminal"
+        ]
+      }
+    },
+    {
+      "name": "real_break_due_arrived_at_45_minutes",
+      "ok": true,
+      "detail": {
+        "at": "2026-12-04T09:55:41.276Z",
+        "elapsedMin": 45.21395,
+        "label": "break_due",
+        "focusElapsedMs": 2704563,
+        "focusPercent": 100
+      }
+    },
+    {
+      "name": "real_break_ran_for_five_minutes",
+      "ok": true,
+      "detail": {
+        "at": "2026-12-04T10:00:51.702Z",
+        "elapsedMin": 50.38771666666667,
+        "label": "break_finished",
+        "breakElapsedMin": 5.173683333333333,
+        "state": "running",
+        "lastRound": null,
+        "completedBreaks": 1
+      }
+    },
+    {
+      "name": "break_completed_round_is_persisted_with_45_minutes",
+      "ok": true,
+      "detail": [
+        "round-1-e1",
+        "break_completed",
+        2704563
+      ]
+    }
+  ]
+}

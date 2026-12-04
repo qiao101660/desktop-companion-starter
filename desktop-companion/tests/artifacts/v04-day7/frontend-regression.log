@@ -1,0 +1,195 @@
+===== tests/behavior-regression.mjs =====
+PASS idle autonomous blink
+PASS idle autonomous ear wiggle
+PASS study reduces action frequency ({"idleCount":43,"studyCount":28})
+PASS rest enters sleep and pauses idle scheduling ({"actions":[{"kind":"set","mode":"sleepy"}],"scheduler":{"started":true,"paused":true,"studyMode":false,"due":[{"action":"Blink","nextAtMs":null},{"action":"EarWiggle","nextAtMs":null},{"action":"Curious","nextAtMs":null}],"liveInstances":4}})
+PASS on break to running resumes idle scheduling ({"started":true,"paused":false,"studyMode":true,"due":[{"action":"Blink","nextAtMs":6919},{"action":"EarWiggle","nextAtMs":27669},{"action":"Curious","nextAtMs":66789}],"liveInstances":4})
+PASS return triggers wake up
+PASS study completion celebrates once ({"celebrateCount":1})
+PASS reload does not replay history ({"reloadCelebrate":0,"reloadWake":0})
+PASS break complete wakes once ({"wakeCount":1})
+PASS DND blocks proactive messages ([])
+PASS user interrupts low priority
+PASS happy not overwritten by idle (1)
+PASS sleep responds to user touch ([{"kind":"set","mode":"sleepy"},{"kind":"set","mode":"idle"},{"kind":"ear","side":"L","strength":0.7}])
+PASS action restores after completion ([{"atMs":10901,"kind":"Idle","reason":"restore:idle","priority":5,"accepted":true,"message":null}])
+PASS 30 minutes without action backlog ({"Blink":345,"EarWiggle":51,"Curious":24})
+PASS scheduler safety disposal ({"before":14,"after":14})
+PASS MockClock and fixed seed repeatable ("[Blink:101775][EarWiggle:101050][Curious:139457]")
+PASS external sleepy restores after action ([{"kind":"clip","name":"Blink"},{"kind":"set","mode":"sleepy"}])
+PASS overdue autonomous actions are coalesced (["Blink"])
+PASS proactive message event is sent once
+PASS autonomous curious reaches the avatar ([{"kind":"ear","side":"L","strength":0.7}])
+PASS repeated on_break snapshots keep the scheduler paused ({"pausedThroughout":true,"autonomousDuringBreak":0})
+BEHAVIOR_REGRESSION_OK
+EXIT=0
+===== tests/day5-final-stability.mjs =====
+PASS 10/10 Sleep reached and OnBreak paused [{"run":1,"sleepReached":true,"onBreakPaused":true},{"run":2,"sleepReached":true,"onBreakPaused":true},{"run":3,"sleepReached":true,"onBreakPaused":true},{"run":4,"sleepReached":true,"onBreakPaused":true},{"run":5,"sleepReached":true,"onBreakPaused":true},{"run":6,"sleepReached":true,"onBreakPaused":true},{"run":7,"sleepReached":true,"onBreakPaused":true},{"run":8,"sleepReached":true,"onBreakPaused":true},{"run":9,"sleepReached":true,"onBreakPaused":true},{"run":10,"sleepReached":true,"onBreakPaused":true}]
+PASS Sleep was never overwritten by repeated Idle snapshots
+PASS Sleep restored after user ear touch [{"run":1,"sleepRestored":true,"runningResumed":true},{"run":2,"sleepRestored":true,"runningResumed":true},{"run":3,"sleepRestored":true,"runningResumed":true},{"run":4,"sleepRestored":true,"runningResumed":true},{"run":5,"sleepRestored":true,"runningResumed":true},{"run":6,"sleepRestored":true,"runningResumed":true},{"run":7,"sleepRestored":true,"runningResumed":true},{"run":8,"sleepRestored":true,"runningResumed":true},{"run":9,"sleepRestored":true,"runningResumed":true},{"run":10,"sleepRestored":true,"runningResumed":true}]
+PASS WakeUp consumed exactly once in all runs [{"run":1,"first":1,"final":1},{"run":2,"first":1,"final":1},{"run":3,"first":1,"final":1},{"run":4,"first":1,"final":1},{"run":5,"first":1,"final":1},{"run":6,"first":1,"final":1},{"run":7,"first":1,"final":1},{"run":8,"first":1,"final":1},{"run":9,"first":1,"final":1},{"run":10,"first":1,"final":1}]
+PASS no residual sleepy/blink morph state [{"run":1,"residue":{"sleepy":0,"blink":0}},{"run":2,"residue":{"sleepy":0,"blink":0}},{"run":3,"residue":{"sleepy":0,"blink":0}},{"run":4,"residue":{"sleepy":0,"blink":0}},{"run":5,"residue":{"sleepy":0,"blink":0}},{"run":6,"residue":{"sleepy":0,"blink":0}},{"run":7,"residue":{"sleepy":0,"blink":0}},{"run":8,"residue":{"sleepy":0,"blink":0}},{"run":9,"residue":{"sleepy":0,"blink":0}},{"run":10,"residue":{"sleepy":0,"blink":0}}]
+PASS fixed seed produced identical controller sequences
+PASS disposed runs returned the live instance count [{"run":1,"start":0,"end":1,"disposed":0},{"run":2,"start":0,"end":1,"disposed":0},{"run":3,"start":0,"end":1,"disposed":0},{"run":4,"start":0,"end":1,"disposed":0},{"run":5,"start":0,"end":1,"disposed":0},{"run":6,"start":0,"end":1,"disposed":0},{"run":7,"start":0,"end":1,"disposed":0},{"run":8,"start":0,"end":1,"disposed":0},{"run":9,"start":0,"end":1,"disposed":0},{"run":10,"start":0,"end":1,"disposed":0}]
+PASS scheduler creates one instance and start is idempotent {"oneInstance":true,"threeDeadlines":true}
+PASS duplicate subscribers observe the same single event stream {"first":25,"second":25,"same":true}
+PASS duplicate dispose is safe and decrements only once {"baseline":0,"afterFirstDispose":0,"afterSecondDispose":0}
+PASS DND window emitted no proactive message {"dndMessages":0}
+PASS 30-minute run exercised Idle/Study/Rest/DND {"sleep":1,"study":1,"rest":1,"dnd":1,"celebrate":1,"wake":1}
+PASS 30-minute autonomous BLink/EarWiggle/Curious occurred {"autonomous":{"Blink":218,"EarWiggle":32,"Curious":14},"clips":250}
+PASS Rest paused autonomous clips {"restAutonomous":0,"restAutonomousStart":99,"totalClips":250}
+PASS user interaction won during Study
+PASS study completion celebrated exactly once {"celebrateCount":1,"marks":{"sleep":1,"study":1,"rest":1,"dnd":1,"celebrate":1,"wake":1}}
+PASS break completion woke exactly once {"wakeCount":1,"marks":{"sleep":1,"study":1,"rest":1,"dnd":1,"celebrate":1,"wake":1}}
+PASS message event keys remained unique {"count":2,"keys":["study:round-3-e3","break:round-3-e4:break_completed"]}
+PASS scheduler queue remained bounded {"due":[{"action":"Blink","nextAtMs":1803125},{"action":"EarWiggle","nextAtMs":1803007},{"action":"Curious","nextAtMs":1808531}],"timeline":1432}
+PASS 30-minute run disposed its only scheduler {"startInstances":0,"endInstances":1,"disposed":0}
+DAY5_FINAL_STABILITY_OK
+EXIT=0
+===== tests/day6-behavior-stability.mjs =====
+PASS sleep_wake_up_10_runs_are_stable {"runs":10,"failed":[]}
+PASS skip_break_returns_to_running_and_resumes {"pausedDuringBreak":true,"resumed":true,"mode":"idle"}
+PASS thirty_minutes_no_pileup_and_events_consumed_once {"ticks":7200,"autonomous":253,"celebrates":1,"wakeUps":1,"sleepySeen":true,"messagesDuringDnd":0,"queue":[{"action":"Blink","nextAtMs":1803115},{"action":"EarWiggle","nextAtMs":1820824},{"action":"Curious","nextAtMs":1819731}]}
+PASS scheduler_start_is_idempotent_and_dispose_releases_one_instance {"startTwice":1,"before":12,"afterFirst":12,"afterSecond":12}
+PASS remount_keeps_one_scheduler_and_one_action {"before":12,"live":13,"liveAfter":12,"clips":1}
+PASS page_reload_does_not_replay_history {"celebrates":0,"messages":0}
+PASS pause_consumes_events_without_replaying_on_resume {"paused":true,"duringPause":0,"afterResume":0}
+PASS a_touch_reaches_a_sleeping_character {"asleep":"sleepy","wokeFromTouch":true,"restored":"sleepy"}
+
+8/8 checks passed
+EXIT=0
+===== tests/avatar-e2e.mjs =====
+{
+  "passed": true,
+  "initial": {
+    "brand": "USAGI",
+    "status": "乌萨奇已就绪 · 点击互动",
+    "chip": "GLB · 23 骨",
+    "bubble": "今天也一起学习吧！",
+    "modes": [
+      "清醒",
+      "倾听",
+      "困倦"
+    ],
+    "activeMode": "清醒",
+    "canvas": {
+      "w": 420,
+      "h": 680,
+      "bw": 420,
+      "bh": 680
+    },
+    "tauri": false
+  },
+  "vrmState": {
+    "chip": "VRM · 23 骨",
+    "status": "乌萨奇已就绪 · VRM 1.0 · 点击互动",
+    "bubble": "新伙伴登场！"
+  },
+  "checks": 31,
+  "errors": [],
+  "artifacts": "D:\\code\\usagi-day7\\desktop-companion\\tests\\artifacts"
+}
+EXIT=0
+===== tests/interaction-e2e.mjs =====
+PASS  10 个命中区域全部构建  
+PASS  耳朵按骨骼链构建（3 段 + 延长段）  
+PASS  点击各区域中心识别正确  
+PASS  透明区域点击不触发任何动作  
+PASS  双击识别为 doubleTap  
+PASS  双击同时触发惊讶表情  
+PASS  按住 720ms 触发 holdStart  
+PASS  松手触发 holdEnd  
+PASS  抚摸（左右来回）识别为 pet  
+PASS  抚摸过程不会误判为拖拽  
+PASS  直线拖拽识别为 dragStart  
+PASS  拖拽松手触发 dragEnd  
+PASS  拖拽过程不会误判为抚摸  
+PASS  左右耳独立受控  
+PASS  连续触发后无姿态残留  
+PASS  调试面板默认隐藏  
+PASS  调试面板提供 9 个控制项  
+PASS  命中区域可视化可开关  
+
+18/18 通过，0 失败
+EXIT=0
+===== tests/animation-e2e.mjs =====
+{
+  "passed": true,
+  "checks": 24,
+  "artifacts": "D:\\code\\usagi-day7\\desktop-companion\\tests\\artifacts\\animation"
+}
+EXIT=0
+===== tests/study-panel-e2e.mjs =====
+PASS  1 学习面板可见，且包含今日累计、目标、百分比、轮次、场景四类信息  
+PASS  2 初始今日累计为零，轮次为空  
+PASS  3 场景稳定后自动开启轮次，状态显示为计时中  
+PASS  4 面板显示的累计时间与后端快照完全一致  
+PASS  5 进度百分比由后端计算，面板原样显示  
+PASS  6 距离提醒的剩余时间随学习递减  
+PASS  7 手动暂停后状态为已暂停，且学习时间不再增长  
+PASS  8 暂停期间学习时间冻结  
+PASS  9 恢复后继续累计，状态回到计时中  
+PASS  10 手动结束后状态为未开始，闩锁关闭  
+PASS  11 手动结束后完成轮次 +1，今日累计保留  
+PASS  12 同一学习应用持续前台 30 秒仍不开新轮  
+PASS  13 闩锁关闭时面板提示需要离开或手动开始  
+PASS  14 稳定离开再返回后可自动开新轮，轮次 ID 递增  
+PASS  15 44:59 时仍未提醒  
+PASS  16 达到 45 分钟时出现提醒面板并给出三个操作  
+PASS  17 提醒未被回应时不会重复触发  
+PASS  18 稍后提醒后回到计时中，阈值为再学习 5 分钟  
+PASS  19 稍后提醒按有效学习时间计算，在其他应用停留不消耗  
+PASS  20 接受休息后进入休息中，剩余时间等于配置的 5 分钟  
+PASS  21 休息期间显示倒计时，学习时间冻结  
+PASS  22 休息倒计时递减，学习时间不变  
+PASS  23 休息结束时完成轮次与完成休息各 +1  
+PASS  24 休息完成提示可见  
+PASS  25 休息完成后不重复计数  
+PASS  26 SelfWindow 显示为乌萨奇的窗口，不显示为学习应用  
+PASS  27 SelfWindow 超出容忍期仍显示为乌萨奇的窗口  
+PASS  28 Unknown 显示为前台未知，不显示为学习应用  
+PASS  29.study 场景 study 的展示正确  
+PASS  29.idle 场景 idle 的展示正确  
+PASS  29.rest 场景 rest 的展示正确  
+PASS  29.dnd 场景 dnd 的展示正确  
+PASS  29.paused 场景 paused 的展示正确  
+PASS  30 设置保存后后端配置随之改变  
+PASS  31 新配置的目标时长反映到快照中  
+PASS  32 超出范围的学习目标被后端拒绝，配置保持原值  
+PASS  33 白名单取消勾选后写入后端  
+PASS  34 清除学习记录清空了今日累计，且未清除时先要求确认  
+PASS  35 重载后页面只持有一个客户端实例  
+PASS  36 重载后只有一个状态订阅（不产生第二个计时器）  
+PASS  37 重载后学习时间按真实秒速推进（没有两个计时器一起计数）  
+PASS  38 重新加载后能立即读到完整快照（今日、轮次、健康状态齐全）  
+PASS  39 重新加载后的计数自洽（休息数不超过完成轮次，闩锁复位）  
+PASS  40 重复结束同一轮只计一次  
+PASS  41 空闲等待不会虚增今日累计  
+PASS  42 带有过期轮次 ID 的结束请求被拒绝  
+PASS  43 过期请求被拒绝后当前轮次未受影响  
+PASS  44 200×324 窗口下学习面板不超出边界  
+PASS  45 全程没有未捕获的错误  
+
+49/49 passed, 0 failed
+EXIT=0
+===== tests/live-ui-check.mjs =====
+transport: {"tauri":false,"mock":"object","toggle":true}
+PASS  学习面板开关存在
+PASS  学习面板渲染
+DASH: 学习陪伴 | 未开始 | 和乌萨奇一起，专注一小会儿 | ⚙ | 设置 | 本轮专注 | / 45:00 | 00:00 | 第 — 轮 | 已完成 0% |  | 准备好就开始，我会陪你完成这一轮。 |  | 今天累计 | 0 秒 | 完成轮次 | 0 轮 | 本次目标 | 45 分钟 | 当前 | VS Code 确认中 | 待机 | 学习软件确认中 | ▶ | 开始专注 | 更多信息
+PASS  包含今日累计
+PASS  包含目标
+PASS  包含百分比
+PASS  包含轮次
+PASS  包含场景行
+PASS  设置面板渲染
+SET : ← | 返回 | 学习设置 | 按你的节奏来，保存后下一轮生效 | 专注节奏 | 到点后会提醒你休息 | 学习目标 | 分钟 | 休息时长 | 分钟 | 离开判定 | 分钟 |  | 学习目标可设 15–90 分钟；离开判定越短，暂停越灵敏。 |  | 学习软件 | 在这些应用里自动开始计时 | VS Code | Visual Studio | PyCharm | CLion | Windows Terminal | 陪伴习惯 | 随时可以改 | 全屏免打扰 | 看视频或开会时不弹出提醒 | 返回时问候 | 回到学习软件时打个招呼 | 完成时庆祝 | 每轮完成时让乌萨奇开心一下 | 场景感知 | 根据当前前台应用自动开始和暂停 | 保存设置 | 清除学习记录
+FIT : {"text":"← | 返回 | 学习设置 | 按你的节奏来，保存后下一轮生效 | 专注节奏 | 到点后会提醒你休息 | 学习目标 | 分钟 | 休息时长 | 分钟 | 离开判定 | 分钟 |  | 学习目标可设 15–90 分钟；离开判定越短，暂停越灵敏。 |  | 学习软件 | 在这些应用里自动开始计时 | VS Code | Visual Studio | PyCharm | CLion | Windows Terminal | 陪伴习惯 | 随时可以改 | 全屏免打扰 | 看视频或开会时不弹出提醒 | 返回时问候 | 回到学习软件时打个招呼 | 完成时庆祝 | 每轮完成时让乌萨奇开心一下 | 场景感知 | 根据当前前台应用自动开始和暂停 | 保存设置 | 清除学习记录","drawer":{"top":68,"bottom":331},"toggleCount":9,"lastText":"清除学习记录","saveInside":true,"lastInside":true,"dashboardHidden":true}
+PASS  设置项数量为 9  实际 9
+PASS  保存按钮在抽屉可视区内
+PASS  最后一个控件（清除学习记录）未被裁掉
+PASS  设置页打开时仪表盘让位
+PASS  全程无未捕获错误  []
+
+LIVE_UI_OK
+EXIT=0

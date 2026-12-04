@@ -1,0 +1,60 @@
+{
+  "capturedAt": "2026-12-04T10:16:17.884Z",
+  "timeline": [
+    {
+      "at": "2026-12-04T10:15:28.914Z",
+      "label": "round_started",
+      "roundId": "round-1"
+    },
+    {
+      "at": "2026-12-04T10:15:31.041Z",
+      "label": "break_due",
+      "roundId": "round-1",
+      "pending": {
+        "id": "round-1#reminder-1",
+        "roundId": "round-1",
+        "reminderIndex": 1,
+        "message": "已经学习 15:00 啦，起来活动一下？"
+      }
+    },
+    {
+      "at": "2026-12-04T10:15:32.903Z",
+      "label": "on_break",
+      "breakRemainingMs": 58156
+    },
+    {
+      "at": "2026-12-04T10:15:35.198Z",
+      "label": "skip_break_round_started",
+      "previous": "round-1",
+      "next": "round-2"
+    },
+    {
+      "at": "2026-12-04T10:15:37.165Z",
+      "label": "round_finished",
+      "storedRounds": 2,
+      "last": {
+        "roundId": "round-2",
+        "sessionId": "round-2-e3",
+        "focusElapsedMs": 2000,
+        "endedBy": "finished",
+        "message": "本轮已结束"
+      }
+    },
+    {
+      "at": "2026-12-04T10:15:37.233Z",
+      "label": "page_reloaded",
+      "storedRounds": 2
+    },
+    {
+      "at": "2026-12-04T10:15:39.107Z",
+      "label": "crash_round_started",
+      "roundId": "round-3"
+    },
+    {
+      "at": "2026-12-04T10:16:15.471Z",
+      "label": "crash_recovered",
+      "storedRounds": 3,
+      "interrupted": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+PASS default_config_is_real_45_plus_5 {"schemaVersion":1,"enabled":true,"focusMinutes":45,"breakMinutes":5,"idleMinutes":5,"fullscreenDnd":true,"returnGreeting":true,"celebrateCompletion":true,"proactiveMessages":true,"studyApps":["vscode","visual_studio","pycharm","clion","windows_terminal"]}
+PASS real_break_due_arrived_at_45_minutes {"at":"2026-12-04T09:55:41.276Z","elapsedMin":45.21395,"label":"break_due","focusElapsedMs":2704563,"focusPercent":100}
+PASS real_break_ran_for_five_minutes {"at":"2026-12-04T10:00:51.702Z","elapsedMin":50.38771666666667,"label":"break_finished","breakElapsedMin":5.173683333333333,"state":"running","lastRound":null,"completedBreaks":1}
+PASS break_completed_round_is_persisted_with_45_minutes ["round-1-e1","break_completed",2704563]
+
+4/4 checks passed

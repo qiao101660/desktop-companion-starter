@@ -160,7 +160,13 @@ export async function startApp({
    * sandboxed configuration survives; the run then has no CDP to drive and is
    * judged by process liveness instead.
    */
-  bare = false
+  bare = false,
+  /**
+   * Pass `--force-scene=study`. The CDP-driven suites need it because the test
+   * driver owns the foreground; a real-foreground run (VS Code, a fixture
+   * window) must set this to false so the production classifier is exercised.
+   */
+  forceScene = true
 } = {}) {
   if (!existsSync(exePath)) {
     throw new Error(`找不到 ${exePath}，请先 cargo build`);
@@ -189,7 +195,8 @@ export async function startApp({
     logFd = openSync(path.join(dataDir, "usagi-app.log"), "w");
   }
 
-  const args = [`--data-dir=${dataDir}`, `--profile-dir=${profileDir}`, "--force-scene=study"];
+  const args = [`--data-dir=${dataDir}`, `--profile-dir=${profileDir}`];
+  if (forceScene) args.push("--force-scene=study");
   if (!bare) args.unshift(`--debug-port=${port}`);
   if (gpuFallback) args.push("--gpu-fallback");
   // `--headless` hides the window and stops it floating on top. Screenshot runs

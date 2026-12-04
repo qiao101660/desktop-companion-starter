@@ -15,12 +15,14 @@ pub const MENU_SHOW: &str = "tray.show";
 pub const MENU_HIDE: &str = "tray.hide";
 pub const MENU_PAUSE: &str = "tray.pause";
 pub const MENU_CLICK_THROUGH: &str = "tray.click_through";
+pub const MENU_PIXEL_CLICK_THROUGH: &str = "tray.pixel_click_through";
 pub const MENU_STUDY: &str = "tray.study";
 pub const MENU_QUIT: &str = "tray.quit";
 
 pub struct TrayHandles {
     pause: CheckMenuItem<tauri::Wry>,
     click_through: CheckMenuItem<tauri::Wry>,
+    pixel_click_through: CheckMenuItem<tauri::Wry>,
 }
 
 pub fn build(app: &AppHandle) -> tauri::Result<()> {
@@ -32,13 +34,17 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     let click_through = CheckMenuItemBuilder::with_id(MENU_CLICK_THROUGH, "点击穿透")
         .checked(false)
         .build(app)?;
+    let pixel_click_through =
+        CheckMenuItemBuilder::with_id(MENU_PIXEL_CLICK_THROUGH, "透明区域穿透（角色可点）")
+            .checked(false)
+            .build(app)?;
     let study = MenuItemBuilder::with_id(MENU_STUDY, "打开学习面板").build(app)?;
     let quit = MenuItemBuilder::with_id(MENU_QUIT, "退出").build(app)?;
 
     let menu = MenuBuilder::new(app)
         .items(&[&show, &hide])
         .separator()
-        .items(&[&pause, &click_through, &study])
+        .items(&[&pause, &click_through, &pixel_click_through, &study])
         .separator()
         .items(&[&quit])
         .build()?;
@@ -68,6 +74,7 @@ pub fn build(app: &AppHandle) -> tauri::Result<()> {
     app.manage(TrayHandles {
         pause,
         click_through,
+        pixel_click_through,
     });
     Ok(())
 }
@@ -87,6 +94,9 @@ pub fn sync_menu(app: &AppHandle) -> tauri::Result<()> {
         "暂停主动陪伴"
     })?;
     handles.click_through.set_checked(status.click_through)?;
+    handles
+        .pixel_click_through
+        .set_checked(status.pixel_click_through)?;
     Ok(())
 }
 
@@ -102,6 +112,10 @@ pub fn handle_menu(app: &AppHandle, id: &str) {
         MENU_CLICK_THROUGH => {
             let enabled = !window_runtime::status(app).click_through;
             let _ = window_runtime::set_click_through(app, enabled);
+        }
+        MENU_PIXEL_CLICK_THROUGH => {
+            let enabled = !window_runtime::status(app).pixel_click_through;
+            let _ = window_runtime::set_pixel_click_through(app, enabled);
         }
         MENU_STUDY => window_runtime::open_study(app),
         MENU_QUIT => crate::lifecycle::request_quit(app),

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-03T14:05:18.006Z",
+  "runAt": "2026-12-04T09:12:09.868Z",
   "viewport": {
     "width": 240,
     "height": 380,
@@ -173,7 +173,7 @@
       "ok": true,
       "detail": {
         "state": "on_break",
-        "remaining": 299000,
+        "remaining": 300000,
         "total": 300000
       }
     },
@@ -181,14 +181,14 @@
       "name": "21 休息期间显示倒计时，学习时间冻结",
       "ok": true,
       "detail": {
-        "clock": "04:59"
+        "clock": "05:00"
       }
     },
     {
       "name": "22 休息倒计时递减，学习时间不变",
       "ok": true,
       "detail": {
-        "before": 299000,
+        "before": 300000,
         "after": 269000
       }
     },
@@ -202,6 +202,7 @@
         "expectedSessions": 2,
         "lastRound": {
           "roundId": "round-2",
+          "sessionId": "round-2-e2",
           "focusElapsedMs": 3014000,
           "endedBy": "break_completed",
           "message": "休息完成，辛苦了"
@@ -307,6 +308,7 @@
         "fullscreenDnd": true,
         "returnGreeting": true,
         "celebrateCompletion": true,
+        "proactiveMessages": true,
         "studyApps": [
           "vscode",
           "visual_studio",

@@ -1,0 +1,16 @@
+
+> desktop-companion@0.1.0 dev
+> vite --host 127.0.0.1
+
+15:30:55 [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v7.3.8  ready in 447 ms
+
+  ➜  Local:   http://127.0.0.1:1420/
+  ➜  press h + enter to show help
+15:42:11 [vite] (client) hmr update /src/components/AvatarStage.vue
+15:42:23 [vite] (client) hmr update /src/components/AvatarStage.vue
+15:42:45 [vite] (client) hmr update /src/App.vue
+16:00:49 [vite] (client) hmr update /src/App.vue
+16:02:48 [vite] (client) hmr update /src/App.vue
+16:42:43 [vite] (client) page reload src-tauri/target/release/build/desktop-companion-9c22977b145ad830/out/tauri-codegen-assets/33a914bead32e9e4a2d9b2c1a40f471ae2034988cce3dc700870890eeb2af46b.html

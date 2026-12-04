@@ -108,6 +108,11 @@ pub struct WindowState {
     pub always_on_top: bool,
     #[serde(default)]
     pub click_through: bool,
+    /// Transparent-area hit testing: the character and chrome stay clickable,
+    /// empty pixels go to the window below. Mutually exclusive with
+    /// `click_through`.
+    #[serde(default)]
+    pub pixel_click_through: bool,
 }
 
 fn default_true() -> bool {
@@ -122,6 +127,7 @@ impl Default for WindowState {
             mode: WindowMode::Pet,
             always_on_top: true,
             click_through: false,
+            pixel_click_through: false,
         }
     }
 }
@@ -226,6 +232,7 @@ mod tests {
             mode: WindowMode::Study,
             always_on_top: false,
             click_through: true,
+            pixel_click_through: false,
         };
         store.save(&state).unwrap();
         assert_eq!(store.load(), state);

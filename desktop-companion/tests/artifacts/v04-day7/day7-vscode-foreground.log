@@ -1,0 +1,8 @@
+PASS real_vscode_window_is_available {"pid":36408,"startedCode":false}
+PASS focus_helper_holds_a_real_vscode_foreground {"requestedPid":36408,"selfPid":52056,"focused":true,"hwnd":12389538,"stillForeground":true,"sampled":{"kind":"study","id":"vscode","name":"VS Code","exe":"Code.exe","fullscreen":false}}
+PASS foreground_stayed_on_vscode {"foreground":"18:07:02 12389538 36408 Code | ��ӭ - usagi-vscode-day7 - Visual Studio Code"}
+PASS real_vscode_foreground_classified_as_study {"scene":"study","reason":"stable_study_app","stability":"stable_study","studyApp":"vscode","selfWindow":false,"unknown":false,"idleSeconds":null,"fullscreen":false,"sessionState":"active","sensing":true,"studyAllowed":true}
+PASS classifier_reached_stable_study {"stability":"stable_study","stableMs":1590}
+PASS stable_study_auto_started_a_round {"state":"running","roundId":"round-1"}
+
+6/6 checks passed

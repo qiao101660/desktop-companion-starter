@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T13:55:34.669Z",
+  "generatedAt": "2026-12-04T10:09:15.193Z",
   "transport": "tauri-webview2",
   "debugPort": 9333,
   "dataDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day41",
@@ -15,21 +15,21 @@
       }
     },
     "stockSandbox": {
-      "loaded": false,
-      "navigated": false,
-      "rendererPresent": false,
-      "title": "",
-      "url": "about:blank",
-      "elapsedMs": 31416,
+      "loaded": true,
+      "navigated": true,
+      "rendererPresent": true,
+      "title": "Desktop Companion",
+      "url": "http://127.0.0.1:1420/",
+      "elapsedMs": 6318,
       "childProcesses": {
-        "total": 0,
-        "renderer": 0,
+        "total": 2,
+        "renderer": 1,
         "gpu": 0,
         "stillAliveAtExit": 0
       },
       "devtoolsEndpoint": true,
-      "verdict": "no-page",
-      "note": "The stock sandbox did not display the app: no navigation and no renderer child. The DevTools endpoint may or may not bind — both have been observed — but neither case yields a page. See docs/webview2-diagnostics.md."
+      "verdict": "loaded",
+      "note": "The stock sandbox displayed the app on this machine."
     }
   },
   "totals": {
@@ -49,7 +49,7 @@
     "cueListenersUnsubscribed": 0,
     "stateEvents": 7,
     "cueEvents": 0,
-    "snapshotRequests": 47,
+    "snapshotRequests": 46,
     "snapshotRevisions": [
       1,
       2,
@@ -58,7 +58,6 @@
       2,
       2,
       2,
-      2,
       3,
       3,
       3,
@@ -82,7 +81,7 @@
       4,
       4,
       4,
-      4,
+      5,
       5,
       5,
       5,
@@ -101,10 +100,10 @@
     ],
     "lastStateRevision": 7,
     "streamIds": [
-      "120c-9d7bb414",
+      "9acc-74b9dc18",
       ""
     ],
-    "firstStateEventAtMs": 1549
+    "firstStateEventAtMs": 1384.6000000014901
   },
   "results": [
     {
@@ -129,25 +128,25 @@
       "id": "1.2",
       "name": "已收到 awareness:state 推送",
       "status": "PASS",
-      "detail": "stateEvents=1 firstAt=1557ms"
+      "detail": "stateEvents=1 firstAt=1362ms"
     },
     {
       "id": "1.3",
       "name": "推送是持续流，不是一次性",
       "status": "PASS",
-      "detail": "2.6s 内 +1 次（累计 2）"
+      "detail": "2.6s 内 +2 次（累计 3）"
     },
     {
       "id": "1.4",
       "name": "推送的 revision 单调递增",
       "status": "PASS",
-      "detail": "last=3"
+      "detail": "last=4"
     },
     {
       "id": "1.5",
       "name": "推送带有唯一 streamId",
       "status": "PASS",
-      "detail": "2524-d41fe800"
+      "detail": "a6a8-c84c51f8"
     },
     {
       "id": "2.1",
@@ -231,7 +230,7 @@
       "id": "5.5",
       "name": "休息期间学习时间冻结、休息倒计时递减",
       "status": "PASS",
-      "detail": "学习冻结 2702016ms，倒计时 298s → 296s"
+      "detail": "学习冻结 2702000ms，倒计时 298s → 296s"
     },
     {
       "id": "5.6",
@@ -249,7 +248,7 @@
       "id": "6.2",
       "name": "今日累计已由数据库反映到快照",
       "status": "PASS",
-      "detail": "2710016ms，完成 2 轮"
+      "detail": "2710000ms，完成 2 轮"
     },
     {
       "id": "6.3",
@@ -273,7 +272,7 @@
       "id": "7.3",
       "name": "重载后今日累计与完成轮次保持",
       "status": "PASS",
-      "detail": "today=2710016ms rounds=2"
+      "detail": "today=2710000ms rounds=2"
     },
     {
       "id": "7.4",
@@ -291,7 +290,7 @@
       "id": "8.2",
       "name": "重启后今日学习记录恢复",
       "status": "PASS",
-      "detail": "today=2710016ms"
+      "detail": "today=2710000ms"
     },
     {
       "id": "8.3",
@@ -303,13 +302,13 @@
       "id": "8.4",
       "name": "重启后 streamId 更新且只有一个监听器",
       "status": "PASS",
-      "detail": "streamId=120c-9d7bb414 live=1"
+      "detail": "streamId=9acc-74b9dc18 live=1"
     },
     {
       "id": "8.5",
       "name": "重启后新开一轮能正常推进",
       "status": "PASS",
-      "detail": "2000ms → 4000ms"
+      "detail": "2000ms → 4016ms"
     },
     {
       "id": "9.1",

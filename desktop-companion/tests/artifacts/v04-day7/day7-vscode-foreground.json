@@ -1,0 +1,107 @@
+{
+  "capturedAt": "2026-12-04T10:07:03.254Z",
+  "codeWindowPid": 36408,
+  "startedCode": false,
+  "checks": [
+    {
+      "name": "real_vscode_window_is_available",
+      "ok": true,
+      "detail": {
+        "pid": 36408,
+        "startedCode": false
+      }
+    },
+    {
+      "name": "focus_helper_holds_a_real_vscode_foreground",
+      "ok": true,
+      "detail": {
+        "requestedPid": 36408,
+        "selfPid": 52056,
+        "focused": true,
+        "hwnd": 12389538,
+        "stillForeground": true,
+        "sampled": {
+          "kind": "study",
+          "id": "vscode",
+          "name": "VS Code",
+          "exe": "Code.exe",
+          "fullscreen": false
+        }
+      }
+    },
+    {
+      "name": "foreground_stayed_on_vscode",
+      "ok": true,
+      "detail": {
+        "foreground": "18:07:02 12389538 36408 Code | ��ӭ - usagi-vscode-day7 - Visual Studio Code"
+      }
+    },
+    {
+      "name": "real_vscode_foreground_classified_as_study",
+      "ok": true,
+      "detail": {
+        "scene": "study",
+        "reason": "stable_study_app",
+        "stability": "stable_study",
+        "studyApp": "vscode",
+        "selfWindow": false,
+        "unknown": false,
+        "idleSeconds": null,
+        "fullscreen": false,
+        "sessionState": "active",
+        "sensing": true,
+        "studyAllowed": true
+      }
+    },
+    {
+      "name": "classifier_reached_stable_study",
+      "ok": true,
+      "detail": {
+        "stability": "stable_study",
+        "stableMs": 1590
+      }
+    },
+    {
+      "name": "stable_study_auto_started_a_round",
+      "ok": true,
+      "detail": {
+        "state": "running",
+        "roundId": "round-1"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-12-04T10:06:52.220Z",
+      "label": "app_ready_without_force_scene"
+    },
+    {
+      "at": "2026-12-04T10:06:53.456Z",
+      "label": "vscode_focused"
+    },
+    {
+      "at": "2026-12-04T10:07:01.664Z",
+      "label": "classified",
+      "scene": {
+        "scene": "study",
+        "reason": "stable_study_app",
+        "stability": "stable_study",
+        "studyApp": "vscode",
+        "selfWindow": false,
+        "unknown": false,
+        "idleSeconds": null,
+        "fullscreen": false,
+        "sessionState": "active",
+        "sensing": true,
+        "studyAllowed": true
+      },
+      "timerState": "running",
+      "roundId": "round-1"
+    },
+    {
+      "at": "2026-12-04T10:07:03.253Z",
+      "label": "foreground_checked",
+      "foreground": "18:07:02 12389538 36408 Code | ��ӭ - usagi-vscode-day7 - Visual Studio Code"
+    }
+  ]
+}
