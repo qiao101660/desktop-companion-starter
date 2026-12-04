@@ -136,6 +136,9 @@ Crashpad 有 `GPU process isn't usable. Goodbye.`；只有 `--no-sandbox` 能加
 
 左键单击托盘图标等同“显示乌萨奇”；右键打开菜单。
 
+“退出”路径单独复核过：通过 `debug_tray_invoke("tray.quit")` 走真实菜单处理函数，
+进程以 0 退出，`tasklist` 残留 0；不是只关闭 WebView 窗口。
+
 ### 4.2 暂停语义
 
 “暂停主动陪伴”不是暂停学习计时。前端 `BehaviorDirector.setCompanionPaused(true)` 暂停 Scheduler，
