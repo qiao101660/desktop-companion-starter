@@ -37,8 +37,12 @@
 //! Mixing them is the classic way to get a timer that loses an hour at a DST
 //! boundary, so they are separate methods here and used for separate things.
 
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+use serde::{Deserialize, Serialize};
 
 use super::history::{DayTotals, HistoryError, RoundRecord, StudyHistory};
 use super::ipc::{
@@ -49,7 +53,7 @@ use super::scene::SceneVerdict;
 use super::service::{ContextService, ServiceSnapshot};
 use super::settings::{LoadOutcome, SaveError, SettingsStore};
 use super::study::StudyApp;
-use super::tracker::{TrackerCommand, TrackerSnapshot};
+use super::tracker::{RoundEnd, TimerState, TrackerCommand, TrackerSnapshot};
 
 
 /// Something the WebView is told about, as it happens.
@@ -124,6 +128,11 @@ struct Inner {
     /// The history database. Lives here rather than on the outer struct because
     /// the sampler thread — which writes rounds — only has the `Arc<Inner>`.
     history: Mutex<Option<StudyHistory>>,
+    /// Where `active-round.json` lives. The sampler thread writes it; startup
+    /// recovery reads it.
+    data_dir: PathBuf,
+    /// Throttles the checkpoint write; it is a small file, not a journal.
+    last_checkpoint: Mutex<Option<Instant>>,
     stopped: AtomicBool,
 }
 
@@ -208,6 +217,7 @@ impl AwarenessState {
         let settings = SettingsStore::in_dir(&dir);
         let (config, outcome) = settings.load();
         let state = Self::with_stores(settings, config, outcome, &dir);
+        state.recover_active_round();
         state
     }
 
@@ -236,6 +246,8 @@ impl AwarenessState {
                 round_started_at_unix: Mutex::new(None),
                 round_app: Mutex::new(None),
                 history: Mutex::new(history),
+                data_dir: data_dir.to_path_buf(),
+                last_checkpoint: Mutex::new(None),
                 stopped: AtomicBool::new(true),
             }),
             settings,
@@ -446,6 +458,82 @@ impl AwarenessState {
             service.stop();
         }
         self.inner.stopped.store(true, Ordering::SeqCst);
+    }
+
+    /// Stop the sampler, flush anything it had finished, then checkpoint and
+    /// close the database. Idempotent; called from the app's exit path.
+    pub fn shutdown(&self) {
+        let last = {
+            let guard = match self.service.lock() {
+                Ok(guard) => guard,
+                Err(poisoned) => poisoned.into_inner(),
+            };
+            guard.as_ref().and_then(|service| service.snapshot())
+        };
+        self.stop();
+        if let Some(timer) = last.and_then(|snapshot| snapshot.timer) {
+            let config = self.config();
+            let day = self.local_day();
+            let wall_now = (self.wall_clock)();
+            let _ = record_if_finished(&self.inner, &config, &timer, &day, wall_now);
+        }
+        self.close_history();
+    }
+
+    /// Close the SQLite connection after a final WAL checkpoint.
+    ///
+    /// Dropping the connection without this leaves the `-wal` file for the next
+    /// launch to recover; both are durable, but a clean checkpoint makes the exit
+    /// observable in the acceptance run and releases the file immediately.
+    pub fn close_history(&self) {
+        if let Ok(mut guard) = self.inner.history.lock() {
+            if let Some(mut store) = guard.take() {
+                store.checkpoint();
+            }
+        }
+    }
+
+    /// Turn a checkpoint left by a previous process into an `interrupted` round.
+    ///
+    /// Only the elapsed focus is recovered — the tracker's pause/restart-gate
+    /// state is not replayed, because resuming a half-finished round across a
+    /// restart would change `RestartGate` semantics. The round is keyed on its
+    /// session id, so a second launch cannot record it twice.
+    pub fn recover_active_round(&self) {
+        let path = self.inner.data_dir.join(ACTIVE_ROUND_FILE);
+        let Ok(bytes) = std::fs::read(&path) else {
+            return;
+        };
+        let _ = std::fs::remove_file(&path);
+        let Ok(checkpoint) = serde_json::from_slice::<ActiveRoundCheckpoint>(&bytes) else {
+            return;
+        };
+        let now = (self.wall_clock)();
+        if checkpoint.focus_ms < CHECKPOINT_MIN_FOCUS_MS
+            || now.saturating_sub(checkpoint.saved_at_ms) > CHECKPOINT_MAX_AGE_MS
+        {
+            return;
+        }
+        let record = RoundRecord {
+            session_id: format!("recovered:{}:{}", checkpoint.round_id, checkpoint.started_at_ms),
+            started_at_ms: checkpoint.started_at_ms,
+            ended_at_ms: checkpoint.saved_at_ms,
+            focus_duration_ms: checkpoint.focus_ms as i64,
+            ended_by: RoundEnd::Interrupted,
+            application: checkpoint.application,
+            local_day: checkpoint.local_day,
+        };
+        let mut recorded = false;
+        if let Ok(mut guard) = self.inner.history.lock() {
+            if let Some(store) = guard.as_mut() {
+                recorded = matches!(store.record(&record), Ok(true));
+            }
+        }
+        if recorded {
+            if let Ok(mut note) = self.inner.history_note.lock() {
+                *note = Some("active_round_recovered".to_string());
+            }
+        }
     }
 
     /// The most recent snapshot, or a defined warming-up one.
@@ -771,6 +859,7 @@ fn on_sample(
 
     let acknowledged = record_if_finished(inner, &config, timer, &day, wall_now);
     track_round_context(inner, &service_snapshot.verdict, timer, wall_now);
+    checkpoint_active_round(inner, timer, &day, wall_now);
 
     // Cues the tracker raised. The service queues them too; this is the path the
     // panel uses, and it converts to the UI shape once, here.
@@ -832,6 +921,101 @@ fn on_sample(
     }
 
     acknowledged
+}
+
+const ACTIVE_ROUND_FILE: &str = "active-round.json";
+const CHECKPOINT_INTERVAL: Duration = Duration::from_secs(5);
+const CHECKPOINT_MIN_FOCUS_MS: u64 = 30_000;
+const CHECKPOINT_MAX_AGE_MS: i64 = 24 * 60 * 60 * 1000;
+
+/// The in-progress round, written so a crash costs seconds rather than the whole
+/// session. It deliberately carries only what a history row needs: the tracker's
+/// gate and reminder state are not replayed on startup.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ActiveRoundCheckpoint {
+    round_id: String,
+    started_at_ms: i64,
+    focus_ms: u64,
+    application: Option<String>,
+    local_day: String,
+    saved_at_ms: i64,
+}
+
+/// Write the checkpoint at most every [`CHECKPOINT_INTERVAL`].
+///
+/// Short rounds (the acceptance runs finish in seconds) never reach the minimum
+/// elapsed time, so a test that kills the process mid-round cannot leave a file
+/// that a later run would turn into phantom study time.
+fn checkpoint_active_round(
+    inner: &Arc<Inner>,
+    timer: &TrackerSnapshot,
+    day: &str,
+    wall_now: i64,
+) {
+    let path = inner.data_dir.join(ACTIVE_ROUND_FILE);
+    if timer.state != TimerState::Running {
+        if path.exists() {
+            let _ = std::fs::remove_file(&path);
+        }
+        return;
+    }
+    if timer.focus_elapsed_ms < CHECKPOINT_MIN_FOCUS_MS {
+        return;
+    }
+    let Some(round_id) = timer.round_id.clone() else {
+        return;
+    };
+
+    let due = match inner.last_checkpoint.lock() {
+        Ok(mut guard) => {
+            let due = guard.map(|at| at.elapsed() >= CHECKPOINT_INTERVAL).unwrap_or(true);
+            if due {
+                *guard = Some(Instant::now());
+            }
+            due
+        }
+        Err(_) => false,
+    };
+    if !due {
+        return;
+    }
+
+    let started_at_ms = inner
+        .round_started_at_unix
+        .lock()
+        .ok()
+        .and_then(|guard| {
+            guard
+                .as_ref()
+                .filter(|(id, _)| id == &round_id)
+                .map(|(_, at)| *at)
+        })
+        .unwrap_or(wall_now);
+    let application = inner
+        .round_app
+        .lock()
+        .ok()
+        .and_then(|guard| guard.as_ref().map(|app| app.id().to_string()));
+
+    let checkpoint = ActiveRoundCheckpoint {
+        round_id,
+        started_at_ms,
+        focus_ms: timer.focus_elapsed_ms,
+        application,
+        local_day: day.to_string(),
+        saved_at_ms: wall_now,
+    };
+    let Ok(bytes) = serde_json::to_vec_pretty(&checkpoint) else {
+        return;
+    };
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let tmp = path.with_extension("json.tmp");
+    if std::fs::write(&tmp, bytes).is_ok() {
+        let _ = std::fs::rename(&tmp, &path);
+    }
 }
 
 /// Note when the current round started, and which app it belongs to.
@@ -1069,6 +1253,8 @@ mod tests {
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
+            data_dir: std::env::temp_dir(),
+            last_checkpoint: Mutex::new(None),
             stopped: AtomicBool::new(true),
         });
         let config = inner.config.lock().unwrap().clone();
@@ -1089,6 +1275,8 @@ mod tests {
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
+            data_dir: std::env::temp_dir(),
+            last_checkpoint: Mutex::new(None),
             stopped: AtomicBool::new(true),
         });
         let config = inner.config.lock().unwrap().clone();
@@ -1112,6 +1300,8 @@ mod tests {
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
+            data_dir: std::env::temp_dir(),
+            last_checkpoint: Mutex::new(None),
             stopped: AtomicBool::new(true),
         });
         let config = inner.config.lock().unwrap().clone();
@@ -1136,6 +1326,8 @@ mod tests {
             round_started_at_unix: Mutex::new(None),
             round_app: Mutex::new(None),
             history: Mutex::new(None),
+            data_dir: std::env::temp_dir(),
+            last_checkpoint: Mutex::new(None),
             stopped: AtomicBool::new(true),
         };
         for index in 0..40 {

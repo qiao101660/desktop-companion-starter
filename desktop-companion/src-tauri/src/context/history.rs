@@ -151,6 +151,7 @@ fn reason_id(end: RoundEnd) -> &'static str {
         RoundEnd::Finished => "finished",
         RoundEnd::BreakCompleted => "break_completed",
         RoundEnd::BreakSkipped => "break_skipped",
+        RoundEnd::Interrupted => "interrupted",
     }
 }
 
@@ -177,6 +178,15 @@ impl StudyHistory {
     /// An in-memory database, for tests and for a run with persistence disabled.
     pub fn in_memory() -> Result<Self, HistoryError> {
         Self::from_connection(Connection::open_in_memory().map_err(|_| HistoryError::Unavailable)?)
+    }
+
+    /// Fold the WAL back into the main database.
+    ///
+    /// Called once from the app's exit path, after the sampler has stopped. A
+    /// failure is not fatal: the WAL is durable on its own and the next open
+    /// replays it.
+    pub fn checkpoint(&mut self) {
+        let _ = self.conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
     }
 
     fn from_connection(conn: Connection) -> Result<Self, HistoryError> {

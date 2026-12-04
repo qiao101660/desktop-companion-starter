@@ -470,11 +470,13 @@ impl TimerView {
                     RoundEnd::Finished => "finished".to_string(),
                     RoundEnd::BreakCompleted => "break_completed".to_string(),
                     RoundEnd::BreakSkipped => "break_skipped".to_string(),
+                    RoundEnd::Interrupted => "interrupted".to_string(),
                 },
                 message: match round.ended_by {
                     RoundEnd::Finished => "本轮已结束".to_string(),
                     RoundEnd::BreakCompleted => "休息完成，辛苦了".to_string(),
                     RoundEnd::BreakSkipped => "休息提前结束".to_string(),
+                    RoundEnd::Interrupted => "上次学习记录已恢复".to_string(),
                 },
             }),
             // A start is meaningful from stopped, or from a break (it ends the

@@ -61,7 +61,7 @@ export interface LastRound {
   roundId: string;
   sessionId: string;
   focusElapsedMs: number;
-  endedBy: "finished" | "break_completed" | "break_skipped";
+  endedBy: "finished" | "break_completed" | "break_skipped" | "interrupted";
   message: string;
 }
 

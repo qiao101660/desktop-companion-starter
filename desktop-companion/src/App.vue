@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { onMounted } from "vue";
-import { isTauri } from "@tauri-apps/api/core";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import AvatarStage from "./components/AvatarStage.vue";
 import StudyPanel from "./components/StudyPanel.vue";
@@ -104,9 +104,10 @@ const study = useStudyPanel();
 const studyOpen = ref(false);
 const settingsOpen = ref(false);
 
-function toggleStudyPanel() {
+async function toggleStudyPanel() {
   studyOpen.value = !studyOpen.value;
   if (!studyOpen.value) settingsOpen.value = false;
+  await syncWindowMode();
 }
 
 function openSettings() {
@@ -155,13 +156,52 @@ watch(
   }
 );
 
-onMounted(() => {
+/**
+ * The drawer is designed at 420×680 and the pet window is 200×324. Growing the
+ * native window is the only way to show it at a readable size; the CSS scale in
+ * `shellStyle` then does nothing, and shrinking restores the character framing.
+ */
+async function syncWindowMode() {
+  if (!isTauri()) return;
+  try {
+    await invoke("window_set_mode", { mode: studyOpen.value ? "study" : "pet" });
+  } catch {
+    // A missing command (older binary) must not break opening the drawer.
+  }
+}
+
+function onCompanionPaused(paused: boolean) {
+  behavior.setCompanionPaused(paused);
+  showBubble(paused ? "先安静一会儿，学习计时还在继续。" : "我回来啦！");
+}
+
+const unlisten: UnlistenFn[] = [];
+
+onMounted(async () => {
   isDesktop.value = isTauri();
   window.addEventListener("resize", updateViewport);
+  window.addEventListener("pagehide", disposeAll);
+  window.addEventListener("beforeunload", disposeAll);
   behavior.start();
   behaviorFrame = requestAnimationFrame(behaviorFrameCallback);
   if (import.meta.env.DEV || new URLSearchParams(window.location.search).has("debug")) {
     (window as unknown as { __usagiBehaviorDirector?: BehaviorDirector }).__usagiBehaviorDirector = behavior;
+  }
+  if (isTauri()) {
+    unlisten.push(
+      await listen<{ paused: boolean }>("usagi:companion-paused", (event) =>
+        onCompanionPaused(event.payload.paused)
+      )
+    );
+    unlisten.push(
+      await listen("usagi:open-study", () => {
+        // The tray item is a request to look at the panel, not a toggle.
+        if (!studyOpen.value) {
+          settingsOpen.value = false;
+          toggleStudyPanel();
+        }
+      })
+    );
   }
 });
 
@@ -250,17 +290,31 @@ async function minimizeWindow() {
 }
 
 async function closeWindow() {
-  if (isTauri()) {
+  if (!isTauri()) return;
+  try {
+    await invoke("window_hide_to_tray");
+  } catch {
     await getCurrentWindow().close();
   }
 }
 
-onBeforeUnmount(() => {
+let disposed = false;
+
+function disposeAll() {
+  if (disposed) return;
+  disposed = true;
   window.removeEventListener("resize", updateViewport);
+  window.removeEventListener("pagehide", disposeAll);
+  window.removeEventListener("beforeunload", disposeAll);
   if (behaviorFrame) cancelAnimationFrame(behaviorFrame);
+  behaviorFrame = 0;
   behavior.dispose();
   if (bubbleTimer) clearTimeout(bubbleTimer);
-});
+  for (const off of unlisten) off();
+  unlisten.length = 0;
+}
+
+onBeforeUnmount(disposeAll);
 </script>
 
 <template>
@@ -271,6 +325,7 @@ onBeforeUnmount(() => {
       @status="onStatus"
       @ready="onReady"
       @error="onError"
+      @tap="onAvatarTap"
       @interaction="onAvatarInteraction"
     />
 
@@ -308,7 +363,7 @@ onBeforeUnmount(() => {
           <span>导入角色</span>
         </button>
         <button class="tool-button window-button" title="最小化" @click.stop="minimizeWindow">－</button>
-        <button class="tool-button window-button close-button" title="关闭" @click.stop="closeWindow">×</button>
+        <button class="tool-button window-button close-button" title="隐藏到托盘" @click.stop="closeWindow">×</button>
       </div>
     </header>
 

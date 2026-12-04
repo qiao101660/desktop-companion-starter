@@ -251,15 +251,7 @@ pub fn start_awareness(app: &AppHandle) -> Arc<AwarenessState> {
     // touches the user's real settings or study history. Passed on the command
     // line rather than the environment, which some launchers do not forward.
     // Normal launches keep using Tauri's app-data directory.
-    let data_dir = std::env::args()
-        .skip(1)
-        .find_map(|arg| arg.strip_prefix("--data-dir=").map(std::path::PathBuf::from))
-        .or_else(|| std::env::var_os("USAGI_DATA_DIR").map(std::path::PathBuf::from))
-        .unwrap_or_else(|| {
-            app.path()
-                .app_data_dir()
-                .unwrap_or_else(|_| std::env::temp_dir().join("usagi-companion"))
-        });
+    let data_dir = resolve_data_dir(app);
     let state = Arc::new(AwarenessState::production(&data_dir));
 
     let sink = state.clone();
@@ -283,6 +275,23 @@ pub fn start_awareness(app: &AppHandle) -> Arc<AwarenessState> {
 
     state.ensure_started();
     state
+}
+
+/// Where settings, history, the active-round checkpoint and the window state live.
+///
+/// Resolved once per launch from `--data-dir`, then `USAGI_DATA_DIR`, then Tauri's
+/// app-data directory. Shared so the window and the sampler cannot end up in two
+/// different directories.
+pub fn resolve_data_dir(app: &AppHandle) -> std::path::PathBuf {
+    std::env::args()
+        .skip(1)
+        .find_map(|arg| arg.strip_prefix("--data-dir=").map(std::path::PathBuf::from))
+        .or_else(|| std::env::var_os("USAGI_DATA_DIR").map(std::path::PathBuf::from))
+        .unwrap_or_else(|| {
+            app.path()
+                .app_data_dir()
+                .unwrap_or_else(|_| std::env::temp_dir().join("usagi-companion"))
+        })
 }
 
 /// Start with an injected source. Used by the native harness and the tests.

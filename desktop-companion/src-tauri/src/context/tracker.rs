@@ -168,6 +168,9 @@ pub enum RoundEnd {
     BreakCompleted,
     /// The user skipped the remainder of the break.
     BreakSkipped,
+    /// The process ended before the round did. Written on the next launch from
+    /// the active-round checkpoint, never emitted by a running tracker.
+    Interrupted,
 }
 
 /// Something the UI should say exactly once.

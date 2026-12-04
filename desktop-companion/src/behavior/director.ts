@@ -43,6 +43,7 @@ export class BehaviorDirector {
   private firstSnapshotSeen = false;
   private initialSnapshot = false;
   private externalSleepy = false;
+  private companionPaused = false;
 
   constructor(options: BehaviorDirectorOptions) {
     this.clock = options.clock;
@@ -87,6 +88,15 @@ export class BehaviorDirector {
     const previous = this.lastSnapshot;
     const sessionInactive =
       scene.sessionState === "locked" || scene.sessionState === "suspended";
+    // "暂停主动陪伴" freezes autonomous actions and messages, but the timer keeps
+    // running in Rust. Consume the events that happen while paused so resuming
+    // does not celebrate a round that finished minutes ago.
+    if (this.companionPaused) {
+      this.firstSnapshotSeen = true;
+      this.consumeTimerEventsSilently(timer);
+      this.lastSnapshot = snapshot;
+      return;
+    }
     if (this.externalSleepy) {
       if (sessionInactive) this.scheduler.pause("external_sleepy_session_inactive");
       this.lastSnapshot = snapshot;
@@ -148,6 +158,21 @@ export class BehaviorDirector {
     this.arbiter.setExternalSleepy(this.externalSleepy);
   }
 
+  /**
+   * Tray pause. Unlike a session pause this does not change posture — it stops
+   * the scheduler and suppresses messages until the user resumes.
+   */
+  setCompanionPaused(paused: boolean): void {
+    if (this.companionPaused === paused) return;
+    this.companionPaused = paused;
+    if (paused) this.scheduler.pause("companion_paused");
+    else this.scheduler.resume("companion_resumed");
+  }
+
+  isCompanionPaused(): boolean {
+    return this.companionPaused;
+  }
+
   autonomousAction(action: AutonomousAction, atMs: number): void {
     const range = action === "Blink" ? this.config.scheduler.blink : this.config.scheduler.earWiggle;
     const durationMs = action === "Curious" ? this.config.scheduler.curious.durationMs : range.durationMs;
@@ -205,6 +230,21 @@ export class BehaviorDirector {
       }
     }
 
+    this.lastTimerState = timer.state;
+  }
+
+  /** Mark events as seen without animating or messaging. */
+  private consumeTimerEventsSilently(timer: TimerView): void {
+    if (timer.roundId !== null) this.activeInitialRoundId = timer.roundId;
+    const lastRound = timer.lastRound;
+    if (lastRound?.sessionId) {
+      if (lastRound.endedBy === "finished") {
+        this.consumedEvents.add(`study:${lastRound.sessionId}`);
+      }
+      if (lastRound.endedBy === "break_completed") {
+        this.consumedEvents.add(`break:${lastRound.sessionId}:break_completed`);
+      }
+    }
     this.lastTimerState = timer.state;
   }
 

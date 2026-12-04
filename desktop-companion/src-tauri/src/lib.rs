@@ -1,9 +1,15 @@
 pub mod awareness_commands;
 pub mod context;
+pub mod lifecycle;
+pub mod single_instance;
+pub mod tray;
+pub mod window_runtime;
+pub mod window_state;
 
-use tauri::Manager;
+use tauri::{Manager, PhysicalPosition, RunEvent, WindowEvent};
 
 use awareness_commands::ManagedAwareness;
+use window_state::{WindowState, WindowStore};
 
 /// Whether this process was started for automated acceptance.
 ///
@@ -109,13 +115,17 @@ fn wants_fallback() -> bool {
 /// silently unrun. Building it here means a failure is visible, and it lets the
 /// acceptance run pass `--debug-port` for CDP without opening a second window.
 #[cfg(windows)]
-fn create_main_window(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewWindow> {
+fn create_main_window(
+    app: &tauri::AppHandle,
+    initial: &WindowState,
+) -> tauri::Result<tauri::WebviewWindow> {
     let headless = is_headless();
+    let (width, height) = initial.mode.logical_size();
 
     let mut builder =
         tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
             .title("Desktop Companion")
-            .inner_size(200.0, 324.0)
+            .inner_size(width, height)
             .min_inner_size(160.0, 260.0)
             .decorations(false)
             .transparent(true)
@@ -124,12 +134,11 @@ fn create_main_window(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewWin
             .no_redirection_bitmap(true)
             // An acceptance run must never steal focus from whatever the
             // developer is doing, and must not float above other windows.
-            .always_on_top(!headless)
-            .focused(!headless);
-
-    if headless {
-        builder = builder.visible(false);
-    }
+            .always_on_top(initial.always_on_top && !headless)
+            .focused(!headless)
+            // Shown after the restored position and click-through are applied,
+            // so the window never appears in the default centre and jumps.
+            .visible(false);
 
     // The profile has to be chosen before WebView2 starts, i.e. on the builder.
     if let Some(dir) = profile_dir() {
@@ -155,7 +164,49 @@ fn create_main_window(app: &tauri::AppHandle) -> tauri::Result<tauri::WebviewWin
         builder = builder.data_directory(data_dir);
     }
 
-    builder.build()
+    let window = builder.build()?;
+
+    if !headless {
+        if let Some((x, y)) = initial.position() {
+            let size = window
+                .inner_size()
+                .unwrap_or(tauri::PhysicalSize::new(200, 324));
+            let (x, y) = match window.current_monitor() {
+                Ok(Some(monitor)) => {
+                    let work = monitor.work_area();
+                    window_state::clamp_origin(
+                        x,
+                        y,
+                        size.width,
+                        size.height,
+                        window_state::WorkArea::new(
+                            work.position.x,
+                            work.position.y,
+                            work.size.width as i32,
+                            work.size.height as i32,
+                        ),
+                    )
+                }
+                _ => (x, y),
+            };
+            let _ = window.set_position(PhysicalPosition::new(x, y));
+        }
+        if initial.click_through {
+            let _ = window.set_ignore_cursor_events(true);
+        }
+        if initial.position().is_none() {
+            // First run: centre instead of letting the OS cascade the window.
+            let _ = window.center();
+        }
+        window.show()?;
+        // The builder was created hidden so the restored position could be
+        // applied first; showing later does not re-acquire focus, and without
+        // this the first click is spent activating the window instead of
+        // reaching the character.
+        let _ = window.set_focus();
+    }
+
+    Ok(window)
 }
 
 /// Start the awareness backend and register it as managed state.
@@ -188,6 +239,17 @@ fn start_backend(app: &tauri::AppHandle) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // One process per session. A second launch brings the first window forward
+    // and exits before it can open a second sampler, tray icon or SQLite writer.
+    let instance = single_instance::acquire();
+    if matches!(instance, single_instance::Acquire::AlreadyRunning) {
+        single_instance::activate_existing();
+        std::process::exit(0);
+    }
+    // Held until the process ends; dropping it would release the mutex while the
+    // window is still open.
+    let _instance = instance;
+
     // `Builder::setup` is deliberately unused. On this machine it never ran:
     // Tauri's internal `setup` (tauri-2.12.7/src/app.rs) marks `ran_setup`,
     // builds every config window with `?`, and only then calls the user hook —
@@ -209,6 +271,17 @@ pub fn run() {
         awareness_commands::awareness_skip_break,
         awareness_commands::awareness_debug_force_break_due,
         awareness_commands::awareness_clear_history,
+        window_runtime::window_get_status,
+        window_runtime::window_set_mode,
+        window_runtime::window_set_always_on_top,
+        window_runtime::window_set_click_through,
+        window_runtime::window_hide_to_tray,
+        window_runtime::window_show,
+        window_runtime::companion_set_paused,
+        window_runtime::companion_open_study,
+        window_runtime::app_quit,
+        window_runtime::debug_tray_invoke,
+        window_runtime::debug_window_note_position,
     ]);
 
     let app = match builder.build(tauri::generate_context!()) {
@@ -223,10 +296,18 @@ pub fn run() {
     };
 
     let handle = app.handle().clone();
+    app.manage(lifecycle::LifecycleState::new());
+
+    let data_dir = awareness_commands::resolve_data_dir(&handle);
+    let initial_window_state = WindowStore::in_dir(&data_dir).load();
+    app.manage(window_runtime::WindowRuntime::new(WindowStore::in_dir(
+        &data_dir,
+    )));
+
     start_backend(&handle);
 
     #[cfg(windows)]
-    if let Err(error) = create_main_window(&handle) {
+    if let Err(error) = create_main_window(&handle, &initial_window_state) {
         let _ = std::fs::write(
             std::env::temp_dir().join("usagi-window-err.txt"),
             format!("window failed: {error}"),
@@ -234,5 +315,38 @@ pub fn run() {
         panic!("error while creating the main window: {error}");
     }
 
-    app.run(|_, _| {});
+    if let Err(error) = tray::build(&handle) {
+        // A tray that cannot be created is a degraded UI, not a reason to lose
+        // the timer: the window still works, only hide-to-tray is unavailable.
+        let _ = std::fs::write(
+            std::env::temp_dir().join("usagi-tray-err.txt"),
+            format!("tray failed: {error}"),
+        );
+    }
+
+    app.run(|handle, event| match event {
+        // The X hides: the timer and the companion keep running. Only the tray
+        // item (or an OS session end) actually quits.
+        RunEvent::WindowEvent {
+            label,
+            event: WindowEvent::CloseRequested { api, .. },
+            ..
+        } if label == "main" => {
+            if !lifecycle::is_quitting(handle) {
+                api.prevent_close();
+                window_runtime::hide_main(handle);
+            }
+        }
+        RunEvent::WindowEvent {
+            label,
+            event: WindowEvent::Moved(position),
+            ..
+        } if label == "main" => {
+            if let Some(runtime) = handle.try_state::<window_runtime::WindowRuntime>() {
+                runtime.note_position(position.x, position.y);
+            }
+        }
+        RunEvent::Exit => lifecycle::shutdown(handle),
+        _ => {}
+    });
 }
