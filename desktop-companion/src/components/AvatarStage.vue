@@ -119,6 +119,14 @@ function touchEar(side: "L" | "R", strength = 1) {
   engine.value?.touchEar(side, strength);
 }
 
+function playSurprised() {
+  engine.value?.playSurprised();
+}
+
+function playClip(name: "Blink" | "EarWiggle") {
+  return engine.value?.debugPlayClip(name) ?? false;
+}
+
 function setHitRegionsVisible(visible: boolean) {
   engine.value?.setHitRegionsVisible(visible);
 }
@@ -139,7 +147,9 @@ defineExpose({
   setHitRegionsVisible,
   getInteractionState,
   playHappy,
-  touchEar
+  touchEar,
+  playSurprised,
+  playClip
 });
 </script>
 

@@ -235,12 +235,14 @@ export class MockAwareness implements AwarenessClient {
     fullscreenDnd: true,
     returnGreeting: true,
     celebrateCompletion: true,
+    proactiveMessages: true,
     studyApps: ["vscode", "visual_studio", "pycharm", "clion", "windows_terminal"]
   };
 
   private state: "stopped" | "running" | "paused" | "break_due" | "on_break" = "stopped";
   private roundId: string | null = null;
   private roundSerial = 0;
+  private roundEventSerial = 0;
   private focusMs = 0;
   private nextReminderAt: number | null = null;
   private reminders = 0;
@@ -423,6 +425,7 @@ export class MockAwareness implements AwarenessClient {
     if (this.roundId === null) return;
     const id = this.roundId;
     const focus = Math.round(this.focusMs);
+    this.roundEventSerial += 1;
     if (reason === "finished") {
       this.gate = "awaiting_departure";
       this.departed = false;
@@ -433,6 +436,7 @@ export class MockAwareness implements AwarenessClient {
     this.history.push({ id, ms: focus, reason });
     this.lastRound = {
       roundId: id,
+      sessionId: `${id}-e${this.roundEventSerial}`,
       focusElapsedMs: focus,
       endedBy: reason,
       message:

@@ -1,0 +1,18 @@
+{
+  "contextLifecycle": "26/26",
+  "contextScene": "52/52 + environment skips",
+  "behavior": "19/19",
+  "behaviorLive": "4/4",
+  "studyPanel": "49/49",
+  "contextTimer": "79/79 + environment skips",
+  "build": "PASS",
+  "contextFullscreen": "24/24",
+  "asciiPreview": "not rerun (legacy visual smoke)",
+  "normalSandboxWebview2": "BLOCKED - blank page/no renderer; unchanged",
+  "interaction": "18/18",
+  "contextSelfWindow": "PASS",
+  "animation": "24/24 (recorded by tests/artifacts/animation/results.json; standalone run flaked once on Sleep face timing then passed)",
+  "rust": "167 unit + 14 persistence + 4 whitelist",
+  "avatar": "31/31",
+  "date": "2026-12-04"
+}

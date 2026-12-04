@@ -9,6 +9,8 @@
     "preview": "vite preview --host 127.0.0.1",
     "assets:sync": "node scripts/sync-assets.mjs",
     "test:avatar": "node tests/avatar-e2e.mjs",
+    "test:behavior": "node --experimental-strip-types tests/behavior-regression.mjs",
+    "test:behavior:live": "node tests/behavior-live-check.mjs",
     "test:avatar:pixels": "python tests/verify-artifacts.py",
     "test:native": "node tests/native-webview-e2e.mjs",
     "test:native:pixels": "python tests/verify-native-window.py",

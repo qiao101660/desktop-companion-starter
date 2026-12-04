@@ -59,6 +59,7 @@ export interface DayTotals {
 
 export interface LastRound {
   roundId: string;
+  sessionId: string;
   focusElapsedMs: number;
   endedBy: "finished" | "break_completed" | "break_skipped";
   message: string;
@@ -141,6 +142,7 @@ export interface AwarenessConfig {
   fullscreenDnd: boolean;
   returnGreeting: boolean;
   celebrateCompletion: boolean;
+  proactiveMessages?: boolean;
   studyApps: StudyAppId[];
 }
 

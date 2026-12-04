@@ -9,7 +9,7 @@ import StudySettings from "./components/StudySettings.vue";
 import BreakReminder from "./components/BreakReminder.vue";
 import { useStudyPanel } from "./awareness/useStudyPanel";
 import type { UsagiAvatarInfo, UsagiMode } from "./avatar/UsagiScene";
-import type { TimerState } from "./awareness/types";
+import { BehaviorDirector } from "./behavior/director";
 
 type StageApi = {
   loadModel: (file: File) => Promise<unknown>;
@@ -20,6 +20,8 @@ type StageApi = {
   setHitRegionsVisible: (visible: boolean) => void;
   /** Existing public celebration entry point; no new clip is introduced. */
   playHappy: () => void;
+  playSurprised: () => void;
+  playClip: (name: "Blink" | "EarWiggle") => boolean;
   /** Existing public ear reaction, reused as the reminder nudge. */
   touchEar: (side: "L" | "R", strength?: number) => void;
 };
@@ -120,74 +122,25 @@ function openSettings() {
  * interaction layer's own ear impulse. Nothing writes a bone from here, so the
  * "single writer" rule from V0.3 still holds.
  */
-let lastTimerState: TimerState | null = null;
-let lastRoundId: string | null = null;
-let startEarSide: "L" | "R" = "L";
+const behavior = new BehaviorDirector({
+  clock: { now: () => performance.now() },
+  seed: 42,
+  controller: {
+    getMode: () => stageRef.value?.getMode?.() ?? null,
+    setMode: (next) => stageRef.value?.setMode(next),
+    playHappy: () => stageRef.value?.playHappy(),
+    playSurprised: () => stageRef.value?.playSurprised(),
+    touchEar: (side, strength) => stageRef.value?.touchEar(side, strength),
+    debugPlayClip: (name) => stageRef.value?.playClip(name) ?? false
+  },
+  onMessage: (message) => showBubble(message.text)
+});
 
 watch(
-  () => study.timer.value,
-  (timer) => {
-    if (!timer) return;
-
-    const state = timer.state;
-    const roundId = timer.roundId;
-    const roundStarted = roundId !== null && roundId !== lastRoundId;
-    const roundEnded = roundId === null && lastRoundId !== null;
-
-    if (roundStarted) {
-      // StartRound: reuse Happy plus one ear flick. The combination reads as
-      // "乌萨奇抬头响应你", and the ear alternates so repeated starts do not
-      // look like the same frame replayed.
-      //
-      // The mode is reset to `idle` first, and this is not cosmetic: the branch
-      // is taken instead of the `running` one, so without it a round that began
-      // right after a break (skipBreak opens the next round in the same tick)
-      // inherited the `sleepy` rest posture and stayed slumped for the whole
-      // round. A first-ever start is already `idle`, so the guard keeps the
-      // call from restarting the Idle clip needlessly on that path.
-      if (stageRef.value?.getMode?.() !== "idle") stageRef.value?.setMode("idle");
-      stageRef.value?.playHappy();
-      stageRef.value?.touchEar(startEarSide, 0.7);
-      startEarSide = startEarSide === "L" ? "R" : "L";
-      showBubble("开始专注啦，我陪你！");
-    } else if (state === "break_due" && lastTimerState !== "break_due") {
-      // BreakDue: Happy, not a startle. The reminder card carries the words.
-      stageRef.value?.playHappy();
-    } else if (state === "on_break") {
-      // OnBreak: the existing sleepy clip is the rest posture.
-      stageRef.value?.setMode("sleepy");
-    } else if (state === "running" || state === "paused") {
-      // Running is quiet on purpose; paused should also stop celebrating.
-      if (lastTimerState !== state) stageRef.value?.setMode("idle");
-    } else if (state === "stopped") {
-      // FinishRound (and the end of a break): back to the neutral idle loop.
-      //
-      // Guarded by `lastTimerState`, because the sampler pushes a snapshot every
-      // two seconds and this branch would otherwise re-assert `idle` on each one.
-      // A repeated `setMode("idle")` is not free: it restarts the Idle clip, and
-      // it also overwrites a mode the animation layer set for its own reasons
-      // (the debug surface in `AvatarStage` calls `setMode` directly). The
-      // character then snapped back from Sleep to Idle about two seconds after a
-      // test asked for it, which is what made the animation suite flaky.
-      if (lastTimerState !== state) stageRef.value?.setMode("idle");
-      if (roundEnded) showBubble("这一轮完成了，辛苦了。");
-    }
-
-    lastTimerState = state;
-    lastRoundId = roundId;
-  }
-);
-
-// A completed round celebrates exactly once. The cue id is the guard: the same
-// id can arrive pushed and drained, and must play once.
-const celebrated = new Set<string>();
-watch(
-  () => study.lastRound.value,
-  (round) => {
-    if (!round || round.endedBy !== "break_completed") return;
-    if (celebrated.has(round.roundId)) return;
-    celebrated.add(round.roundId);
-    stageRef.value?.playHappy();
+  () => study.snapshot.value,
+  (snapshot) => {
+    if (!snapshot) return;
+    behavior.observe(snapshot, study.config.value?.proactiveMessages ?? true);
   }
 );
 
@@ -196,16 +149,7 @@ watch(
   (cues) => {
     const latest = cues[0];
     if (!latest) return;
-    // A reminder and a finish both speak through the existing bubble: one
-    // message area, no new panel.
-    if (latest.kind === "break_finished") {
-      // BreakFinished: wake up from the rest clip, then flick an ear so the
-      // transition is visible even if the bubble is missed.
-      stageRef.value?.setMode("idle");
-      stageRef.value?.touchEar("R", 0.6);
-      showBubble(latest.message);
-    } else if (latest.kind === "break_reminder") {
-      stageRef.value?.playHappy();
+    if (latest.kind === "break_reminder" || latest.kind === "break_finished") {
       showBubble(latest.message);
     }
   }
@@ -214,7 +158,19 @@ watch(
 onMounted(() => {
   isDesktop.value = isTauri();
   window.addEventListener("resize", updateViewport);
+  behavior.start();
+  behaviorFrame = requestAnimationFrame(behaviorFrameCallback);
+  if (import.meta.env.DEV || new URLSearchParams(window.location.search).has("debug")) {
+    (window as unknown as { __usagiBehaviorDirector?: BehaviorDirector }).__usagiBehaviorDirector = behavior;
+  }
 });
+
+let behaviorFrame = 0;
+
+function behaviorFrameCallback() {
+  behavior.tick();
+  behaviorFrame = requestAnimationFrame(behaviorFrameCallback);
+}
 
 function openModelPicker() {
   fileInput.value?.click();
@@ -253,8 +209,14 @@ function onAvatarTap() {
   showBubble(line);
 }
 
+function onAvatarInteraction(event: Parameters<BehaviorDirector["interaction"]>[0]) {
+  behavior.interaction(event);
+}
+
 function selectMode(next: UsagiMode) {
   mode.value = next;
+  if (next === "sleepy") behavior.setExternalMode(next);
+  else behavior.setExternalMode(null);
   stageRef.value?.setMode(next);
   const entry = MODES.find((item) => item.id === next);
   if (entry) showBubble(entry.bubble);
@@ -295,6 +257,8 @@ async function closeWindow() {
 
 onBeforeUnmount(() => {
   window.removeEventListener("resize", updateViewport);
+  if (behaviorFrame) cancelAnimationFrame(behaviorFrame);
+  behavior.dispose();
   if (bubbleTimer) clearTimeout(bubbleTimer);
 });
 </script>
@@ -307,7 +271,7 @@ onBeforeUnmount(() => {
       @status="onStatus"
       @ready="onReady"
       @error="onError"
-      @tap="onAvatarTap"
+      @interaction="onAvatarInteraction"
     />
 
     <header class="topbar">

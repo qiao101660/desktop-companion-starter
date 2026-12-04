@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-04",
+  "allPass": true,
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "idle autonomous blink",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "idle autonomous ear wiggle",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "study reduces action frequency",
+      "ok": true,
+      "detail": {
+        "idleCount": 43,
+        "studyCount": 28
+      }
+    },
+    {
+      "name": "rest enters sleep and pauses idle scheduling",
+      "ok": true,
+      "detail": {
+        "actions": [
+          {
+            "kind": "set",
+            "mode": "sleepy"
+          },
+          {
+            "kind": "happy"
+          }
+        ],
+        "scheduler": {
+          "started": true,
+          "paused": true,
+          "studyMode": false,
+          "due": [
+            {
+              "action": "Blink",
+              "nextAtMs": null
+            },
+            {
+              "action": "EarWiggle",
+              "nextAtMs": null
+            },
+            {
+              "action": "Curious",
+              "nextAtMs": null
+            }
+          ],
+          "liveInstances": 4
+        }
+      }
+    },
+    {
+      "name": "on break to running resumes idle scheduling",
+      "ok": true,
+      "detail": {
+        "started": true,
+        "paused": false,
+        "studyMode": true,
+        "due": [
+          {
+            "action": "Blink",
+            "nextAtMs": 6919
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 27669
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 66789
+          }
+        ],
+        "liveInstances": 4
+      }
+    },
+    {
+      "name": "return triggers wake up",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "study completion celebrates once",
+      "ok": true,
+      "detail": {
+        "celebrateCount": 1
+      }
+    },
+    {
+      "name": "reload does not replay history",
+      "ok": true,
+      "detail": {
+        "reloadCelebrate": 0,
+        "reloadWake": 0
+      }
+    },
+    {
+      "name": "break complete wakes once",
+      "ok": true,
+      "detail": {
+        "wakeCount": 1
+      }
+    },
+    {
+      "name": "DND blocks proactive messages",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "user interrupts low priority",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "happy not overwritten by idle",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "sleep responds to user touch",
+      "ok": true,
+      "detail": [
+        {
+          "kind": "set",
+          "mode": "sleepy"
+        },
+        {
+          "kind": "set",
+          "mode": "idle"
+        },
+        {
+          "kind": "ear",
+          "side": "L",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "name": "action restores after completion",
+      "ok": true,
+      "detail": [
+        {
+          "atMs": 10901,
+          "kind": "Idle",
+          "reason": "restore:idle",
+          "priority": 5,
+          "accepted": true,
+          "message": null
+        }
+      ]
+    },
+    {
+      "name": "30 minutes without action backlog",
+      "ok": true,
+      "detail": {
+        "Blink": 345,
+        "EarWiggle": 51,
+        "Curious": 24
+      }
+    },
+    {
+      "name": "scheduler safety disposal",
+      "ok": true,
+      "detail": {
+        "before": 14,
+        "after": 14
+      }
+    },
+    {
+      "name": "MockClock and fixed seed repeatable",
+      "ok": true,
+      "detail": "[Blink:101775][EarWiggle:101050][Curious:139457]"
+    },
+    {
+      "name": "external sleepy restores after action",
+      "ok": true,
+      "detail": [
+        {
+          "kind": "clip",
+          "name": "Blink"
+        },
+        {
+          "kind": "set",
+          "mode": "sleepy"
+        }
+      ]
+    },
+    {
+      "name": "overdue autonomous actions are coalesced",
+      "ok": true,
+      "detail": [
+        "Blink"
+      ]
+    },
+    {
+      "name": "proactive message event is sent once",
+      "ok": true,
+      "detail": null
+    }
+  ]
+}

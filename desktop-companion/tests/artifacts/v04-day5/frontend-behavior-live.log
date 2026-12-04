@@ -1,0 +1,9 @@
+
+> desktop-companion@0.1.0 test:behavior:live
+> node tests/behavior-live-check.mjs
+
+PASS dev behavior director mounted {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":6029.100000000559},{"action":"EarWiggle","nextAtMs":31832.10000000056},{"action":"Curious","nextAtMs":83986.10000000056}],"liveInstances":1}
+PASS one live scheduler {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":6029.100000000559},{"action":"EarWiggle","nextAtMs":31832.10000000056},{"action":"Curious","nextAtMs":83986.10000000056}],"liveInstances":1}
+PASS scheduler started {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":6029.100000000559},{"action":"EarWiggle","nextAtMs":31832.10000000056},{"action":"Curious","nextAtMs":83986.10000000056}],"liveInstances":1}
+PASS reload recreates exactly one scheduler {"started":true,"paused":false,"studyMode":false,"due":[{"action":"Blink","nextAtMs":5584.200000000186},{"action":"EarWiggle","nextAtMs":31387.200000000186},{"action":"Curious","nextAtMs":83541.20000000019}],"liveInstances":1}
+BEHAVIOR_LIVE_OK

@@ -60,8 +60,20 @@ pub struct AwarenessConfig {
     pub return_greeting: bool,
     /// Play the celebration when a round is completed.
     pub celebrate_completion: bool,
+    /// Allow the companion to speak on its own — greetings, long-focus nudges and
+    /// the like. Animations are unaffected: this silences words, not the character.
+    ///
+    /// `serde(default)` because `settings.json` written before this field existed
+    /// must keep loading; a missing field is the product default, not a corruption.
+    #[serde(default = "default_true")]
+    pub proactive_messages: bool,
     /// Which applications count as study. Empty means "never automatic".
     pub study_apps: Vec<StudyApp>,
+}
+
+/// `serde` needs a path, not a literal.
+fn default_true() -> bool {
+    true
 }
 
 impl Default for AwarenessConfig {
@@ -77,6 +89,7 @@ impl Default for AwarenessConfig {
             fullscreen_dnd: true,
             return_greeting: true,
             celebrate_completion: true,
+            proactive_messages: true,
             study_apps: StudyApp::ALL.to_vec(),
         }
     }
@@ -394,6 +407,13 @@ pub struct PendingReminder {
 #[serde(rename_all = "camelCase")]
 pub struct LastRound {
     pub round_id: String,
+    /// The persistence identity: `round-N-eM`.
+    ///
+    /// `round_id` alone repeats across restarts, because it is a per-process
+    /// counter. The companion de-duplicates "this round finished, celebrate once"
+    /// on this field, so that a round finished before a restart and a different
+    /// round that happens to be numbered `round-1` after it cannot collide.
+    pub session_id: String,
     pub focus_elapsed_ms: u64,
     /// `finished` / `break_completed` / `break_skipped`.
     pub ended_by: String,
@@ -444,6 +464,7 @@ impl TimerView {
             restart_gate: snapshot.restart_gate.as_str().to_string(),
             last_round: snapshot.last_round.as_ref().map(|round| LastRound {
                 round_id: round.round_id.clone(),
+                session_id: round.session_id(),
                 focus_elapsed_ms: round.focus_elapsed_ms,
                 ended_by: match round.ended_by {
                     RoundEnd::Finished => "finished".to_string(),

@@ -160,9 +160,11 @@ try {
   record("reimport creates fresh mixer", state.reimport.animation.generation > state.initial.animation.generation, state.reimport.animation.generation);
   record("no PropertyBinding warnings", warnings.length === 0, warnings);
   record("no runtime exceptions", errors.length === 0, errors);
+  await mkdir(artifacts, { recursive: true });
   await writeFile(path.join(artifacts, "results.json"), JSON.stringify({ passed: true, checks, state }, null, 2));
   console.log(JSON.stringify({ passed: true, checks: checks.length, artifacts }, null, 2));
 } catch (error) {
+  await mkdir(artifacts, { recursive: true });
   await writeFile(path.join(artifacts, "results.json"), JSON.stringify({ passed: false, error: String(error), checks, state, errors, warnings }, null, 2));
   console.error(error);
   process.exitCode = 1;

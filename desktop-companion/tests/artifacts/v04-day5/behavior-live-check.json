@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-04",
+  "allPass": true,
+  "checks": [
+    {
+      "name": "dev behavior director mounted",
+      "ok": true,
+      "detail": {
+        "started": true,
+        "paused": false,
+        "studyMode": false,
+        "due": [
+          {
+            "action": "Blink",
+            "nextAtMs": 5985.39999999851
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 31788.39999999851
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 83942.39999999851
+          }
+        ],
+        "liveInstances": 1
+      }
+    },
+    {
+      "name": "one live scheduler",
+      "ok": true,
+      "detail": {
+        "started": true,
+        "paused": false,
+        "studyMode": false,
+        "due": [
+          {
+            "action": "Blink",
+            "nextAtMs": 5985.39999999851
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 31788.39999999851
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 83942.39999999851
+          }
+        ],
+        "liveInstances": 1
+      }
+    },
+    {
+      "name": "scheduler started",
+      "ok": true,
+      "detail": {
+        "started": true,
+        "paused": false,
+        "studyMode": false,
+        "due": [
+          {
+            "action": "Blink",
+            "nextAtMs": 5985.39999999851
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 31788.39999999851
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 83942.39999999851
+          }
+        ],
+        "liveInstances": 1
+      }
+    },
+    {
+      "name": "reload recreates exactly one scheduler",
+      "ok": true,
+      "detail": {
+        "started": true,
+        "paused": false,
+        "studyMode": false,
+        "due": [
+          {
+            "action": "Blink",
+            "nextAtMs": 5562.39999999851
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 31365.39999999851
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 83519.39999999851
+          }
+        ],
+        "liveInstances": 1
+      }
+    }
+  ]
+}

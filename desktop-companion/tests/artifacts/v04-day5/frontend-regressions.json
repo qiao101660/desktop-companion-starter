@@ -1,0 +1,27 @@
+[
+  {
+    "name": "avatar",
+    "exitCode": 0,
+    "log": "tests\\artifacts\\v04-day5\\frontend-avatar.log"
+  },
+  {
+    "name": "behavior-live",
+    "exitCode": 0,
+    "log": "tests\\artifacts\\v04-day5\\frontend-behavior-live.log"
+  },
+  {
+    "name": "interaction",
+    "exitCode": 0,
+    "log": "tests\\artifacts\\v04-day5\\frontend-interaction.log"
+  },
+  {
+    "name": "animation",
+    "exitCode": 0,
+    "log": "tests\\artifacts\\v04-day5\\frontend-animation.log"
+  },
+  {
+    "name": "study-panel",
+    "exitCode": 0,
+    "log": "tests\\artifacts\\v04-day5\\frontend-study-panel.log"
+  }
+]
