@@ -48,3 +48,9 @@ and was not run.
 Logs: `native-ipc-e2e.log`, `native-webview-e2e.log`,
 `native-webview-e2e.manual-launch.log`. Reports: `native-ipc-e2e.json`,
 `native-webview-e2e.manual-launch.json`.
+## 后续复跑（Day 6 修复后）
+
+`native-webview-e2e.mjs` 在补齐 `@tap` 绑定并显式聚焦窗口后复跑为 **10/10 PASS**，
+报告见同目录 `native-webview-e2e.final.json`。上面的 0/0 是“未预启动应用”的首次结果，
+7/8 是预启动后的中间结果，均保留用于说明修复前的状态。
+

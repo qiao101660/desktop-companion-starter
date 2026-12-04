@@ -245,6 +245,10 @@ Crashpad 有 `GPU process isn't usable. Goodbye.`；只有 `--no-sandbox` 能加
 | `context-self-window-e2e.mjs` | PASS 25/26 + 1 ENV-BLOCKED | `fixture window was not foreground`，与 Day 5 相同的前台焦点限制，其余断言全通过 |
 | `npm run build`（vue-tsc + vite） | PASS | 仅保留既有 chunk 体积提示 |
 
+`native-webview-e2e.mjs` 的最终结果为 10/10：本轮第一次复跑时它在“点击角色有反馈”上失败（手势已识别为
+`tap Head`，但气泡未更新），由此定位并修复了 `@tap` 未绑定；修复后连同新增的窗口检查一起全通过。
+最终报告：`tests/artifacts/v04-day6/regression-native/native-webview-e2e.final.json`。
+
 原始日志：
 
 - `tests/artifacts/v04-day6/regression-frontend/`
