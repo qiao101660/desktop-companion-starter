@@ -264,3 +264,41 @@ WebView2 / Edge 运行时版本始终是 `158.0.4370.45`，应用 flags 也没�
 发布前仍应在目标机器上做一次冷启动验收：正常沙箱、Debug 与 Release 各启动一次，以**页面加载**为准。
 如果再次出现「浏览器进程存活、无 renderer、`url: ""`」，按 Day 4.1 的流程采集 Crashpad 与事件日志，
 不要用 `--no-sandbox` 掩盖。
+
+---
+
+## Day 7 复核（2026-12-04）
+
+结论不变：**正常沙箱可用；根因未定位；不把诊断模式当生产通过。** Day 7 没有修改任何
+WebView2 沙箱开关，Release 默认仍是正常沙箱。
+
+### 实测
+
+`tests/webview2-day7-stock.mjs` 以 `USAGI_GPU_FALLBACK=0`、不带 `--gpu-fallback`、
+不带 `--no-sandbox` 启动，并同时要求非空 URL、页面文本、renderer 与 GPU 子进程：
+
+| 构建 | URL | 页面 | Canvas | Renderer | GPU | `noSandbox` |
+|---|---|---|---|---|---|---|
+| Debug | `http://127.0.0.1:1420/` | 乌萨奇已就绪 · 点击互动 | 525×850 | 1 | 1 | false |
+| Release | `http://tauri.localhost/` | 乌萨奇已就绪 · 点击互动 | 525×850 | 1 | 1 | false |
+
+像素抽样（CDP 截图 alpha）：透明角 `(0,0,0,2)`，角色中心约 `(233,216,169,255)`，
+说明透明窗口与真实渲染都存在，不是 `about:blank` 假 PASS。
+
+安装版（无任何参数）首次启动同样为正常沙箱：进程树 `noSandbox=false`，窗口 250×405
+（200×324 逻辑 @125%），URL `http://tauri.localhost/`。
+
+### 50 分钟连续运行
+
+Day 7.2 的 45 分钟专注 + 5 分钟休息使用**正常沙箱**（无 `--gpu-fallback`、无
+`--no-sandbox`）跑完：CDP 在 +10、+30、+40、+45 分钟均能读到页面与 `awareness` 快照，
+休息结束后自动开始新轮。期间没有出现浏览器进程存活但无 renderer 的历史症状。
+
+### 残余风险
+
+- 历史白屏发生在特定会话（2026-12-03 20:45 前后），本机重启后未再复现；
+  仍未定位到可复现的最小条件。
+- 本机持续存在两个虚拟显示适配器（GameViewer Virtual Display Adapter、
+  OrayIddDriver Device）与 `Kernel-PnP 219`，是当前最可疑的外部变量。
+- 发布后首次冷启动仍需按第 7 节流程复核；若复现，采集 Crashpad 与事件日志，
+  不得用 `--no-sandbox` 作为默认配置。
