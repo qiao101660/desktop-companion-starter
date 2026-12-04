@@ -1,0 +1,721 @@
+{
+  "capturedAt": "2026-12-04T05:48:37.319Z",
+  "branch": "feature/context-awareness-v04",
+  "head": "80562512cc15a058a4fcc7d5bbf2d2881528a62a",
+  "log": [
+    "80562512cc15a058a4fcc7d5bbf2d2881528a62a docs(behavior): add Day 5 final stability acceptance",
+    "3227525e0d38beedbea8e0cd27450e308da24cba fix(behavior): keep break pause and run autonomous curious",
+    "1ee8f076d0f1ddf990b2a3cf3a55958138f8ac7d docs(behavior): add Day 5 acceptance report",
+    "8585b84ea354c2581e83bc1d122fedb01fb502ba feat(behavior): autonomous behavior and emotion system",
+    "4a27dc7d651dc79a75fe071b715727b950c9877f chore(memory): record day 4.1 second pass",
+    "c7feb6edcb08095e749d32d5e171988e92be3da8 docs: day 4.1 report, WebView2 diagnostics and acceptance artifacts"
+  ],
+  "counts": {
+    "dirty": 143,
+    "untracked": 20,
+    "modified": 123,
+    "lineEndingOnly": 75,
+    "contentChanges": 48
+  },
+  "lineEndingOnly": [
+    "ssets/avatars/usagi/candidates/v2-b1/validation/animation/blender-animation.json",
+    "assets/avatars/usagi/candidates/v2-b1/validation/b1-verification.json",
+    "assets/avatars/usagi/candidates/v2-b1/validation/blender-asset.json",
+    "assets/avatars/usagi/candidates/v2-b2/validation/b2-verification.json",
+    "assets/avatars/usagi/candidates/v2-b3/source/gen_fuzz_textures.py",
+    "assets/avatars/usagi/candidates/v2-b3/source/plush_materials.py",
+    "assets/avatars/usagi/candidates/v2-b3/validation/b3-verification.json",
+    "assets/avatars/usagi/candidates/v2-final/source/build_final.py",
+    "assets/avatars/usagi/candidates/v2-final/source/gen_fuzz_textures.py",
+    "assets/avatars/usagi/candidates/v2-final/source/plush_materials.py",
+    "assets/avatars/usagi/candidates/v2-final/validation/animation/blender-animation.json",
+    "assets/avatars/usagi/candidates/v2-final/validation/blender-asset.json",
+    "assets/avatars/usagi/candidates/v2-final/validation/final-verification.json",
+    "assets/avatars/usagi/candidates/v2/validation/animation/blender-animation.json",
+    "assets/avatars/usagi/candidates/v2/validation/blender-asset.json",
+    "assets/avatars/usagi/candidates/v2/validation/candidate-verification.json",
+    "assets/avatars/usagi/rollback/pre-v2-final-20261202/SHA256SUMS.txt",
+    "assets/avatars/usagi/validation/animation/animation-asset.json",
+    "assets/avatars/usagi/validation/animation/blender-animation.json",
+    "assets/avatars/usagi/validation/animation/blender-playback.json",
+    "assets/avatars/usagi/validation/animation/clip-contract.json",
+    "assets/avatars/usagi/validation/asset-verification.json",
+    "assets/avatars/usagi/validation/blender-asset.json",
+    "assets/avatars/usagi/validation/rigging/exporter-options.json",
+    "assets/avatars/usagi/validation/rigging/rig-audit.json",
+    "assets/avatars/usagi/validation/vrm-asset.json",
+    "desktop-companion/src-tauri/src/awareness_commands.rs",
+    "desktop-companion/src-tauri/src/bin/context_probe.rs",
+    "desktop-companion/src-tauri/src/bin/fixture_window.rs",
+    "desktop-companion/src-tauri/src/bin/focus_window.rs",
+    "desktop-companion/src-tauri/src/bin/wv2_loader.rs",
+    "desktop-companion/src-tauri/src/context/awareness.rs",
+    "desktop-companion/src-tauri/src/context/clock.rs",
+    "desktop-companion/src-tauri/src/context/history.rs",
+    "desktop-companion/src-tauri/src/context/ipc.rs",
+    "desktop-companion/src-tauri/src/context/lifecycle.rs",
+    "desktop-companion/src-tauri/src/context/mock.rs",
+    "desktop-companion/src-tauri/src/context/mod.rs",
+    "desktop-companion/src-tauri/src/context/scene.rs",
+    "desktop-companion/src-tauri/src/context/self_window.rs",
+    "desktop-companion/src-tauri/src/context/service.rs",
+    "desktop-companion/src-tauri/src/context/settings.rs",
+    "desktop-companion/src-tauri/src/context/study.rs",
+    "desktop-companion/src-tauri/src/context/tracker.rs",
+    "desktop-companion/src-tauri/src/context/windows_source.rs",
+    "desktop-companion/src-tauri/src/lib.rs",
+    "desktop-companion/src-tauri/tauri.conf.json",
+    "desktop-companion/src-tauri/tests/persistence_regression.rs",
+    "desktop-companion/src/avatar/UsagiScene.ts",
+    "desktop-companion/src/awareness/client.ts",
+    "desktop-companion/src/awareness/useStudyPanel.ts",
+    "desktop-companion/src/style.css",
+    "desktop-companion/tests/artifacts/native-verification.json",
+    "desktop-companion/tests/artifacts/native-webview-results.json",
+    "desktop-companion/tests/artifacts/runtime-verification.json",
+    "desktop-companion/tests/artifacts/v04-day5/context-fullscreen-e2e.log",
+    "desktop-companion/tests/artifacts/v04-day5/context-lifecycle-e2e.log",
+    "desktop-companion/tests/artifacts/v04-day5/context-regression-summary.json",
+    "desktop-companion/tests/artifacts/v04-day5/context-scene-e2e.log",
+    "desktop-companion/tests/artifacts/v04-day5/context-self-window-e2e.log",
+    "desktop-companion/tests/artifacts/v04-day5/context-timer-e2e.log",
+    "desktop-companion/tests/artifacts/v04-day5/frontend-avatar.log",
+    "desktop-companion/tests/artifacts/v04-day5/frontend-behavior-live.log",
+    "desktop-companion/tests/artifacts/v04-day5/frontend-interaction.log",
+    "desktop-companion/tests/artifacts/v04-day5/frontend-regressions.json",
+    "desktop-companion/tests/artifacts/v04-day5/frontend-study-panel.log",
+    "desktop-companion/tests/artifacts/v04-day5/native-ipc-e2e.log",
+    "desktop-companion/tests/artifacts/v04-day5/regression-summary.json",
+    "desktop-companion/tests/artifacts/v04-day5/ui-polish.log",
+    "desktop-companion/tests/final-asset-check.mjs",
+    "desktop-companion/tests/interaction-e2e.mjs",
+    "desktop-companion/tests/material-b3-check.mjs",
+    "desktop-companion/tests/morph-parity-b3.mjs",
+    "desktop-companion/tests/native-ipc-e2e.mjs",
+    "desktop-companion/tests/study-panel-e2e.mjs"
+  ],
+  "contentChanges": [
+    "desktop-companion/tests/artifacts/after-broken.png",
+    "desktop-companion/tests/artifacts/animation/blink.png",
+    "desktop-companion/tests/artifacts/animation/ear-wiggle.png",
+    "desktop-companion/tests/artifacts/animation/happy.png",
+    "desktop-companion/tests/artifacts/animation/idle.png",
+    "desktop-companion/tests/artifacts/animation/mini-200x324.png",
+    "desktop-companion/tests/artifacts/animation/results.json",
+    "desktop-companion/tests/artifacts/animation/sleep.png",
+    "desktop-companion/tests/artifacts/happy.png",
+    "desktop-companion/tests/artifacts/idle-a.png",
+    "desktop-companion/tests/artifacts/idle-b.png",
+    "desktop-companion/tests/artifacts/listening.png",
+    "desktop-companion/tests/artifacts/results.json",
+    "desktop-companion/tests/artifacts/sleepy.png",
+    "desktop-companion/tests/artifacts/v03/interaction-report.json",
+    "desktop-companion/tests/artifacts/v03/v03-debug-panel.png",
+    "desktop-companion/tests/artifacts/v03/v03-hit-regions.png",
+    "desktop-companion/tests/artifacts/v03/v03-pet.png",
+    "desktop-companion/tests/artifacts/v04-1/native-ipc-break.png",
+    "desktop-companion/tests/artifacts/v04-1/native-ipc-e2e.json",
+    "desktop-companion/tests/artifacts/v04-1/native-ipc-state.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-01-default-pet.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-02-panel-open.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-03-panel-closed.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-04-settings.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-05-round-started.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-06-break-due.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-07-on-break.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-08-dashboard-with-data.png",
+    "desktop-companion/tests/artifacts/v04-1/ui-polish.json",
+    "desktop-companion/tests/artifacts/v04-day5/behavior-timeline.json",
+    "desktop-companion/tests/artifacts/v04-day5/day5-live-after-reload.png",
+    "desktop-companion/tests/artifacts/v04-day5/day5-live-idle.png",
+    "desktop-companion/tests/artifacts/v04/study-panel-report.json",
+    "desktop-companion/tests/artifacts/v04/v04-01-dashboard-idle.png",
+    "desktop-companion/tests/artifacts/v04/v04-02-dashboard-running.png",
+    "desktop-companion/tests/artifacts/v04/v04-03-paused.png",
+    "desktop-companion/tests/artifacts/v04/v04-04-finished-gate.png",
+    "desktop-companion/tests/artifacts/v04/v04-05-break-due.png",
+    "desktop-companion/tests/artifacts/v04/v04-06-on-break.png",
+    "desktop-companion/tests/artifacts/v04/v04-07-break-finished.png",
+    "desktop-companion/tests/artifacts/v04/v04-08-self-window.png",
+    "desktop-companion/tests/artifacts/v04/v04-09-unknown.png",
+    "desktop-companion/tests/artifacts/v04/v04-10-scenes.png",
+    "desktop-companion/tests/artifacts/v04/v04-11-settings.png",
+    "desktop-companion/tests/artifacts/v04/v04-12-settings-error.png",
+    "desktop-companion/tests/artifacts/v04/v04-13-narrow-200x324.png",
+    "desktop-companion/tests/artifacts/vrm.png"
+  ],
+  "entries": [
+    {
+      "code": "M ",
+      "path": "ssets/avatars/usagi/candidates/v2-b1/validation/animation/blender-animation.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-b1/validation/b1-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-b1/validation/blender-asset.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-b2/validation/b2-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-b3/source/gen_fuzz_textures.py"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-b3/source/plush_materials.py"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-b3/validation/b3-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-final/source/build_final.py"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-final/source/gen_fuzz_textures.py"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-final/source/plush_materials.py"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-final/validation/animation/blender-animation.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-final/validation/blender-asset.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2-final/validation/final-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2/validation/animation/blender-animation.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2/validation/blender-asset.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/candidates/v2/validation/candidate-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/rollback/pre-v2-final-20261202/SHA256SUMS.txt"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/animation/animation-asset.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/animation/blender-animation.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/animation/blender-playback.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/animation/clip-contract.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/asset-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/blender-asset.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/rigging/exporter-options.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/rigging/rig-audit.json"
+    },
+    {
+      "code": " M",
+      "path": "assets/avatars/usagi/validation/vrm-asset.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/awareness_commands.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/bin/context_probe.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/bin/fixture_window.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/bin/focus_window.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/bin/wv2_loader.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/awareness.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/clock.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/history.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/ipc.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/lifecycle.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/mock.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/mod.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/scene.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/self_window.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/service.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/settings.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/study.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/tracker.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/context/windows_source.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/src/lib.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/tauri.conf.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src-tauri/tests/persistence_regression.rs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src/avatar/UsagiScene.ts"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src/awareness/client.ts"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src/awareness/useStudyPanel.ts"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/src/style.css"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/after-broken.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/blink.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/ear-wiggle.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/happy.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/idle.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/mini-200x324.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/results.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/animation/sleep.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/happy.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/idle-a.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/idle-b.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/listening.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/native-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/native-webview-results.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/results.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/runtime-verification.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/sleepy.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v03/interaction-report.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v03/v03-debug-panel.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v03/v03-hit-regions.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v03/v03-pet.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/native-ipc-break.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/native-ipc-e2e.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/native-ipc-state.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-01-default-pet.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-02-panel-open.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-03-panel-closed.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-04-settings.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-05-round-started.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-06-break-due.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-07-on-break.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-08-dashboard-with-data.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-1/ui-polish.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/behavior-timeline.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/context-fullscreen-e2e.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/context-lifecycle-e2e.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/context-regression-summary.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/context-scene-e2e.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/context-self-window-e2e.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/context-timer-e2e.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/day5-live-after-reload.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/day5-live-idle.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/frontend-avatar.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/frontend-behavior-live.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/frontend-interaction.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/frontend-regressions.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/frontend-study-panel.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/native-ipc-e2e.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/regression-summary.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04-day5/ui-polish.log"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/study-panel-report.json"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-01-dashboard-idle.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-02-dashboard-running.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-03-paused.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-04-finished-gate.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-05-break-due.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-06-on-break.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-07-break-finished.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-08-self-window.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-09-unknown.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-10-scenes.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-11-settings.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-12-settings-error.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/v04/v04-13-narrow-200x324.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/artifacts/vrm.png"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/final-asset-check.mjs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/interaction-e2e.mjs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/material-b3-check.mjs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/morph-parity-b3.mjs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/native-ipc-e2e.mjs"
+    },
+    {
+      "code": " M",
+      "path": "desktop-companion/tests/study-panel-e2e.mjs"
+    },
+    {
+      "code": "??",
+      "path": ".workbuddy/memory/2026-12-03.md"
+    },
+    {
+      "code": "??",
+      "path": ".workbuddy/memory/2026-12-04.md"
+    },
+    {
+      "code": "??",
+      "path": "assets/avatars/usagi/candidates/v2-final/validation/acceptance/"
+    },
+    {
+      "code": "??",
+      "path": "bandwidth_bench.cu"
+    },
+    {
+      "code": "??",
+      "path": "bandwidth_bench.exe"
+    },
+    {
+      "code": "??",
+      "path": "bandwidth_bench.exp"
+    },
+    {
+      "code": "??",
+      "path": "bw2.lib"
+    },
+    {
+      "code": "??",
+      "path": "desktop-companion/test-run.png"
+    },
+    {
+      "code": "??",
+      "path": "desktop-companion/tests/artifacts/tmp/"
+    },
+    {
+      "code": "??",
+      "path": "desktop-companion/tests/artifacts/v04-day5/desktop-runtime.png"
+    },
+    {
+      "code": "??",
+      "path": "desktop-companion/tests/artifacts/v04-day6/"
+    },
+    {
+      "code": "??",
+      "path": "desktop-companion/tests/day6-preflight.mjs"
+    },
+    {
+      "code": "??",
+      "path": "desktop-companion/tests/webview2-diagnostics.mjs"
+    },
+    {
+      "code": "??",
+      "path": "err.txt"
+    },
+    {
+      "code": "??",
+      "path": "extract_pdf_toc.py"
+    },
+    {
+      "code": "??",
+      "path": "nsight_search_results.txt"
+    },
+    {
+      "code": "??",
+      "path": "out.txt"
+    },
+    {
+      "code": "??",
+      "path": "search_pdf.py"
+    },
+    {
+      "code": "??",
+      "path": "tests/"
+    },
+    {
+      "code": "??",
+      "path": "usagi-run.txt"
+    }
+  ]
+}

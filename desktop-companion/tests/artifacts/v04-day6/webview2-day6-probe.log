@@ -1,0 +1,12 @@
+A. stock: page-loaded loadMs=1942 renderer=1 gpu=0 crash=0
+B. stock + disable-gpu: page-loaded loadMs=1085 renderer=1 gpu=0 crash=0
+C. stock + disable-gpu + no software rasterizer: page-loaded loadMs=1087 renderer=1 gpu=0 crash=0
+D. stock + disable-gpu-compositing: page-loaded loadMs=1087 renderer=1 gpu=0 crash=0
+E. stock + swiftshader: page-loaded loadMs=1084 renderer=1 gpu=0 crash=0
+F. stock + no RendererCodeIntegrity: page-loaded loadMs=1435 renderer=1 gpu=0 crash=0
+G. stock + no NetworkServiceSandbox: page-loaded loadMs=1088 renderer=1 gpu=0 crash=0
+H. stock + no-zygote: page-loaded loadMs=1079 renderer=1 gpu=0 crash=0
+I. stock + single-process: page-loaded loadMs=1074 renderer=0 gpu=0 crash=0
+J. no-sandbox control: page-loaded loadMs=1082 renderer=1 gpu=0 crash=0
+K. no-sandbox + disable-gpu control: page-loaded loadMs=1498 renderer=1 gpu=0 crash=0
+wrote D:\code\desktop-companion-starter\desktop-companion\tests\artifacts\v04-day6\webview2-day6-probe.json

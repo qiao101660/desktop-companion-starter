@@ -1,0 +1,138 @@
+{
+    "os":  {
+               "caption":  "Microsoft Windows 11 家庭中文版",
+               "version":  "10.0.22631",
+               "build":  "22631"
+           },
+    "identity":  {
+                     "user":  "JIUCHENG\\旧城",
+                     "elevated":  false,
+                     "sessionId":  1
+                 },
+    "webview2":  [
+                     {
+                         "source":  "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+                         "version":  "158.0.4370.45"
+                     }
+                 ],
+    "webview2Dirs":  [
+                         {
+                             "root":  "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application",
+                             "version":  "158.0.4370.45",
+                             "modified":  "2026-11-27T09:02:38.5246976+08:00"
+                         }
+                     ],
+    "edge":  [
+
+             ],
+    "gpu":  [
+                {
+                    "Name":  "GameViewer Virtual Display Adapter",
+                    "DriverVersion":  "15.6.5.199",
+                    "DriverDate":  "\/Date(1772236800000)\/",
+                    "Status":  "OK",
+                    "PNPDeviceID":  "ROOT\\DISPLAY\\0000"
+                },
+                {
+                    "Name":  "OrayIddDriver Device",
+                    "DriverVersion":  "17.50.19.949",
+                    "DriverDate":  "\/Date(1749600000000)\/",
+                    "Status":  "OK",
+                    "PNPDeviceID":  "ROOT\\DISPLAY\\0001"
+                },
+                {
+                    "Name":  "Intel(R) Iris(R) Xe Graphics",
+                    "DriverVersion":  "32.0.101.7085",
+                    "DriverDate":  "\/Date(1772496000000)\/",
+                    "Status":  "OK",
+                    "PNPDeviceID":  "PCI\\VEN_8086\u0026DEV_46A6\u0026SUBSYS_0B561028\u0026REV_0C\\3\u002611583659\u00260\u002610"
+                },
+                {
+                    "Name":  "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+                    "DriverVersion":  "32.0.16.2114",
+                    "DriverDate":  "\/Date(1793059200000)\/",
+                    "Status":  "OK",
+                    "PNPDeviceID":  "PCI\\VEN_10DE\u0026DEV_24E0\u0026SUBSYS_0B561028\u0026REV_A1\\4\u0026313C13E3\u00260\u00260008"
+                }
+            ],
+    "monitors":  [
+                     {
+                         "Name":  "默认监视器",
+                         "ScreenWidth":  null,
+                         "ScreenHeight":  null,
+                         "PNPDeviceID":  null
+                     },
+                     {
+                         "Name":  "默认监视器",
+                         "ScreenWidth":  1920,
+                         "ScreenHeight":  1080,
+                         "PNPDeviceID":  null
+                     },
+                     {
+                         "Name":  "通用即插即用监视器",
+                         "ScreenWidth":  null,
+                         "ScreenHeight":  null,
+                         "PNPDeviceID":  "DISPLAY\\BOE0A41\\4\u0026270C9F0A\u00262\u0026UID8388688"
+                     },
+                     {
+                         "Name":  "通用即插即用监视器",
+                         "ScreenWidth":  2560,
+                         "ScreenHeight":  1440,
+                         "PNPDeviceID":  "DISPLAY\\KON2700\\5\u00267F04BE3\u00260\u0026UID4352"
+                     }
+                 ],
+    "policies":  {
+                     "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender":  {
+
+                                                                                },
+                     "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Policy Manager":  {
+
+                                                                                                },
+                     "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System":  "{\"ConsentPromptBehaviorAdmin\":5,\"ConsentPromptBehaviorUser\":3,\"DSCAutomationHostEnabled\":2,\"EnableCursorSuppression\":1,\"EnableFullTrustStartupTasks\":2,\"EnableInstallerDetection\":1,\"EnableLUA\":1,\"EnableSecureUIAPaths\":1,\"EnableUIADesktopToggle\":0,\"EnableUwpStartupTasks\":2,\"EnableVirtualization\":1,\"PromptOnSecureDesktop\":1,\"SupportFullTrustStartupTasks\":1,\"SupportUwpStartupTasks\":1,\"ValidateAdminCodeSignatures\":0,\"undockwithoutlogon\":1,\"SlowLinkDetectEnabled\":1}"
+                 },
+    "asr":  null,
+    "asrActions":  null,
+    "processes":  [
+                      {
+                          "Id":  10836,
+                          "StartTime":  "\/Date(1796346965221)\/"
+                      },
+                      {
+                          "Id":  36624,
+                          "StartTime":  "\/Date(1796346965173)\/"
+                      },
+                      {
+                          "Id":  35988,
+                          "StartTime":  "\/Date(1796346965124)\/"
+                      },
+                      {
+                          "Id":  37080,
+                          "StartTime":  "\/Date(1796346965106)\/"
+                      },
+                      {
+                          "Id":  34668,
+                          "StartTime":  "\/Date(1796346965105)\/"
+                      },
+                      {
+                          "Id":  16080,
+                          "StartTime":  "\/Date(1796346964639)\/"
+                      },
+                      {
+                          "Id":  13436,
+                          "StartTime":  "\/Date(1796346964610)\/"
+                      },
+                      {
+                          "Id":  37784,
+                          "StartTime":  "\/Date(1796346510845)\/"
+                      },
+                      {
+                          "Id":  9552,
+                          "StartTime":  "\/Date(1796345961901)\/"
+                      },
+                      {
+                          "Id":  34468,
+                          "StartTime":  "\/Date(1796345961859)\/"
+                      }
+                  ],
+    "appContainerProfiles":  null
+}

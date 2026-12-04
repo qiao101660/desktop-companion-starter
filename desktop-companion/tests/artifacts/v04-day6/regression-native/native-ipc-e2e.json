@@ -1,0 +1,318 @@
+{
+  "generatedAt": "2026-12-04T06:25:28.829Z",
+  "transport": "tauri-webview2",
+  "debugPort": 9333,
+  "dataDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day41",
+  "historyFile": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day41\\study-history.sqlite3",
+  "environments": {
+    "diagnostic": {
+      "flags": "--debug-port=<port> + --no-sandbox (auto)",
+      "description": "Every check in this file runs here.",
+      "results": {
+        "pass": 35,
+        "fail": 0,
+        "notTested": 0
+      }
+    },
+    "stockSandbox": {
+      "loaded": true,
+      "navigated": true,
+      "rendererPresent": true,
+      "title": "Desktop Companion",
+      "url": "http://127.0.0.1:1420/",
+      "elapsedMs": 15647,
+      "childProcesses": {
+        "total": 2,
+        "renderer": 1,
+        "gpu": 0,
+        "stillAliveAtExit": 0
+      },
+      "devtoolsEndpoint": true,
+      "verdict": "loaded",
+      "note": "The stock sandbox displayed the app on this machine."
+    }
+  },
+  "totals": {
+    "pass": 35,
+    "fail": 0,
+    "notTested": 0
+  },
+  "counters": {
+    "stateListenersRequested": 1,
+    "stateListenersLive": 1,
+    "stateListenersRegistered": 1,
+    "stateListenersUnsubscribed": 0,
+    "stateCancelledBeforeReady": 0,
+    "cueListenersRequested": 1,
+    "cueListenersLive": 1,
+    "cueListenersRegistered": 1,
+    "cueListenersUnsubscribed": 0,
+    "stateEvents": 7,
+    "cueEvents": 0,
+    "snapshotRequests": 44,
+    "snapshotRevisions": [
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      7
+    ],
+    "lastStateRevision": 7,
+    "streamIds": [
+      "c600-63c5b84c",
+      ""
+    ],
+    "firstStateEventAtMs": 1061.9000000022352
+  },
+  "results": [
+    {
+      "id": "0.1",
+      "name": "运行在原生 Tauri 传输（非浏览器 Mock）",
+      "status": "PASS",
+      "detail": "invoke=function"
+    },
+    {
+      "id": "0.2",
+      "name": "面板报告传输为 tauri",
+      "status": "PASS",
+      "detail": "transport=tauri"
+    },
+    {
+      "id": "1.1",
+      "name": "Vue 已注册一个 state 监听器",
+      "status": "PASS",
+      "detail": "registered=1 live=1"
+    },
+    {
+      "id": "1.2",
+      "name": "已收到 awareness:state 推送",
+      "status": "PASS",
+      "detail": "stateEvents=1 firstAt=1336ms"
+    },
+    {
+      "id": "1.3",
+      "name": "推送是持续流，不是一次性",
+      "status": "PASS",
+      "detail": "2.6s 内 +2 次（累计 3）"
+    },
+    {
+      "id": "1.4",
+      "name": "推送的 revision 单调递增",
+      "status": "PASS",
+      "detail": "last=4"
+    },
+    {
+      "id": "1.5",
+      "name": "推送带有唯一 streamId",
+      "status": "PASS",
+      "detail": "a9e0-96451e34"
+    },
+    {
+      "id": "2.1",
+      "name": "监听器就绪后才取快照（首次订阅不丢事件）",
+      "status": "PASS",
+      "detail": "requested=1=registered，snapshotRequests=1"
+    },
+    {
+      "id": "2.2",
+      "name": "页面初始就拿到了完整快照（今日 / 轮次 / 健康）",
+      "status": "PASS",
+      "detail": "today=0ms state=stopped"
+    },
+    {
+      "id": "3.0",
+      "name": "感知场景稳定为学习（本轮不依赖真实前台窗口）",
+      "status": "PASS",
+      "detail": "scene=study app=vscode stability=stable_study"
+    },
+    {
+      "id": "3.1",
+      "name": "awareness_start_round 执行成功",
+      "status": "PASS",
+      "detail": "roundId=round-1"
+    },
+    {
+      "id": "3.2",
+      "name": "命令结果通过推送同步到面板",
+      "status": "PASS",
+      "detail": "面板状态=计时中"
+    },
+    {
+      "id": "3.3",
+      "name": "学习时间在真实环境里推进",
+      "status": "PASS",
+      "detail": "2000ms → 4000ms"
+    },
+    {
+      "id": "4.1",
+      "name": "awareness_pause 生效且时间冻结",
+      "status": "PASS",
+      "detail": "冻结在 4000ms"
+    },
+    {
+      "id": "4.2",
+      "name": "awareness_resume 生效且继续累计",
+      "status": "PASS",
+      "detail": "6000ms → 8000ms"
+    },
+    {
+      "id": "4.3",
+      "name": "awareness_finish_round 结束本轮并 +1",
+      "status": "PASS",
+      "detail": "round-1，完成数 0 → 1"
+    },
+    {
+      "id": "5.1",
+      "name": "debug 命令把本轮推到目标时长并举起提醒",
+      "status": "PASS",
+      "detail": "state=break_due，pendingReminder=?"
+    },
+    {
+      "id": "5.2",
+      "name": "提醒经 awareness:cue 推送并被面板接收",
+      "status": "PASS",
+      "detail": "cueEvents=1"
+    },
+    {
+      "id": "5.3",
+      "name": "截图已保存（休息提醒）",
+      "status": "PASS",
+      "detail": "native-ipc-break.png"
+    },
+    {
+      "id": "5.4",
+      "name": "awareness_accept_break 进入休息",
+      "status": "PASS",
+      "detail": "剩余 298s"
+    },
+    {
+      "id": "5.5",
+      "name": "休息期间学习时间冻结、休息倒计时递减",
+      "status": "PASS",
+      "detail": "学习冻结 2702000ms，倒计时 298s → 296s"
+    },
+    {
+      "id": "5.6",
+      "name": "awareness_skip_break 结束休息并完成本轮",
+      "status": "PASS",
+      "detail": "完成数 1 → 2，state=running"
+    },
+    {
+      "id": "6.1",
+      "name": "学习记录写入磁盘数据库",
+      "status": "PASS",
+      "detail": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day41\\study-history.sqlite3"
+    },
+    {
+      "id": "6.2",
+      "name": "今日累计已由数据库反映到快照",
+      "status": "PASS",
+      "detail": "2710000ms，完成 2 轮"
+    },
+    {
+      "id": "6.3",
+      "name": "截图已保存（运行态）",
+      "status": "PASS",
+      "detail": "native-ipc-state.png"
+    },
+    {
+      "id": "7.1",
+      "name": "页面重载后只有一个 state 监听器",
+      "status": "PASS",
+      "detail": "live=1（重载前 1）"
+    },
+    {
+      "id": "7.2",
+      "name": "重载后推送继续（监听器确实重新挂上）",
+      "status": "PASS",
+      "detail": "+1 次"
+    },
+    {
+      "id": "7.3",
+      "name": "重载后今日累计与完成轮次保持",
+      "status": "PASS",
+      "detail": "today=2710000ms rounds=2"
+    },
+    {
+      "id": "7.4",
+      "name": "重载后没有累积孤儿监听器（请求数=注销数+在活数）",
+      "status": "PASS",
+      "detail": "请求=1 注销=0 在活=1 就绪前取消=0"
+    },
+    {
+      "id": "8.1",
+      "name": "重启应用",
+      "status": "PASS",
+      "detail": "已重启"
+    },
+    {
+      "id": "8.2",
+      "name": "重启后今日学习记录恢复",
+      "status": "PASS",
+      "detail": "today=2710000ms"
+    },
+    {
+      "id": "8.3",
+      "name": "重启后完成轮次恢复",
+      "status": "PASS",
+      "detail": "today.rounds=2 storedRounds=2 进程内=0"
+    },
+    {
+      "id": "8.4",
+      "name": "重启后 streamId 更新且只有一个监听器",
+      "status": "PASS",
+      "detail": "streamId=c600-63c5b84c live=1"
+    },
+    {
+      "id": "8.5",
+      "name": "重启后新开一轮能正常推进",
+      "status": "PASS",
+      "detail": "2000ms → 4000ms"
+    },
+    {
+      "id": "9.1",
+      "name": "全程无未捕获错误",
+      "status": "PASS",
+      "detail": "0"
+    }
+  ]
+}

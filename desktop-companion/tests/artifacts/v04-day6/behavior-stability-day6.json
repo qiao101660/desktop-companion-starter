@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "name": "sleep_wake_up_10_runs_are_stable",
+      "ok": true,
+      "detail": {
+        "runs": 10,
+        "failed": []
+      }
+    },
+    {
+      "name": "skip_break_returns_to_running_and_resumes",
+      "ok": true,
+      "detail": {
+        "pausedDuringBreak": true,
+        "resumed": true,
+        "mode": "idle"
+      }
+    },
+    {
+      "name": "thirty_minutes_no_pileup_and_events_consumed_once",
+      "ok": true,
+      "detail": {
+        "ticks": 7200,
+        "autonomous": 253,
+        "celebrates": 1,
+        "wakeUps": 1,
+        "sleepySeen": true,
+        "messagesDuringDnd": 0,
+        "queue": [
+          {
+            "action": "Blink",
+            "nextAtMs": 1803115
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 1820824
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 1819731
+          }
+        ]
+      }
+    },
+    {
+      "name": "scheduler_start_is_idempotent_and_dispose_releases_one_instance",
+      "ok": true,
+      "detail": {
+        "startTwice": 1,
+        "before": 12,
+        "afterFirst": 12,
+        "afterSecond": 12
+      }
+    },
+    {
+      "name": "remount_keeps_one_scheduler_and_one_action",
+      "ok": true,
+      "detail": {
+        "before": 12,
+        "live": 13,
+        "liveAfter": 12,
+        "clips": 1
+      }
+    },
+    {
+      "name": "page_reload_does_not_replay_history",
+      "ok": true,
+      "detail": {
+        "celebrates": 0,
+        "messages": 0
+      }
+    },
+    {
+      "name": "pause_consumes_events_without_replaying_on_resume",
+      "ok": true,
+      "detail": {
+        "paused": true,
+        "duringPause": 0,
+        "afterResume": 0
+      }
+    },
+    {
+      "name": "a_touch_reaches_a_sleeping_character",
+      "ok": true,
+      "detail": {
+        "asleep": "sleepy",
+        "wokeFromTouch": true,
+        "restored": "sleepy"
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

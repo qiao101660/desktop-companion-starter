@@ -1,0 +1,155 @@
+{
+  "capturedAt": "2026-12-04T05:56:34.668Z",
+  "results": [
+    {
+      "label": "env-cdp #1",
+      "mode": "env-cdp",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 1943,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-0-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9540 --lang=zh-CN --mojo-named-platform-channel-pipe=46760.15072.17018096416983926367 /pfhostedapp:ddbb3ef661856223670ee6ff602fd1e7a36c8925",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "env-cdp #2",
+      "mode": "env-cdp",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 1830,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-1-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9541 --lang=zh-CN --mojo-named-platform-channel-pipe=40860.22668.1646071157363106117 /pfhostedapp:727262dde26d1e856b0d95680b45c52840bb1b0b",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "env-cdp #3",
+      "mode": "env-cdp",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 2238,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-2-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9542 --lang=zh-CN --mojo-named-platform-channel-pipe=43592.13412.10385661963098720240 /pfhostedapp:b3c9bf7ca90d8d07a627c3aca9874395d13e61e1",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "env-cdp #4",
+      "mode": "env-cdp",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 2197,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-3-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9543 --lang=zh-CN --mojo-named-platform-channel-pipe=50076.15472.2912719558654392201 /pfhostedapp:ff1da86967dc3bbd05d58be0a8d39e76c6b466b7",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "env-cdp #5",
+      "mode": "env-cdp",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 2240,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-4-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9544 --lang=zh-CN --mojo-named-platform-channel-pipe=36320.41408.2216461035427649998 /pfhostedapp:4659bc5dc832cf41ae842436fb4763210144f561",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "app-debug #1",
+      "mode": "app-debug-port",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 1820,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-10-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9550 --lang=zh-CN --mojo-named-platform-channel-pipe=30448.15888.18177774276811826158 /pfhostedapp:b7837a40eeba7bbac5e4a1e921e241afa4ad5339",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "app-debug #2",
+      "mode": "app-debug-port",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 1853,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-11-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9551 --lang=zh-CN --mojo-named-platform-channel-pipe=34484.49928.10902204535673357063 /pfhostedapp:e366eb7b7d3d3f2a63b3450fe192f75899464520",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "app-debug #3",
+      "mode": "app-debug-port",
+      "loaded": true,
+      "url": "http://127.0.0.1:1420/",
+      "loadMs": 1820,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-12-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --remote-debugging-port=9552 --lang=zh-CN --mojo-named-platform-channel-pipe=47752.14328.15578991333125938915 /pfhostedapp:b9c99bb330d202aa95412a006f2681b496f5997e",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "bare #1",
+      "mode": "bare",
+      "loaded": false,
+      "url": null,
+      "loadMs": null,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-20-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --lang=zh-CN --mojo-named-platform-channel-pipe=13112.46364.16677411502361579479 /pfhostedapp:8414a397d2b47d2354a8bb087c8634968177ee73",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    },
+    {
+      "label": "bare #2",
+      "mode": "bare",
+      "loaded": false,
+      "url": null,
+      "loadMs": null,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "browserArgs": "\"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=desktop-companion.exe --webview-exe-version=0.1.0 --user-data-dir=\"C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-d6r-21-p\\EBWebView\" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --lang=zh-CN --mojo-named-platform-channel-pipe=35028.46296.16104940759606608162 /pfhostedapp:880c55db9efdd92edc3c2a5b50bacbccca16681d",
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      }
+    }
+  ]
+}

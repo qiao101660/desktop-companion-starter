@@ -1,0 +1,63 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "name": "原生 WebView 已加载乌萨奇模型",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "运行的是 Tauri 原生 WebView",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "紧凑窗口内容尺寸为 200×324",
+      "ok": true,
+      "detail": {
+        "w": 200,
+        "h": 324,
+        "dpr": 1.25
+      }
+    },
+    {
+      "name": "品牌与状态栏正确",
+      "ok": true,
+      "detail": {
+        "brand": "USAGI",
+        "status": "乌萨奇已就绪 · 点击互动"
+      }
+    },
+    {
+      "name": "模型为 GLB 且 23 骨",
+      "ok": true,
+      "detail": "GLB · 23 骨"
+    },
+    {
+      "name": "调试可见模型已归一化",
+      "ok": true,
+      "detail": 1.95
+    },
+    {
+      "name": "原生窗口按钮齐全",
+      "ok": true,
+      "detail": [
+        "◷",
+        "✦",
+        "＋导入角色",
+        "－",
+        "×",
+        "清醒",
+        "倾听",
+        "困倦"
+      ]
+    },
+    {
+      "name": "原生窗口内点击角色有反馈",
+      "ok": false,
+      "detail": "今天也一起学习吧！"
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: 原生窗口内点击角色有反馈: \"今天也一起学习吧！\"",
+  "runtimeErrors": []
+}

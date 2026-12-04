@@ -1,0 +1,98 @@
+{
+  "capturedAt": "2026-12-04T06:37:57.148Z",
+  "exe": "D:\\code\\desktop-companion-starter\\desktop-companion\\src-tauri\\target\\debug\\desktop-companion.exe",
+  "build": "debug",
+  "dataDir": "C:\\Users\\dell\\AppData\\Local\\Temp\\usagi-native-day6-native",
+  "checks": [
+    {
+      "name": "app_boots_with_pet_window",
+      "ok": true,
+      "detail": {
+        "mode": "pet",
+        "alwaysOnTop": true,
+        "clickThrough": false,
+        "visible": true,
+        "paused": false,
+        "x": 835,
+        "y": 307
+      }
+    },
+    {
+      "name": "window_mode_switches_between_design_sizes",
+      "ok": true,
+      "detail": {
+        "study": {
+          "w": 420,
+          "h": 680
+        },
+        "pet": {
+          "w": 200,
+          "h": 324
+        }
+      }
+    },
+    {
+      "name": "window_hides_and_shows",
+      "ok": true,
+      "detail": {
+        "hidden": false,
+        "shown": true
+      }
+    },
+    {
+      "name": "tray_menu_drives_hide_show_study_and_pause",
+      "ok": true,
+      "detail": {
+        "hidden": false,
+        "shown": true,
+        "studyMode": "study",
+        "schedulerPaused": true
+      }
+    },
+    {
+      "name": "click_through_toggles_and_is_reversible",
+      "ok": true,
+      "detail": {
+        "on": true,
+        "off": false
+      }
+    },
+    {
+      "name": "drag_does_not_fire_a_tap_interaction",
+      "ok": true,
+      "detail": {
+        "before": "我回来啦！",
+        "after": "我回来啦！",
+        "syntheticDrag": true
+      }
+    },
+    {
+      "name": "single_instance_second_launch_exits_and_leaves_one_process",
+      "ok": true,
+      "detail": {
+        "before": 1,
+        "after": 1,
+        "code": 0
+      }
+    },
+    {
+      "name": "quit_flushes_sqlite_and_a_restart_restores_the_round",
+      "ok": true,
+      "detail": {
+        "code": 0,
+        "walBytes": 0,
+        "storedBeforeQuit": 1,
+        "storedAfterRestart": 1
+      }
+    },
+    {
+      "name": "no_desktop_companion_process_survives_teardown",
+      "ok": true,
+      "detail": {
+        "left": 0
+      }
+    }
+  ],
+  "passed": 9,
+  "total": 9
+}

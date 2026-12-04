@@ -1,0 +1,800 @@
+[
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:45.5333479+08:00",
+        "id":  7002,
+        "provider":  "Netwtw14",
+        "message":  "7002 - CTDP power limit value (SPLC)"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:39.0854514+08:00",
+        "id":  25,
+        "provider":  "Microsoft-Windows-Kernel-Boot",
+        "message":  "引导菜单策略为 0x1。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:41:23.5115393+08:00",
+        "id":  109,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "内核电源管理器已启动关闭转换。 Action： Power Action Shutdown Off 事件代码： 0x0 原因： Kernel API"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:47.9834771+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T18:28:15.2008203+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T18:19:56.3751108+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:55.4315688+08:00",
+        "id":  7001,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户登录通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:51:30.5330644+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:44:09.1041307+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:44:08.3105209+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:51:41.9272750+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:41:16.0624534+08:00",
+        "id":  7002,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户注销通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T13:56:35.6754620+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T13:00:49.6053769+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T09:05:24.2729281+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T09:05:13.2282838+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:31.7995510+08:00",
+        "id":  7001,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户登录通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T10:13:24.4304451+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T10:24:00.5690000+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T10:22:37.2627589+08:00",
+        "id":  7002,
+        "provider":  "Netwtw14",
+        "message":  "7002 - CTDP power limit value (SPLC)"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T10:20:40.4492309+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T23:17:42.8268536+08:00",
+        "id":  7002,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户注销通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T23:16:46.1077699+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: SetThreadExecutionState。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T18:33:43.8940259+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T23:17:50.1714670+08:00",
+        "id":  109,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "内核电源管理器已启动关闭转换。 Action： Power Action Shutdown Off 事件代码： 0x0 原因： Kernel API"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:24.4899408+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:22.4353187+08:00",
+        "id":  7002,
+        "provider":  "Netwtw14",
+        "message":  "7002 - CTDP power limit value (SPLC)"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:17.0923197+08:00",
+        "id":  25,
+        "provider":  "Microsoft-Windows-Kernel-Boot",
+        "message":  "引导菜单策略为 0x1。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:49.8075151+08:00",
+        "id":  7001,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户登录通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:29:54.1778819+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:21:34.3826931+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:21:34.3803996+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:33:07.7401789+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:18.2920223+08:00",
+        "id":  25,
+        "provider":  "Microsoft-Windows-Kernel-Boot",
+        "message":  "引导菜单策略为 0x1。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:34:07.8522601+08:00",
+        "id":  109,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "内核电源管理器已启动关闭转换。 Action： Power Action Shutdown Off 事件代码： 0x0 原因： Kernel API"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:34:00.4892935+08:00",
+        "id":  7002,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户注销通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T16:12:37.1670314+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T15:01:06.0443698+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T14:57:14.1893421+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T16:27:47.9436403+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T18:21:34.3784162+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T17:46:30.5193559+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T17:46:17.7228142+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:15.7930644+08:00",
+        "id":  7002,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户注销通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:34:26.8461052+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:00:01.2791477+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:23.7550535+08:00",
+        "id":  109,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "内核电源管理器已启动关闭转换。 Action： Power Action Reboot 事件代码： 0x0 原因： Kernel API"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:43.1044109+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:40.7236651+08:00",
+        "id":  7002,
+        "provider":  "Netwtw14",
+        "message":  "7002 - CTDP power limit value (SPLC)"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:35.1323892+08:00",
+        "id":  25,
+        "provider":  "Microsoft-Windows-Kernel-Boot",
+        "message":  "引导菜单策略为 0x1。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:33.6036513+08:00",
+        "id":  7001,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户登录通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:27.2270102+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:23.6204444+08:00",
+        "id":  7002,
+        "provider":  "Netwtw14",
+        "message":  "7002 - CTDP power limit value (SPLC)"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T11:31:19.4884767+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T11:39:43.8453927+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T11:37:40.1436795+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T11:32:37.0306134+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T10:40:09.5397709+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T10:38:26.2370945+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T09:08:00.4737194+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T11:57:14.0411113+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T13:02:11.9550107+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T13:01:13.6941184+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T12:33:55.9917647+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:18.0543689+08:00",
+        "id":  24,
+        "provider":  "Microsoft-Windows-Kernel-General",
+        "message":  "已刷新时区信息，退出原因为 0。当前时区偏差为 -480。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:14.4179405+08:00",
+        "id":  7002,
+        "provider":  "Netwtw14",
+        "message":  "7002 - CTDP power limit value (SPLC)"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:09.1244035+08:00",
+        "id":  25,
+        "provider":  "Microsoft-Windows-Kernel-Boot",
+        "message":  "引导菜单策略为 0x1。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:24.4165005+08:00",
+        "id":  7001,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户登录通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T09:07:48.7281682+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:54:27.7206629+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:54:01.5114047+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-02T17:46:55.4307030+08:00",
+        "id":  42,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "结束会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-02T17:46:55.4285290+08:00",
+        "id":  41,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "开始会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-02T12:36:49.8068989+08:00",
+        "id":  42,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "结束会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-03T08:50:31.7969413+08:00",
+        "id":  41,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "开始会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-04T08:52:24.4160077+08:00",
+        "id":  42,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "结束会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-04T08:52:24.4144920+08:00",
+        "id":  41,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "开始会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-03T08:50:31.7986901+08:00",
+        "id":  42,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "结束会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T13:41:42.0875640+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T13:38:35.1341284+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Keyboard。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T13:06:21.1449147+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T13:41:47.5080173+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Keyboard。"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-02T12:36:49.8054468+08:00",
+        "id":  41,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "开始会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-02T08:55:33.6029736+08:00",
+        "id":  42,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "结束会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational",
+        "time":  "2026-12-02T08:55:33.6015704+08:00",
+        "id":  41,
+        "provider":  "Microsoft-Windows-TerminalServices-LocalSessionManager",
+        "message":  "开始会话仲裁: 用户: JIUCHENG\\旧城 会话 ID: 1"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T22:15:11.9255059+08:00",
+        "id":  109,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "内核电源管理器已启动关闭转换。 Action： Power Action Shutdown Off 事件代码： 0x0 原因： Kernel API"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T13:11:44.5449533+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T12:53:10.4158243+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T12:52:51.7633921+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T13:49:27.8489228+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Keyboard。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T14:17:25.5630592+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T14:13:46.4590298+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T14:12:04.1426676+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T11:00:22.4693153+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T10:59:05.1326021+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T10:27:21.1129681+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T11:53:13.7937701+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T12:38:17.2687233+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T12:38:15.8365809+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T12:30:22.7055528+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:30:28.7924834+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:29:52.6584577+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:27:53.5422126+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:31:03.6471456+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T22:15:04.5213993+08:00",
+        "id":  7002,
+        "provider":  "Microsoft-Windows-Winlogon",
+        "message":  "客户体验改善计划的用户注销通知"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T22:05:33.6120670+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: SetThreadExecutionState。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:31:35.7910806+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T15:49:25.4493400+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T15:48:51.8437512+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T14:17:41.8121499+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Keyboard。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T18:31:59.8746619+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:27:22.4859839+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: Input Mouse。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T21:08:11.3168777+08:00",
+        "id":  506,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在进入新型待机状态 原因: Idle Timeout。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T19:11:48.7729592+08:00",
+        "id":  507,
+        "provider":  "Microsoft-Windows-Kernel-Power",
+        "message":  "系统正在退出新型待机状态 原因: SetThreadExecutionState。"
+    }
+]

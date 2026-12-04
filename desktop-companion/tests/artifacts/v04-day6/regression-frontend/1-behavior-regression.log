@@ -1,0 +1,23 @@
+PASS idle autonomous blink
+PASS idle autonomous ear wiggle
+PASS study reduces action frequency ({"idleCount":43,"studyCount":28})
+PASS rest enters sleep and pauses idle scheduling ({"actions":[{"kind":"set","mode":"sleepy"}],"scheduler":{"started":true,"paused":true,"studyMode":false,"due":[{"action":"Blink","nextAtMs":null},{"action":"EarWiggle","nextAtMs":null},{"action":"Curious","nextAtMs":null}],"liveInstances":4}})
+PASS on break to running resumes idle scheduling ({"started":true,"paused":false,"studyMode":true,"due":[{"action":"Blink","nextAtMs":6919},{"action":"EarWiggle","nextAtMs":27669},{"action":"Curious","nextAtMs":66789}],"liveInstances":4})
+PASS return triggers wake up
+PASS study completion celebrates once ({"celebrateCount":1})
+PASS reload does not replay history ({"reloadCelebrate":0,"reloadWake":0})
+PASS break complete wakes once ({"wakeCount":1})
+PASS DND blocks proactive messages ([])
+PASS user interrupts low priority
+PASS happy not overwritten by idle (1)
+PASS sleep responds to user touch ([{"kind":"set","mode":"sleepy"},{"kind":"set","mode":"idle"},{"kind":"ear","side":"L","strength":0.7}])
+PASS action restores after completion ([{"atMs":10901,"kind":"Idle","reason":"restore:idle","priority":5,"accepted":true,"message":null}])
+PASS 30 minutes without action backlog ({"Blink":345,"EarWiggle":51,"Curious":24})
+PASS scheduler safety disposal ({"before":14,"after":14})
+PASS MockClock and fixed seed repeatable ("[Blink:101775][EarWiggle:101050][Curious:139457]")
+PASS external sleepy restores after action ([{"kind":"clip","name":"Blink"},{"kind":"set","mode":"sleepy"}])
+PASS overdue autonomous actions are coalesced (["Blink"])
+PASS proactive message event is sent once
+PASS autonomous curious reaches the avatar ([{"kind":"ear","side":"L","strength":0.7}])
+PASS repeated on_break snapshots keep the scheduler paused ({"pausedThroughout":true,"autonomousDuringBreak":0})
+BEHAVIOR_REGRESSION_OK

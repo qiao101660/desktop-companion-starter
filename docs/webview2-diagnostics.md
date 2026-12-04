@@ -220,3 +220,47 @@ fn looks_locked() -> bool {
 **同样的语义缺口也修在了 `ForcedSceneSource` 上。** 该包装器此前只覆盖 `foreground` / `exe` / `fullscreen` / `idle_ms`，`session` 仍取真实值。于是 `--force-scene=study` 在无人值守的机器上会一边把 `idle_ms` 归零、一边让 `session_state()` 依据同一次真实读取判定为锁定，两路信号互相矛盾，`start_round` 之后立刻被 `paused/session_inactive` 打断。补上 `sample.session = SessionState::Active` 后，原生 IPC 从 23/35 回到 **35/35**。
 
 **本节与 WebView2 的关系：** 同一台机器、同一批虚拟显示适配器，能解释为什么这台机器在两个地方都表现得「和常见环境不一样」。但两者不共享根因，修复也相互独立。
+
+---
+
+## Day 6 复核（2026-12-04）
+
+结论先行：**历史阻塞真实存在；重启后不再复现；根因未定位；保留残余风险。** 本轮没有修改任何沙箱开关，
+默认配置仍然是正常沙箱（不带 `--no-sandbox`）。
+
+| 运行 | 沙箱 | `--no-sandbox` | 页面 | renderer | GPU | 判定 |
+|---|---|---|---|---|---|---|
+| 5× 环境变量 CDP 启动 | 正常 | 否 | 加载 | 1 | 1 | PASS |
+| 3× 应用 `--debug-port` 启动 | 正常 | 否 | 加载 | 1 | 1 | PASS |
+| 3× 完全裸启动（无 CDP） | 正常 | 否 | 加载 | 1 | 1 | PASS |
+| Debug 构建（复测） | 正常 | 否 | `乌萨奇已就绪`，canvas 525×850 | 1 | 1 | PASS |
+| Release 构建（复测） | 正常 | 否 | `乌萨奇已就绪`，canvas 525×850 | 1 | 1 | PASS |
+
+合计 11/11 次正常沙箱启动成功；Day 6 代码完成后 Debug/Release 复测仍为 `noSandbox=false`。
+证据：`tests/artifacts/v04-day6/stock-sandbox-page.json`、`stock-debug-page.png`、`stock-release-page.png`、
+`stock-bare-1/2/3.png`，调查记录见 `tests/artifacts/v04-day6/research-webview2.md`。
+
+### 时间线证据
+
+- 2026-12-01 15:45:22 — 系统日志 `nvlddmkm` 停止响应并恢复（事件 4101，TDR）。
+- 2026-12-03 20:45:38 — 应用日志 `msedgewebview2.exe 158.0.4370.45`，故障模块 `msedge.dll`，`0xc0000005`。
+- 每次启动 — `Kernel-PnP 219`：`ROOT\DISPLAY\0000/0001`（GameViewer、OrayIddDriver）的 `WUDFRd` 加载失败。
+- 2026-12-03 22:15 关机，2026-12-04 08:52 重启 — 之后不再复现。
+
+WebView2 / Edge 运行时版本始终是 `158.0.4370.45`，应用 flags 也没有变化。所有证据指向**会话内的瞬时 GPU 栈故障**
+（Crashpad 的 `GPU process isn't usable. Goodbye.` 是症状，不是配置错误），而不是沙箱策略或应用代码缺陷。
+
+### 对产品的处理
+
+1. 保持默认正常沙箱；禁止把 `--no-sandbox` 设为默认。
+2. 保留显式 `--gpu-fallback`，只用于人工诊断；诊断模式成功不得记为生产通过。
+3. 单实例保护在创建 WebView2 之前生效：`taskkill` 后立即重开曾出现一次
+   `failed to create webview: 0x80004005`，干净间隔重试 3/3 成功；这归因于旧实例尚未完全退出的启动竞态，
+   已由互斥量 + 启动隔离覆盖。
+4. 未加入「静默降级沙箱」或启动 watchdog：任何自动降级都会掩盖真正的回归，本轮不做。
+
+### 残余风险
+
+发布前仍应在目标机器上做一次冷启动验收：正常沙箱、Debug 与 Release 各启动一次，以**页面加载**为准。
+如果再次出现「浏览器进程存活、无 renderer、`url: ""`」，按 Day 4.1 的流程采集 Crashpad 与事件日志，
+不要用 `--no-sandbox` 掩盖。

@@ -1,0 +1,51 @@
+[
+  {
+    "suite": "behavior-regression",
+    "exitCode": 0,
+    "passed": 22,
+    "total": 22,
+    "log": "tests/artifacts/v04-day6/regression-frontend/1-behavior-regression.log"
+  },
+  {
+    "suite": "day5-final-stability",
+    "exitCode": 0,
+    "passed": 20,
+    "total": 20,
+    "log": "tests/artifacts/v04-day6/regression-frontend/2-day5-final-stability.log"
+  },
+  {
+    "suite": "avatar-e2e",
+    "exitCode": 0,
+    "passed": 31,
+    "total": 31,
+    "log": "tests/artifacts/v04-day6/regression-frontend/3-avatar-e2e.log"
+  },
+  {
+    "suite": "interaction-e2e",
+    "exitCode": 0,
+    "passed": 18,
+    "total": 18,
+    "log": "tests/artifacts/v04-day6/regression-frontend/4-interaction-e2e.log"
+  },
+  {
+    "suite": "animation-e2e",
+    "exitCode": 0,
+    "passed": 24,
+    "total": 24,
+    "log": "tests/artifacts/v04-day6/regression-frontend/5-animation-e2e.log"
+  },
+  {
+    "suite": "study-panel-e2e",
+    "exitCode": 0,
+    "passed": 49,
+    "total": 49,
+    "log": "tests/artifacts/v04-day6/regression-frontend/6-study-panel-e2e.log"
+  },
+  {
+    "suite": "live-ui-check",
+    "exitCode": 0,
+    "passed": 13,
+    "total": 13,
+    "log": "tests/artifacts/v04-day6/regression-frontend/7-live-ui-check.log"
+  }
+]

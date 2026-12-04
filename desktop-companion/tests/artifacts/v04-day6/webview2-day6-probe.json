@@ -1,0 +1,226 @@
+{
+  "capturedAt": "2026-12-04T05:53:51.944Z",
+  "exePath": "D:\\code\\desktop-companion-starter\\desktop-companion\\src-tauri\\target\\debug\\desktop-companion.exe",
+  "results": [
+    {
+      "label": "A. stock",
+      "flags": "(stock: no extra switches)",
+      "loaded": true,
+      "loadMs": 1942,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "B. stock + disable-gpu",
+      "flags": "--disable-gpu",
+      "loaded": true,
+      "loadMs": 1085,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "C. stock + disable-gpu + no software rasterizer",
+      "flags": "--disable-gpu --disable-software-rasterizer",
+      "loaded": true,
+      "loadMs": 1087,
+      "url": "http://127.0.0.1:1420/",
+      "title": "about:blank",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "D. stock + disable-gpu-compositing",
+      "flags": "--disable-gpu-compositing",
+      "loaded": true,
+      "loadMs": 1087,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "E. stock + swiftshader",
+      "flags": "--use-angle=swiftshader",
+      "loaded": true,
+      "loadMs": 1084,
+      "url": "http://127.0.0.1:1420/",
+      "title": "about:blank",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "F. stock + no RendererCodeIntegrity",
+      "flags": "--disable-features=RendererCodeIntegrity",
+      "loaded": true,
+      "loadMs": 1435,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "G. stock + no NetworkServiceSandbox",
+      "flags": "--disable-features=NetworkServiceSandbox",
+      "loaded": true,
+      "loadMs": 1088,
+      "url": "http://127.0.0.1:1420/",
+      "title": "about:blank",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "H. stock + no-zygote",
+      "flags": "--no-zygote",
+      "loaded": true,
+      "loadMs": 1079,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "I. stock + single-process",
+      "flags": "--single-process",
+      "loaded": true,
+      "loadMs": 1074,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 0,
+        "utility": 0,
+        "noSandbox": false
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "J. no-sandbox control",
+      "flags": "--no-sandbox",
+      "loaded": true,
+      "loadMs": 1082,
+      "url": "http://127.0.0.1:1420/",
+      "title": "about:blank",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": true
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    },
+    {
+      "label": "K. no-sandbox + disable-gpu control",
+      "flags": "--no-sandbox --disable-gpu",
+      "loaded": true,
+      "loadMs": 1498,
+      "url": "http://127.0.0.1:1420/",
+      "title": "Desktop Companion",
+      "children": {
+        "browser": 1,
+        "gpu": 0,
+        "renderer": 1,
+        "utility": 0,
+        "noSandbox": true
+      },
+      "crashpad": {
+        "count": 0,
+        "fatal": null
+      },
+      "verdict": "page-loaded"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+PASS  1 44:59 的有效学习时间为 2 699 000 ms（44 分 59 秒）
+PASS  1 44:59 时目标仍是 2 700 000 ms，尚未触发提醒
+PASS  1 45:00 时有效学习时间正好等于目标 2 700 000 ms
+PASS  2 45:00 只产生一条提醒
+PASS  2 提醒的 id 由轮次与序号组成，可追溯到 round-1
+PASS  2 提醒触发后状态进入 break_due
+PASS  2 提醒抛出后下一阈值被清空，不会在同一阈值重复提醒
+PASS  3 break_due 之后继续学习的 2 分钟仍然累计（2 820 000 ms）
+PASS  3 继续学习期间没有再产生第二条提醒
+PASS  3 break_due 不是终态，轮次仍是 round-1
+PASS  4 稍后提醒把下一阈值设为「当前有效累计 + 5 分钟」
+PASS  4 离开的 10 分钟里累计时间不动，阈值也不动
+PASS  4 离开的 10 分钟期间没有补发提醒
+PASS  4 达到 5 分钟有效学习时再次提醒
+PASS  4 第二条提醒是同一轮次下的新提醒，不是第一条重复
+PASS  4 学生效时间达到 3 000 000 ms 的那一刻才提醒
+PASS  休息 2:00 时剩余 180 000 ms
+PASS  休息期间学习时间冻结在提醒时的 2 700 000 ms
+PASS  休息不要求键鼠输入：全程没有学习应用前台也照常计时
+PASS  休息结束后关闭旧轮次并回到 stopped
+PASS  休息只结束一次
+PASS  5 离开 30 秒后轮次暂停，原因记为 context_ineligible
+PASS  5 离开期间开始累计但没有增加计数
+PASS  5 回来后前 10 秒是去抖，仍然不计
+PASS  5 第 11 秒开始计入，只加 1 000 ms
+PASS  5 来回切换没有换轮次，仍是 round-1
+PASS  6 自身窗口在 30 秒容忍期内不计时
+PASS  6 容忍期内轮次保持 running，不算暂停
+PASS  6 超过 30 秒容忍期后转为 paused
+PASS  6 整段自身窗口时间里累计时间一秒未动
+PASS  6 容忍期失效后回到 IDE 必须重新去抖，第 11 秒才计入
+PASS  6 自身窗口全程没有换轮次
+PASS  暂停期间学习时间完全冻结
+PASS  环境一直合格也没有自动解除手动暂停
+PASS  只有显式恢复命令才解除手动暂停
+PASS  恢复后的第一拍即计入 1 000 ms
+PASS  8 空闲 299 秒仍算学习，该拍正常计 1 000 ms
+PASS  8 空闲达到 300 秒时转为 paused
+PASS  8 进入 rest 的那一拍本身不计时
+PASS  8 进入 rest 的暂停原因是 context_ineligible
+PASS  9 未被采样的 10 分钟没有被补记
+PASS  7 断层之后的第一拍被标记为不可用（stale），原因记为 unavailable
+PASS  9 断层后必须重新去抖 10 秒才开始计数
+PASS  9 断层没有创建新轮次
+PASS  手动结束后当前轮次被关闭
+PASS  手动结束后同一学习应用持续前台，5 分钟仍然保持 stopped（§5.4）
+PASS  保持 stopped 期间没有产生任何有效学习时间
+PASS  五态模型：本轮只出现 stopped / running / break_due
+PASS  五态模型：休息场景出现 on_break
+PASS  五态模型：手动暂停出现 paused
+PASS  闸门 手动结束后进入 awaiting_departure
+PASS  闸门 完成计数只在结束时增加一次
+PASS  闸门 同一 IDE 持续前台 30 分钟仍保持 stopped（无限期）
+PASS  闸门 30 分钟内没有产生任何新轮次或有效时间
+PASS  闸门 同一 IDE 持续前台时不会出现 stable_other
+PASS  闸门 离开到已知其他应用，10 秒后成为 stable_other
+PASS  闸门 stable_other 之前必须先经过 candidate_other
+PASS  闸门 只有离开、没有返回时不会开新轮
+PASS  闸门 离开 9 秒后返回：全程只有 candidate_other，从未 stable_other
+PASS  闸门 9 秒的快速返回不算有效离开，返回后仍为 stopped
+PASS  闸门 快速返回不会产生 round-2
+PASS  闸门 先确认 stable_other、再稳定回到学习场景才开新轮
+PASS  闸门 新轮次使用新的 round id
+PASS  闸门 自己的窗口在容忍期内报 self_window_retained
+PASS  闸门 自己的窗口超过容忍期报 self_window_expired
+PASS  闸门 自己的窗口无论多久都不报 stable_other
+PASS  闸门 停留自己的窗口后回到 IDE 仍为 stopped
+PASS  闸门 前台不可读时报 unknown
+PASS  闸门 unknown 从不被当作 stable_other
+PASS  闸门 一段 unknown 之后回到学习场景仍为 stopped
+PASS  闸门 全屏 DND 期间场景为 dnd
+PASS  闸门 全屏 DND 从不被当作 stable_other
+PASS  闸门 一段全屏之后回到学习场景仍为 stopped
+PASS  闸门 手动开始始终可以开新轮
+PASS  闸门 手动开始后重新计时
+PASS  闸门 两个白名单应用之间切换不解除闩锁
+PASS  闸门 白名单切换期间不产生 stable_other
+PASS  闸门 白名单切换不增加完成计数
+PASS  暂停原因至少覆盖 context_ineligible / manual_pause / unavailable 三类
+SKIP  暂停原因 session_locked / system_suspended / fullscreen_dnd 的实时触发  需要宿主机真实锁屏、睡眠与全屏独占窗口；本轮仅在单元测试里以注入事件覆盖
+
+79/79 通过，0 失败，1 未测试
+
+  SKIP 暂停原因 session_locked / system_suspended / fullscreen_dnd 的实时触发: 需要宿主机真实锁屏、睡眠与全屏独占窗口；本轮仅在单元测试里以注入事件覆盖
+EXIT_CODE=0

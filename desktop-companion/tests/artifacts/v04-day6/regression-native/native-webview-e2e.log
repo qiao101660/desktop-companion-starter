@@ -1,0 +1,10 @@
+file:///D:/code/desktop-companion-starter/desktop-companion/tests/native-webview-e2e.mjs:33
+  throw new Error(`WebView2 DevTools 端口 ${port} 不可用；请带 --remote-debugging-port 启动应用`);
+        ^
+
+Error: WebView2 DevTools 端口 9333 不可用；请带 --remote-debugging-port 启动应用
+    at findTarget (file:///D:/code/desktop-companion-starter/desktop-companion/tests/native-webview-e2e.mjs:33:9)
+    at async file:///D:/code/desktop-companion-starter/desktop-companion/tests/native-webview-e2e.mjs:36:16
+
+Node.js v22.18.0
+ELAPSED_SEC=120.5

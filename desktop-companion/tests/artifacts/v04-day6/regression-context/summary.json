@@ -1,0 +1,82 @@
+{
+  "run": {
+    "date": "2026-12-04",
+    "nodeVersion": "v22.18.0",
+    "viteUrl": "http://127.0.0.1:1420",
+    "viteStatus": 200,
+    "verdict": "PASS_WITH_KNOWN_ENVIRONMENT_BLOCK"
+  },
+  "suites": [
+    {
+      "suite": "context-fullscreen-e2e.mjs",
+      "exitCode": 0,
+      "passed": 24,
+      "total": 24,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "failingTests": [],
+      "skippedTests": []
+    },
+    {
+      "suite": "context-lifecycle-e2e.mjs",
+      "exitCode": 0,
+      "passed": 26,
+      "total": 26,
+      "failed": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "failingTests": [],
+      "skippedTests": []
+    },
+    {
+      "suite": "context-scene-e2e.mjs",
+      "exitCode": 0,
+      "passed": 52,
+      "total": 52,
+      "failed": 0,
+      "skipped": 2,
+      "status": "PASS",
+      "failingTests": [],
+      "skippedTests": [
+        "5 普通最大化不误判 / 多显示器 / 混合 DPI",
+        "8 此刻锁屏的实时验证"
+      ]
+    },
+    {
+      "suite": "context-timer-e2e.mjs",
+      "exitCode": 0,
+      "passed": 79,
+      "total": 79,
+      "failed": 0,
+      "skipped": 1,
+      "status": "PASS",
+      "failingTests": [],
+      "skippedTests": [
+        "暂停原因 session_locked / system_suspended / fullscreen_dnd 的实时触发"
+      ]
+    },
+    {
+      "suite": "context-self-window-e2e.mjs",
+      "exitCode": 1,
+      "passed": 25,
+      "total": 26,
+      "failed": 1,
+      "skipped": 0,
+      "status": "ENVIRONMENT-BLOCKED",
+      "failingTests": [
+        "2 实时前台采样命中构造器窗口本身"
+      ],
+      "skippedTests": []
+    }
+  ],
+  "environmentBlocked": [
+    {
+      "suite": "context-self-window-e2e.mjs",
+      "test": "2 实时前台采样命中构造器窗口本身",
+      "message": "\"fixture window was not foreground\"",
+      "classification": "Known unattended-desktop foreground-focus limitation; matches the Day 5 environment failure."
+    }
+  ],
+  "newFailures": []
+}

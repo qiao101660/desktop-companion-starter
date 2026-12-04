@@ -1,0 +1,195 @@
+{
+    "defender":  {
+                     "status":  "{\"AMServiceEnabled\":true,\"AntivirusEnabled\":true,\"RealTimeProtectionEnabled\":true,\"AntivirusSignatureVersion\":\"1.463.592.0\"}",
+                     "products":  "{\"displayName\":\"Windows Defender\",\"productState\":397568}"
+                 },
+    "application":  [
+                        {
+                            "time":  "2026-12-03T20:45:42.9509092+08:00",
+                            "id":  1001,
+                            "provider":  "Windows Error Reporting",
+                            "level":  "信息",
+                            "message":  "故障存储段 2144149655673257649，类型 4 事件名称: APPCRASH 响应: 不可用 Cab ID: 0 问题签名: P1: msedgewebview2.exe P2: 158.0.4370.45 P3: 6b06b3a2 P4: msedge.dll P5: 158.0.4370.45 P6: 6b06b3a2 P7: c0000005 P8: 000000000ea7807f P9: P10: 附加文件: \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.e44ea1bd-d573-4482-963f-0e6de7a6c41b.tmp.mdmp \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.6882fe1f-7b3e-4f4b-ac83-5b4f5ea3623f.tmp.WERInternalMetadata.xml WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261113_1_EC_0_inject.etl \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.c66750ce-356e-4a9a-8a10-a57d1b7404aa.tmp.etl WPR_initiated_DiagTrackMiniLogger_WPR System Collector_inject.etl \\\\?\\C:\\ProgramData\\Microsof"
+                        },
+                        {
+                            "time":  "2026-12-03T20:45:38.8513504+08:00",
+                            "id":  1000,
+                            "provider":  "Application Error",
+                            "level":  "错误",
+                            "message":  "错误应用程序名称: msedgewebview2.exe，版本: 158.0.4370.45，时间戳: 0x6b06b3a2 错误模块名称: msedge.dll，版本: 158.0.4370.45，时间戳: 0x6b06b3a2 异常代码: 0xc0000005 错误偏移量: 0x000000000ea7807f 错误进程 ID: 0x0x3C88 错误应用程序启动时间: 0x0x1DD8322E8626043 错误应用程序路径: C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe 错误模块路径: C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedge.dll 报告 ID: 3b0b92c7-db99-4897-b6e6-e62f838eac29 错误程序包全名: 错误程序包相对应用程序 ID: "
+                        },
+                        {
+                            "time":  "2026-12-02T16:07:20.9101595+08:00",
+                            "id":  1001,
+                            "provider":  "Windows Error Reporting",
+                            "level":  "信息",
+                            "message":  "故障存储段 ，类型 0 事件名称: crashpad_log 响应: 不可用 Cab ID: 0 问题签名: P1: MicrosoftEdgeUpdate.exe P2: 1.3.315.17 P3: InstallError|webview P4: 0x80040828 P5: P6: P7: P8: P9: P10: 附加文件: \\\\?\\C:\\Users\\dell\\AppData\\Local\\Temp\\MicrosoftEdgeUpdate.log 可在此处获取这些文件: NULL 分析符号: 重新检查解决方案: 0 报告 ID: 2e557146-5b0f-44f2-a3d8-8fae41c0f1ec 报告状态: 2147745792 哈希存储段: Cab GUID: 0"
+                        },
+                        {
+                            "time":  "2026-12-02T15:44:07.6992500+08:00",
+                            "id":  1001,
+                            "provider":  "Windows Error Reporting",
+                            "level":  "信息",
+                            "message":  "故障存储段 1392732622762754489，类型 5 事件名称: AppHangB1 响应: 不可用 Cab ID: 0 问题签名: P1: desktop-companion.exe P2: 0.1.0.0 P3: 6b093250 P4: ce03 P5: 67246080 P6: P7: P8: P9: P10: 附加文件: \\\\?\\C:\\Users\\dell\\AppData\\Local\\Temp\\WER.13e370a7-4008-4f49-8381-1d1055de14a9.tmp.version.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.153ef524-9d30-498e-9853-90a9be4de8ac.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Critical_desktop-companio_e51b6a366fda7e8454a8f55e4f3a35541249a1f_5aaf5ba6_cab_7892a0d4-a0fc-470f-93a6-459c94a4d588\\WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261113_1_EC_0_inject.etl \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.6959a22f-d27a-4715-"
+                        },
+                        {
+                            "time":  "2026-12-02T15:44:04.9882820+08:00",
+                            "id":  1002,
+                            "provider":  "Application Hang",
+                            "level":  "错误",
+                            "message":  "程序desktop-companion.exe版本0.1.0.0停止与 Windows 交互并已关闭。若要查看有关此问题的详细信息是否可用，请查看安全性与维护控制面板中的问题历史记录。 "
+                        },
+                        {
+                            "time":  "2026-12-02T15:44:04.9610348+08:00",
+                            "id":  1001,
+                            "provider":  "Windows Error Reporting",
+                            "level":  "信息",
+                            "message":  "故障存储段 ，类型 0 事件名称: AppHangB1 响应: 不可用 Cab ID: 0 问题签名: P1: desktop-companion.exe P2: 0.1.0.0 P3: 6b093250 P4: ce03 P5: 67246080 P6: P7: P8: P9: P10: 附加文件: \\\\?\\C:\\Users\\dell\\AppData\\Local\\Temp\\WER.13e370a7-4008-4f49-8381-1d1055de14a9.tmp.version.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.153ef524-9d30-498e-9853-90a9be4de8ac.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Critical_desktop-companio_e51b6a366fda7e8454a8f55e4f3a35541249a1f_5aaf5ba6_cab_7892a0d4-a0fc-470f-93a6-459c94a4d588\\WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261113_1_EC_0_inject.etl \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.6959a22f-d27a-4715-a9ee-ed28aaae8591.t"
+                        }
+                    ],
+    "system":  null,
+    "appModel":  [
+                     {
+                         "time":  "2026-12-04T11:58:56.6779776+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.ZuneMusic_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-04T11:58:42.5048014+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.WindowsCamera_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-04T11:58:13.7874502+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.StorePurchaseApp_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-04T11:58:02.5618454+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.WindowsStore_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-04T11:58:01.8556621+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.GamingApp_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-04T11:57:50.0860909+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-04T09:50:22.4777789+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer ksystemsharehostzhCN_km9wtz8rh8me0。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:56:38.1833819+08:00",
+                         "id":  39,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功创建 AppContainer WorkBuddyShareTarget_fv0hcek9q9tbw。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:56:35.8786396+08:00",
+                         "id":  41,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功删除 AppContainer WorkBuddyShareTarget_fv0hcek9q9tbw。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:52:25.4961911+08:00",
+                         "id":  39,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功创建 AppContainer DefenderAiPlatformHost。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:52:25.4888625+08:00",
+                         "id":  41,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功删除 AppContainer DefenderAiPlatformHost。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:52:25.4825228+08:00",
+                         "id":  40,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "未创建 AppContainer onecore\\ds\\security\\gina\\profile\\profext\\appcontainer.cpp Line:1850 Defender Subsystem AI Platform Host DefenderAiPlatformHost，因为它已存在。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:52:23.2028542+08:00",
+                         "id":  40,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "未创建 AppContainer onecore\\ds\\security\\gina\\profile\\profext\\appcontainer.cpp Line:1850 Usermode Font Driver Host microsoft.windows.fontdrvhost，因为它已存在。"
+                     },
+                     {
+                         "time":  "2026-12-04T08:52:22.6602852+08:00",
+                         "id":  40,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "未创建 AppContainer onecore\\ds\\security\\gina\\profile\\profext\\appcontainer.cpp Line:1850 Usermode Font Driver Host microsoft.windows.fontdrvhost，因为它已存在。"
+                     },
+                     {
+                         "time":  "2026-12-03T21:09:40.4789381+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.Todos_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-03T21:09:28.1746915+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.MicrosoftPCManager_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-03T21:09:06.9687245+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.DesktopAppInstaller_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-03T16:38:22.4957144+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer OpenAI.Codex_2p2nqsd0c76g0。"
+                     },
+                     {
+                         "time":  "2026-12-03T13:58:38.4924992+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.Windows.Photos_8wekyb3d8bbwe。"
+                     },
+                     {
+                         "time":  "2026-12-03T13:58:03.7385270+08:00",
+                         "id":  42,
+                         "provider":  "Microsoft-Windows-AppModel-Runtime",
+                         "level":  "信息",
+                         "message":  "已成功更新 AppContainer Microsoft.OneDriveSync_8wekyb3d8bbwe。"
+                     }
+                 ],
+    "codeIntegrity":  null,
+    "defenderEvents":  null
+}

@@ -1,0 +1,38 @@
+{
+  "capturedAt": "2026-12-04T06:07:03.069Z",
+  "results": [
+    {
+      "index": 1,
+      "alive": true,
+      "mainWindowHandle": 15931616,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "windowError": "window failed: runtime error: failed to create webview: WebView2 error: WindowsError(Error { code: HRESULT(0x80004005), message: \"未指定的错误\" })",
+      "screenshot": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-day6\\stock-bare-1.png",
+      "captureResult": "{\"visible\":true,\"width\":250,\"height\":405,\"printWindow\":true,\"processId\":48836,\"outFile\":\"D:\\\\code\\\\desktop-companion-starter\\\\desktop-companion\\\\tests\\\\artifacts\\\\v04-day6\\\\stock-bare-1.png\"}"
+    },
+    {
+      "index": 2,
+      "alive": true,
+      "mainWindowHandle": 4133472,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "windowError": "window failed: runtime error: failed to create webview: WebView2 error: WindowsError(Error { code: HRESULT(0x80004005), message: \"未指定的错误\" })",
+      "screenshot": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-day6\\stock-bare-2.png",
+      "captureResult": "{\"visible\":true,\"width\":250,\"height\":405,\"printWindow\":true,\"processId\":45388,\"outFile\":\"D:\\\\code\\\\desktop-companion-starter\\\\desktop-companion\\\\tests\\\\artifacts\\\\v04-day6\\\\stock-bare-2.png\"}"
+    },
+    {
+      "index": 3,
+      "alive": true,
+      "mainWindowHandle": 3674606,
+      "renderer": 1,
+      "gpu": 1,
+      "noSandbox": false,
+      "windowError": "window failed: runtime error: failed to create webview: WebView2 error: WindowsError(Error { code: HRESULT(0x80004005), message: \"未指定的错误\" })",
+      "screenshot": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts\\v04-day6\\stock-bare-3.png",
+      "captureResult": "{\"visible\":true,\"width\":250,\"height\":405,\"printWindow\":true,\"processId\":34512,\"outFile\":\"D:\\\\code\\\\desktop-companion-starter\\\\desktop-companion\\\\tests\\\\artifacts\\\\v04-day6\\\\stock-bare-3.png\"}"
+    }
+  ]
+}

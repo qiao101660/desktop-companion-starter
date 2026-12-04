@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-12-04T14:30:59+08:00",
+  "cwd": "D:/code/desktop-companion-starter/desktop-companion",
+  "nodeVersion": "v22.18.0",
+  "vite": {
+    "url": "http://127.0.0.1:1420",
+    "preflightStatus": 200,
+    "stillRunningAfterRuns": true
+  },
+  "executable": {
+    "path": "D:/code/desktop-companion-starter/desktop-companion/src-tauri/target/debug/desktop-companion.exe",
+    "bytes": 16159744,
+    "modified": "2026-12-04T14:26:58"
+  },
+  "suites": [
+    {
+      "order": 1,
+      "name": "native-ipc-e2e",
+      "command": "node tests/native-ipc-e2e.mjs",
+      "exitCode": 0,
+      "passed": 35,
+      "total": 35,
+      "failed": 0,
+      "notTested": 0,
+      "status": "PASS",
+      "durationSeconds": 76.4,
+      "failingTests": [],
+      "log": "native-ipc-e2e.log",
+      "report": "native-ipc-e2e.json"
+    },
+    {
+      "order": 2,
+      "name": "native-webview-e2e",
+      "command": "node tests/native-webview-e2e.mjs",
+      "exitCode": 1,
+      "passed": 0,
+      "total": 0,
+      "failed": 0,
+      "notTested": 0,
+      "status": "BLOCKED_PRECONDITION",
+      "durationSeconds": 120.5,
+      "failingTests": [
+        "WebView2 DevTools 端口 9333 不可用；请带 --remote-debugging-port 启动应用"
+      ],
+      "failureType": "suite-precondition",
+      "failureDetail": "Suite waited 120s for http://127.0.0.1:9333/json/list, found no page target, and threw before any of its 8 checks ran. The script is attach-only: it does not launch desktop-companion.exe and native-ipc-e2e.mjs stops its app in finally. This is a harness precondition failure, not a product assertion failure.",
+      "log": "native-webview-e2e.log"
+    }
+  ],
+  "supplementalRuns": [
+    {
+      "name": "native-webview-e2e (manual app launch per script header)",
+      "exitCode": 1,
+      "passed": 7,
+      "total": 8,
+      "failed": 1,
+      "status": "FAIL",
+      "durationSeconds": 3.4,
+      "launch": {
+        "command": "desktop-companion.exe --debug-port=9333 --data-dir=%TEMP%/usagi-webview-regression --profile-dir=%TEMP%/usagi-profile-webview-regression --force-scene=study --gpu-fallback",
+        "cdpReady": true
+      },
+      "failingTests": [
+        "原生窗口内点击角色有反馈"
+      ],
+      "assertion": "AssertionError [ERR_ASSERTION]: 原生窗口内点击角色有反馈: \"今天也一起学习吧！\"",
+      "detail": "Bubble was \"今天也一起学习吧！\" before the CDP click and remained unchanged 400ms after it. The 7 checks before this passed; the two checks after it (sleepy mode, runtime errors) did not run. runtimeErrors was []. This check is unrelated to Day 6 restart/quit paths.",
+      "log": "native-webview-e2e.manual-launch.log",
+      "report": "native-webview-e2e.manual-launch.json"
+    }
+  ],
+  "day6Coverage": {
+    "restart": "Covered and PASS: native-ipc-e2e checks 8.1-8.5 (restart, today total, completed rounds, streamId/listener, new round advances).",
+    "quitCheckpoint": "Not covered by the two requested suites.",
+    "singleInstanceMutex": "Not covered by the two requested suites.",
+    "trayIcon": "Not covered by the two requested suites.",
+    "note": "tests/day6-native-e2e.mjs exists and targets these Day 6 behaviors, but it was not in the requested command set and was not run."
+  },
+  "processCleanup": {
+    "appProcessesAfterRuns": 0,
+    "taskkillUsed": true
+  },
+  "readOnly": {
+    "productSourceEdited": false,
+    "gitCommitOrReset": false
+  }
+}

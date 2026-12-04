@@ -1,0 +1,378 @@
+[
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:15.3306080+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 INTELAUDIO\\DIF_0000\u0026UIF_0000\u0026CTLR_DEV_51C8\u0026VEN_8086\u0026DetectionVerification\\5\u002617be0e4\u00260\u0026DIF_000A\u0026UIF_0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:13.0188969+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 PCI\\VEN_8086\u0026DEV_461D\u0026SUBSYS_0B561028\u0026REV_02\\3\u002611583659\u00260\u002620 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:12.2502920+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0001 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-04T08:52:12.2477355+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:23.3710224+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 INTELAUDIO\\DIF_0000\u0026UIF_0000\u0026CTLR_DEV_51C8\u0026VEN_8086\u0026DetectionVerification\\5\u002617be0e4\u00260\u0026DIF_000A\u0026UIF_0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:20.9820808+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 PCI\\VEN_8086\u0026DEV_461D\u0026SUBSYS_0B561028\u0026REV_02\\3\u002611583659\u00260\u002620 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:20.1658938+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0001 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-03T08:50:20.1633327+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T20:25:16.3201745+08:00",
+        "id":  7045,
+        "provider":  "Service Control Manager",
+        "level":  "信息",
+        "message":  "服务已安装在系统中。 服务名称: BioNTDrv 服务文件名: C:\\Program Files\\Dell\\SARemediation\\plugin\\biontdrv_wink.sys 服务类型: 内核模式驱动程序 服务启动类型: 按需启动 服务帐户: "
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:46.4655771+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 INTELAUDIO\\DIF_0000\u0026UIF_0000\u0026CTLR_DEV_51C8\u0026VEN_8086\u0026DetectionVerification\\5\u002617be0e4\u00260\u0026DIF_000A\u0026UIF_0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:44.0597221+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 PCI\\VEN_8086\u0026DEV_461D\u0026SUBSYS_0B561028\u0026REV_02\\3\u002611583659\u00260\u002620 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:43.4039005+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0001 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T17:46:43.4015135+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:41.6585149+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 INTELAUDIO\\DIF_0000\u0026UIF_0000\u0026CTLR_DEV_51C8\u0026VEN_8086\u0026DetectionVerification\\5\u002617be0e4\u00260\u0026DIF_000A\u0026UIF_0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:39.3239974+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 PCI\\VEN_8086\u0026DEV_461D\u0026SUBSYS_0B561028\u0026REV_02\\3\u002611583659\u00260\u002620 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:38.7146165+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0001 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T12:36:38.7120336+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:24.5317575+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 INTELAUDIO\\DIF_0000\u0026UIF_0000\u0026CTLR_DEV_51C8\u0026VEN_8086\u0026DetectionVerification\\5\u002617be0e4\u00260\u0026DIF_000A\u0026UIF_0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:22.2266046+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 PCI\\VEN_8086\u0026DEV_461D\u0026SUBSYS_0B561028\u0026REV_02\\3\u002611583659\u00260\u002620 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:21.6137001+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0001 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-02T08:55:21.6110845+08:00",
+        "id":  219,
+        "provider":  "Microsoft-Windows-Kernel-PnP",
+        "level":  "警告",
+        "message":  "为设备 ROOT\\DISPLAY\\0000 加载驱动程序 \\Driver\\WUDFRd 失败。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T15:53:41.2383756+08:00",
+        "id":  153,
+        "provider":  "nvlddmkm",
+        "level":  "错误",
+        "message":  ""
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T15:45:22.8538106+08:00",
+        "id":  4101,
+        "provider":  "Display",
+        "level":  "警告",
+        "message":  "显示器驱动程序 nvlddmkm 已停止响应，并且已成功恢复。"
+    },
+    {
+        "log":  "System",
+        "time":  "2026-12-01T15:40:25.8150329+08:00",
+        "id":  153,
+        "provider":  "nvlddmkm",
+        "level":  "错误",
+        "message":  ""
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:13:09.0279884+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0x92C8 错误应用程序启动时间: 0x0x1DD83068355F1B4 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: 1a34b2f9-c003-42d4-913e-489f34ec94a1 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:12:39.8293951+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0x4460 错误应用程序启动时间: 0x0x1DD830671AD5BEB 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: fb7eaca3-708d-4952-a39e-0a7aafa6a422 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:12:29.1685973+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0x61C 错误应用程序启动时间: 0x0x1DD83066B8371AC 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: 77149051-4d31-4cfd-8940-b34e6775b150 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:12:20.4065786+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0x9850 错误应用程序启动时间: 0x0x1DD83066645DD88 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: ba772c94-95ad-432e-9184-3da4fbb18469 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:12:08.5821280+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0xA6AC 错误应用程序启动时间: 0x0x1DD83065F268586 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: fdbebaea-417d-4704-9551-8f78709f9854 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:11:57.1603140+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0x46B0 错误应用程序启动时间: 0x0x1DD830658811DE0 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: d153b3f9-e79f-40e9-9e92-a7d4bc99ee25 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:11:44.6248405+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0x987C 错误应用程序启动时间: 0x0x1DD830650E241B4 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: 2d71e95a-4916-4f94-ab7a-04dd814f6ceb 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-03T17:11:36.9325584+08:00",
+        "id":  1000,
+        "provider":  "Application Error",
+        "level":  "错误",
+        "message":  "错误应用程序名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 错误模块名称: cudafe++.exe，版本: 6.14.11.9000，时间戳: 0x67f72d0a 异常代码: 0xc0000005 错误偏移量: 0x00000000001da434 错误进程 ID: 0x0xA154 错误应用程序启动时间: 0x0x1DD83064C1AFC8A 错误应用程序路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 错误模块路径: C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v12.9\\bin\\cudafe++.exe 报告 ID: 89731b9a-cb1c-420d-8e00-f6505c373e50 错误程序包全名: 错误程序包相对应用程序 ID: "
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T22:08:14.9233584+08:00",
+        "id":  10001,
+        "provider":  "Microsoft-Windows-RestartManager",
+        "level":  "信息",
+        "message":  "正在结束会话 1 已启动 ?2026?-?12?-?02T13:41:23.141426300Z。"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T21:41:23.1415832+08:00",
+        "id":  10000,
+        "provider":  "Microsoft-Windows-RestartManager",
+        "level":  "信息",
+        "message":  "正在启动会话 1 - ?2026?-?12?-?02T13:41:23.141426300Z。"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T19:47:00.1298824+08:00",
+        "id":  105,
+        "provider":  "ESENT",
+        "level":  "信息",
+        "message":  "svchost (37632,D,0) DS_Token_DB: 数据库引擎启动了一个新的实例 (0)。(时间 =0 秒) 其他数据： lgposV2[] = 00000036:0001:0000 - 00000036:0003:0039 - 00000036:0004:0000 - 00000036:0004:0000 (00000000:0000:0000) cReInits = 1 RBSOn = 0 内部计时顺序： [1] 0.000497 +J(0) +M(C:0K, Fs:158, WS:604K # 604K, PF:3520K # 3520K, P:3520K) [2] 0.000368 +J(0) +M(C:8K, Fs:164, WS:648K # 648K, PF:1320K # 1320K, P:1320K) [3] 0.000016 +J(0) +M(C:0K, Fs:13, WS:48K # 48K, PF:68K # 68K, P:68K) [4] 0.000119 +J(0) +M(C:0K, Fs:88, WS:352K # 352K, PF:220K # 220K, P:220K) [5] 0.000635 +J(0) +M(C:0K, Fs:231, WS:924K # 924K, PF:20K # 20K, P:20K) [6] 0.0028"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:49:53.6726938+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 LKD_0x1A8_LONG_POWER_PRESS_GraphicsUnknown_Intel_dxgkrnl!DISPLAYSTATECHECKER::CreateBlackScreenLiveDump，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 9f5f0db9-12d8-44db-b0a9-cf793cbb5018 问题签名: P1: 1a8 P2: 8 P3: 0 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG\\WATCHDOG-20261202-1740.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-18246906-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.2a4f8a26-4b12-403c-b724-b209cab5f8ae.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.e7f4f379-9c32-449a-9611-ed35f2f8bb7d."
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:49:36.7523430+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 LKD_0x1B8_NV_Blackscreen_Blackbox_dxgkrnl!DxgCreateLiveDumpWithDriverBlob，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: a6b6b2f9-4a78-492f-b9fc-96ea390c5363 问题签名: P1: 1b8 P2: 8 P3: 0 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG4400\\WATCHDOG4400-20261202-1740.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-18249281-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.93d73064-6f08-41ab-9d2a-92192564a817.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.abf8c518-121d-441c-a466-d26f47ecb153.tmp.xml 可在此处获取这些文件: \\\\"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:49:21.3445913+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 LKD_0x1B8_Intel_Blackscreen_Blackbox_dxgkrnl!DxgCreateLiveDumpWithDriverBlob_GEN12LP_BLACKSCREEN_UNKNOWN，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 19bba209-8a33-4c5f-8dc9-afaf9690c9c8 问题签名: P1: 1b8 P2: 8 P3: 0 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG4401\\WATCHDOG4401-20261202-1740.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-18254031-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.d36cf099-618c-45e7-9fc9-faa253e26167.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.803d28de-b634-4d30-9140-f503"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:49:03.8695223+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 1963741016729785677，类型 5 事件名称: WindowsBlackScreenDiagnosticsV1 响应: 不可用 Cab ID: 1169638310345818067 问题签名: P1: DWM P2: Unknown P3: ColorBits P4: LongPowerButtonHold P5: 10.0.22621.5415 P6: P7: P8: P9: P10: 附加文件: \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.f9644db2-95b2-447f-b4be-fc5306393752.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Critical_DWM_f16bd4c43a33926b712e72a4598f17a82b2f_00000000_cab_eb613e9b-52a7-49e7-97b0-30e22b700553\\WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261113_1_EC_0_inject.etl \\\\?\\C:\\ProgramData\\Microsoft\\Windo"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:41:22.8600321+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 ，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 0 问题签名: P1: 1b8 P2: 8 P3: 0 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG4400\\WATCHDOG4400-20261202-1740.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-18249281-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.93d73064-6f08-41ab-9d2a-92192564a817.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.abf8c518-121d-441c-a466-d26f47ecb153.tmp.xml 可在此处获取这些文件: \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Kernel_1b8_7e86d7423f8de56a362c7dacb6ab1d1999452a_0000000"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:41:22.8440978+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 ，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 0 问题签名: P1: 1a8 P2: 8 P3: 0 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG\\WATCHDOG-20261202-1740.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-18246906-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.2a4f8a26-4b12-403c-b724-b209cab5f8ae.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.e7f4f379-9c32-449a-9611-ed35f2f8bb7d.tmp.xml 可在此处获取这些文件: \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Kernel_1a8_c2ffabbcd42298838be4b7899826b8a2ae6765b_00000000_cab_1"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:41:22.6367951+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 ，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 0 问题签名: P1: 1b8 P2: 8 P3: 0 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG4401\\WATCHDOG4401-20261202-1740.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-18254031-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.d36cf099-618c-45e7-9fc9-faa253e26167.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.803d28de-b634-4d30-9140-f503dc20c13d.tmp.xml 可在此处获取这些文件: \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Kernel_1b8_7e86d7423f8de56a362c7dacb6ab1d1999452a_0000000"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T17:30:12.1200529+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 1414478001226548194，类型 5 事件名称: AppHangB1 响应: 不可用 Cab ID: 0 问题签名: P1: msedge.exe P2: 158.0.4370.45 P3: 6b06b3a2 P4: 7f57 P5: 67246080 P6: P7: P8: P9: P10: 附加文件: \\\\?\\C:\\Users\\dell\\AppData\\Local\\Temp\\WER.736a6c7d-4385-46d0-aa8b-66adddf1349c.tmp.version.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.9ffa87c8-b7a8-4e0b-8901-9bc1d9da6113.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Critical_msedge.exe_377bfe57767449f29292c7c05fa42843cd7473f2_eab871ef_cab_bdeaaba0-b7e6-49ee-812e-e06f0fec1527\\WPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_202611"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T14:19:17.5739183+08:00",
+        "id":  256,
+        "provider":  "Edge",
+        "level":  "信息",
+        "message":  "[43212:44088:1202/141917.554:INFO:chrome\\browser\\extensions\\extension_garbage_collector.cc:212] Garbage collection for extensions on file thread is complete."
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-02T14:18:29.6277657+08:00",
+        "id":  256,
+        "provider":  "Edge",
+        "level":  "信息",
+        "message":  "[44892:44916:1202/141829.627:INFO:chrome\\browser\\extensions\\extension_garbage_collector.cc:212] Garbage collection for extensions on file thread is complete."
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-01T15:46:01.7006826+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 LKD_0x141_Tdr:6_IMAGE_nvlddmkm.sys_Ampere，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 9db4c568-0665-47d5-bfa0-8b86103f575b 问题签名: P1: 141 P2: ffffba84d2c84010 P3: fffff805a247ea90 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG\\WATCHDOG-20261201-1545.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-24649609-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.a09ff53d-8033-4d67-bcba-eb1f46847d9a.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Kernel_141_929745f62569ec56b3b7f821274329603613b566_00000000_cab_5"
+    },
+    {
+        "log":  "Application",
+        "time":  "2026-12-01T15:45:35.0958999+08:00",
+        "id":  1001,
+        "provider":  "Windows Error Reporting",
+        "level":  "信息",
+        "message":  "故障存储段 ，类型 0 事件名称: LiveKernelEvent 响应: 不可用 Cab ID: 0 问题签名: P1: 141 P2: ffffba84d2c84010 P3: fffff805a247ea90 P4: 0 P5: 0 P6: 10_0_22631 P7: 0_0 P8: 768_1 P9: P10: 附加文件: \\\\?\\C:\\WINDOWS\\LiveKernelReports\\WATCHDOG\\WATCHDOG-20261201-1545.dmp \\\\?\\C:\\WINDOWS\\SystemTemp\\WER-24649609-0.sysdata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.a09ff53d-8033-4d67-bcba-eb1f46847d9a.tmp.WERInternalMetadata.xml \\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue\\Kernel_141_929745f62569ec56b3b7f821274329603613b566_00000000_cab_5e06c1b2-5293-4785-9159-343f08211fa7\\WPR_initiated_DiagTrackMiniLogger_OneTra"
+    }
+]

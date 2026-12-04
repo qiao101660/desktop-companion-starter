@@ -1,0 +1,291 @@
+# Day 6 preflight git state
+captured_at=2026-12-04T05:48:37.319Z
+branch=feature/context-awareness-v04
+head=80562512cc15a058a4fcc7d5bbf2d2881528a62a
+
+## recent commits
+80562512cc15a058a4fcc7d5bbf2d2881528a62a docs(behavior): add Day 5 final stability acceptance
+3227525e0d38beedbea8e0cd27450e308da24cba fix(behavior): keep break pause and run autonomous curious
+1ee8f076d0f1ddf990b2a3cf3a55958138f8ac7d docs(behavior): add Day 5 acceptance report
+8585b84ea354c2581e83bc1d122fedb01fb502ba feat(behavior): autonomous behavior and emotion system
+4a27dc7d651dc79a75fe071b715727b950c9877f chore(memory): record day 4.1 second pass
+c7feb6edcb08095e749d32d5e171988e92be3da8 docs: day 4.1 report, WebView2 diagnostics and acceptance artifacts
+
+## counts
+dirty=143
+untracked=20
+modified=123
+lineEndingOnly=75
+contentChanges=48
+
+## git status --porcelain
+M assets/avatars/usagi/candidates/v2-b1/validation/animation/blender-animation.json
+ M assets/avatars/usagi/candidates/v2-b1/validation/b1-verification.json
+ M assets/avatars/usagi/candidates/v2-b1/validation/blender-asset.json
+ M assets/avatars/usagi/candidates/v2-b2/validation/b2-verification.json
+ M assets/avatars/usagi/candidates/v2-b3/source/gen_fuzz_textures.py
+ M assets/avatars/usagi/candidates/v2-b3/source/plush_materials.py
+ M assets/avatars/usagi/candidates/v2-b3/validation/b3-verification.json
+ M assets/avatars/usagi/candidates/v2-final/source/build_final.py
+ M assets/avatars/usagi/candidates/v2-final/source/gen_fuzz_textures.py
+ M assets/avatars/usagi/candidates/v2-final/source/plush_materials.py
+ M assets/avatars/usagi/candidates/v2-final/validation/animation/blender-animation.json
+ M assets/avatars/usagi/candidates/v2-final/validation/blender-asset.json
+ M assets/avatars/usagi/candidates/v2-final/validation/final-verification.json
+ M assets/avatars/usagi/candidates/v2/validation/animation/blender-animation.json
+ M assets/avatars/usagi/candidates/v2/validation/blender-asset.json
+ M assets/avatars/usagi/candidates/v2/validation/candidate-verification.json
+ M assets/avatars/usagi/rollback/pre-v2-final-20261202/SHA256SUMS.txt
+ M assets/avatars/usagi/validation/animation/animation-asset.json
+ M assets/avatars/usagi/validation/animation/blender-animation.json
+ M assets/avatars/usagi/validation/animation/blender-playback.json
+ M assets/avatars/usagi/validation/animation/clip-contract.json
+ M assets/avatars/usagi/validation/asset-verification.json
+ M assets/avatars/usagi/validation/blender-asset.json
+ M assets/avatars/usagi/validation/rigging/exporter-options.json
+ M assets/avatars/usagi/validation/rigging/rig-audit.json
+ M assets/avatars/usagi/validation/vrm-asset.json
+ M desktop-companion/src-tauri/src/awareness_commands.rs
+ M desktop-companion/src-tauri/src/bin/context_probe.rs
+ M desktop-companion/src-tauri/src/bin/fixture_window.rs
+ M desktop-companion/src-tauri/src/bin/focus_window.rs
+ M desktop-companion/src-tauri/src/bin/wv2_loader.rs
+ M desktop-companion/src-tauri/src/context/awareness.rs
+ M desktop-companion/src-tauri/src/context/clock.rs
+ M desktop-companion/src-tauri/src/context/history.rs
+ M desktop-companion/src-tauri/src/context/ipc.rs
+ M desktop-companion/src-tauri/src/context/lifecycle.rs
+ M desktop-companion/src-tauri/src/context/mock.rs
+ M desktop-companion/src-tauri/src/context/mod.rs
+ M desktop-companion/src-tauri/src/context/scene.rs
+ M desktop-companion/src-tauri/src/context/self_window.rs
+ M desktop-companion/src-tauri/src/context/service.rs
+ M desktop-companion/src-tauri/src/context/settings.rs
+ M desktop-companion/src-tauri/src/context/study.rs
+ M desktop-companion/src-tauri/src/context/tracker.rs
+ M desktop-companion/src-tauri/src/context/windows_source.rs
+ M desktop-companion/src-tauri/src/lib.rs
+ M desktop-companion/src-tauri/tauri.conf.json
+ M desktop-companion/src-tauri/tests/persistence_regression.rs
+ M desktop-companion/src/avatar/UsagiScene.ts
+ M desktop-companion/src/awareness/client.ts
+ M desktop-companion/src/awareness/useStudyPanel.ts
+ M desktop-companion/src/style.css
+ M desktop-companion/tests/artifacts/after-broken.png
+ M desktop-companion/tests/artifacts/animation/blink.png
+ M desktop-companion/tests/artifacts/animation/ear-wiggle.png
+ M desktop-companion/tests/artifacts/animation/happy.png
+ M desktop-companion/tests/artifacts/animation/idle.png
+ M desktop-companion/tests/artifacts/animation/mini-200x324.png
+ M desktop-companion/tests/artifacts/animation/results.json
+ M desktop-companion/tests/artifacts/animation/sleep.png
+ M desktop-companion/tests/artifacts/happy.png
+ M desktop-companion/tests/artifacts/idle-a.png
+ M desktop-companion/tests/artifacts/idle-b.png
+ M desktop-companion/tests/artifacts/listening.png
+ M desktop-companion/tests/artifacts/native-verification.json
+ M desktop-companion/tests/artifacts/native-webview-results.json
+ M desktop-companion/tests/artifacts/results.json
+ M desktop-companion/tests/artifacts/runtime-verification.json
+ M desktop-companion/tests/artifacts/sleepy.png
+ M desktop-companion/tests/artifacts/v03/interaction-report.json
+ M desktop-companion/tests/artifacts/v03/v03-debug-panel.png
+ M desktop-companion/tests/artifacts/v03/v03-hit-regions.png
+ M desktop-companion/tests/artifacts/v03/v03-pet.png
+ M desktop-companion/tests/artifacts/v04-1/native-ipc-break.png
+ M desktop-companion/tests/artifacts/v04-1/native-ipc-e2e.json
+ M desktop-companion/tests/artifacts/v04-1/native-ipc-state.png
+ M desktop-companion/tests/artifacts/v04-1/ui-01-default-pet.png
+ M desktop-companion/tests/artifacts/v04-1/ui-02-panel-open.png
+ M desktop-companion/tests/artifacts/v04-1/ui-03-panel-closed.png
+ M desktop-companion/tests/artifacts/v04-1/ui-04-settings.png
+ M desktop-companion/tests/artifacts/v04-1/ui-05-round-started.png
+ M desktop-companion/tests/artifacts/v04-1/ui-06-break-due.png
+ M desktop-companion/tests/artifacts/v04-1/ui-07-on-break.png
+ M desktop-companion/tests/artifacts/v04-1/ui-08-dashboard-with-data.png
+ M desktop-companion/tests/artifacts/v04-1/ui-polish.json
+ M desktop-companion/tests/artifacts/v04-day5/behavior-timeline.json
+ M desktop-companion/tests/artifacts/v04-day5/context-fullscreen-e2e.log
+ M desktop-companion/tests/artifacts/v04-day5/context-lifecycle-e2e.log
+ M desktop-companion/tests/artifacts/v04-day5/context-regression-summary.json
+ M desktop-companion/tests/artifacts/v04-day5/context-scene-e2e.log
+ M desktop-companion/tests/artifacts/v04-day5/context-self-window-e2e.log
+ M desktop-companion/tests/artifacts/v04-day5/context-timer-e2e.log
+ M desktop-companion/tests/artifacts/v04-day5/day5-live-after-reload.png
+ M desktop-companion/tests/artifacts/v04-day5/day5-live-idle.png
+ M desktop-companion/tests/artifacts/v04-day5/frontend-avatar.log
+ M desktop-companion/tests/artifacts/v04-day5/frontend-behavior-live.log
+ M desktop-companion/tests/artifacts/v04-day5/frontend-interaction.log
+ M desktop-companion/tests/artifacts/v04-day5/frontend-regressions.json
+ M desktop-companion/tests/artifacts/v04-day5/frontend-study-panel.log
+ M desktop-companion/tests/artifacts/v04-day5/native-ipc-e2e.log
+ M desktop-companion/tests/artifacts/v04-day5/regression-summary.json
+ M desktop-companion/tests/artifacts/v04-day5/ui-polish.log
+ M desktop-companion/tests/artifacts/v04/study-panel-report.json
+ M desktop-companion/tests/artifacts/v04/v04-01-dashboard-idle.png
+ M desktop-companion/tests/artifacts/v04/v04-02-dashboard-running.png
+ M desktop-companion/tests/artifacts/v04/v04-03-paused.png
+ M desktop-companion/tests/artifacts/v04/v04-04-finished-gate.png
+ M desktop-companion/tests/artifacts/v04/v04-05-break-due.png
+ M desktop-companion/tests/artifacts/v04/v04-06-on-break.png
+ M desktop-companion/tests/artifacts/v04/v04-07-break-finished.png
+ M desktop-companion/tests/artifacts/v04/v04-08-self-window.png
+ M desktop-companion/tests/artifacts/v04/v04-09-unknown.png
+ M desktop-companion/tests/artifacts/v04/v04-10-scenes.png
+ M desktop-companion/tests/artifacts/v04/v04-11-settings.png
+ M desktop-companion/tests/artifacts/v04/v04-12-settings-error.png
+ M desktop-companion/tests/artifacts/v04/v04-13-narrow-200x324.png
+ M desktop-companion/tests/artifacts/vrm.png
+ M desktop-companion/tests/final-asset-check.mjs
+ M desktop-companion/tests/interaction-e2e.mjs
+ M desktop-companion/tests/material-b3-check.mjs
+ M desktop-companion/tests/morph-parity-b3.mjs
+ M desktop-companion/tests/native-ipc-e2e.mjs
+ M desktop-companion/tests/study-panel-e2e.mjs
+?? .workbuddy/memory/2026-12-03.md
+?? .workbuddy/memory/2026-12-04.md
+?? assets/avatars/usagi/candidates/v2-final/validation/acceptance/
+?? bandwidth_bench.cu
+?? bandwidth_bench.exe
+?? bandwidth_bench.exp
+?? bw2.lib
+?? desktop-companion/test-run.png
+?? desktop-companion/tests/artifacts/tmp/
+?? desktop-companion/tests/artifacts/v04-day5/desktop-runtime.png
+?? desktop-companion/tests/artifacts/v04-day6/
+?? desktop-companion/tests/day6-preflight.mjs
+?? desktop-companion/tests/webview2-diagnostics.mjs
+?? err.txt
+?? extract_pdf_toc.py
+?? nsight_search_results.txt
+?? out.txt
+?? search_pdf.py
+?? tests/
+?? usagi-run.txt
+
+## line-ending-only tracked modifications
+ssets/avatars/usagi/candidates/v2-b1/validation/animation/blender-animation.json
+assets/avatars/usagi/candidates/v2-b1/validation/b1-verification.json
+assets/avatars/usagi/candidates/v2-b1/validation/blender-asset.json
+assets/avatars/usagi/candidates/v2-b2/validation/b2-verification.json
+assets/avatars/usagi/candidates/v2-b3/source/gen_fuzz_textures.py
+assets/avatars/usagi/candidates/v2-b3/source/plush_materials.py
+assets/avatars/usagi/candidates/v2-b3/validation/b3-verification.json
+assets/avatars/usagi/candidates/v2-final/source/build_final.py
+assets/avatars/usagi/candidates/v2-final/source/gen_fuzz_textures.py
+assets/avatars/usagi/candidates/v2-final/source/plush_materials.py
+assets/avatars/usagi/candidates/v2-final/validation/animation/blender-animation.json
+assets/avatars/usagi/candidates/v2-final/validation/blender-asset.json
+assets/avatars/usagi/candidates/v2-final/validation/final-verification.json
+assets/avatars/usagi/candidates/v2/validation/animation/blender-animation.json
+assets/avatars/usagi/candidates/v2/validation/blender-asset.json
+assets/avatars/usagi/candidates/v2/validation/candidate-verification.json
+assets/avatars/usagi/rollback/pre-v2-final-20261202/SHA256SUMS.txt
+assets/avatars/usagi/validation/animation/animation-asset.json
+assets/avatars/usagi/validation/animation/blender-animation.json
+assets/avatars/usagi/validation/animation/blender-playback.json
+assets/avatars/usagi/validation/animation/clip-contract.json
+assets/avatars/usagi/validation/asset-verification.json
+assets/avatars/usagi/validation/blender-asset.json
+assets/avatars/usagi/validation/rigging/exporter-options.json
+assets/avatars/usagi/validation/rigging/rig-audit.json
+assets/avatars/usagi/validation/vrm-asset.json
+desktop-companion/src-tauri/src/awareness_commands.rs
+desktop-companion/src-tauri/src/bin/context_probe.rs
+desktop-companion/src-tauri/src/bin/fixture_window.rs
+desktop-companion/src-tauri/src/bin/focus_window.rs
+desktop-companion/src-tauri/src/bin/wv2_loader.rs
+desktop-companion/src-tauri/src/context/awareness.rs
+desktop-companion/src-tauri/src/context/clock.rs
+desktop-companion/src-tauri/src/context/history.rs
+desktop-companion/src-tauri/src/context/ipc.rs
+desktop-companion/src-tauri/src/context/lifecycle.rs
+desktop-companion/src-tauri/src/context/mock.rs
+desktop-companion/src-tauri/src/context/mod.rs
+desktop-companion/src-tauri/src/context/scene.rs
+desktop-companion/src-tauri/src/context/self_window.rs
+desktop-companion/src-tauri/src/context/service.rs
+desktop-companion/src-tauri/src/context/settings.rs
+desktop-companion/src-tauri/src/context/study.rs
+desktop-companion/src-tauri/src/context/tracker.rs
+desktop-companion/src-tauri/src/context/windows_source.rs
+desktop-companion/src-tauri/src/lib.rs
+desktop-companion/src-tauri/tauri.conf.json
+desktop-companion/src-tauri/tests/persistence_regression.rs
+desktop-companion/src/avatar/UsagiScene.ts
+desktop-companion/src/awareness/client.ts
+desktop-companion/src/awareness/useStudyPanel.ts
+desktop-companion/src/style.css
+desktop-companion/tests/artifacts/native-verification.json
+desktop-companion/tests/artifacts/native-webview-results.json
+desktop-companion/tests/artifacts/runtime-verification.json
+desktop-companion/tests/artifacts/v04-day5/context-fullscreen-e2e.log
+desktop-companion/tests/artifacts/v04-day5/context-lifecycle-e2e.log
+desktop-companion/tests/artifacts/v04-day5/context-regression-summary.json
+desktop-companion/tests/artifacts/v04-day5/context-scene-e2e.log
+desktop-companion/tests/artifacts/v04-day5/context-self-window-e2e.log
+desktop-companion/tests/artifacts/v04-day5/context-timer-e2e.log
+desktop-companion/tests/artifacts/v04-day5/frontend-avatar.log
+desktop-companion/tests/artifacts/v04-day5/frontend-behavior-live.log
+desktop-companion/tests/artifacts/v04-day5/frontend-interaction.log
+desktop-companion/tests/artifacts/v04-day5/frontend-regressions.json
+desktop-companion/tests/artifacts/v04-day5/frontend-study-panel.log
+desktop-companion/tests/artifacts/v04-day5/native-ipc-e2e.log
+desktop-companion/tests/artifacts/v04-day5/regression-summary.json
+desktop-companion/tests/artifacts/v04-day5/ui-polish.log
+desktop-companion/tests/final-asset-check.mjs
+desktop-companion/tests/interaction-e2e.mjs
+desktop-companion/tests/material-b3-check.mjs
+desktop-companion/tests/morph-parity-b3.mjs
+desktop-companion/tests/native-ipc-e2e.mjs
+desktop-companion/tests/study-panel-e2e.mjs
+
+## content-changing tracked modifications
+desktop-companion/tests/artifacts/after-broken.png
+desktop-companion/tests/artifacts/animation/blink.png
+desktop-companion/tests/artifacts/animation/ear-wiggle.png
+desktop-companion/tests/artifacts/animation/happy.png
+desktop-companion/tests/artifacts/animation/idle.png
+desktop-companion/tests/artifacts/animation/mini-200x324.png
+desktop-companion/tests/artifacts/animation/results.json
+desktop-companion/tests/artifacts/animation/sleep.png
+desktop-companion/tests/artifacts/happy.png
+desktop-companion/tests/artifacts/idle-a.png
+desktop-companion/tests/artifacts/idle-b.png
+desktop-companion/tests/artifacts/listening.png
+desktop-companion/tests/artifacts/results.json
+desktop-companion/tests/artifacts/sleepy.png
+desktop-companion/tests/artifacts/v03/interaction-report.json
+desktop-companion/tests/artifacts/v03/v03-debug-panel.png
+desktop-companion/tests/artifacts/v03/v03-hit-regions.png
+desktop-companion/tests/artifacts/v03/v03-pet.png
+desktop-companion/tests/artifacts/v04-1/native-ipc-break.png
+desktop-companion/tests/artifacts/v04-1/native-ipc-e2e.json
+desktop-companion/tests/artifacts/v04-1/native-ipc-state.png
+desktop-companion/tests/artifacts/v04-1/ui-01-default-pet.png
+desktop-companion/tests/artifacts/v04-1/ui-02-panel-open.png
+desktop-companion/tests/artifacts/v04-1/ui-03-panel-closed.png
+desktop-companion/tests/artifacts/v04-1/ui-04-settings.png
+desktop-companion/tests/artifacts/v04-1/ui-05-round-started.png
+desktop-companion/tests/artifacts/v04-1/ui-06-break-due.png
+desktop-companion/tests/artifacts/v04-1/ui-07-on-break.png
+desktop-companion/tests/artifacts/v04-1/ui-08-dashboard-with-data.png
+desktop-companion/tests/artifacts/v04-1/ui-polish.json
+desktop-companion/tests/artifacts/v04-day5/behavior-timeline.json
+desktop-companion/tests/artifacts/v04-day5/day5-live-after-reload.png
+desktop-companion/tests/artifacts/v04-day5/day5-live-idle.png
+desktop-companion/tests/artifacts/v04/study-panel-report.json
+desktop-companion/tests/artifacts/v04/v04-01-dashboard-idle.png
+desktop-companion/tests/artifacts/v04/v04-02-dashboard-running.png
+desktop-companion/tests/artifacts/v04/v04-03-paused.png
+desktop-companion/tests/artifacts/v04/v04-04-finished-gate.png
+desktop-companion/tests/artifacts/v04/v04-05-break-due.png
+desktop-companion/tests/artifacts/v04/v04-06-on-break.png
+desktop-companion/tests/artifacts/v04/v04-07-break-finished.png
+desktop-companion/tests/artifacts/v04/v04-08-self-window.png
+desktop-companion/tests/artifacts/v04/v04-09-unknown.png
+desktop-companion/tests/artifacts/v04/v04-10-scenes.png
+desktop-companion/tests/artifacts/v04/v04-11-settings.png
+desktop-companion/tests/artifacts/v04/v04-12-settings-error.png
+desktop-companion/tests/artifacts/v04/v04-13-narrow-200x324.png
+desktop-companion/tests/artifacts/vrm.png
