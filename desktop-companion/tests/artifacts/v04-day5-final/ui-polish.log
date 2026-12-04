@@ -1,0 +1,33 @@
+app ready
+shot ui-01-default-pet.png - 默认宠物模式：完整角色，无面板遮挡
+shot ui-02-panel-open.png - 点学习图标展开面板
+shot ui-03-panel-closed.png - 面板关闭后恢复完整角色
+shot ui-04-settings.png - 独立设置页
+linkage StartRound 前: mode=idle (expect idle) mode=idle clip=Happy
+linkage StartRound 后: clip=Happy (expect Happy) mode=idle clip=Happy
+shot ui-05-round-started.png - StartRound → 开心摇耳
+linkage Running 稳定后: clip=Idle (expect Idle) mode=idle clip=Idle
+linkage BreakDue: clip=Happy (expect Happy) mode=idle clip=Happy
+shot ui-06-break-due.png - BreakDue → Happy
+linkage OnBreak: mode=sleepy (expect sleepy) mode=sleepy clip=Sleep
+shot ui-07-on-break.png - OnBreak → 休息动作
+linkage BreakFinished 后: mode=idle (expect idle) mode=idle clip=Happy
+linkage FinishRound 后: clip=Idle (expect Idle) mode=idle clip=Idle
+shot ui-08-dashboard-with-data.png - 两个轮次后：今日累计 / 当前轮次 / 主要操作
+
+=== summary ===
+window: {"w":200,"h":324}
+default clipped: {"top":false,"bottom":false,"left":false,"right":false}
+closed clipped: {"top":false,"bottom":false,"left":false,"right":false}
+dashboard(empty): {"state":"未开始","today":"0 秒","rounds":"0","primaryAction":"▶开始专注"}
+dashboard(after): {"state":"未开始","today":"45 分钟","rounds":"2","primaryAction":"▶开始专注","visibleWithoutScroll":true}
+settings: {"drawer":{"top":62,"bottom":282},"saveVisible":true,"toggles":9}
+linkage: 7/7
+   PASS StartRound 前 mode=idle (expect idle)
+   PASS StartRound 后 clip=Happy (expect Happy)
+   PASS Running 稳定后 clip=Idle (expect Idle)
+   PASS BreakDue clip=Happy (expect Happy)
+   PASS OnBreak mode=sleepy (expect sleepy)
+   PASS BreakFinished 后 mode=idle (expect idle)
+   PASS FinishRound 后 clip=Idle (expect Idle)
+UI_SHOTS_DONE

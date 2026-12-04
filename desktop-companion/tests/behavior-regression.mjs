@@ -366,6 +366,46 @@ function makeDirector({ clock, messages = [], controllerActions = [] } = {}) {
   record("proactive message event is sent once", Boolean(first) && second === null);
 }
 
+// 19. Autonomous Curious reaches the avatar instead of being dropped.
+{
+  const { director, controllerActions } = makeDirector();
+  director.start();
+  director.observe(snapshot(), true);
+  director.autonomousAction("Curious", 1_200);
+  record(
+    "autonomous curious reaches the avatar",
+    controllerActions.some((action) => action.kind === "ear"),
+    controllerActions
+  );
+  director.dispose();
+}
+
+// 20. Repeated OnBreak snapshots never resume the scheduler before the break ends.
+{
+  const { director, clock, controllerActions } = makeDirector();
+  director.start();
+  director.observe(snapshot(), true);
+  director.observe(snapshot({ timer: { state: "break_due", roundId: "round-1" } }), true);
+  director.observe(snapshot({ timer: { state: "on_break", roundId: "round-1" } }), true);
+  const before = controllerActions.length;
+  let pausedThroughout = true;
+  for (let index = 0; index < 120; index += 1) {
+    clock.advance(250);
+    director.observe(snapshot({ timer: { state: "on_break", roundId: "round-1" } }), true);
+    director.tick();
+    pausedThroughout &&= director.getScheduler().isPaused();
+  }
+  const autonomousDuringBreak = controllerActions
+    .slice(before)
+    .filter((action) => action.kind === "clip" || action.kind === "ear").length;
+  record(
+    "repeated on_break snapshots keep the scheduler paused",
+    pausedThroughout && autonomousDuringBreak === 0,
+    { pausedThroughout, autonomousDuringBreak }
+  );
+  director.dispose();
+}
+
 const allPass = checks.every((check) => check.ok);
 const report = {
   date: "2026-12-04",

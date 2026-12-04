@@ -1,0 +1,22 @@
+[
+  {
+    "test": "context-fullscreen-e2e.mjs",
+    "exitCode": 0
+  },
+  {
+    "test": "context-lifecycle-e2e.mjs",
+    "exitCode": 0
+  },
+  {
+    "test": "context-scene-e2e.mjs",
+    "exitCode": 0
+  },
+  {
+    "test": "context-self-window-e2e.mjs",
+    "exitCode": 0
+  },
+  {
+    "test": "context-timer-e2e.mjs",
+    "exitCode": 0
+  }
+]

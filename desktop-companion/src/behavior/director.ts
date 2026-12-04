@@ -109,10 +109,13 @@ export class BehaviorDirector {
       }
     }
 
+    // A resume must never undo a break pause: OnBreak snapshots repeat for the
+    // whole break, so the pause has to be reasserted on every observation.
+    const onBreak = timer.state === "on_break";
     if (sessionInactive) this.scheduler.pause("session_inactive");
+    else if (dnd) this.scheduler.pause("dnd");
+    else if (onBreak) this.scheduler.pause("on_break");
     else this.scheduler.resume("session_active");
-    if (dnd) this.scheduler.pause("dnd");
-    else if (!sessionInactive) this.scheduler.resume("dnd_cleared");
 
     if (sessionInactive || dnd) {
       this.applyBaseline(snapshot, dnd);
@@ -146,9 +149,9 @@ export class BehaviorDirector {
   }
 
   autonomousAction(action: AutonomousAction, atMs: number): void {
-    if (action === "Curious") return;
     const range = action === "Blink" ? this.config.scheduler.blink : this.config.scheduler.earWiggle;
-    this.dispatch(this.policy.autonomous(action, range.durationMs), "autonomous");
+    const durationMs = action === "Curious" ? this.config.scheduler.curious.durationMs : range.durationMs;
+    this.dispatch(this.policy.autonomous(action, durationMs), "autonomous");
   }
 
   getScheduler(): BehaviorScheduler {

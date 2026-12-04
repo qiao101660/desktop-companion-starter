@@ -1,0 +1,20 @@
+PASS  10 个命中区域全部构建  
+PASS  耳朵按骨骼链构建（3 段 + 延长段）  
+PASS  点击各区域中心识别正确  
+PASS  透明区域点击不触发任何动作  
+PASS  双击识别为 doubleTap  
+PASS  双击同时触发惊讶表情  
+PASS  按住 720ms 触发 holdStart  
+PASS  松手触发 holdEnd  
+PASS  抚摸（左右来回）识别为 pet  
+PASS  抚摸过程不会误判为拖拽  
+PASS  直线拖拽识别为 dragStart  
+PASS  拖拽松手触发 dragEnd  
+PASS  拖拽过程不会误判为抚摸  
+PASS  左右耳独立受控  
+PASS  连续触发后无姿态残留  
+PASS  调试面板默认隐藏  
+PASS  调试面板提供 9 个控制项  
+PASS  命中区域可视化可开关  
+
+18/18 通过，0 失败

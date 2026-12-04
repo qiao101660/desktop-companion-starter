@@ -1,0 +1,44 @@
+vite ready
+probing the stock sandbox configuration…
+stock sandbox: loaded
+app + devtools ready
+PASS  0.1  运行在原生 Tauri 传输（非浏览器 Mock）  — invoke=function
+PASS  0.2  面板报告传输为 tauri  — transport=tauri
+PASS  1.1  Vue 已注册一个 state 监听器  — registered=1 live=1
+PASS  1.2  已收到 awareness:state 推送  — stateEvents=1 firstAt=1257ms
+PASS  1.3  推送是持续流，不是一次性  — 2.6s 内 +2 次（累计 3）
+PASS  1.4  推送的 revision 单调递增  — last=4
+PASS  1.5  推送带有唯一 streamId  — 7f58-a3b85d00
+PASS  2.1  监听器就绪后才取快照（首次订阅不丢事件）  — requested=1=registered，snapshotRequests=1
+PASS  2.2  页面初始就拿到了完整快照（今日 / 轮次 / 健康）  — today=0ms state=stopped
+PASS  3.0  感知场景稳定为学习（本轮不依赖真实前台窗口）  — scene=study app=vscode stability=stable_study
+PASS  3.1  awareness_start_round 执行成功  — roundId=round-1
+PASS  3.2  命令结果通过推送同步到面板  — 面板状态=计时中
+PASS  3.3  学习时间在真实环境里推进  — 2000ms → 4000ms
+PASS  4.1  awareness_pause 生效且时间冻结  — 冻结在 4000ms
+PASS  4.2  awareness_resume 生效且继续累计  — 6000ms → 8000ms
+PASS  4.3  awareness_finish_round 结束本轮并 +1  — round-1，完成数 0 → 1
+PASS  5.1  debug 命令把本轮推到目标时长并举起提醒  — state=break_due，pendingReminder=?
+PASS  5.2  提醒经 awareness:cue 推送并被面板接收  — cueEvents=1
+PASS  5.3  截图已保存（休息提醒）  — native-ipc-break.png
+PASS  5.4  awareness_accept_break 进入休息  — 剩余 298s
+PASS  5.5  休息期间学习时间冻结、休息倒计时递减  — 学习冻结 2702000ms，倒计时 298s → 296s
+PASS  5.6  awareness_skip_break 结束休息并完成本轮  — 完成数 1 → 2，state=running
+PASS  6.1  学习记录写入磁盘数据库  — C:\Users\dell\AppData\Local\Temp\usagi-native-day41\study-history.sqlite3
+PASS  6.2  今日累计已由数据库反映到快照  — 2710000ms，完成 2 轮
+PASS  6.3  截图已保存（运行态）  — native-ipc-state.png
+PASS  7.1  页面重载后只有一个 state 监听器  — live=1（重载前 1）
+PASS  7.2  重载后推送继续（监听器确实重新挂上）  — +1 次
+PASS  7.3  重载后今日累计与完成轮次保持  — today=2710000ms rounds=2
+PASS  7.4  重载后没有累积孤儿监听器（请求数=注销数+在活数）  — 请求=1 注销=0 在活=1 就绪前取消=0
+PASS  8.1  重启应用  — 已重启
+PASS  8.2  重启后今日学习记录恢复  — today=2710000ms
+PASS  8.3  重启后完成轮次恢复  — today.rounds=2 storedRounds=2 进程内=0
+PASS  8.4  重启后 streamId 更新且只有一个监听器  — streamId=c770-bada5ff8 live=1
+PASS  8.5  重启后新开一轮能正常推进  — 2000ms → 4000ms
+PASS  9.1  全程无未捕获错误  — 0
+
+35 pass, 0 fail, 0 not tested
+counter: stateEvents=7 cueEvents=0 live=1
+
+NATIVE_IPC_OK

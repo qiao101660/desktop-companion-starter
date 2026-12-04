@@ -1,0 +1,662 @@
+{
+  "date": "2026-12-04",
+  "allPass": true,
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "name": "10/10 Sleep reached and OnBreak paused",
+      "ok": true,
+      "detail": [
+        {
+          "run": 1,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 2,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 3,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 4,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 5,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 6,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 7,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 8,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 9,
+          "sleepReached": true,
+          "onBreakPaused": true
+        },
+        {
+          "run": 10,
+          "sleepReached": true,
+          "onBreakPaused": true
+        }
+      ]
+    },
+    {
+      "name": "Sleep was never overwritten by repeated Idle snapshots",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "Sleep restored after user ear touch",
+      "ok": true,
+      "detail": [
+        {
+          "run": 1,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 2,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 3,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 4,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 5,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 6,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 7,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 8,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 9,
+          "sleepRestored": true,
+          "runningResumed": true
+        },
+        {
+          "run": 10,
+          "sleepRestored": true,
+          "runningResumed": true
+        }
+      ]
+    },
+    {
+      "name": "WakeUp consumed exactly once in all runs",
+      "ok": true,
+      "detail": [
+        {
+          "run": 1,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 2,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 3,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 4,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 5,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 6,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 7,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 8,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 9,
+          "first": 1,
+          "final": 1
+        },
+        {
+          "run": 10,
+          "first": 1,
+          "final": 1
+        }
+      ]
+    },
+    {
+      "name": "no residual sleepy/blink morph state",
+      "ok": true,
+      "detail": [
+        {
+          "run": 1,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 2,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 3,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 4,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 5,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 6,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 7,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 8,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 9,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        },
+        {
+          "run": 10,
+          "residue": {
+            "sleepy": 0,
+            "blink": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "fixed seed produced identical controller sequences",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "disposed runs returned the live instance count",
+      "ok": true,
+      "detail": [
+        {
+          "run": 1,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 2,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 3,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 4,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 5,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 6,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 7,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 8,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 9,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        },
+        {
+          "run": 10,
+          "start": 0,
+          "end": 1,
+          "disposed": 0
+        }
+      ]
+    },
+    {
+      "name": "scheduler creates one instance and start is idempotent",
+      "ok": true,
+      "detail": {
+        "oneInstance": true,
+        "threeDeadlines": true
+      }
+    },
+    {
+      "name": "duplicate subscribers observe the same single event stream",
+      "ok": true,
+      "detail": {
+        "first": 25,
+        "second": 25,
+        "same": true
+      }
+    },
+    {
+      "name": "duplicate dispose is safe and decrements only once",
+      "ok": true,
+      "detail": {
+        "baseline": 0,
+        "afterFirstDispose": 0,
+        "afterSecondDispose": 0
+      }
+    },
+    {
+      "name": "DND window emitted no proactive message",
+      "ok": true,
+      "detail": {
+        "dndMessages": 0
+      }
+    },
+    {
+      "name": "30-minute run exercised Idle/Study/Rest/DND",
+      "ok": true,
+      "detail": {
+        "sleep": 1,
+        "study": 1,
+        "rest": 1,
+        "dnd": 1,
+        "celebrate": 1,
+        "wake": 1
+      }
+    },
+    {
+      "name": "30-minute autonomous BLink/EarWiggle/Curious occurred",
+      "ok": true,
+      "detail": {
+        "autonomous": {
+          "Blink": 218,
+          "EarWiggle": 32,
+          "Curious": 14
+        },
+        "clips": 250
+      }
+    },
+    {
+      "name": "Rest paused autonomous clips",
+      "ok": true,
+      "detail": {
+        "restAutonomous": 0,
+        "restAutonomousStart": 99,
+        "totalClips": 250
+      }
+    },
+    {
+      "name": "user interaction won during Study",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "study completion celebrated exactly once",
+      "ok": true,
+      "detail": {
+        "celebrateCount": 1,
+        "marks": {
+          "sleep": 1,
+          "study": 1,
+          "rest": 1,
+          "dnd": 1,
+          "celebrate": 1,
+          "wake": 1
+        }
+      }
+    },
+    {
+      "name": "break completion woke exactly once",
+      "ok": true,
+      "detail": {
+        "wakeCount": 1,
+        "marks": {
+          "sleep": 1,
+          "study": 1,
+          "rest": 1,
+          "dnd": 1,
+          "celebrate": 1,
+          "wake": 1
+        }
+      }
+    },
+    {
+      "name": "message event keys remained unique",
+      "ok": true,
+      "detail": {
+        "count": 2,
+        "keys": [
+          "study:round-3-e3",
+          "break:round-3-e4:break_completed"
+        ]
+      }
+    },
+    {
+      "name": "scheduler queue remained bounded",
+      "ok": true,
+      "detail": {
+        "due": [
+          {
+            "action": "Blink",
+            "nextAtMs": 1803125
+          },
+          {
+            "action": "EarWiggle",
+            "nextAtMs": 1803007
+          },
+          {
+            "action": "Curious",
+            "nextAtMs": 1808531
+          }
+        ],
+        "timeline": 1432
+      }
+    },
+    {
+      "name": "30-minute run disposed its only scheduler",
+      "ok": true,
+      "detail": {
+        "startInstances": 0,
+        "endInstances": 1,
+        "disposed": 0
+      }
+    }
+  ],
+  "sleepRuns": [
+    {
+      "run": 1,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 2,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 3,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 4,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 5,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 6,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 7,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 8,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 9,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    },
+    {
+      "run": 10,
+      "sleepReached": true,
+      "onBreakPaused": true,
+      "idleOverwrite": false,
+      "sleepRestored": true,
+      "runningResumed": true,
+      "firstWakeupCount": 1,
+      "finalWakeupCount": 1,
+      "noMorphResidue": true,
+      "morphResidue": {
+        "sleepy": 0,
+        "blink": 0
+      },
+      "signature": "[\"clip:Blink\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"L\\\",\\\"strength\\\":0.7}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"sleepy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"happy\\\"}\",\"{\\\"kind\\\":\\\"setMode\\\",\\\"mode\\\":\\\"idle\\\"}\",\"{\\\"kind\\\":\\\"ear\\\",\\\"side\\\":\\\"R\\\",\\\"strength\\\":0.6}\",\"clip:Blink\"]",
+      "startInstances": 0,
+      "endInstances": 1,
+      "disposedInstances": 0
+    }
+  ]
+}

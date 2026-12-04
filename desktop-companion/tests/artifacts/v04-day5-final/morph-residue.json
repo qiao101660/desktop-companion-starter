@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-04",
+  "sleepApplied": true,
+  "noResidue": true,
+  "cycles": [
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    },
+    {
+      "asleep": {
+        "sleepy": 1,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      },
+      "awake": {
+        "sleepy": 0,
+        "blink": 0,
+        "happy": 0,
+        "surprised": 0,
+        "aa": 0
+      }
+    }
+  ]
+}

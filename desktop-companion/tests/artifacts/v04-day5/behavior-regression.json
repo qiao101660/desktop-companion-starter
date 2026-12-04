@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "allPass": true,
-  "passed": 20,
-  "total": 20,
+  "passed": 22,
+  "total": 22,
   "checks": [
     {
       "name": "idle autonomous blink",
@@ -203,6 +203,25 @@
       "name": "proactive message event is sent once",
       "ok": true,
       "detail": null
+    },
+    {
+      "name": "autonomous curious reaches the avatar",
+      "ok": true,
+      "detail": [
+        {
+          "kind": "ear",
+          "side": "L",
+          "strength": 0.7
+        }
+      ]
+    },
+    {
+      "name": "repeated on_break snapshots keep the scheduler paused",
+      "ok": true,
+      "detail": {
+        "pausedThroughout": true,
+        "autonomousDuringBreak": 0
+      }
     }
   ]
 }

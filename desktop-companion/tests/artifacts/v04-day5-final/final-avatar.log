@@ -1,0 +1,34 @@
+
+> desktop-companion@0.1.0 test:avatar
+> node tests/avatar-e2e.mjs
+
+{
+  "passed": true,
+  "initial": {
+    "brand": "USAGI",
+    "status": "乌萨奇已就绪 · 点击互动",
+    "chip": "GLB · 23 骨",
+    "bubble": "今天也一起学习吧！",
+    "modes": [
+      "清醒",
+      "倾听",
+      "困倦"
+    ],
+    "activeMode": "清醒",
+    "canvas": {
+      "w": 420,
+      "h": 680,
+      "bw": 420,
+      "bh": 680
+    },
+    "tauri": false
+  },
+  "vrmState": {
+    "chip": "VRM · 23 骨",
+    "status": "乌萨奇已就绪 · VRM 1.0 · 点击互动",
+    "bubble": "新伙伴登场！"
+  },
+  "checks": 31,
+  "errors": [],
+  "artifacts": "D:\\code\\desktop-companion-starter\\desktop-companion\\tests\\artifacts"
+}

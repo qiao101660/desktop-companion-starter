@@ -1,0 +1,21 @@
+PASS 10/10 Sleep reached and OnBreak paused [{"run":1,"sleepReached":true,"onBreakPaused":true},{"run":2,"sleepReached":true,"onBreakPaused":true},{"run":3,"sleepReached":true,"onBreakPaused":true},{"run":4,"sleepReached":true,"onBreakPaused":true},{"run":5,"sleepReached":true,"onBreakPaused":true},{"run":6,"sleepReached":true,"onBreakPaused":true},{"run":7,"sleepReached":true,"onBreakPaused":true},{"run":8,"sleepReached":true,"onBreakPaused":true},{"run":9,"sleepReached":true,"onBreakPaused":true},{"run":10,"sleepReached":true,"onBreakPaused":true}]
+PASS Sleep was never overwritten by repeated Idle snapshots
+PASS Sleep restored after user ear touch [{"run":1,"sleepRestored":true,"runningResumed":true},{"run":2,"sleepRestored":true,"runningResumed":true},{"run":3,"sleepRestored":true,"runningResumed":true},{"run":4,"sleepRestored":true,"runningResumed":true},{"run":5,"sleepRestored":true,"runningResumed":true},{"run":6,"sleepRestored":true,"runningResumed":true},{"run":7,"sleepRestored":true,"runningResumed":true},{"run":8,"sleepRestored":true,"runningResumed":true},{"run":9,"sleepRestored":true,"runningResumed":true},{"run":10,"sleepRestored":true,"runningResumed":true}]
+PASS WakeUp consumed exactly once in all runs [{"run":1,"first":1,"final":1},{"run":2,"first":1,"final":1},{"run":3,"first":1,"final":1},{"run":4,"first":1,"final":1},{"run":5,"first":1,"final":1},{"run":6,"first":1,"final":1},{"run":7,"first":1,"final":1},{"run":8,"first":1,"final":1},{"run":9,"first":1,"final":1},{"run":10,"first":1,"final":1}]
+PASS no residual sleepy/blink morph state [{"run":1,"residue":{"sleepy":0,"blink":0}},{"run":2,"residue":{"sleepy":0,"blink":0}},{"run":3,"residue":{"sleepy":0,"blink":0}},{"run":4,"residue":{"sleepy":0,"blink":0}},{"run":5,"residue":{"sleepy":0,"blink":0}},{"run":6,"residue":{"sleepy":0,"blink":0}},{"run":7,"residue":{"sleepy":0,"blink":0}},{"run":8,"residue":{"sleepy":0,"blink":0}},{"run":9,"residue":{"sleepy":0,"blink":0}},{"run":10,"residue":{"sleepy":0,"blink":0}}]
+PASS fixed seed produced identical controller sequences
+PASS disposed runs returned the live instance count [{"run":1,"start":0,"end":1,"disposed":0},{"run":2,"start":0,"end":1,"disposed":0},{"run":3,"start":0,"end":1,"disposed":0},{"run":4,"start":0,"end":1,"disposed":0},{"run":5,"start":0,"end":1,"disposed":0},{"run":6,"start":0,"end":1,"disposed":0},{"run":7,"start":0,"end":1,"disposed":0},{"run":8,"start":0,"end":1,"disposed":0},{"run":9,"start":0,"end":1,"disposed":0},{"run":10,"start":0,"end":1,"disposed":0}]
+PASS scheduler creates one instance and start is idempotent {"oneInstance":true,"threeDeadlines":true}
+PASS duplicate subscribers observe the same single event stream {"first":25,"second":25,"same":true}
+PASS duplicate dispose is safe and decrements only once {"baseline":0,"afterFirstDispose":0,"afterSecondDispose":0}
+PASS DND window emitted no proactive message {"dndMessages":0}
+PASS 30-minute run exercised Idle/Study/Rest/DND {"sleep":1,"study":1,"rest":1,"dnd":1,"celebrate":1,"wake":1}
+PASS 30-minute autonomous BLink/EarWiggle/Curious occurred {"autonomous":{"Blink":218,"EarWiggle":32,"Curious":14},"clips":250}
+PASS Rest paused autonomous clips {"restAutonomous":0,"restAutonomousStart":99,"totalClips":250}
+PASS user interaction won during Study
+PASS study completion celebrated exactly once {"celebrateCount":1,"marks":{"sleep":1,"study":1,"rest":1,"dnd":1,"celebrate":1,"wake":1}}
+PASS break completion woke exactly once {"wakeCount":1,"marks":{"sleep":1,"study":1,"rest":1,"dnd":1,"celebrate":1,"wake":1}}
+PASS message event keys remained unique {"count":2,"keys":["study:round-3-e3","break:round-3-e4:break_completed"]}
+PASS scheduler queue remained bounded {"due":[{"action":"Blink","nextAtMs":1803125},{"action":"EarWiggle","nextAtMs":1803007},{"action":"Curious","nextAtMs":1808531}],"timeline":1432}
+PASS 30-minute run disposed its only scheduler {"startInstances":0,"endInstances":1,"disposed":0}
+DAY5_FINAL_STABILITY_OK

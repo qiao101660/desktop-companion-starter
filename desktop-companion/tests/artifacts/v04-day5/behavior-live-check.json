@@ -12,15 +12,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 5985.39999999851
+            "nextAtMs": 6008.9000000003725
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31788.39999999851
+            "nextAtMs": 31811.900000000373
           },
           {
             "action": "Curious",
-            "nextAtMs": 83942.39999999851
+            "nextAtMs": 83965.90000000037
           }
         ],
         "liveInstances": 1
@@ -36,15 +36,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 5985.39999999851
+            "nextAtMs": 6008.9000000003725
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31788.39999999851
+            "nextAtMs": 31811.900000000373
           },
           {
             "action": "Curious",
-            "nextAtMs": 83942.39999999851
+            "nextAtMs": 83965.90000000037
           }
         ],
         "liveInstances": 1
@@ -60,15 +60,15 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 5985.39999999851
+            "nextAtMs": 6008.9000000003725
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31788.39999999851
+            "nextAtMs": 31811.900000000373
           },
           {
             "action": "Curious",
-            "nextAtMs": 83942.39999999851
+            "nextAtMs": 83965.90000000037
           }
         ],
         "liveInstances": 1
@@ -84,18 +84,88 @@
         "due": [
           {
             "action": "Blink",
-            "nextAtMs": 5562.39999999851
+            "nextAtMs": 5587.5999999996275
           },
           {
             "action": "EarWiggle",
-            "nextAtMs": 31365.39999999851
+            "nextAtMs": 31390.599999999627
           },
           {
             "action": "Curious",
-            "nextAtMs": 83519.39999999851
+            "nextAtMs": 83544.59999999963
           }
         ],
         "liveInstances": 1
+      }
+    },
+    {
+      "name": "mock awareness clock frozen for morph sampling",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "real GLB sleep morph applied",
+      "ok": true,
+      "detail": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "real GLB morph returns to rest after 10 sleep cycles",
+      "ok": true,
+      "detail": {
+        "residueLimit": 0.03,
+        "residual": [
+          {
+            "cycle": 1,
+            "max": 0
+          },
+          {
+            "cycle": 2,
+            "max": 0
+          },
+          {
+            "cycle": 3,
+            "max": 0
+          },
+          {
+            "cycle": 4,
+            "max": 0
+          },
+          {
+            "cycle": 5,
+            "max": 0
+          },
+          {
+            "cycle": 6,
+            "max": 0
+          },
+          {
+            "cycle": 7,
+            "max": 0
+          },
+          {
+            "cycle": 8,
+            "max": 0
+          },
+          {
+            "cycle": 9,
+            "max": 0
+          },
+          {
+            "cycle": 10,
+            "max": 0
+          }
+        ]
       }
     }
   ]

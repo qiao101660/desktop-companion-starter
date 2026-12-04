@@ -79,6 +79,9 @@ try {
   await cdp("Emulation.setDeviceMetricsOverride", { width: 200, height: 324, deviceScaleFactor: 1, mobile: false });
   await cdp("Page.navigate", { url: process.env.APP_URL ?? "http://127.0.0.1:1420/" });
   await waitFor("window.__usagiDebug?.getDebugState().hasModel === true", "GLB model");
+  // This suite drives the scene directly; freeze the mock so its baseline
+  // watcher cannot re-assert Idle between a forced Sleep and the sample.
+  await evaluate("window.__usagiAwareness?.stopTicking?.(); if (window.__usagiBehaviorDirector) window.__usagiBehaviorDirector.observe = () => {}; true");
   state.initial = await debug();
   record("GLB uses mixer", state.initial.animation.driver === "mixer", state.initial.animation);
   record("five named clips", ["Idle", "Blink", "EarWiggle", "Happy", "Sleep"].every((name) => state.initial.animation.clips.some((clip) => clip.name === name && clip.duration > 0)), state.initial.animation.clips);
